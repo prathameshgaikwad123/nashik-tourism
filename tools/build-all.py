@@ -41,6 +41,7 @@ STEPS = [
     ("apply-verification.py", "status notice + verification block on every guide"),
     ("apply-seo.py", "social tags, image sizes and sponsored-link marking on hand-written pages"),
     ("apply-affiliate.py", "sponsored/nofollow rel and optional affiliate parameters on booking links"),
+    ("apply-kumbh.py", "Kumbh visual identity: theme class, imagery band and countdown on the Kumbh pages"),
     ("apply-hreflang.py", "reciprocal hreflang on the five English/Marathi page pairs"),
     ("apply-chrome.py", "shared header, footer and /site.js on every page"),
     ("build-home-guides.py", "the homepage's latest-guide cards"),

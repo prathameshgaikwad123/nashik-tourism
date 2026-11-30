@@ -177,7 +177,8 @@ class MarathiContent(unittest.TestCase):
         for mr in ("/mr/kumbhmela-e-pass/", "/mr/kumbhmela-nivas-vyavastha/"):
             h = read(mr)
             box = re.search(r'<div class="official-dates">.*?</div>', h, re.S).group(0)
-            rest = h.replace(box, "")
+            strip = re.search(r'<div class="kumbh-strip".*?</button></div></div>', h, re.S).group(0)   # sitewide bar: its own, data-driven chip
+            rest = h.replace(box, "").replace(strip, "")
             self.assertNotIn("st-verified", rest, mr)
 
     def test_every_status_chip_uses_the_marathi_vocabulary(self):

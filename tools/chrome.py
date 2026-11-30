@@ -30,7 +30,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import i18n, lifecycle  # noqa: E402
+from nt import countdown, i18n, lifecycle  # noqa: E402
 
 SITE = "https://nashiktourism.com"
 
@@ -224,7 +224,8 @@ def nav_html_mr(page):
     tiles = "\n    ".join(
         '<li><a href="%s" class="mm-tile"%s><span class="mm-t">%s</span><span class="mm-s">%s</span></a></li>'
         % (h, ' aria-current="page"' if page == h else "", l, sub) for h, l, sub in MR_NAV)
-    return """<nav class="nav solid" id="mainNav" aria-label="मुख्य मेनू">
+    return countdown.strip_html("mr") + """
+<nav class="nav solid" id="mainNav" aria-label="मुख्य मेनू">
   <div class="nav-inner">
     <span class="nav-glass" aria-hidden="true"></span>
     <a href="/mr/kumbhmela-2027/" class="nav-logo">
@@ -335,7 +336,8 @@ def nav_html(page="/"):
         ("/contact/", "Contact"),
     ])
 
-    return """<nav class="nav solid" id="mainNav" aria-label="Primary">
+    return countdown.strip_html("en") + """
+<nav class="nav solid" id="mainNav" aria-label="Primary">
   <div class="nav-inner">
     <span class="nav-glass" aria-hidden="true"></span>
     <a href="/" class="nav-logo">
