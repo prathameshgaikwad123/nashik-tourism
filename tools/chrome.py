@@ -70,6 +70,9 @@ PLAN_LINKS = [
     ("/plan-your-trip/#itineraries", "1, 2 &amp; 3-day itineraries"),
     ("/transport/", "Transport hub"),
     ("/blog/trimbakeshwar-to-nashik-distance-route/", "Nashik to Trimbakeshwar distance"),
+    ("/transport/shirdi-to-trimbakeshwar/", "Shirdi to Trimbakeshwar"),
+    ("/transport/nashik-airport-to-trimbakeshwar/", "Nashik airport to Trimbakeshwar"),
+    ("/transport/trimbakeshwar-to-sula-vineyards/", "Trimbakeshwar to Sula Vineyards"),
     ("/accessible-nashik/", "Accessible Nashik"),
     ("/blog/best-time-to-visit-nashik/", "Best time to visit"),
     ("/blog/where-to-stay-nashik-kumbh-mela/#how-to-budget-for-kumbh-mela-2027", "Budget guide"),
@@ -422,6 +425,9 @@ def footer_html(page="/"):
           <li><a href="/plan-your-trip/">Plan Your Trip</a></li>
           <li><a href="/transport/">Transport Hub</a></li>
           <li><a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar Distance</a></li>
+          <li><a href="/transport/shirdi-to-trimbakeshwar/">Shirdi to Trimbakeshwar</a></li>
+          <li><a href="/transport/nashik-airport-to-trimbakeshwar/">Airport to Trimbakeshwar</a></li>
+          <li><a href="/transport/trimbakeshwar-to-sula-vineyards/">Trimbakeshwar to Sula</a></li>
           <li><a href="/accessible-nashik/">Accessible Nashik</a></li>
           <li><a href="/blog/best-time-to-visit-nashik/">Best Time to Visit</a></li>
           <li><a href="/blog/where-to-stay-nashik-kumbh-mela/">Where to Stay</a></li>

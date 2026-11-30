@@ -14,6 +14,10 @@ def distances():
         return json.load(fh)
 
 
+def ext_link_s(name, url):
+    return ext_link(url, esc(name), item="route-source")
+
+
 def row(rid):
     return next(r for r in distances()["rows"] if r["id"] == rid)
 
@@ -36,9 +40,16 @@ def time_cell(r):
     return t
 
 
+ROW_GUIDES = {"station": "/transport/nashik-road-station-to-trimbakeshwar/", "ramkund": "/transport/trimbakeshwar-to-panchavati-ramkund/",
+              "shirdi": "/transport/shirdi-to-trimbakeshwar/", "airport": "/transport/nashik-airport-to-trimbakeshwar/",
+              "sula": "/transport/trimbakeshwar-to-sula-vineyards/"}
+
+
 def notes_cell(r):
     s = src_links(r)
     out = esc(r["notes"])
+    if r["id"] in ROW_GUIDES and not r.get("_no_guide_link"):
+        out += '<br><a href="%s">Full guide for this route</a>' % ROW_GUIDES[r["id"]]
     if s:
         out += '<br><span class="muted">Sources: %s</span>' % "; ".join(s)
     return out

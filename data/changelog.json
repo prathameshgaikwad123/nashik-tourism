@@ -390,6 +390,24 @@
       "path": "/blog/nashik-kumbh-mela-e-pass-registration-2027/",
       "type": "updated",
       "summary": "Replaced 'no parking plan located' with the reported three-tier parking and shuttle-bus plan, linked to the new parking guide."
+    },
+    {
+      "date": "2026-11-30",
+      "path": "/transport/shirdi-to-trimbakeshwar/",
+      "type": "published",
+      "summary": "Guide published: Shirdi to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified."
+    },
+    {
+      "date": "2026-11-30",
+      "path": "/transport/nashik-airport-to-trimbakeshwar/",
+      "type": "published",
+      "summary": "Guide published: Nashik (Ozar) airport to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified."
+    },
+    {
+      "date": "2026-11-30",
+      "path": "/transport/trimbakeshwar-to-sula-vineyards/",
+      "type": "published",
+      "summary": "Guide published: Trimbakeshwar to Sula Vineyards. Every distance and time carries its status and source; nothing is marked Verified."
     }
   ]
 }

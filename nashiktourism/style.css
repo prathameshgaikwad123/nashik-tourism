@@ -1449,3 +1449,5 @@ html.strip-off .kumbh-strip { display: none; }
 .kb-fig figcaption strong { font-family: var(--font-display); font-size: 0.9rem; }
 .kb-fig figcaption span { opacity: .85; }
 @media (min-width: 720px) { .kb-inner { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; } .kb-fig { flex: none; } }
+
+.route-fig { margin: var(--s-5) 0; } .route-fig img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); } .route-fig figcaption { font-size: 0.85rem; color: var(--stone-ink); margin-top: var(--s-2); }

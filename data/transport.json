@@ -180,7 +180,12 @@
         "aai-vaoz",
         "divcom-approvals"
       ],
-      "guides": [],
+      "guides": [
+        [
+          "/transport/nashik-airport-to-trimbakeshwar/",
+          "Nashik airport to Trimbakeshwar"
+        ]
+      ],
       "liveCategories": [
         "Airport"
       ]
@@ -199,7 +204,12 @@
         "central-railway",
         "pib-rail-upgrade"
       ],
-      "guides": [],
+      "guides": [
+        [
+          "/transport/nashik-road-station-to-trimbakeshwar/",
+          "Nashik Road station to Trimbakeshwar"
+        ]
+      ],
       "liveCategories": [
         "Railways"
       ]
@@ -220,6 +230,18 @@
         [
           "/blog/trimbakeshwar-to-nashik-distance-route/",
           "Trimbakeshwar to Nashik: distance and route"
+        ],
+        [
+          "/transport/trimbakeshwar-to-panchavati-ramkund/",
+          "Trimbakeshwar to Panchavati and Ramkund"
+        ],
+        [
+          "/transport/shirdi-to-trimbakeshwar/",
+          "Shirdi to Trimbakeshwar"
+        ],
+        [
+          "/transport/trimbakeshwar-to-sula-vineyards/",
+          "Trimbakeshwar to Sula Vineyards"
         ]
       ],
       "liveCategories": [

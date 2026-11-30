@@ -72,8 +72,11 @@
 /search /search/ 301
 /sources /sources/ 301
 /transport /transport/ 301
+/transport/nashik-airport-to-trimbakeshwar /transport/nashik-airport-to-trimbakeshwar/ 301
 /transport/nashik-road-station-to-trimbakeshwar /transport/nashik-road-station-to-trimbakeshwar/ 301
+/transport/shirdi-to-trimbakeshwar /transport/shirdi-to-trimbakeshwar/ 301
 /transport/trimbakeshwar-to-panchavati-ramkund /transport/trimbakeshwar-to-panchavati-ramkund/ 301
+/transport/trimbakeshwar-to-sula-vineyards /transport/trimbakeshwar-to-sula-vineyards/ 301
 /updates /updates/ 301
 /updates/archive /updates/archive/ 301
 
@@ -124,7 +127,10 @@
 /search.html /search/ 301
 /sources.html /sources/ 301
 /transport.html /transport/ 301
+/transport/nashik-airport-to-trimbakeshwar.html /transport/nashik-airport-to-trimbakeshwar/ 301
 /transport/nashik-road-station-to-trimbakeshwar.html /transport/nashik-road-station-to-trimbakeshwar/ 301
+/transport/shirdi-to-trimbakeshwar.html /transport/shirdi-to-trimbakeshwar/ 301
 /transport/trimbakeshwar-to-panchavati-ramkund.html /transport/trimbakeshwar-to-panchavati-ramkund/ 301
+/transport/trimbakeshwar-to-sula-vineyards.html /transport/trimbakeshwar-to-sula-vineyards/ 301
 /updates.html /updates/ 301
 /updates/archive.html /updates/archive/ 301

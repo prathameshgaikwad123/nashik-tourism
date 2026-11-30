@@ -368,6 +368,54 @@
       ],
       "showDates": true,
       "quickAnswer": "On Amrut Snan days you reportedly cannot drive to Ramkund or the Trimbakeshwar temple. The Kumbh Mela Authority's reported plan keeps private vehicles at outer parking areas, with about 4,500 MSRTC buses carrying pilgrims onward. Parking locations and fares have not been published; check official notices before you travel."
+    },
+    "/transport/shirdi-to-trimbakeshwar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-11-30",
+      "lastVerified": "2026-11-30",
+      "verificationStatus": "reported",
+      "showDates": false,
+      "topic": "transport",
+      "published": "2026-11-30",
+      "sources": [
+        "nashik-district",
+        "msrtc",
+        "ntka"
+      ]
+    },
+    "/transport/nashik-airport-to-trimbakeshwar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-11-30",
+      "lastVerified": "2026-11-30",
+      "verificationStatus": "reported",
+      "showDates": false,
+      "topic": "transport",
+      "published": "2026-11-30",
+      "sources": [
+        "nashik-district",
+        "msrtc",
+        "ntka"
+      ]
+    },
+    "/transport/trimbakeshwar-to-sula-vineyards/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-11-30",
+      "lastVerified": "2026-11-30",
+      "verificationStatus": "reported",
+      "showDates": false,
+      "topic": "transport",
+      "published": "2026-11-30",
+      "sources": [
+        "nashik-district",
+        "msrtc",
+        "ntka"
+      ]
     }
   }
 }
