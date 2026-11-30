@@ -107,6 +107,8 @@
   --dur-slow:   0.45s;
   --ease:       cubic-bezier(0.2, 0, 0.2, 1);
 
+  --strip-h:       36px;   /* the Kumbh bar above the header; 0 once dismissed (html.strip-off) */
+  --nav-top:       calc(var(--nav-h) + var(--strip-h));
   --nav-h:         80px;   /* phone; 104px from 1200px up (floating glass header) */
   --glass-bg:      linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.70) 55%, rgba(236,230,255,0.76) 100%);
   --glass-edge:    rgba(255,255,255,0.65);
@@ -183,7 +185,7 @@ a { text-decoration: none; color: inherit; }
    dropdowns arrives at 1200px, where seven top-level items plus search fit
    without crowding. Below that, the menu sheet carries the priorities. */
 .nav {
-  position: fixed; top: 0; left: 0; right: 0;
+  position: fixed; top: var(--strip-h); left: 0; right: 0;
   z-index: var(--z-nav); height: var(--nav-h);
   display: flex; align-items: center; padding: 0 12px;
   background: transparent; box-shadow: none; pointer-events: none;
@@ -191,10 +193,10 @@ a { text-decoration: none; color: inherit; }
 .nav { transition: transform .35s var(--ease, ease); will-change: transform; }
 .nav.nav-hidden { transform: translateY(-130%); }
 /* Sticky bars sit under the header; when the header hides they slide up to the top so no gap shows content scrolling behind them. */
-html { --stick-top: var(--nav-h); }
-html.nav-off { --stick-top: 0px; }
+html { --stick-top: var(--nav-top); }
+html.nav-off { --stick-top: var(--strip-h); }
 .nav-progress {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: calc(var(--z-nav) + 1);
+  position: fixed; top: var(--strip-h); left: 0; right: 0; height: 3px; z-index: calc(var(--z-nav) + 1);
   background: var(--accent-warm); transform: scaleX(0); transform-origin: 0 50%;
   pointer-events: none; will-change: transform;
 }
@@ -261,7 +263,7 @@ html.nav-off { --stick-top: 0px; }
    Closed = visibility:hidden, so it leaves the tab order and the accessibility
    tree instead of merely sitting off-screen. */
 .mobile-menu {
-  position: fixed; top: calc(var(--nav-h) - 4px); left: 12px; right: 12px; bottom: 12px; z-index: var(--z-menu);
+  position: fixed; top: calc(var(--nav-top) - 4px); left: 12px; right: 12px; bottom: 12px; z-index: var(--z-menu);
   background: #fff; border: 1px solid var(--glass-edge); border-radius: 16px; box-shadow: var(--glass-shadow);
   padding: var(--s-5) var(--s-5) var(--s-8);
   overflow-y: auto; overscroll-behavior: contain;
@@ -470,7 +472,7 @@ section { padding: 5.5rem 5vw; }
 
 /* ── ARTICLE LAYOUT ── */
 .article-wrap { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; max-width: 1100px; margin: 0 auto; padding: 4rem 5vw; align-items: start; }
-.article-body h2 { scroll-margin-top: calc(var(--nav-h) + 24px); font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; color: var(--ink); margin: 2.5rem 0 1rem; padding-top: 0.5rem; border-top: 2px solid rgba(45,27,105,0.1); letter-spacing: -0.01em; }
+.article-body h2 { scroll-margin-top: calc(var(--nav-top) + 24px); font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; color: var(--ink); margin: 2.5rem 0 1rem; padding-top: 0.5rem; border-top: 2px solid rgba(45,27,105,0.1); letter-spacing: -0.01em; }
 .article-body h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--ink); margin: 1.8rem 0 0.5rem; }
 .article-body p { margin-bottom: 1.1rem; font-size: 1rem; color: var(--body-clr); line-height: 1.85; }
 .article-body ul, .article-body ol { margin: 0.5rem 0 1.2rem 1.4rem; }
@@ -518,7 +520,7 @@ section { padding: 5.5rem 5vw; }
    fixed nav so it never covers content, and is purely decorative reinforcement
    of a scrollbar the browser already draws. */
 .read-progress {
-  position: fixed; top: var(--nav-h); left: 0; right: 0; height: 3px;
+  position: fixed; top: var(--nav-top); left: 0; right: 0; height: 3px;
   z-index: calc(var(--z-nav) - 1); pointer-events: none; background: transparent;
   /* Superseded by the global .nav-progress line (site.js), which stays pinned at
      the top. This one sits at var(--nav-h), so once the nav hides on scroll it
@@ -885,7 +887,7 @@ footer { background: var(--dark); padding: var(--s-16) var(--gutter) var(--s-8);
 
 .explorer-bar {
   display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap;
-  margin-bottom: var(--s-6); scroll-margin-top: calc(var(--nav-h) + 24px);
+  margin-bottom: var(--s-6); scroll-margin-top: calc(var(--nav-top) + 24px);
 }
 .explorer-count {
   font-family: var(--font-display); font-size: var(--t-eyebrow); font-weight: 700;
@@ -955,7 +957,7 @@ footer { background: var(--dark); padding: var(--s-16) var(--gutter) var(--s-8);
   display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 3.5rem;
   max-width: 1140px; margin: 0 auto; padding: 3.5rem 5vw 4.5rem; align-items: start;
 }
-.dest-body > section { padding: 0; margin-bottom: 3rem; scroll-margin-top: calc(var(--nav-h) + 60px); }
+.dest-body > section { padding: 0; margin-bottom: 3rem; scroll-margin-top: calc(var(--nav-top) + 60px); }
 .dest-body h2 {
   font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.75rem);
   font-weight: 800; color: var(--ink); letter-spacing: -0.015em;
@@ -1049,7 +1051,7 @@ footer { background: var(--dark); padding: var(--s-16) var(--gutter) var(--s-8);
 .sec > .inner { max-width: var(--wrap); margin: 0 auto; }
 .sec-alt { background: var(--light); }
 .sec-stone { background: var(--stone); }
-.sec h2.sec-title { font-family: var(--font-display); font-size: clamp(1.35rem, 4.6vw, 2rem); font-weight: 800; letter-spacing: var(--ls-heading); line-height: var(--lh-heading); color: var(--ink); margin-bottom: var(--s-2); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
+.sec h2.sec-title { font-family: var(--font-display); font-size: clamp(1.35rem, 4.6vw, 2rem); font-weight: 800; letter-spacing: var(--ls-heading); line-height: var(--lh-heading); color: var(--ink); margin-bottom: var(--s-2); scroll-margin-top: calc(var(--nav-top) + var(--tap) + var(--s-3)); }
 .sec .sec-sub { color: var(--muted); font-size: 0.98rem; line-height: var(--lh-body); max-width: 62ch; margin-bottom: var(--s-6); }
 .sec p.prose, .prose p { font-size: 1rem; color: var(--body-clr); line-height: var(--lh-prose); max-width: var(--measure); margin-bottom: var(--s-4); }
 .prose a, .sec .sec-sub a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
@@ -1093,7 +1095,7 @@ footer { background: var(--dark); padding: var(--s-16) var(--gutter) var(--s-8);
 
 /* ── Update + event cards ── */
 .update-list, .event-list { display: grid; gap: var(--s-4); }
-.update-card, .event-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); scroll-margin-top: calc(var(--nav-h) + var(--s-4)); }
+.update-card, .event-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); scroll-margin-top: calc(var(--nav-top) + var(--s-4)); }
 .update-card[data-status="archived"] { background: var(--cream); }
 .uc-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-bottom: var(--s-3); }
 .uc-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; line-height: 1.3; letter-spacing: var(--ls-heading); color: var(--ink); margin-bottom: var(--s-2); }
@@ -1113,7 +1115,7 @@ footer { background: var(--dark); padding: var(--s-16) var(--gutter) var(--s-8);
 
 /* ── Fact cards ── */
 .fact-list { display: grid; gap: var(--s-4); }
-.fact-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); scroll-margin-top: calc(var(--nav-h) + var(--s-4)); }
+.fact-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); scroll-margin-top: calc(var(--nav-top) + var(--s-4)); }
 .fc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-2); }
 .fc-label { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--stone-ink); }
 .fc-value { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: var(--ls-heading); color: var(--ink); line-height: 1.3; }
@@ -1366,3 +1368,86 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .places-list h3 a, .pl-src a { display: inline-block; padding-block: 0.7rem; }
 .pl-src a, .sec-sub a, .k-sec .sec-sub a { overflow-wrap: anywhere; }
 .places-wrap .key-facts th a, .places-wrap .key-facts td a { display: inline-block; padding-block: 0.7rem; }
+
+/* ═══ Language toggle (EN | मराठी) — rendered only where a Marathi twin exists ═══ */
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; min-height: var(--tap); padding: 0 4px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+.lang-toggle a, .lang-toggle [aria-current] { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 6px; border-radius: 8px; color: inherit; text-decoration: none; }
+.lang-toggle a:hover { background: rgba(45,27,105,0.07); }
+.lang-toggle [aria-current] { background: rgba(45,27,105,0.10); }
+.lang-toggle .lt-sep { opacity: .35; }
+.lang-toggle-menu { display: flex; justify-content: center; margin: 0 0 var(--s-3); }
+@media (min-width: 1200px) { .lang-toggle-menu { display: none; } }
+@media (max-width: 1199px) { .nav-tools .lang-toggle { font-size: 0.74rem; } }
+
+/* ═══ Marathi pages: Devanagari-capable stack, no tracking or case transforms ═══
+   Montserrat and Lato have no Devanagari glyphs; the Marathi page head loads Noto Sans Devanagari
+   (tools/nt/pagekit.py) and these rules put it first at every breakpoint. Letter-spacing breaks
+   conjuncts and text-transform means nothing in Devanagari, so both are switched off. */
+:lang(mr) {
+  --font-display: 'Noto Sans Devanagari', 'Mukta', 'Nirmala UI', 'Kohinoor Devanagari', 'Mangal', system-ui, sans-serif;
+  --font-body: 'Noto Sans Devanagari', 'Mukta', 'Nirmala UI', 'Kohinoor Devanagari', 'Mangal', system-ui, sans-serif;
+  --ls-heading: 0; --ls-eyebrow: 0;
+}
+html:lang(mr) body { line-height: 1.8; }
+:lang(mr) h1, :lang(mr) h2, :lang(mr) h3, :lang(mr) h4, :lang(mr) .mm-t, :lang(mr) .nav-menu > li > a, :lang(mr) .ph-eyebrow, :lang(mr) .qa-label { letter-spacing: 0; text-transform: none; line-height: 1.4; }
+:lang(mr) .nav-menu > li > a, :lang(mr) .dropdown a, :lang(mr) .mm-list a, :lang(mr) .lang-toggle { letter-spacing: 0; text-transform: none; }
+:lang(mr) .article-body p, :lang(mr) .article-body li { line-height: 1.85; }
+
+/* ═══ Kumbh strip: thin, dismissible, sitewide ═══════════════════════════════════
+   Fixed above the header. Its height is reserved by --strip-h on <html> from first paint (and body padding-top
+   pushes the page down by the same amount), so showing it can never move content; dismissing sets --strip-h to 0
+   before the bar paints (inline script in the header), so a dismissed visitor never sees a flash or a jump. */
+html.strip-off { --strip-h: 0px; }
+body { padding-top: var(--strip-h); }
+.kumbh-strip { position: fixed; top: 0; left: 0; right: 0; height: var(--strip-h); z-index: calc(var(--z-nav) + 2); background: var(--primary); color: #fff; overflow: hidden; border-bottom: 2px solid var(--accent-warm); }
+html.strip-off .kumbh-strip { display: none; }
+.ks-inner { height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--s-2) 0 var(--s-4); display: flex; align-items: center; gap: var(--s-3); font-family: var(--font-display); font-size: 0.74rem; line-height: 1; white-space: nowrap; }
+.ks-label { display: none; align-items: center; gap: 6px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-warm); }
+.ks-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-warm); animation: ks-pulse 2.4s ease-in-out infinite; }
+@keyframes ks-pulse { 50% { opacity: .35; } }
+.ks-count { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.ks-count strong { font-weight: 800; color: #fff; }
+.ks-status { display: none; }
+.kumbh-strip .st { font-size: 0.68rem; padding: 3px 8px; }
+.ks-link { margin-left: auto; flex: none; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 28px; }
+.ks-link:hover, .ks-link:focus-visible { color: var(--accent-warm); }
+.ks-close { flex: none; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #fff; font-size: 1.35rem; cursor: pointer; border-radius: 8px; }
+.ks-close:hover, .ks-close:focus-visible { background: rgba(255,255,255,0.14); }
+@media (min-width: 720px) { .ks-label, .ks-status { display: inline-flex; } .ks-inner { font-size: 0.8rem; padding-left: var(--s-6); } }
+@media (prefers-reduced-motion: reduce) { .ks-dot { animation: none; } }
+
+/* Countdown module (homepage hero, Kumbh hub) */
+.kc-count { display: inline-grid; gap: 2px; padding: var(--s-4) var(--s-5); border: 1px solid rgba(255,255,255,0.3); border-left: 4px solid var(--accent-warm); border-radius: var(--r-lg); background: rgba(255,255,255,0.08); color: #fff; max-width: 34rem; }
+.kc-count .kc-title { font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-warm); margin: 0; }
+.kc-count .kc-num { margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 7vw, 2.8rem); font-weight: 800; line-height: 1.1; color: #fff; }
+.kc-count .kc-meta { margin: 0; font-size: 0.95rem; color: var(--on-dark); }
+.kc-count .kc-status { margin: var(--s-1) 0 0; }
+.kc-count .kc-src, .kc-count .kc-none { color: #fff; font-size: 0.9rem; }
+.kc-count .kc-src { text-decoration: underline; text-underline-offset: 2px; margin-left: 6px; }
+.kumbh-strip .kc-src { color: #fff; text-decoration: underline; margin-left: 4px; }
+
+/* ═══ Kumbh section signature (hub, Kumbh guides, Marathi Kumbh pages; <main class="kumbh-theme">) ═══
+   A saffron-to-gold rule over every section heading and under the page head, an accent pill on the eyebrow/category,
+   and the imagery band. Kept to this section on purpose: the Kumbh ends in 2028, the brand must outlive it.
+   Decoration only, no text in pseudo-elements, so it is identical in English and Marathi. */
+.kumbh-theme .page-head, .kumbh-theme .article-hero, .kumbh-theme .page-hero { border-bottom: 4px solid; border-image: linear-gradient(90deg, var(--saffron-deep), var(--accent-warm) 60%, var(--primary)) 1; }
+.kumbh-theme .ph-eyebrow, .kumbh-theme .article-meta .cat, .kumbh-theme .page-meta .cat { display: inline-block; padding: 3px 10px; border-radius: var(--r-pill); background: rgba(201,146,42,0.18); border: 1px solid rgba(201,146,42,0.55); color: var(--accent-warm); }
+.kumbh-theme .article-body h2, .kumbh-theme .k-sec h2, .kumbh-theme .sec h2.sec-title { border-top: 0; padding-top: 0; }
+.kumbh-theme .article-body h2::before, .kumbh-theme .k-sec h2::before, .kumbh-theme .sec h2.sec-title::before { content: ""; display: block; width: 56px; height: 4px; margin-bottom: 0.65rem; border-radius: 4px; background: linear-gradient(90deg, var(--saffron-deep), var(--accent-warm)); }
+.kumbh-theme .quick-answer { border-left-color: var(--saffron-deep); }
+.kumbh-theme .sidebar-card { border-top: 3px solid var(--accent-warm); }
+
+.kumbh-band, .kumbh-countdown { background: var(--dark); padding: 0 var(--gutter) var(--s-6); }
+.kcd-inner, .kb-inner { max-width: var(--wrap); margin: 0 auto; }
+.kcd-inner { display: grid; gap: var(--s-3); justify-items: start; }
+.kc-lead { margin: 0; color: var(--on-dark-muted); font-size: 0.88rem; max-width: 60ch; }
+.kb-inner { display: flex; gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.kb-inner:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.kb-fig { position: relative; flex: 0 0 78%; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; background: var(--stone); scroll-snap-align: start; }
+.kb-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kb-fig figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 1px; padding: var(--s-6) var(--s-3) var(--s-3); color: #fff; font-size: 0.78rem; background: linear-gradient(to top, rgba(15,10,30,0.88), transparent); }
+.kb-fig figcaption strong { font-family: var(--font-display); font-size: 0.9rem; }
+.kb-fig figcaption span { opacity: .85; }
+@media (min-width: 720px) { .kb-inner { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; } .kb-fig { flex: none; } }
+
+.route-fig { margin: var(--s-5) 0; } .route-fig img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); } .route-fig figcaption { font-size: 0.85rem; color: var(--stone-ink); margin-top: var(--s-2); }

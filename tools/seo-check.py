@@ -159,8 +159,9 @@ def main():
         for k in ("og:title", "og:description", "og:url", "og:image", "twitter:card"):
             if not p.meta.get(k):
                 err(path, "missing " + k)
-        if p.lang != "en":
-            err(path, "html lang is %r" % p.lang)
+        want_lang = "mr" if path.startswith("/mr/") else "en"
+        if p.lang != want_lang:
+            err(path, "html lang is %r, expected %r" % (p.lang, want_lang))
         if "viewport" not in p.meta:
             err(path, "missing viewport meta")
         if not p.has_skip:

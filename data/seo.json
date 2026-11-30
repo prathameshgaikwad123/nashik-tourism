@@ -33,6 +33,9 @@
           "/blog/trimbakeshwar-to-nashik-distance-route/",
           "/transport/nashik-road-station-to-trimbakeshwar/",
           "/transport/trimbakeshwar-to-panchavati-ramkund/",
+          "/transport/shirdi-to-trimbakeshwar/",
+          "/transport/nashik-airport-to-trimbakeshwar/",
+          "/transport/trimbakeshwar-to-sula-vineyards/",
           "/transport/",
           "/blog/how-to-reach-nashik-for-kumbh-mela/"
         ]
@@ -53,6 +56,16 @@
           "/blog/nashik-kumbh-mela-for-women-solo-travellers/",
           "/blog/nashik-kumbh-mela-for-international-tourists/",
           "/blog/nashik-kumbh-mela-helicopter-tour-2027/"
+        ]
+      },
+      {
+        "title": "मराठी (Marathi) — original Marathi pages, not translations",
+        "pages": [
+          "/mr/kumbhmela-2027/",
+          "/mr/kumbhmela-2027-snan-tarkha/",
+          "/mr/kumbhmela-e-pass/",
+          "/mr/kumbhmela-nivas-vyavastha/",
+          "/mr/trimbakeshwar-te-nashik-antar/"
         ]
       },
       {
@@ -98,6 +111,9 @@
       "/blog/trimbakeshwar-to-nashik-distance-route/",
       "/transport/nashik-road-station-to-trimbakeshwar/",
       "/transport/trimbakeshwar-to-panchavati-ramkund/",
+      "/transport/shirdi-to-trimbakeshwar/",
+      "/transport/nashik-airport-to-trimbakeshwar/",
+      "/transport/trimbakeshwar-to-sula-vineyards/",
       "/kumbh-mela-2027/",
       "/blog/kumbh-mela-2027-all-snan-dates/",
       "/blog/nashik-kumbh-mela-e-pass-registration-2027/",
@@ -109,7 +125,12 @@
       "/discover-nashik/igatpuri/",
       "/discover-nashik/bhandardara/",
       "/discover-nashik/sula-vineyards/",
-      "/editorial-policy/"
+      "/editorial-policy/",
+      "/mr/kumbhmela-2027/",
+      "/mr/kumbhmela-2027-snan-tarkha/",
+      "/mr/kumbhmela-e-pass/",
+      "/mr/kumbhmela-nivas-vyavastha/",
+      "/mr/trimbakeshwar-te-nashik-antar/"
     ]
   }
 }

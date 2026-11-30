@@ -38,7 +38,7 @@
         hb.classList.toggle('open', open);
         mm.classList.toggle('open', open);
         hb.setAttribute('aria-expanded', String(open));
-        hb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        hb.setAttribute('aria-label', open ? (hb.getAttribute('data-label-close') || 'Close menu') : (hb.getAttribute('data-label-open') || 'Open menu'));
         document.body.style.overflow = open ? 'hidden' : '';
       };
       hb.addEventListener('click', function () { setMenu(!mm.classList.contains('open')); });
@@ -167,6 +167,35 @@
     s.src = '/search.js'; s.async = true; s.onload = cb;
     document.head.appendChild(s);
   }
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     KUMBH BAR + COUNTDOWN — the date itself comes from data/facts.json at build
+     time (tools/nt/countdown.py); this only keeps the day count fresh on a page
+     that was built days ago, and remembers a dismissal for the session. The
+     inline script in the header applies the dismissed state before first paint.
+     ───────────────────────────────────────────────────────────────────────── */
+  (function kumbhBar() {
+    var close = $('#kumbhStripClose');
+    if (close) close.addEventListener('click', function () {
+      document.documentElement.classList.add('strip-off');
+      try { sessionStorage.setItem('nt-strip-off', '1'); } catch (e) { /* storage blocked: stays dismissed for this page only */ }
+    });
+    var els = $$('[data-countdown]');
+    if (!els.length) return;
+    var today;
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      today = Date.UTC(+p.slice(0, 4), +p.slice(5, 7) - 1, +p.slice(8, 10));
+    } catch (e) { return; }
+    els.forEach(function (el) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.getAttribute('data-countdown') || '');
+      if (!m) return;
+      var n = Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - today) / 864e5);
+      if (n < 0) return;                       // already past: keep the build-time text rather than guess
+      var mr = el.getAttribute('data-lang') === 'mr';
+      el.textContent = mr ? (n === 0 ? 'आज' : n === 1 ? '1 दिवस' : n + ' दिवस') : (n === 0 ? 'today' : n === 1 ? '1 day' : n + ' days');
+    });
+  })();
 
   (function searchDialog() {
     var dlg = $('#searchDialog');

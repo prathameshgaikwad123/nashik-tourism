@@ -32,7 +32,7 @@ def build():
     <p>The distance depends on where in Nashik you start. Nashik Road railway station is further than the city centre. Every figure below shows its own status: <strong>Verified</strong> means our editor measured it on Google Maps (driving, 22 November 2026; times vary with traffic); <strong>Reported</strong> means the named sources publish it but our editor has not measured it; <strong>Sources differ</strong> means the published figures disagree and we show all of them; <strong>Not yet verified</strong> means we have no supporting source yet.</p>
     %(matrix)s
     %(measured)s
-    <p>For two of the most-searched starting points we have a full guide: <a href="/transport/nashik-road-station-to-trimbakeshwar/">Nashik Road railway station to Trimbakeshwar</a> and <a href="/transport/trimbakeshwar-to-panchavati-ramkund/">Trimbakeshwar to Panchavati and Ramkund</a>.</p>
+    <p>For five starting points we have a full guide: <a href="/transport/nashik-road-station-to-trimbakeshwar/">Nashik Road railway station to Trimbakeshwar</a>, <a href="/transport/trimbakeshwar-to-panchavati-ramkund/">Trimbakeshwar to Panchavati and Ramkund</a>, <a href="/transport/shirdi-to-trimbakeshwar/">Shirdi to Trimbakeshwar</a>, <a href="/transport/nashik-airport-to-trimbakeshwar/">Nashik airport to Trimbakeshwar</a> and <a href="/transport/trimbakeshwar-to-sula-vineyards/">Trimbakeshwar to Sula Vineyards</a>.</p>
 
     <h2 id="is-the-distance-the-same-in-both-directions">Is Nashik to Trimbakeshwar the same distance as Trimbakeshwar to Nashik?</h2>
     <p>Yes. Both journeys use the same road, so the kilometres are the same. The <em>time</em> can differ, because it depends on traffic, the time of day and where in Nashik you start or finish. On busy festival and Amrut Snan days, allow far longer in either direction.</p>
@@ -89,7 +89,7 @@ def build():
       <li><strong>Journey time:</strong> it may increase a lot on busy days. We have no verified figure, so allow generous extra time.</li>
       <li><strong>A possible strategy:</strong> consider visiting Trimbakeshwar on a different day from Nashik (Ramkund) rather than trying to do both on a busy date.</li>
     </ul>
-    <p>For dates, passes and the latest notices, use the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> and <a href="/kumbh-mela-2027/live-updates/">live updates</a>. See also <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik for Kumbh Mela 2027</a> and <a href="/blog/kumbh-mela-2027-all-snan-dates/">the reported snan dates</a>.</p>
+    <p>For dates, passes and the latest notices, use the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> and <a href="/kumbh-mela-2027/live-updates/">live updates</a>. See also <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik for Kumbh Mela 2027</a> and <a href="/blog/kumbh-mela-2027-all-snan-dates/">the snan dates</a>.</p>
 
     <h2 id="which-should-you-visit-first-nashik-or-trimbakeshwar">Which should you visit first, Nashik or Trimbakeshwar?</h2>
     <p>There is no single right order, and we have not found an official recommendation. If you arrive by train at Nashik Road station, it may be simpler to visit Nashik first, then travel to Trimbakeshwar, and return to Nashik for your onward journey. Check temple and Mela notices for both sites before you go.</p>
@@ -149,11 +149,14 @@ def build():
         articlekit.side_links("Transport guides", [
             ("/transport/nashik-road-station-to-trimbakeshwar/", "Nashik Road station to Trimbakeshwar"),
             ("/transport/trimbakeshwar-to-panchavati-ramkund/", "Trimbakeshwar to Panchavati and Ramkund"),
+            ("/transport/shirdi-to-trimbakeshwar/", "Shirdi to Trimbakeshwar"),
+            ("/transport/nashik-airport-to-trimbakeshwar/", "Nashik airport to Trimbakeshwar"),
+            ("/transport/trimbakeshwar-to-sula-vineyards/", "Trimbakeshwar to Sula Vineyards"),
             ("/transport/", "Transport hub"),
             ("/blog/how-to-reach-nashik-for-kumbh-mela/", "How to reach Nashik")]),
         articlekit.side_links("Kumbh Mela 2027", [
             ("/kumbh-mela-2027/", "Kumbh Mela 2027 hub"),
-            ("/blog/kumbh-mela-2027-all-snan-dates/", "Reported snan dates"),
+            ("/blog/kumbh-mela-2027-all-snan-dates/", "Snan dates"),
             ("/blog/where-to-stay-nashik-kumbh-mela/", "Where to stay")]),
     )
     articlekit.build(PATH, title=TITLE, h1=H1,

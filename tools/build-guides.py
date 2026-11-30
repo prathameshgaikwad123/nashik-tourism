@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guides import distance_hub  # noqa: E402
 
 MODULES = [distance_hub]
-for name in ("station_to_trimbak", "trimbak_to_ramkund", "bhandardara"):
+for name in ("station_to_trimbak", "trimbak_to_ramkund", "shirdi_to_trimbak", "airport_to_trimbak", "sula_to_trimbak", "bhandardara"):
     try:
         MODULES.append(__import__("guides." + name, fromlist=["build"]))
     except ModuleNotFoundError as exc:

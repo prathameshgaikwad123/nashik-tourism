@@ -96,3 +96,19 @@ Everything below is still open.
 | Sponsored-content policy (approved by the site owner 22 Nov 2026): always labelled, `rel="sponsored nofollow"`, sponsors never control facts, sponsored pages never marked Verified (enforced by `seo-check.py` and `validate-data.py`) | `tools/build-editorial-policy.py`, `data/monetization.json` |
 | Audience statistics on `/advertise/` ship empty; fill from GA4 / Search Console only | `data/monetization.json` > `audienceStats` |
 | `geo`, `openingHoursSpecification` and `isAccessibleForFree` were **not** added to destination schema: no verified values. Add them per destination when verified (`seo-check` blocks `isAccessibleForFree` unless you change that rule) | `data/destinations.json` |
+
+
+## Google Maps measurements the editor owes (added 30 Nov 2026)
+
+Open Google Maps, driving, note the figure, the time and the date, then set `status: verified` with `verifiedBy`
+and `measuredOn` in `data/distances.json` (the 22 Nov precedent). Claude Code does not mark these Verified.
+
+| Route | Today | Notes |
+|---|---|---|
+| Trimbakeshwar temple to Sula Vineyards | Not yet verified, no published figure | The earlier unsourced "about 15 km west of Nashik" was removed; no figure is ever derived from other rows |
+| Shirdi to Trimbakeshwar | Sources differ (about 76, 90, 125 km; a 144 km alternative) | The 76 km end looks wrong; Maps decides. The 125 km / about 3 hr figure comes from a cab-booking aggregator, so it is listed as one of several, not as the answer |
+| Nashik (Ozar) airport to Trimbakeshwar | Sources differ (about 40 to 55 km) | Also needs the time |
+| Tapovan, Kapaleshwar, Igatpuri | Not yet verified | |
+
+Still carrying an unsourced number outside `distances.json`: fact `dest.sula.distance` ("15 km", Not yet verified) and the
+Sula line in `tools/build-destinations.py`. They are labelled, but the same rule applies: source it or remove it.

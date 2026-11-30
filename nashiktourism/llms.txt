@@ -4,7 +4,7 @@
 
 NashikTourism.com is an independent publisher. It is not affiliated with, endorsed by, or operated by any government body, temple trust, the Nashik-Trimbakeshwar Kumbh Mela Authority or any tourism board. Every factual claim carries its own status (Verified, Reported or Not yet verified) with a named source; unconfirmed figures are labelled rather than stated as fact.
 
-Language: English (with short Hindi and Marathi answers on the distance guide). Region: Nashik district, Maharashtra, India. Pages show a "Last updated" and "Last verified" date.
+Language: English, with short Hindi and Marathi answers on the distance guide and five original Marathi (mr) pages under /mr/ that each declare their English twin with hreflang. Region: Nashik district, Maharashtra, India. Pages show a "Last updated" and "Last verified" date.
 
 Full text of the main pages: https://nashiktourism.com/llms-full.txt
 
@@ -13,6 +13,9 @@ Full text of the main pages: https://nashiktourism.com/llms-full.txt
 - [Nashik to Trimbakeshwar Distance (and Back): km & Time](https://nashiktourism.com/blog/trimbakeshwar-to-nashik-distance-route/): Trimbakeshwar is about 29–30 km from Nashik CBS (55–60 min) and 37–39 km from Nashik Road station. Google Maps, 22 Nov 2026. Distance table, bus, jeep, cab.
 - [Nashik Road Station to Trimbakeshwar: Distance and Options](https://nashiktourism.com/transport/nashik-road-station-to-trimbakeshwar/): Nashik Road railway station is about 37–39 km (roughly 1 hr 15 min) from Trimbakeshwar by road. Google Maps, 22 Nov 2026. Cab, bus via CBS and Kumbh notes.
 - [Trimbakeshwar to Panchavati and Ramkund: Distance and Options](https://nashiktourism.com/transport/trimbakeshwar-to-panchavati-ramkund/): Trimbakeshwar to Ramkund and Panchavati is about 30–31 km (roughly 1 hr) by road. Google Maps, 22 Nov 2026. Bus, jeep and cab options and Kumbh 2027 notes.
+- [Shirdi to Trimbakeshwar: Distance, Time and How to Travel](https://nashiktourism.com/transport/shirdi-to-trimbakeshwar/): Published figures for Shirdi to Trimbakeshwar disagree (about 76 to 125 km). Sources differ and none is verified. Cab, bus, self-drive and Kumbh 2027 notes.
+- [Nashik (Ozar) Airport to Trimbakeshwar: Distance and Options](https://nashiktourism.com/transport/nashik-airport-to-trimbakeshwar/): Nashik (Ozar) airport is reported at about 40 km from Trimbakeshwar by road; one source says 55 km. Time not verified. Cab, bus and Kumbh 2027 notes.
+- [Trimbakeshwar to Sula Vineyards: Distance and Options](https://nashiktourism.com/transport/trimbakeshwar-to-sula-vineyards/): No published road distance from Trimbakeshwar to Sula Vineyards was found; both are reached via Nashik. Not yet verified. Cab, bus and Kumbh 2027 notes.
 - [Transport hub: how to reach Nashik and get around](https://nashiktourism.com/transport/): How to reach Nashik by air, train, bus and road, plus Mumbai, Pune and Delhi routes, Trimbakeshwar, local transport and Kumbh transport, each fact labelled by how well it is verified.
 - [How to Reach Nashik for Kumbh Mela 2027 – Train, Bus, Flight Guide](https://nashiktourism.com/blog/how-to-reach-nashik-for-kumbh-mela/): A guide to reaching Nashik for Kumbh Mela 2027 by train, bus, road or air, and what to check before you travel. Journey figures are approximate and not verified; special-train and traffic plans have…
 
@@ -31,6 +34,14 @@ Full text of the main pages: https://nashiktourism.com/llms-full.txt
 - [Nashik Kumbh Mela 2027 for Women – Solo Travel Guide & Safety Tips](https://nashiktourism.com/blog/nashik-kumbh-mela-for-women-solo-travellers/): A practical guide for women visiting Nashik Kumbh Mela 2027 solo or with family: general safety tips, what to wear, choosing accommodation and planning around crowds. Women-specific facilities have…
 - [Nashik Kumbh Mela 2027 for International Tourists – Visa, Safety & Complete Guide](https://nashiktourism.com/blog/nashik-kumbh-mela-for-international-tourists/): A planning guide for international tourists considering Nashik Kumbh Mela 2027: where to check visa rules, how to reach Nashik from abroad, safety tips, what to expect and cultural etiquette. Visa…
 - [Nashik Kumbh Mela 2027 Helicopter Service – What Has Been Reported](https://nashiktourism.com/blog/nashik-kumbh-mela-helicopter-tour-2027/): Is there a helicopter service for Nashik Kumbh Mela 2027? A service is reported as under planning. No operator, routes, prices or booking system has been announced in sources we could locate.
+
+## मराठी (Marathi) — original Marathi pages, not translations
+
+- [नाशिक कुंभमेळा 2027: सिंहस्थ मार्गदर्शक, तारखा, पास आणि निवास](https://nashiktourism.com/mr/kumbhmela-2027/): नाशिक कुंभमेळा 2027: मेळा 31 ऑक्टोबर 2026 ते 24 जुलै 2028; अमृत स्नान 2 व 31 ऑगस्ट, 11 व 12 सप्टेंबर 2027. पास, पार्किंग, निवास; प्रत्येकीचा स्रोत.
+- [कुंभमेळा 2027 स्नान तारखा: अधिकृत अमृत स्नानाचे दिनांक](https://nashiktourism.com/mr/kumbhmela-2027-snan-tarkha/): कुंभमेळा 2027 अमृत स्नानाच्या तारखा: 2 व 31 ऑगस्ट, 11 सप्टेंबर (नाशिक) आणि 12 सप्टेंबर 2027 (त्र्यंबकेश्वर). प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांशी पडताळलेले.
+- [कुंभमेळा 2027 ई-पास आणि नोंदणी: काय जाहीर झाले आहे?](https://nashiktourism.com/mr/kumbhmela-e-pass/): कुंभमेळा 2027: सर्वसामान्यांसाठी ई-पास किंवा सक्तीची नोंदणी जाहीर नाही (22 नोव्हेंबर 2026 रोजी तपासले). नोंदणी फक्त संस्था व स्वयंसेवकांसाठी.
+- [कुंभमेळा 2027: नाशिकमध्ये कुठे राहावे, हॉटेल, धर्मशाळा आणि तंबू नगऱ्या](https://nashiktourism.com/mr/kumbhmela-nivas-vyavastha/): कुंभमेळा 2027 साठी नाशिकमध्ये कुठे राहावे: रामकुंड, त्र्यंबकेश्वर, धर्मशाळा आणि वृत्तातील खासगी तंबू नगऱ्या. दर पडताळलेले नाहीत; लवकर बुक करा.
+- [नाशिक ते त्र्यंबकेश्वर अंतर: कि.मी., वेळ आणि मार्ग](https://nashiktourism.com/mr/trimbakeshwar-te-nashik-antar/): नाशिक सीबीएसपासून त्र्यंबकेश्वर सुमारे 29–30 कि.मी. (55–60 मिनिटे); नाशिक रोड स्थानकापासून सुमारे 37–39 कि.मी. गूगल मॅप्स, 22 नोव्हेंबर 2026.
 
 ## Destinations
 

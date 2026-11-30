@@ -20,12 +20,16 @@ OG_DEFAULT = ("https://res.cloudinary.com/duhuxaukd/image/upload/"
               "f_auto,q_auto,c_fill,g_auto,w_1200,h_630/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg")
 OG_ALT = "The Godavari riverfront at Nashik at dusk"
 
+# Montserrat and Lato carry no Devanagari. Marathi pages (and only those) load a Devanagari-capable family,
+# and style.css re-points --font-display / --font-body at it under :lang(mr).
+DEVANAGARI_FONT = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" />')
+
 
 def ga_enabled():
     return True
 
 
-def breadcrumb_html(crumbs, light=False):
+def breadcrumb_html(crumbs, light=False, nav_label="Breadcrumb"):
     """crumbs: [(label, href_or_None), ...] — the last item is the current page."""
     parts = []
     for i, (label, href) in enumerate(crumbs):
@@ -34,7 +38,7 @@ def breadcrumb_html(crumbs, light=False):
         else:
             parts.append('<a href="%s">%s</a>' % (esc(href), esc(label)))
     sep = ' <span aria-hidden="true">&rsaquo;</span> '
-    return '<nav class="breadcrumb" aria-label="Breadcrumb">%s</nav>' % sep.join(parts)
+    return '<nav class="breadcrumb" aria-label="%s">%s</nav>' % (esc(nav_label), sep.join(parts))
 
 
 def breadcrumb_ld(crumbs, path):
@@ -45,7 +49,7 @@ def breadcrumb_ld(crumbs, path):
     return {"@type": "BreadcrumbList", "itemListElement": items}
 
 
-def page_head(title, lede=None, crumbs=None, eyebrow=None, extra=""):
+def page_head(title, lede=None, crumbs=None, eyebrow=None, extra="", bc_label="Breadcrumb"):
     """The compact utility header used by hub pages: no 100vh hero pushing the
     answer below the fold on a phone."""
     return """<section class="page-head">
@@ -57,7 +61,7 @@ def page_head(title, lede=None, crumbs=None, eyebrow=None, extra=""):
     %(extra)s
   </div>
 </section>""" % {
-        "crumbs": breadcrumb_html(crumbs) if crumbs else "",
+        "crumbs": breadcrumb_html(crumbs, nav_label=bc_label) if crumbs else "",
         "eyebrow": '<p class="ph-eyebrow">%s</p>' % esc(eyebrow) if eyebrow else "",
         "title": title,  # may contain <em>; callers pass trusted markup
         "lede": '<p class="ph-lede">%s</p>' % lede if lede else "",
@@ -67,7 +71,7 @@ def page_head(title, lede=None, crumbs=None, eyebrow=None, extra=""):
 def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, og_image=None,
            og_alt=None, robots="index, follow, max-image-preview:large", extra_head="",
            analytics=True, page_type="WebPage", modified=None, published=None, name=None,
-           raw_title=False, preload_css=None):
+           raw_title=False, preload_css=None, lang="en"):
     url = SITE + path
     full_title = title if raw_title or "NashikTourism" in title else "%s – NashikTourism.com" % title
     og = og_image or OG_DEFAULT
@@ -76,7 +80,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
         "@type": page_type, "@id": url + "#webpage", "url": url,
         "name": name or title, "description": description,
         "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#organization"},
-        "inLanguage": "en-IN",
+        "inLanguage": "mr" if lang == "mr" else "en-IN",
     }]
     if modified:
         graph[0]["dateModified"] = modified
@@ -88,11 +92,13 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
     ld = ld.replace("</", "<\\/")
 
-    extra_head = "\n  ".join(x for x in (extra_head, aeo.bing_meta(), aeo.analytics_head()) if x)
+    mr = lang == "mr"
+    font_head = DEVANAGARI_FONT if mr else ""
+    extra_head = "\n  ".join(x for x in (font_head, extra_head, aeo.bing_meta(), aeo.analytics_head()) if x)
     style = "\n  <style>\n%s\n  </style>" % css if css else ""
     scripts = chrome.SITE_JS + ("\n\n" + chrome.GA if (analytics and ga_enabled()) else "")
     return """<!DOCTYPE html>
-<html lang="en">
+<html lang="%(lang)s">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -108,7 +114,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
   <meta property="og:url" content="%(url)s" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NashikTourism.com" />
-  <meta property="og:locale" content="en_IN" />
+  <meta property="og:locale" content="%(locale)s" />
   <meta property="og:image" content="%(og)s" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -150,7 +156,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
 %(scripts)s
 </body>
 </html>
-""" % {"title": esc(full_title), "desc": esc(description), "url": url, "robots": robots,
+""" % {"lang": lang, "locale": "mr_IN" if mr else "en_IN", "title": esc(full_title), "desc": esc(description), "url": url, "robots": robots,
        "og": esc(og), "alt": esc(alt), "extra_head": ("\n  " + extra_head) if extra_head else "",
        "ld": ld, "style": style, "nav": chrome.nav_html(path), "body": body,
        "footer": chrome.footer_html(path), "scripts": scripts}

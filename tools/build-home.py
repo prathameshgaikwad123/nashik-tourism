@@ -27,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
-from nt import aeo, content, lifecycle, pagekit, render, store  # noqa: E402
+from nt import aeo, content, countdown, lifecycle, pagekit, render, store  # noqa: E402
 from nt.paths import ROOT, SITE  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -154,6 +154,9 @@ def guides_cards():
 
 HOME_CSS_EXTRA = """    .home-hero { background-color: var(--dark); }
     @media (min-width: 720px) { .home-hero { background-image: linear-gradient(to bottom, rgba(15,10,30,0.74) 0%%, rgba(15,10,30,0.82) 55%%, rgba(15,10,30,0.96) 100%%), url('%s'); background-size: cover; background-position: center; } .home-hero::after { display: none; } }
+    .hh-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: 0 0 var(--s-5); }
+    .home-hero .kc-count { margin: var(--s-5) 0 0; }
+    .home-hero h1 em { font-style: normal; color: var(--accent-warm); }
     .section-eyebrow { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--saffron-deep); margin-bottom: 0.6rem; }
     .section-title { font-family: var(--font-display); font-size: clamp(1.5rem, 5.4vw, 2.6rem); font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
     .section-sub { font-size: 1rem; color: var(--muted); max-width: 52ch; line-height: 1.7; margin-bottom: 2rem; }
@@ -171,8 +174,9 @@ def main():
     hero = """<section class="home-hero" aria-labelledby="home-h1">
   <div class="hh-inner">
     <p class="hh-eyebrow">Independent &middot; verified &middot; current</p>
-    <h1 id="home-h1">What you need to know about <em>Nashik</em>, right now.</h1>
-    <p class="hh-sub">Temples, ghats, vineyards and the Simhastha Kumbh Mela &mdash; every fact with its source and the date we last checked it.</p>
+    <h1 id="home-h1">The <em>Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</em>: what you need to know, right now.</h1>
+    <p class="hh-sub">Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela &mdash; and Nashik beyond it. Every fact with its source and the date we last checked it.</p>
+    <p class="hh-cta"><a class="btn btn-primary" href="/kumbh-mela-2027/">Kumbh Mela 2027 guide</a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance</a></p>
     <form class="hh-form" role="search" action="/search/" method="get">
       <label class="hh-label" for="hh-q">What are you looking for in Nashik?</label>
       <div class="hh-search">
@@ -183,12 +187,13 @@ def main():
     <ul class="hh-try" aria-label="Popular searches">
       <li><a href="/search/?q=Trimbakeshwar+timing">Trimbakeshwar timing</a></li>
       <li><a href="/search/?q=Kumbh+parking">Kumbh parking</a></li>
-      <li><a href="/search/?q=Nashik+airport">Nashik airport</a></li>
+      <li><a href="/search/?q=Kumbh+accommodation">Kumbh accommodation</a></li>
       <li><a href="/search/?q=Kumbh+2027+dates">Kumbh 2027 dates</a></li>
     </ul>
-    %s
+    %(count)s
+    %(social)s
   </div>
-</section>""" % chrome.social_html("hh-social")
+</section>""" % {"social": chrome.social_html("hh-social"), "count": countdown.module_html("en")}
     kb = importlib.util.spec_from_file_location("bk", os.path.join(HERE, "build-kumbh.py"))
     bk = importlib.util.module_from_spec(kb)
     kb.loader.exec_module(bk)
