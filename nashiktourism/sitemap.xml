@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nashiktourism.com/</loc>
     <lastmod>2026-10-04</lastmod>
@@ -14,6 +14,9 @@
   </url>
   <url>
     <loc>https://nashiktourism.com/kumbh-mela-2027/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/kumbh-mela-2027/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/kumbhmela-2027/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/kumbh-mela-2027/"/>
     <lastmod>2026-11-25</lastmod>
   </url>
   <url>
@@ -114,6 +117,9 @@
   </url>
   <url>
     <loc>https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/kumbhmela-2027-snan-tarkha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/"/>
     <lastmod>2026-11-22</lastmod>
     <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,w_1200,h_630/v1776064324/AZ2Frfflqb-f_1dNpsiZtg-AZ2FrfflFzkcfYWeHrpNeA_vbafbk.jpg</image:loc></image:image>
   </url>
@@ -139,6 +145,9 @@
   </url>
   <url>
     <loc>https://nashiktourism.com/blog/nashik-kumbh-mela-e-pass-registration-2027/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/blog/nashik-kumbh-mela-e-pass-registration-2027/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/kumbhmela-e-pass/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/blog/nashik-kumbh-mela-e-pass-registration-2027/"/>
     <lastmod>2026-11-25</lastmod>
     <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,w_1200,h_630/v1777265909/Indian_pilgrim_holding_smartphone_showing_digital_travel_registration_screen_while_standing_near_Kumbh_Mela_entry_area_police_checkpoint_and_crowd_management_barriers_in_background_volunteers_guiding_people_cdxwo2.jpg</image:loc></image:image>
   </url>
@@ -184,11 +193,17 @@
   </url>
   <url>
     <loc>https://nashiktourism.com/blog/trimbakeshwar-to-nashik-distance-route/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/blog/trimbakeshwar-to-nashik-distance-route/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/trimbakeshwar-te-nashik-antar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/blog/trimbakeshwar-to-nashik-distance-route/"/>
     <lastmod>2026-11-22</lastmod>
     <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,w_1200,h_630/v1776064195/AZ2Fq7tSelXiNIJZJrVHQw-AZ2Fq7tS8de_ja1raH8iMw_ubkukq.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://nashiktourism.com/blog/where-to-stay-nashik-kumbh-mela/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/blog/where-to-stay-nashik-kumbh-mela/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/kumbhmela-nivas-vyavastha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/blog/where-to-stay-nashik-kumbh-mela/"/>
     <lastmod>2026-11-25</lastmod>
     <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,w_1200,h_630/v1776063146/AZ2FmxloqVuO7oyDsuSjZg-AZ2FmxloKD6i_zy6dZ8lrQ_l39ive.jpg</image:loc></image:image>
     <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_800/v1775367941/steptodown.com803697_wj0xe2.jpg</image:loc></image:image>
@@ -239,6 +254,41 @@
   <url>
     <loc>https://nashiktourism.com/kumbh-mela-2027/live-updates/</loc>
     <lastmod>2026-10-04</lastmod>
+  </url>
+  <url>
+    <loc>https://nashiktourism.com/mr/kumbhmela-2027-snan-tarkha/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/kumbhmela-2027-snan-tarkha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/"/>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nashiktourism.com/mr/kumbhmela-2027/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/kumbh-mela-2027/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/kumbhmela-2027/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/kumbh-mela-2027/"/>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nashiktourism.com/mr/kumbhmela-e-pass/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/blog/nashik-kumbh-mela-e-pass-registration-2027/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/kumbhmela-e-pass/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/blog/nashik-kumbh-mela-e-pass-registration-2027/"/>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nashiktourism.com/mr/kumbhmela-nivas-vyavastha/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/blog/where-to-stay-nashik-kumbh-mela/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/kumbhmela-nivas-vyavastha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/blog/where-to-stay-nashik-kumbh-mela/"/>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nashiktourism.com/mr/trimbakeshwar-te-nashik-antar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nashiktourism.com/blog/trimbakeshwar-to-nashik-distance-route/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://nashiktourism.com/mr/trimbakeshwar-te-nashik-antar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiktourism.com/blog/trimbakeshwar-to-nashik-distance-route/"/>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://nashiktourism.com/transport/nashik-road-station-to-trimbakeshwar/</loc>

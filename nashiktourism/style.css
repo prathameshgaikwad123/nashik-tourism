@@ -1366,3 +1366,27 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .places-list h3 a, .pl-src a { display: inline-block; padding-block: 0.7rem; }
 .pl-src a, .sec-sub a, .k-sec .sec-sub a { overflow-wrap: anywhere; }
 .places-wrap .key-facts th a, .places-wrap .key-facts td a { display: inline-block; padding-block: 0.7rem; }
+
+/* ═══ Language toggle (EN | मराठी) — rendered only where a Marathi twin exists ═══ */
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; min-height: var(--tap); padding: 0 4px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+.lang-toggle a, .lang-toggle [aria-current] { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 6px; border-radius: 8px; color: inherit; text-decoration: none; }
+.lang-toggle a:hover { background: rgba(45,27,105,0.07); }
+.lang-toggle [aria-current] { background: rgba(45,27,105,0.10); }
+.lang-toggle .lt-sep { opacity: .35; }
+.lang-toggle-menu { display: flex; justify-content: center; margin: 0 0 var(--s-3); }
+@media (min-width: 1200px) { .lang-toggle-menu { display: none; } }
+@media (max-width: 1199px) { .nav-tools .lang-toggle { font-size: 0.74rem; } }
+
+/* ═══ Marathi pages: Devanagari-capable stack, no tracking or case transforms ═══
+   Montserrat and Lato have no Devanagari glyphs; the Marathi page head loads Noto Sans Devanagari
+   (tools/nt/pagekit.py) and these rules put it first at every breakpoint. Letter-spacing breaks
+   conjuncts and text-transform means nothing in Devanagari, so both are switched off. */
+:lang(mr) {
+  --font-display: 'Noto Sans Devanagari', 'Mukta', 'Nirmala UI', 'Kohinoor Devanagari', 'Mangal', system-ui, sans-serif;
+  --font-body: 'Noto Sans Devanagari', 'Mukta', 'Nirmala UI', 'Kohinoor Devanagari', 'Mangal', system-ui, sans-serif;
+  --ls-heading: 0; --ls-eyebrow: 0;
+}
+html:lang(mr) body { line-height: 1.8; }
+:lang(mr) h1, :lang(mr) h2, :lang(mr) h3, :lang(mr) h4, :lang(mr) .mm-t, :lang(mr) .nav-menu > li > a, :lang(mr) .ph-eyebrow, :lang(mr) .qa-label { letter-spacing: 0; text-transform: none; line-height: 1.4; }
+:lang(mr) .nav-menu > li > a, :lang(mr) .dropdown a, :lang(mr) .mm-list a, :lang(mr) .lang-toggle { letter-spacing: 0; text-transform: none; }
+:lang(mr) .article-body p, :lang(mr) .article-body li { line-height: 1.85; }

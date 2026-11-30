@@ -56,6 +56,16 @@
         ]
       },
       {
+        "title": "मराठी (Marathi) — original Marathi pages, not translations",
+        "pages": [
+          "/mr/kumbhmela-2027/",
+          "/mr/kumbhmela-2027-snan-tarkha/",
+          "/mr/kumbhmela-e-pass/",
+          "/mr/kumbhmela-nivas-vyavastha/",
+          "/mr/trimbakeshwar-te-nashik-antar/"
+        ]
+      },
+      {
         "title": "Destinations",
         "pages": [
           "/discover-nashik/",
@@ -109,7 +119,12 @@
       "/discover-nashik/igatpuri/",
       "/discover-nashik/bhandardara/",
       "/discover-nashik/sula-vineyards/",
-      "/editorial-policy/"
+      "/editorial-policy/",
+      "/mr/kumbhmela-2027/",
+      "/mr/kumbhmela-2027-snan-tarkha/",
+      "/mr/kumbhmela-e-pass/",
+      "/mr/kumbhmela-nivas-vyavastha/",
+      "/mr/trimbakeshwar-te-nashik-antar/"
     ]
   }
 }

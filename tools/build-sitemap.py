@@ -40,6 +40,10 @@ ORDER = ["/", "/kumbh-mela-2027/", "/updates/", "/nashik-now/", "/events/", "/tr
          "/plan-your-trip/", "/accessible-nashik/", "/blog/", "/about/", "/editorial-policy/", "/sources/", "/contact/"]
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nt import i18n  # noqa: E402
+
+
 def url_for(path):
     rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
     if rel == "index.html":
@@ -119,6 +123,9 @@ def main():
             base = posts.get(loc.strip("/").split("/")[-1])
         else:
             base = PRIOR.get(loc)
+        if loc in i18n.MR_PATHS:   # Marathi pages carry their own dateModified in their JSON-LD
+            m = re.search(r'"dateModified": "(\d{4}-\d{2}-\d{2})"', html)
+            base = m.group(1) if m else None
         entries.append((loc, newest(base, derived.get(loc)), page_images(html)))
 
     def sort_key(entry):
@@ -128,10 +135,12 @@ def main():
     entries.sort(key=sort_key)
 
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for loc, lastmod, images in entries:
         out.append("  <url>")
         out.append("    <loc>%s%s</loc>" % (SITE, loc))
+        for lang, url in i18n.alternates(loc):   # all ten pages of the five pairs, reciprocal and identical
+            out.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (lang, url))
         if lastmod:
             out.append("    <lastmod>%s</lastmod>" % lastmod)
         for img in images:

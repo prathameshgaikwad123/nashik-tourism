@@ -38,7 +38,7 @@
         hb.classList.toggle('open', open);
         mm.classList.toggle('open', open);
         hb.setAttribute('aria-expanded', String(open));
-        hb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        hb.setAttribute('aria-label', open ? (hb.getAttribute('data-label-close') || 'Close menu') : (hb.getAttribute('data-label-open') || 'Open menu'));
         document.body.style.overflow = open ? 'hidden' : '';
       };
       hb.addEventListener('click', function () { setMenu(!mm.classList.contains('open')); });

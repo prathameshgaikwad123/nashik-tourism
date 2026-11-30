@@ -212,7 +212,8 @@ def one_line(desc, limit=200):
 
 def llms(pages, cfg):
     out = ["# NashikTourism.com", "", "> " + cfg["tagline"], "", cfg["stance"], "",
-           "Language: English (with short Hindi and Marathi answers on the distance guide). "
+           "Language: English, with short Hindi and Marathi answers on the distance guide and five original Marathi (mr) pages under /mr/ "
+           "that each declare their English twin with hreflang. "
            "Region: Nashik district, Maharashtra, India. Pages show a \"Last updated\" and \"Last verified\" date.",
            "", "Full text of the main pages: %s/llms-full.txt" % SITE, ""]
     missing = []
