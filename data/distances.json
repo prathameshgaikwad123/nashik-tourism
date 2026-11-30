@@ -81,7 +81,7 @@
       "time": "Not yet confirmed",
       "timeStatus": "not_verified",
       "cheapest": "Not yet confirmed",
-      "notes": "Near Panchavati. No published figure found; check a maps app.",
+      "notes": "No published figure found; check a maps app. Needs a Google Maps measurement by the editor.",
       "sources": []
     },
     {
@@ -92,7 +92,7 @@
       "time": "Not yet confirmed",
       "timeStatus": "not_verified",
       "cheapest": "Not yet confirmed",
-      "notes": "In the Panchavati area, so expect a figure close to the Ramkund one. No published figure found.",
+      "notes": "No published figure found; check a maps app. Needs a Google Maps measurement by the editor.",
       "sources": []
     },
     {
@@ -103,7 +103,7 @@
       "time": "Not yet confirmed",
       "timeStatus": "not_verified",
       "cheapest": "Not yet confirmed",
-      "notes": "Sula is reported to be about 15 km west of Nashik. No direct published road figure to Trimbakeshwar found; check a maps app.",
+      "notes": "No published road figure to Trimbakeshwar has been found, and none is derived here: a distance is never computed by adding or subtracting other figures. Needs a Google Maps measurement (Trimbakeshwar temple to Sula Vineyards) by the editor.",
       "sources": []
     },
     {
@@ -138,7 +138,7 @@
       "time": "Not yet confirmed",
       "timeStatus": "not_verified",
       "cheapest": "Not yet confirmed",
-      "notes": "No direct published road figure found. Igatpuri is reported at roughly 45 km from Nashik; do not add or subtract figures, because the roads differ. Check a maps app.",
+      "notes": "No published road figure found, and none is derived by adding or subtracting other figures. Check a maps app.",
       "sources": []
     },
     {
@@ -193,7 +193,7 @@
       "time": "Not yet confirmed",
       "timeStatus": "not_verified",
       "cheapest": "Not yet confirmed",
-      "notes": "The spread is too wide to use for planning. Measure it on a maps app for your route.",
+      "notes": "Published figures disagree widely (about 76, 90 and 125 km, with a 144 km alternative route reported); none is measured. Flagged for a Google Maps measurement by the editor. Check a maps app for your route.",
       "sources": [
         {
           "name": "Savaari: Shirdi to Trimbakeshwar (about 125 km)",

@@ -52,6 +52,15 @@ def fchip(fid):
     return chip(f["status"], f.get("verifiedAt"))
 
 
+def fdate(fid):
+    return i18n.mr_date(fact(fid)["value"])
+
+
+def side_list(rows):
+    """Sidebar facts. Values and chips are built from the data (fdate/fchip/chip), never typed in a page module."""
+    return '<ul class="date-list">%s</ul>' % "".join('<li><span class="dl">%s</span><span class="dv">%s</span></li>' % r for r in rows)
+
+
 def src(url, name):
     return ext_link(url, esc(name), item="mr")
 

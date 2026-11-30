@@ -137,10 +137,10 @@ def build():
         ("आरोग्य आराखडा", ["fpj-health"]),
         ("विकास आराखड्याचे आकडे", ["divcom-approvals", "fpj-devplan"]),
     ])
-    key = ('<ul class="date-list"><li><span class="dl">मेळा सुरू</span><span class="dv">31 ऑक्टोबर 2026</span></li>'
-           '<li><span class="dl">अमृत स्नान</span><span class="dv">2 ऑगस्ट, 31 ऑगस्ट, 11 आणि 12 सप्टेंबर 2027</span></li>'
-           '<li><span class="dl">मेळा समाप्त</span><span class="dv">24 जुलै 2028</span></li>'
-           '<li><span class="dl">सर्वसामान्य पास</span><span class="dv">जाहीर नाही</span></li></ul>')
+    key = c.side_list([("मेळा सुरू", c.fdate("kumbh.mela.opening") + "<br>" + c.fchip("kumbh.mela.opening")),
+                       ("पहिले अमृत स्नान", c.fdate("kumbh.snan.1") + "<br>" + c.fchip("kumbh.snan.1")),
+                       ("मेळा समाप्त", c.fdate("kumbh.mela.closing") + "<br>" + c.fchip("kumbh.mela.closing")),
+                       ("सर्वसामान्य पास", "जाहीर नाही<br>" + c.fchip("kumbh.pass.general"))])
     c.build(PATH, title="नाशिक कुंभमेळा 2027: सिंहस्थ मार्गदर्शक, तारखा, पास आणि निवास",
             h1="नाशिक कुंभमेळा 2027: सिंहस्थ मार्गदर्शक",
             lede="नाशिक आणि त्र्यंबकेश्वर येथील सिंहस्थ कुंभमेळा: तारखा, दोन्ही ठिकाणे, पास, पार्किंग आणि सुरक्षा. प्रत्येक माहितीसोबत ती किती पक्की आहे आणि कोणत्या स्रोतावरून आहे ते दिले आहे.",

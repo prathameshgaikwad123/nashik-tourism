@@ -38,7 +38,7 @@ def build():
                  ("/transport/nashik-road-station-to-trimbakeshwar/", "Nashik Road station to Trimbakeshwar"),
                  ("/transport/", "Transport hub"), ("/kumbh-mela-2027/", "Kumbh Mela 2027 hub"),
                  ("/discover-nashik/trimbakeshwar/", "Trimbakeshwar Temple guide")],
-        "side": '<ul class="date-list"><li><span class="dl">Road distance</span><span class="dv">About 40&ndash;55 km (sources differ)</span></li><li><span class="dl">Time</span><span class="dv">Not yet verified</span></li><li><span class="dl">Usual choice</span><span class="dv">Pre-booked taxi</span></li></ul>',
+        "side_extra": [("Usual choice", "Pre-booked taxi")],
         "faq": [
             ("How far is Trimbakeshwar from Nashik airport?", "About 40 km by road according to most listings, but one says about 55 km, so sources differ. We have not measured it."),
             ("How long does it take from Nashik airport to Trimbakeshwar?", "We have no verified time. It depends on your route, Nashik traffic and the hour; allow generously and far longer on Kumbh days."),

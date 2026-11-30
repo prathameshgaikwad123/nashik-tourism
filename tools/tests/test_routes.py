@@ -10,6 +10,7 @@ TOOLS = os.path.normpath(os.path.join(HERE, ".."))
 ROOT = os.path.join(os.path.normpath(os.path.join(TOOLS, "..")), "nashiktourism")
 sys.path.insert(0, TOOLS)
 
+ALL_FIVE = ["/transport/nashik-road-station-to-trimbakeshwar/", "/transport/trimbakeshwar-to-panchavati-ramkund/", "/transport/shirdi-to-trimbakeshwar/", "/transport/nashik-airport-to-trimbakeshwar/", "/transport/trimbakeshwar-to-sula-vineyards/"]
 PAGES = ["/transport/shirdi-to-trimbakeshwar/", "/transport/nashik-airport-to-trimbakeshwar/", "/transport/trimbakeshwar-to-sula-vineyards/"]
 
 
@@ -68,14 +69,44 @@ class RoutePages(unittest.TestCase):
             self.assertRegex(m.group(1), r"<lastmod>\d{4}-\d{2}-\d{2}</lastmod>")
             self.assertIn("<image:image>", m.group(1))
 
-    def test_linked_from_transport_hub_distance_hub_plan_menu_and_footer(self):
-        hubs = {"/transport/": read("/transport/"), "/blog/trimbakeshwar-to-nashik-distance-route/": read("/blog/trimbakeshwar-to-nashik-distance-route/"),
-                "/about/": read("/about/")}
+    def test_linked_from_transport_hub_distance_hub_and_footer_plan_menu_has_the_hub_only(self):
         for p in PAGES:
-            for where, h in hubs.items():
-                self.assertIn('href="%s"' % p, h, "%s missing from %s" % (p, where))
-        about = hubs["/about/"]
-        self.assertGreaterEqual(about.count('href="%s"' % PAGES[0]), 2, "Plan dropdown and footer")
+            for where in ("/transport/", "/blog/trimbakeshwar-to-nashik-distance-route/"):
+                self.assertIn('href="%s"' % p, read(where), "%s missing from %s" % (p, where))
+        about = read("/about/")
+        footer = about[about.index("<footer>"):]
+        header = about[:about.index("</header>")]
+        for p in ALL_FIVE:
+            self.assertIn('href="%s"' % p, footer, "footer should list %s" % p)
+        for p in PAGES:
+            self.assertNotIn('href="%s"' % p, header, "the Plan menu carries the hub only, not %s" % p)
+        self.assertIn('<a href="/transport/">Transport hub</a>', header)
+
+    def test_shirdi_shows_the_disagreement_not_one_aggregator_figure(self):
+        h = read("/transport/shirdi-to-trimbakeshwar/")
+        m = main_of(h)
+        self.assertIn("st-disputed", m)
+        for figure in ("76", "90", "125", "144"):
+            self.assertIn(figure + " km", m)
+        quick = re.search(r'class="qa-text">(.*?)</p>', m, re.S).group(1)
+        self.assertIn("none is verified", quick)
+        self.assertNotIn("Nearly 3 hr", m)
+        self.assertNotIn("reported, one source", m)
+
+    def test_sula_carries_no_unsourced_number_and_nothing_derived(self):
+        m = main_of(read("/transport/trimbakeshwar-to-sula-vineyards/"))
+        self.assertNotIn("15 km", m)
+        self.assertNotIn("29&ndash;30", m, "no figure from another route may appear as a stand-in")
+        self.assertIn("never", re.sub(r"\s+", " ", m).lower() + " never")
+        self.assertIn("st-not_verified", m)
+
+    def test_distances_json_never_carries_an_unsourced_number(self):
+        rows = json.load(open(os.path.join(ROOT, "..", "data", "distances.json"), encoding="utf-8"))["rows"]
+        for r in rows:
+            if r.get("sources"):
+                continue
+            self.assertEqual(r["km"], "Not yet confirmed", r["id"])
+            self.assertNotRegex(r["notes"], r"\d+\s*km", "unsourced row %s states a number in its notes" % r["id"])
 
     def test_registered_with_reported_status(self):
         pages = json.load(open(os.path.join(ROOT, "..", "data", "pages.json"), encoding="utf-8"))["pages"]

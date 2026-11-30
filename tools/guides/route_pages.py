@@ -33,6 +33,14 @@ def figure():
             '<figcaption>Trimbakeshwar Temple, the end of the route.</figcaption></figure>' % (src, esc(im["alt"])))
 
 
+def side_facts(row, extra):
+    """The sidebar's facts and their status chips come from the distances.json row, never from text typed in a module."""
+    rows = [("Road distance", "%s<br>%s" % (common.esc(row["km"]), common.km_cell(row).split("<br>", 1)[1])),
+            ("Time", "%s<br>%s" % (common.esc(row["time"]), aeo.claim(row["timeStatus"], short=True)))]
+    rows += extra
+    return '<ul class="date-list">%s</ul>' % "".join('<li><span class="dl">%s</span><span class="dv">%s</span></li>' % x for x in rows)
+
+
 def page(spec):
     row = common.row(spec["row"])
     body = """
@@ -65,7 +73,7 @@ def page(spec):
        "next": "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a></li>' % x for x in spec["next"])}
     body += aeo.source_list(spec["sources"])
     side = articlekit.sidebar(
-        articlekit.side_card("Key facts (not yet verified)", spec["side"]),
+        articlekit.side_card("Key facts", side_facts(row, spec.get("side_extra", []))),
         articlekit.side_links("Related", spec["next"][:4]))
     articlekit.build(spec["path"], title=spec["title"], h1=spec["h1"], lede=spec["lede"], description=spec["desc"],
                      crumbs=articlekit.crumbs_for(spec["crumb"], ("Transport", "/transport/")), body=body, side=side, faq=spec["faq"],

@@ -45,21 +45,21 @@ Road distance to Trimbakeshwar from each starting point
 
 | Panchavati / Ramkund | About 30–31 km ✓Verified 22 Nov 2026 | Roughly 1 hr ✓Verified 22 Nov 2026 | MSRTC bus from the CBS or Panchavati stand (reported; confirm with MSRTC) | Google Maps showed routes of 30.3, 30.5 and 31.1 km, taking 1 hr to 1 hr 7 min. See the Panchavati and Ramkund guide. Full guide for this route Sources: Google Maps: Ramkund, Panchavati to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026
 
-| Tapovan | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | Near Panchavati. No published figure found; check a maps app.
+| Tapovan | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
-| Kapaleshwar temple | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | In the Panchavati area, so expect a figure close to the Ramkund one. No published figure found.
+| Kapaleshwar temple | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
-| Sula Vineyards | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | Sula is reported to be about 15 km west of Nashik. No direct published road figure to Trimbakeshwar found; check a maps app. Full guide for this route
+| Sula Vineyards | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published road figure to Trimbakeshwar has been found, and none is derived here: a distance is never computed by adding or subtracting other figures. Needs a Google Maps measurement (Trimbakeshwar temple to Sula Vineyards) by the editor. Full guide for this route
 
 | Nashik (Ozar) airport | About 40–55 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed; a pre-booked taxi is the usual choice | Most listings say about 40 km; one says about 55 km. Confirm which flights are operating before you plan around this airport. Full guide for this route Sources: Ixigo: Trimbak (airport about 40 km); Maharashtra Planet: How to reach Trimbakeshwar (about 40 km); EaseIndiaTrip: How to reach Trimbakeshwar (about 55 km)
 
-| Igatpuri | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No direct published road figure found. Igatpuri is reported at roughly 45 km from Nashik; do not add or subtract figures, because the roads differ. Check a maps app.
+| Igatpuri | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published road figure found, and none is derived by adding or subtracting other figures. Check a maps app.
 
 | Mumbai | About 166–193 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed | See the guide to reaching Nashik for the Mumbai leg. Sources: Rome2Rio: Mumbai to Trimbak (166 km by road); Ghumakkar: Trimbakeshwar Jyotirling yatra (193 km)
 
 | Pune | About 209–240 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed | Estimates run from about 209 km to about 240 km depending on the route counted. Sources: Rome2Rio: Pune to Trimbakeshwar (about 231 km by road); Maharashtra Planet: How to reach Trimbakeshwar (about 209 km); Ghumakkar: Trimbakeshwar Jyotirling yatra (240 km)
 
-| Shirdi | About 76–125 km (sources differ widely) ⚠Sources differ | Not yet confirmed | Not yet confirmed | The spread is too wide to use for planning. Measure it on a maps app for your route. Full guide for this route Sources: Savaari: Shirdi to Trimbakeshwar (about 125 km); Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
+| Shirdi | About 76–125 km (sources differ widely) ⚠Sources differ | Not yet confirmed | Not yet confirmed | Published figures disagree widely (about 76, 90 and 125 km, with a 144 km alternative route reported); none is measured. Flagged for a Google Maps measurement by the editor. Check a maps app for your route. Full guide for this route Sources: Savaari: Shirdi to Trimbakeshwar (about 125 km); Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
 
 How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
 
@@ -155,7 +155,7 @@ Nashik Kumbh Mela 2027 is reported to be held at two sites, Ramkund in Nashik ci
 
 - A possible strategy: consider visiting Trimbakeshwar on a different day from Nashik (Ramkund) rather than trying to do both on a busy date.
 
-For dates, passes and the latest notices, use the Kumbh Mela 2027 hub and live updates. See also how to reach Nashik for Kumbh Mela 2027 and the reported snan dates.
+For dates, passes and the latest notices, use the Kumbh Mela 2027 hub and live updates. See also how to reach Nashik for Kumbh Mela 2027 and the snan dates.
 
 ## Which should you visit first, Nashik or Trimbakeshwar?
 
@@ -318,7 +318,7 @@ Change history
 
 - Kumbh Mela 2027 hub
 
-- Reported snan dates
+- Snan dates
 
 - Where to stay
 
@@ -522,9 +522,9 @@ Road distance to Trimbakeshwar from Ramkund, Panchavati and nearby
 
 | Panchavati / Ramkund | About 30–31 km ✓Verified 22 Nov 2026 | Roughly 1 hr ✓Verified 22 Nov 2026 | MSRTC bus from the CBS or Panchavati stand (reported; confirm with MSRTC) | Google Maps showed routes of 30.3, 30.5 and 31.1 km, taking 1 hr to 1 hr 7 min. See the Panchavati and Ramkund guide. Full guide for this route Sources: Google Maps: Ramkund, Panchavati to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026
 
-| Tapovan | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | Near Panchavati. No published figure found; check a maps app.
+| Tapovan | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
-| Kapaleshwar temple | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | In the Panchavati area, so expect a figure close to the Ramkund one. No published figure found.
+| Kapaleshwar temple | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
 How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
 
@@ -656,7 +656,7 @@ By the NashikTourism.com Editorial Team · Last updated 30 Nov 2026 · Published
 
 Quick answer
 
-Shirdi to Trimbakeshwar is reported at about 125 km and nearly three hours by road (Savaari, via NH60), but sources differ: other published figures run from about 76 to 90 km. We have not measured it. Plan on a cab, or a change at Nashik, and check a live map and the day's traffic before you set out.
+Published figures for Shirdi to Trimbakeshwar disagree: about 76 km, about 90 km and about 125 km by road, plus a longer 144 km alternative route. Sources differ and none is verified; our editor has not yet measured it on Google Maps. Plan on a cab or a change at Nashik, and check a live map first.
 
 How to read the figures on this page
 
@@ -671,25 +671,25 @@ Trimbakeshwar Temple, the end of the route.
 Road distance to Trimbakeshwar from Shirdi: the published figures differ
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
 
-| Shirdi | About 76–125 km (sources differ widely) ⚠Sources differ | Not yet confirmed | Not yet confirmed | The spread is too wide to use for planning. Measure it on a maps app for your route. Full guide for this route Sources: Savaari: Shirdi to Trimbakeshwar (about 125 km); Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
+| Shirdi | About 76–125 km (sources differ widely) ⚠Sources differ | Not yet confirmed | Not yet confirmed | Published figures disagree widely (about 76, 90 and 125 km, with a 144 km alternative route reported); none is measured. Flagged for a Google Maps measurement by the editor. Check a maps app for your route. Full guide for this route Sources: Savaari: Shirdi to Trimbakeshwar (about 125 km); Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
 
 How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
 
-Savaari describes two road routes: about 125 km taking nearly three hours via NH60, described as the shortest and fastest, and about 144 km taking about three hours via the Aurangabad–Nashik highway, both with tolls (Savaari: Shirdi to Trimbakeshwar, ◐Reported, not confirmed). Other published figures are about 90 km (Kiomoi) and about 76 km (Maharashtra Planet), so the spread is too wide to use for planning. The figure and the time are ⚠Sources differ and ○Not yet verified. Trimbakeshwar to Shirdi is the same road in the other direction.
+The published figures, none of them measured by us: about 125 km via NH60 and about 144 km by the longer Aurangabad–Nashik route (Savaari: Shirdi to Trimbakeshwar, a cab-booking site), about 90 km (Kiomoi) and about 76 km (Maharashtra Planet). The spread is too wide to use for planning, so the distance is ⚠Sources differ and the time is ○Not yet verified. This route is flagged for a Google Maps measurement by our editor; until then, trust a live map over any figure here. Trimbakeshwar to Shirdi is the same road in the other direction.
 
 ## How do you travel from Shirdi to Trimbakeshwar: bus, shared jeep, cab or self-drive?
 
-- MSRTC bus: We have not found a verified direct bus from Shirdi to Trimbakeshwar, and the nearest verified bus link is the Nashik CBS to Trimbakeshwar service (reported). Whether to change at Nashik, and the timings and fares, are not yet verified; ask at the Shirdi bus stand or check with MSRTC. ○Not yet verified
+- MSRTC bus: We have not found a verified direct bus from Shirdi to Trimbakeshwar, and the only public link we know of is the reported Nashik CBS to Trimbakeshwar bus service. Whether to change at Nashik, and the timings and fares, are not yet verified; ask at the Shirdi bus stand or check with MSRTC. ○Not yet verified
 
 - Shared jeep: A shared jeep from Shirdi to Trimbakeshwar is not something we have found documented. Do not rely on one; ask locally. ○Not yet verified
 
-- Cab or taxi: The practical door-to-door choice for a family or a group. Savaari lists a Shirdi to Trimbakeshwar cab (Savaari: Shirdi to Trimbakeshwar) but publishes no fare here. Agree the fare, tolls, waiting time and whether it includes the return before you set off.
+- Cab or taxi: The practical door-to-door choice for a family or a group. We publish no fare because none is verified. Agree the fare, tolls, waiting time and whether it includes the return before you set off. ○Not yet verified
 
-- Self-drive: Savaari names NH60 as the shortest route and the Aurangabad–Nashik highway as the alternative; both have tolls and the second may see road closures. Use a live maps app on the day, and do not assume parking close to the temple or the Kushavarta Kund on busy days.
+- Self-drive: One cab-booking site names NH60 as the shortest route and the Aurangabad–Nashik highway as an alternative, both with tolls; we have not checked that. Tolls, road works and closures change. Use a live maps app on the day, and do not assume parking close to the temple or the Kushavarta Kund on busy days.
 
 ## How long does it really take?
 
-Savaari says nearly three hours by the NH60 route and about three hours by the longer one (Savaari: Shirdi to Trimbakeshwar); that is a single source and we have not timed it ◐Reported, not confirmed. Allow more for tolls, the Nashik city stretch, a meal and a darshan queue at Trimbakeshwar, and far more on festival and Amrut Snan days. If you want to be back in Shirdi the same day, we do not recommend leaving the return to chance: confirm the last bus or agree a return cab first.
+We have no verified time for this journey ○Not yet verified. One cab-booking site says about three hours, which we have not timed or confirmed. Allow more for tolls, the Nashik city stretch, a meal and a darshan queue at Trimbakeshwar, and far more on festival and Amrut Snan days. If you want to be back in Shirdi the same day, do not leave the return to chance: confirm the last bus or agree a return cab first.
 
 ## What changes during Kumbh Mela 2027?
 
@@ -697,9 +697,9 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 ## Quick answers in Marathi and Hindi
 
-शिर्डी ते त्र्यंबकेश्वर किती कि.मी.? प्रकाशित आकडे वेगवेगळे आहेत (स्रोतांत मतभेद): सावरीच्या वृत्तानुसार रस्त्याने सुमारे 125 कि.मी., साधारण तीन तास; इतर स्रोत सुमारे 76 ते 90 कि.मी. सांगतात. आम्ही अद्याप मोजलेले नाही; निघण्यापूर्वी नकाशा अ‍ॅपवर तपासा.
+शिर्डी ते त्र्यंबकेश्वर किती कि.मी.? प्रकाशित आकडे वेगवेगळे आहेत (स्रोतांत मतभेद): सुमारे 76, सुमारे 90 आणि सुमारे 125 कि.मी., तसेच 144 कि.मी.चा पर्यायी मार्ग. यांपैकी एकही पडताळलेला नाही; आम्ही अद्याप मोजलेले नाही. निघण्यापूर्वी नकाशा अ‍ॅपवर तपासा.
 
-शिर्डी से त्र्यंबकेश्वर कितने किलोमीटर? प्रकाशित आँकड़े अलग-अलग हैं (स्रोतों में मतभेद): सावारी के अनुसार सड़क मार्ग से लगभग 125 किमी, करीब तीन घंटे; अन्य स्रोत लगभग 76 से 90 किमी बताते हैं। हमने अभी इसे मापा नहीं है; निकलने से पहले मैप ऐप पर जाँच लें।
+शिर्डी से त्र्यंबकेश्वर कितने किलोमीटर? प्रकाशित आँकड़े अलग-अलग हैं (स्रोतों में मतभेद): लगभग 76, लगभग 90 और लगभग 125 किमी, साथ में 144 किमी का वैकल्पिक मार्ग। इनमें से कोई भी सत्यापित नहीं है; हमने अभी इसे मापा नहीं है। निकलने से पहले मैप ऐप पर जाँच लें।
 
 ## What to see and read next
 
@@ -715,7 +715,7 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 ## Sources, by claim
 
-- Shirdi to Trimbakeshwar distance and time Savaari: Shirdi to Trimbakeshwar; Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
+- Shirdi to Trimbakeshwar distance and time (published figures that disagree; none authoritative) Savaari: Shirdi to Trimbakeshwar; Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
 
 - MSRTC bus services Maharashtra State Road Transport Corporation (MSRTC)
 
@@ -725,11 +725,11 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 ### How far is Trimbakeshwar from Shirdi?
 
-About 125 km by road according to Savaari, but other sources say about 90 km and about 76 km, so sources differ. We have not measured it; check a live map.
+Published figures disagree: about 76 km, about 90 km and about 125 km (with a 144 km alternative route). Sources differ, and none is verified; check a live map.
 
 ### How long does it take to go from Shirdi to Trimbakeshwar?
 
-Savaari reports nearly three hours by NH60 and about three hours by the longer Aurangabad–Nashik route. That is one reported source; allow more for tolls, traffic and queues.
+We have no verified time. One cab-booking site says about three hours; allow more for tolls, traffic and queues.
 
 ### Is there a direct bus from Shirdi to Trimbakeshwar?
 
@@ -745,7 +745,7 @@ For most families and groups a pre-booked cab is the simplest; agree fare, tolls
 
 ### Can I visit Shirdi and Trimbakeshwar on the same day?
 
-It is possible on a quiet day if you start early, but with roughly three hours each way reported and a darshan queue at Trimbakeshwar it is a long day. On Kumbh dates we advise against it.
+It is possible on a quiet day if you start early, but the time is unverified and there is a darshan queue at Trimbakeshwar, so it may be a long day. On Kumbh dates we advise against it.
 
 ### Is Trimbakeshwar to Shirdi the same distance?
 
@@ -791,11 +791,11 @@ Change history
 
 - 30 Nov 2026 — Guide published: Shirdi to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified.
 
-### Key facts (not yet verified)
+### Key facts
 
-- Road distanceAbout 76–125 km (sources differ)
+- Road distanceAbout 76–125 km (sources differ widely) ⚠Sources differ
 
-- TimeNearly 3 hr (reported, one source)
+- TimeNot yet confirmed ○Not yet verified
 
 - Direct trainNone found
 
@@ -962,11 +962,11 @@ Change history
 
 - 30 Nov 2026 — Guide published: Nashik (Ozar) airport to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified.
 
-### Key facts (not yet verified)
+### Key facts
 
-- Road distanceAbout 40–55 km (sources differ)
+- Road distanceAbout 40–55 km (sources differ) ⚠Sources differ
 
-- TimeNot yet verified
+- TimeNot yet confirmed ○Not yet verified
 
 - Usual choicePre-booked taxi
 
@@ -996,13 +996,13 @@ By the NashikTourism.com Editorial Team · Last updated 30 Nov 2026 · Published
 
 Quick answer
 
-We have not found a published road distance or time from Trimbakeshwar to Sula Vineyards, so both are not yet verified. Sula is reported to be about 15 km west of Nashik, and Trimbakeshwar is about 29–30 km from the Nashik CBS (measured). Check a live map; a cab is the practical choice, with extra time on Kumbh days.
+We have found no published road distance or time from Trimbakeshwar to Sula Vineyards, so both are not yet verified, and we do not work one out from other figures. Check Google Maps for your route before you set out. A cab is the practical choice for both stops; allow extra time on Kumbh days.
 
 How to read the figures on this page
 
 Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
-Many visitors pair the Trimbakeshwar temple with a vineyard visit. This guide covers the journey from Trimbakeshwar (also written Trimbak or Tryambakeshwar) to Sula Vineyards. Honest answer first: nobody we could find publishes a road distance for this exact pair, and we will not manufacture one by adding two other figures, because the roads differ. See the Sula Vineyards guide and the distance hub.
+Many visitors pair the Trimbakeshwar temple with a vineyard visit. This guide covers the journey from Trimbakeshwar (also written Trimbak or Tryambakeshwar) to Sula Vineyards. Honest answer first: nobody we could find publishes a road distance for this exact pair, and we will not manufacture one by adding or subtracting other figures, because the roads differ. See the Sula Vineyards guide and the distance hub.
 
 Trimbakeshwar Temple, the end of the route.
 
@@ -1011,11 +1011,11 @@ Trimbakeshwar Temple, the end of the route.
 Road distance to Trimbakeshwar from Sula Vineyards: no published figure yet
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
 
-| Sula Vineyards | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | Sula is reported to be about 15 km west of Nashik. No direct published road figure to Trimbakeshwar found; check a maps app. Full guide for this route
+| Sula Vineyards | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published road figure to Trimbakeshwar has been found, and none is derived here: a distance is never computed by adding or subtracting other figures. Needs a Google Maps measurement (Trimbakeshwar temple to Sula Vineyards) by the editor. Full guide for this route
 
 How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
 
-Sula is reported to be about 15 km west of Nashik (distance not yet verified ○Not yet verified), and the Nashik CBS to Trimbakeshwar road distance is about 29–30 km, measured on Google Maps on 22 November 2026. There is no direct published figure for Sula to Trimbakeshwar ○Not yet verified. Sula Vineyards’ own site is the place to check opening hours and tasting arrangements.
+There is no published figure for the road from Trimbakeshwar to Sula ○Not yet verified, and we have not measured it. It has been flagged for a Google Maps measurement by our editor; until that is done, use a live map. Sula Vineyards’ own site is the place to check opening hours and tasting arrangements.
 
 ## How do you travel from Trimbakeshwar to Sula Vineyards: bus, shared jeep, cab or self-drive?
 
@@ -1037,9 +1037,9 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 
 ## Quick answers in Marathi and Hindi
 
-त्र्यंबकेश्वर ते सुला व्हाइनयार्ड्स किती कि.मी.? या दोन ठिकाणांमधील रस्त्याचे प्रकाशित अंतर आम्हाला सापडले नाही (अद्याप पडताळलेले नाही). सुला नाशिकच्या पश्चिमेस सुमारे 15 कि.मी. असल्याचे वृत्त आहे. निघण्यापूर्वी नकाशा अ‍ॅपवर तपासा.
+त्र्यंबकेश्वर ते सुला व्हाइनयार्ड्स किती कि.मी.? या दोन ठिकाणांमधील रस्त्याचे प्रकाशित अंतर आम्हाला सापडले नाही (अद्याप पडताळलेले नाही), आणि आम्ही ते इतर आकड्यांवरून काढत नाही. निघण्यापूर्वी नकाशा अ‍ॅपवर तपासा.
 
-त्र्यंबकेश्वर से सुला वाइनयार्ड्स कितने किलोमीटर? इन दोनों स्थानों के बीच सड़क की प्रकाशित दूरी हमें नहीं मिली (अभी सत्यापित नहीं)। सुला नासिक के पश्चिम में लगभग 15 किमी बताया जाता है। निकलने से पहले मैप ऐप पर जाँच लें।
+त्र्यंबकेश्वर से सुला वाइनयार्ड्स कितने किलोमीटर? इन दोनों स्थानों के बीच सड़क की प्रकाशित दूरी हमें नहीं मिली (अभी सत्यापित नहीं), और हम इसे अन्य आँकड़ों से नहीं निकालते। निकलने से पहले मैप ऐप पर जाँच लें।
 
 ## What to see and read next
 
@@ -1055,9 +1055,7 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 
 ## Sources, by claim
 
-- Visiting Sula (hours and tastings: check its own site; the 15 km figure is in our fact file with no source yet) Sula Vineyards (official site)
-
-- Nashik CBS to Trimbakeshwar distance Google Maps: CBS to Trimbakeshwar, 22 Nov 2026
+- Visiting Sula (hours and tastings: check its own site) Sula Vineyards (official site)
 
 - MSRTC bus services Maharashtra State Road Transport Corporation (MSRTC)
 
@@ -1067,7 +1065,7 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 
 ### How far is Sula Vineyards from Trimbakeshwar?
 
-We have not found a published road distance, so it is not yet verified. Sula is reported to be about 15 km west of Nashik and Trimbakeshwar is about 29–30 km from the Nashik CBS; we do not add them, because the roads differ. Check a live map.
+We have not found a published road distance, so it is not yet verified. We do not work one out by adding or subtracting other figures, because the roads differ. Check a live map.
 
 ### How long does it take to go from Trimbakeshwar to Sula?
 
@@ -1133,13 +1131,11 @@ Change history
 
 - 30 Nov 2026 — Guide published: Trimbakeshwar to Sula Vineyards. Every distance and time carries its status and source; nothing is marked Verified.
 
-### Key facts (not yet verified)
+### Key facts
 
-- Road distanceNot yet verified
+- Road distanceNot yet confirmed ○Not yet verified
 
-- Sula from NashikAbout 15 km west (reported)
-
-- TimeNot yet verified
+- TimeNot yet confirmed ○Not yet verified
 
 ### Related
 
@@ -1944,21 +1940,21 @@ Change history
 -
 -
 
-### Amrut Snan Dates (official)
+### Kumbh Mela 2027 dates
 
-- 1st2 Aug 2027
+- Mela opens31 Oct 2026 ✓Verified 22 Nov 2026
 
-- 2nd31 Aug 2027
+- 1st Amrut Snan2 Aug 2027 ✓Verified 22 Nov 2026
 
-- 3rd (Nashik)11 Sep 2027
+- 2nd Amrut Snan31 Aug 2027 ✓Verified 22 Nov 2026
 
-- 3rd (Trimbak)12 Sep 2027
+- 3rd Amrut Snan (Nashik)11 Sep 2027 ✓Verified 22 Nov 2026
 
-### Mela Dates (reported)
+- 3rd Amrut Snan (Trimbak)12 Sep 2027 ✓Verified 22 Nov 2026
 
-- Mela Opens31 Oct 2026
+- Mela closes24 Jul 2028 ✓Verified 22 Nov 2026
 
-- Mela Closes24 Jul 2028
+Dates and sources
 
 ### Related Guides
 
@@ -2019,7 +2015,7 @@ One of the most searched questions as Nashik Kumbh Mela 2027 approaches is: "How
 
 📅 Current Status
 
-We could not locate any announcement of an e-pass or registration requirement for general visitors to Nashik Kumbh Mela 2027. What has been reported is narrower: online registration for religious and charitable organisations and for student volunteers, and administrative approval for a Simhastha web portal and mobile app. The official Simhastha website has since been reported live (see the official-status box above); whether a mobile app is live has not been confirmed. The dates quoted on this page are reported, not confirmed. See passes and registration on the Kumbh hub.
+We could not locate any announcement of an e-pass or registration requirement for general visitors to Nashik Kumbh Mela 2027. What has been reported is narrower: online registration for religious and charitable organisations and for student volunteers, and administrative approval for a Simhastha web portal and mobile app. The official Simhastha website has since been reported live (see the official-status box above); whether a mobile app is live has not been confirmed. The Mela dates quoted on this page are verified against the Authority’s official FAQ (see the box above). See passes and registration on the Kumbh hub.
 
 ## What Is the Kumbh Mela E-Pass?
 
@@ -2175,15 +2171,21 @@ Change history
 -
 -
 
-### Amrut Snan Dates (official)
+### Kumbh Mela 2027 dates
 
-- 1st Amrut Snan2 Aug 2027
+- Mela opens31 Oct 2026 ✓Verified 22 Nov 2026
 
-- 2nd Amrut Snan31 Aug 2027
+- 1st Amrut Snan2 Aug 2027 ✓Verified 22 Nov 2026
 
-- 3rd Snan (Nashik)11 Sep 2027
+- 2nd Amrut Snan31 Aug 2027 ✓Verified 22 Nov 2026
 
-- 3rd Snan (Trimbak)12 Sep 2027
+- 3rd Amrut Snan (Nashik)11 Sep 2027 ✓Verified 22 Nov 2026
+
+- 3rd Amrut Snan (Trimbak)12 Sep 2027 ✓Verified 22 Nov 2026
+
+- Mela closes24 Jul 2028 ✓Verified 22 Nov 2026
+
+Dates and sources
 
 ### Essential Guides
 
@@ -2497,17 +2499,21 @@ Change history
 
 - FAQs
 
-### Reported Dates
+### Kumbh Mela 2027 dates
 
-- 1st Snan2 Aug 2027
+- Mela opens31 Oct 2026 ✓Verified 22 Nov 2026
 
-- 2nd Snan31 Aug 2027
+- 1st Amrut Snan2 Aug 2027 ✓Verified 22 Nov 2026
 
-- 3rd Snan11–12 Sep 2027
+- 2nd Amrut Snan31 Aug 2027 ✓Verified 22 Nov 2026
 
-- Mela Begins31 Oct 2026
+- 3rd Amrut Snan (Nashik)11 Sep 2027 ✓Verified 22 Nov 2026
 
-- Mela Ends24 Jul 2028
+- 3rd Amrut Snan (Trimbak)12 Sep 2027 ✓Verified 22 Nov 2026
+
+- Mela closes24 Jul 2028 ✓Verified 22 Nov 2026
+
+Dates and sources
 
 ### Plan Your Trip
 
@@ -2822,13 +2828,21 @@ Change history
 
 - FAQs
 
-### Amrut Snan Dates (official)
+### Kumbh Mela 2027 dates
 
-- 1st Snan2 Aug 2027
+- Mela opens31 Oct 2026 ✓Verified 22 Nov 2026
 
-- 2nd Snan31 Aug 2027
+- 1st Amrut Snan2 Aug 2027 ✓Verified 22 Nov 2026
 
-- 3rd Snan11–12 Sep 2027
+- 2nd Amrut Snan31 Aug 2027 ✓Verified 22 Nov 2026
+
+- 3rd Amrut Snan (Nashik)11 Sep 2027 ✓Verified 22 Nov 2026
+
+- 3rd Amrut Snan (Trimbak)12 Sep 2027 ✓Verified 22 Nov 2026
+
+- Mela closes24 Jul 2028 ✓Verified 22 Nov 2026
+
+Dates and sources
 
 ### Book Hotels Early
 
@@ -3103,15 +3117,21 @@ Change history
 
 - Kumbh SnanHours not announced
 
-### Kumbh 2027 Dates (reported)
+### Kumbh Mela 2027 dates
 
-- 1st Amrut Snan2 Aug 2027
+- Mela opens31 Oct 2026 ✓Verified 22 Nov 2026
 
-- 2nd Amrut Snan31 Aug 2027
+- 1st Amrut Snan2 Aug 2027 ✓Verified 22 Nov 2026
 
-- 3rd Amrut Snan (Nashik)11 Sep 2027
+- 2nd Amrut Snan31 Aug 2027 ✓Verified 22 Nov 2026
 
-- 3rd Amrut Snan (Trimbak)12 Sep 2027
+- 3rd Amrut Snan (Nashik)11 Sep 2027 ✓Verified 22 Nov 2026
+
+- 3rd Amrut Snan (Trimbak)12 Sep 2027 ✓Verified 22 Nov 2026
+
+- Mela closes24 Jul 2028 ✓Verified 22 Nov 2026
+
+Dates and sources
 
 ### Related Guides
 
@@ -4577,13 +4597,13 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### महत्त्वाचे मुद्दे
 
-- मेळा सुरू31 ऑक्टोबर 2026
+- मेळा सुरू31 ऑक्टोबर 2026 ✓पडताळले 22 नोव्हेंबर 2026
 
-- अमृत स्नान2 ऑगस्ट, 31 ऑगस्ट, 11 आणि 12 सप्टेंबर 2027
+- पहिले अमृत स्नान2 ऑगस्ट 2027 ✓पडताळले 22 नोव्हेंबर 2026
 
-- मेळा समाप्त24 जुलै 2028
+- मेळा समाप्त24 जुलै 2028 ✓पडताळले 22 नोव्हेंबर 2026
 
-- सर्वसामान्य पासजाहीर नाही
+- सर्वसामान्य पासजाहीर नाही ○अद्याप पडताळलेले नाही
 
 ### इतर मराठी मार्गदर्शक
 
@@ -4710,13 +4730,13 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### महत्त्वाचे मुद्दे
 
-- पहिले2 ऑगस्ट 2027
+- पहिले2 ऑगस्ट 2027 ✓पडताळले 22 नोव्हेंबर 2026
 
-- दुसरे31 ऑगस्ट 2027
+- दुसरे31 ऑगस्ट 2027 ✓पडताळले 22 नोव्हेंबर 2026
 
-- तिसरे (नाशिक)11 सप्टेंबर 2027
+- तिसरे (नाशिक)11 सप्टेंबर 2027 ✓पडताळले 22 नोव्हेंबर 2026
 
-- तिसरे (त्र्यंबक)12 सप्टेंबर 2027
+- तिसरे (त्र्यंबक)12 सप्टेंबर 2027 ✓पडताळले 22 नोव्हेंबर 2026
 
 ### इतर मराठी मार्गदर्शक
 
@@ -4872,9 +4892,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### महत्त्वाचे मुद्दे
 
-- सर्वसामान्य पासजाहीर नाही
-
-- नोंदणीफक्त धार्मिक संस्था व स्वयंसेवक
+- सर्वसामान्य पासजाहीर नाही ○अद्याप पडताळलेले नाही
 
 - सल्लापासासाठी पैसे देऊ नका
 
@@ -5062,11 +5080,9 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### महत्त्वाचे मुद्दे
 
-- तंबू नगऱ्यावृत्तानुसार, मंजुरी बाकी
-
-- दरपडताळलेले नाहीत
-
 - सल्लालवकर, परताव्यासह बुक करा
+
+- तंबू नगऱ्याबुकिंगपूर्वी जागेला मान्यता आहे का ते विचारा
 
 ### इतर मराठी मार्गदर्शक
 
@@ -5117,21 +5133,21 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 | पंचवटी / रामकुंड | सुमारे 30–31 कि.मी. ✓पडताळले 22 नोव्हेंबर 2026 | साधारण 1 तास ✓पडताळले 22 नोव्हेंबर 2026 | सीबीएस किंवा पंचवटी बसस्थानकावरून एसटी बस (वृत्तांनुसार; एसटीकडे खात्री करा) | गूगल मॅप्सवर 30.3, 30.5 आणि 31.1 कि.मी.चे मार्ग दिसले; वेळ 1 तास ते 1 तास 7 मिनिटे. स्रोत: गूगल मॅप्स: रामकुंड, पंचवटी ते त्र्यंबकेश्वर ज्योतिर्लिंग मंदिर, वाहन मार्ग, 22 नोव्हेंबर 2026
 
-| तपोवन | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | पंचवटीजवळ. प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा.
+| तपोवन | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा. संपादकाने गूगल मॅप्सवर मोजणे बाकी.
 
-| कपालेश्वर मंदिर | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | पंचवटी परिसरात, त्यामुळे रामकुंडाच्या आकड्याच्या जवळपास अपेक्षित. प्रकाशित आकडा सापडला नाही.
+| कपालेश्वर मंदिर | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा. संपादकाने गूगल मॅप्सवर मोजणे बाकी.
 
-| सुला व्हाइनयार्ड्स | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | सुला नाशिकच्या पश्चिमेस सुमारे 15 कि.मी. असल्याचे वृत्त आहे. त्र्यंबकेश्वरपर्यंतचा थेट रस्त्याचा आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा.
+| सुला व्हाइनयार्ड्स | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | त्र्यंबकेश्वरपर्यंतचा रस्त्याचा आकडा प्रकाशित सापडला नाही, आणि आम्ही तो इतर आकड्यांची बेरीज-वजाबाकी करून काढत नाही. संपादकाने गूगल मॅप्सवर मोजणे बाकी.
 
 | नाशिक (ओझर) विमानतळ | सुमारे 40–55 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही; आगाऊ बुक केलेली टॅक्सी हा नेहमीचा पर्याय | बहुतेक यादींत सुमारे 40 कि.मी., एका ठिकाणी सुमारे 55 कि.मी. या विमानतळाभोवती योजना आखण्यापूर्वी कोणती उड्डाणे सुरू आहेत ते तपासा. स्रोत: इक्सिगो: त्र्यंबक (विमानतळ सुमारे 40 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 40 कि.मी.); इझइंडियाट्रिप: त्र्यंबकेश्वरला कसे जावे (सुमारे 55 कि.मी.)
 
-| इगतपुरी | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | थेट प्रकाशित रस्त्याचा आकडा सापडला नाही. इगतपुरी नाशिकपासून सुमारे 45 कि.मी. असल्याचे वृत्त आहे; आकडे जोडू-वजा करू नका, कारण रस्ते वेगवेगळे आहेत. नकाशा अ‍ॅपवर पाहा.
+| इगतपुरी | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित रस्त्याचा आकडा सापडला नाही, आणि आम्ही तो इतर आकड्यांवरून काढत नाही. नकाशा अ‍ॅपवर पाहा.
 
 | मुंबई | सुमारे 166–193 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही | मुंबईहून येताना कसे यायचे यासाठी नाशिकला पोहोचण्याचे मार्गदर्शक पाहा. स्रोत: रोम2रिओ: मुंबई ते त्र्यंबक (रस्त्याने 166 कि.मी.); घुमक्कड: त्र्यंबकेश्वर ज्योतिर्लिंग यात्रा (193 कि.मी.)
 
 | पुणे | सुमारे 209–240 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही | कोणता मार्ग धरला यावर अंदाज सुमारे 209 ते सुमारे 240 कि.मी. असे बदलतात. स्रोत: रोम2रिओ: पुणे ते त्र्यंबकेश्वर (रस्त्याने सुमारे 231 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 209 कि.मी.); घुमक्कड: त्र्यंबकेश्वर ज्योतिर्लिंग यात्रा (240 कि.मी.)
 
-| शिर्डी | सुमारे 76–125 कि.मी. (स्रोतांत प्रचंड तफावत) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही | तफावत इतकी मोठी आहे की ती नियोजनासाठी वापरता येत नाही. तुमच्या मार्गासाठी नकाशा अ‍ॅपवर मोजा. स्रोत: सावरी: शिर्डी ते त्र्यंबकेश्वर (सुमारे 125 कि.मी.); कियोमोई: त्र्यंबकेश्वरमधील अंतर (सुमारे 90 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 76 कि.मी.)
+| शिर्डी | सुमारे 76–125 कि.मी. (स्रोतांत प्रचंड तफावत) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित आकडे खूप वेगवेगळे आहेत (सुमारे 76, 90 आणि 125 कि.मी.; पर्यायी मार्ग 144 कि.मी.) आणि एकही मोजलेला नाही. संपादकाने गूगल मॅप्सवर मोजणे बाकी; तोवर नकाशा अ‍ॅपवर पाहा. स्रोत: सावरी: शिर्डी ते त्र्यंबकेश्वर (सुमारे 125 कि.मी.); कियोमोई: त्र्यंबकेश्वरमधील अंतर (सुमारे 90 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 76 कि.मी.)
 
 आम्ही कसे मोजले. सीबीएस, नाशिक रोड स्थानक आणि रामकुंड या तीन ओळी 22 नोव्हेंबर 2026 रोजी सकाळी सुमारे 11:50 वाजता त्र्यंबकेश्वर ज्योतिर्लिंग मंदिरापर्यंतच्या गूगल मॅप्सच्या वाहन मार्गांवरून मोजल्या आहेत; वाहतुकीनुसार वेळ बदलते. बाकीच्या ओळी त्यात नाव दिलेल्या प्रकाशित स्रोतांवरून जमवल्या आहेत आणि अजून मोजलेल्या नाहीत. निघण्यापूर्वी तुमच्या स्वतःच्या सुरुवातीच्या ठिकाणासाठी नकाशा अ‍ॅपवर थेट मार्ग पाहा.
 
@@ -5227,13 +5243,9 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### महत्त्वाचे मुद्दे
 
-- सीबीएसपासूनसुमारे 29–30 कि.मी.
+- सीबीएसपासूनसुमारे 29–30 कि.मी. ✓पडताळले 22 नोव्हेंबर 2026
 
-- वेळ55–60 मिनिटे
-
-- स्थानकापासूनसुमारे 37–39 कि.मी.
-
-गूगल मॅप्स, 22 नोव्हेंबर 2026
+- स्थानकापासूनसुमारे 37–39 कि.मी. ✓पडताळले 22 नोव्हेंबर 2026
 
 ### इतर मराठी मार्गदर्शक
 

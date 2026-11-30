@@ -89,7 +89,7 @@ def build():
       <li><strong>Journey time:</strong> it may increase a lot on busy days. We have no verified figure, so allow generous extra time.</li>
       <li><strong>A possible strategy:</strong> consider visiting Trimbakeshwar on a different day from Nashik (Ramkund) rather than trying to do both on a busy date.</li>
     </ul>
-    <p>For dates, passes and the latest notices, use the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> and <a href="/kumbh-mela-2027/live-updates/">live updates</a>. See also <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik for Kumbh Mela 2027</a> and <a href="/blog/kumbh-mela-2027-all-snan-dates/">the reported snan dates</a>.</p>
+    <p>For dates, passes and the latest notices, use the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> and <a href="/kumbh-mela-2027/live-updates/">live updates</a>. See also <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik for Kumbh Mela 2027</a> and <a href="/blog/kumbh-mela-2027-all-snan-dates/">the snan dates</a>.</p>
 
     <h2 id="which-should-you-visit-first-nashik-or-trimbakeshwar">Which should you visit first, Nashik or Trimbakeshwar?</h2>
     <p>There is no single right order, and we have not found an official recommendation. If you arrive by train at Nashik Road station, it may be simpler to visit Nashik first, then travel to Trimbakeshwar, and return to Nashik for your onward journey. Check temple and Mela notices for both sites before you go.</p>
@@ -156,7 +156,7 @@ def build():
             ("/blog/how-to-reach-nashik-for-kumbh-mela/", "How to reach Nashik")]),
         articlekit.side_links("Kumbh Mela 2027", [
             ("/kumbh-mela-2027/", "Kumbh Mela 2027 hub"),
-            ("/blog/kumbh-mela-2027-all-snan-dates/", "Reported snan dates"),
+            ("/blog/kumbh-mela-2027-all-snan-dates/", "Snan dates"),
             ("/blog/where-to-stay-nashik-kumbh-mela/", "Where to stay")]),
     )
     articlekit.build(PATH, title=TITLE, h1=H1,

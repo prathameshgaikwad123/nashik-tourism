@@ -68,8 +68,8 @@ def build():
         ("अमृत स्नान, उद्घाटन, समारोप, नगर प्रदक्षिणा आणि प्रमुख मेळा कालावधी", ["ntka-faq"]),
         ("प्राधिकरण आणि सरकारी अधिसूचना", ["ntka", "divcom-gr", "dgipr", "pib"]),
     ])
-    key = ('<ul class="date-list"><li><span class="dl">पहिले</span><span class="dv">2 ऑगस्ट 2027</span></li><li><span class="dl">दुसरे</span><span class="dv">31 ऑगस्ट 2027</span></li>'
-           '<li><span class="dl">तिसरे (नाशिक)</span><span class="dv">11 सप्टेंबर 2027</span></li><li><span class="dl">तिसरे (त्र्यंबक)</span><span class="dv">12 सप्टेंबर 2027</span></li></ul>')
+    key = c.side_list([(l, c.fdate(f) + "<br>" + c.fchip(f)) for l, f in
+                       [("पहिले", "kumbh.snan.1"), ("दुसरे", "kumbh.snan.2"), ("तिसरे (नाशिक)", "kumbh.snan.3.nashik"), ("तिसरे (त्र्यंबक)", "kumbh.snan.3.trimbak")]])
     c.build(PATH, title="कुंभमेळा 2027 स्नान तारखा: अधिकृत अमृत स्नानाचे दिनांक",
             h1="कुंभमेळा 2027 स्नान तारखा: अधिकृत अमृत स्नानाचे दिनांक",
             lede="नाशिक आणि त्र्यंबकेश्वरसाठी प्राधिकरणाने जाहीर केलेले अमृत स्नानाचे दिनांक, आणि कोणती तारीख कोणासाठी योग्य.",
