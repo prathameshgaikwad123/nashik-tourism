@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-11-30-maharashtra-tourism-b29a909a",
+  "createdAt": "2026-11-30T01:57:50.941624+05:30",
+  "origin": "monitor",
+  "sourceId": "maharashtra-tourism",
+  "sourceName": "Maharashtra Tourism (MTDC)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.maharashtratourism.gov.in/",
+  "extracted": {
+    "title": "Change detected on Maharashtra Tourism (MTDC)",
+    "summary": "Have you ever tasted Moongdaliche Thalipeeth?",
+    "category": "Tourism",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Have you ever tasted Moongdaliche Thalipeeth?\nMaharashtra Tourism comes up with a new challenge!\nLet’s take a vow to uphold the values of our Constitution!\nगडकिल्यांचा मान, संविधानाचा सन्मान!",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
