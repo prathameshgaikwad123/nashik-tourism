@@ -191,3 +191,21 @@ class Components(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SitemapStylesheet(unittest.TestCase):
+    """Both sitemaps point at the self-hosted CSS (not a third-party stylesheet, and not XSLT, which Chrome no longer supports)."""
+
+    def test_sitemaps_reference_the_local_css(self):
+        for name in ("sitemap.xml", "news-sitemap.xml"):
+            with open(os.path.join(REPO, "nashiktourism", name), encoding="utf-8") as fh:
+                head = fh.read(400)
+            self.assertIn('<?xml-stylesheet type="text/css" href="/sitemap.css"?>', head, name)
+            self.assertNotIn("xsl", head.lower())
+            self.assertNotIn("xml-sitemaps.com", head)
+        self.assertTrue(os.path.exists(os.path.join(REPO, "nashiktourism", "sitemap.css")))
+
+    def test_sitemap_is_still_well_formed_xml(self):
+        import xml.dom.minidom
+        for name in ("sitemap.xml", "news-sitemap.xml"):
+            xml.dom.minidom.parse(os.path.join(REPO, "nashiktourism", name))

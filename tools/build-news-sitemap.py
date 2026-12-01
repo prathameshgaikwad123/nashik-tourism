@@ -41,7 +41,7 @@ def xml(now=None):
                     "      <news:publication_date>%s</news:publication_date>\n      <news:title>%s</news:title>\n    </news:news>\n  </url>"
                     % (SITE, render.update_url(u), escape(cfg["publicationName"]), escape(cfg["language"]),
                        pub.isoformat() if len(str(u["publishedAt"])) > 10 else str(u["publishedAt"]), escape(u["title"])))
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n%s\n</urlset>\n'
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="/sitemap.css"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n%s\n</urlset>\n'
             % "\n".join(rows)).replace("\n\n</urlset>", "\n</urlset>")
 
 
