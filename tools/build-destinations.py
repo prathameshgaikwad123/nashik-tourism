@@ -749,7 +749,7 @@ DAY_WINE = ("Trimbakeshwar and the vineyards", "spiritual wine nature", [
     ]),
     ("Afternoon", [
         ("11:30 AM &middot; Sula Vineyards", "Wine", "2&ndash;3 hours",
-         "15 km from the city. A vineyard walk, a tasting and lunch on the estate.",
+         "A vineyard walk, a tasting and lunch on the estate; check the distance on a maps app.",
          "/discover-nashik/sula-vineyards/"),
         ("3:00 PM &middot; Gangapur Dam", "Nature", "An hour or so",
          "A reservoir in the Sahyadri foothills, on the Trimbak road.", None),
