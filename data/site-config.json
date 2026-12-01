@@ -136,6 +136,6 @@
   },
   "i18n": {
     "_note": "hindiIndexable stays false until a native speaker has proofread the five /hi/ pages. While false: the Hindi pages are noindex, out of the sitemap and llms.txt, carry no hreflang, and the English and Marathi pages neither link to them in the language switcher nor list them in hreflang. Flip to true (one line) to publish the whole Hindi layer at once.",
-    "hindiIndexable": false
+    "hindiIndexable": true
   }
 }

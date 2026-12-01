@@ -58,12 +58,12 @@ class Hreflang(unittest.TestCase):
 
     def test_reciprocal_and_exact_for_every_pair(self):
         for en, mr in i18n.PAIRS:
-            want = [("en", SITE + en), ("mr", SITE + mr), ("x-default", SITE + en)]
+            want = i18n.alternates(en)   # en, mr (+ hi once the Hindi layer is live), x-default
             a_en, a_mr = alternates(read(en)), alternates(read(mr))
             self.assertEqual(sorted(a_en), sorted(want), "English side of %s" % en)
             self.assertEqual(sorted(a_mr), sorted(want), "Marathi side of %s" % mr)
             self.assertEqual(sorted(a_en), sorted(a_mr), "the two pages must list the identical set")
-            self.assertEqual(len(a_en), 3, "no duplicate or extra alternates on %s" % en)
+            self.assertEqual(len(a_en), len(want), "no duplicate or extra alternates on %s" % en)
 
     def test_self_referencing_canonical(self):
         for en, mr in i18n.PAIRS:
@@ -75,7 +75,7 @@ class Hreflang(unittest.TestCase):
             self.assertEqual(dict(alternates(read(mr)))["x-default"], SITE + en)
 
     def test_no_other_page_carries_hreflang(self):
-        pairs = {p for pair in i18n.PAIRS for p in pair}
+        pairs = {p for pair in i18n.PAIRS for p in pair} | (set(i18n.HI_PATHS) if i18n.hindi_live() else set())
         for path in all_pages():
             if path in pairs:
                 continue
@@ -162,10 +162,12 @@ class MarathiContent(unittest.TestCase):
             for href in set(re.findall(r'href="(/[^"#?]*)', h)):
                 if asset.search(href):
                     continue
-                self.assertTrue(href.startswith("/mr/") or href == en or href == "/", "%s links into the English graph: %s" % (mr, href))
+                self.assertTrue(href.startswith("/mr/") or href == en or href == "/" or (i18n.hindi_live() and href == i18n.EN_TO_HI[en]),
+                                "%s links into the English graph: %s" % (mr, href))
             # the English twin is reachable (toggle); nothing else English is
+            hi_twin = i18n.EN_TO_HI[en] if i18n.hindi_live() else None   # the switcher offers Hindi once it is live
             english = [x for x in set(re.findall(r'href="(/[^"#?]*)', h)) if not x.startswith("/mr/") and not asset.search(x)]
-            self.assertEqual(sorted(set(english) - {en}), [], mr)
+            self.assertEqual(sorted(set(english) - {en, hi_twin}), [], mr)
 
     def test_logo_does_not_link_to_the_english_home(self):
         for mr in i18n.MR_PATHS:
