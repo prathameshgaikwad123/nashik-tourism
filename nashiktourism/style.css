@@ -1318,6 +1318,13 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .key-facts thead th { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stone-ink); background: var(--stone); }
 .key-facts tbody th { font-weight: 700; color: var(--ink); white-space: nowrap; }
 .key-facts .muted { color: var(--stone-ink); font-size: 0.85rem; }
+/* Prose tables (articles batch): let long cells wrap instead of stretching the table, and scroll only on narrow screens. */
+.table-scroll > table.wrap-text { width: 100%; max-width: 100%; }
+.key-facts.wrap-text td { min-width: 9rem; overflow-wrap: anywhere; }
+.key-facts.wrap-text tbody th { white-space: normal; min-width: 6rem; }
+.art-hero { margin: var(--s-4) 0; }
+.art-hero img { width: 100%; height: auto; border-radius: var(--r-lg); display: block; }
+.art-hero figcaption { font-size: 0.85rem; color: var(--stone-ink); margin-top: var(--s-2); }
 .dist-matrix td, .dist-matrix th { min-width: 7.5rem; }
 .dist-matrix td:first-child, .dist-matrix tbody th { min-width: 9.5rem; }
 .matrix-note { font-size: 0.85rem; color: var(--stone-ink); margin: var(--s-2) 0 var(--s-5); }

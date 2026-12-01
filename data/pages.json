@@ -416,6 +416,85 @@
         "msrtc",
         "ntka"
       ]
+    },
+    "/blog/dharamshalas-ashrams-nashik-kumbh-2027/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-01",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "accommodation",
+      "published": "2026-12-01",
+      "sources": [
+        "ntka-portal",
+        "ntka",
+        "freepressjournal"
+      ]
+    },
+    "/blog/hotels-near-trimbakeshwar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-01",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "accommodation",
+      "published": "2026-12-01",
+      "sources": [
+        "ntka-portal",
+        "ntka",
+        "msrtc"
+      ]
+    },
+    "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-01",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "kumbh",
+      "published": "2026-12-01",
+      "sources": [
+        "ntka-portal",
+        "ntka"
+      ]
+    },
+    "/discover-nashik/kushavarta-kund/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-01",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "kumbh",
+      "published": "2026-12-01",
+      "sources": [
+        "ntka-portal",
+        "ntka",
+        "trimbakeshwar-devasthan"
+      ]
+    },
+    "/kumbh-mela-2027/elderly-children-wheelchair-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-01",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "kumbh",
+      "published": "2026-12-01",
+      "sources": [
+        "ntka-portal",
+        "ntka",
+        "india-112"
+      ]
     }
   }
 }

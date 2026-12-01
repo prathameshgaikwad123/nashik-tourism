@@ -36,7 +36,7 @@ def side_links(title, links):
 
 def build(path, *, title, h1, lede, description, crumbs, body, side="", faq=None, quick=None,
           published, topic_label=None, extra_ld=None, image=None, article_kind="Article", about=None,
-          modified=None, css=""):
+          modified=None, css="", og_size=(1200, 630), extra_head="", og_alt=None):
     """Render and write one guide. `body` is the article HTML after the quick answer."""
     meta = store.load("pages")["pages"].get(path)
     if meta is None:
@@ -62,7 +62,8 @@ def build(path, *, title, h1, lede, description, crumbs, body, side="", faq=None
         ld.append(aeo.faq_ld([(q, aeo.plain(a)) for q, a in faq], path))
     ld += (extra_ld or []) + [aeo.organization_ld()]
     html = pagekit.render(path, title, description, head + "\n" + article, crumbs=crumbs, jsonld=ld, css=css, raw_title=True,
-                          page_type="WebPage", modified=modified, published=published, og_image=image)
+                          page_type="WebPage", modified=modified, published=published, og_image=image,
+                          og_size=og_size, extra_head=extra_head, og_alt=og_alt)
     html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />', 1)
     pagekit.write(path, html)
     return html

@@ -1159,6 +1159,412 @@
       "appliesTo": [
         "/kumbh-mela-2027/"
       ]
+    },
+    {
+      "id": "kumbh.sites.two",
+      "subject": "Simhastha Kumbh Mela 2026–28: bathing sites",
+      "fact": "The Nashik–Trimbakeshwar Simhastha has two bathing sites",
+      "value": "Ramtirth (Nashik) and Kushavarta Tirth (Trimbakeshwar), about 28 km apart",
+      "display": "Reported (official FAQ): two bathing sites, Ramtirth in Nashik and Kushavarta Tirth in Trimbakeshwar, about 28 km apart",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official FAQ (page read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "kumbh",
+      "notes": "The Authority's FAQ says the two sites are about 28 km apart; its Local Transport Guide says 28 to 30 km. Our own Google Maps measurement (Ramkund to Trimbakeshwar temple, 30–31 km, 22 Nov 2026) is in data/distances.json and is a different measurement (a specific start and end point), so the figures are shown side by side and never reconciled by arithmetic. Reported until an editor re-reads the page.",
+      "appliesTo": [
+        "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/",
+        "/discover-nashik/kushavarta-kund/"
+      ]
+    },
+    {
+      "id": "kumbh.akhada.bathing-sites",
+      "subject": "Simhastha Kumbh Mela 2026–28: akhadas",
+      "fact": "Which akhadas bathe where",
+      "value": "Vaishnava akhadas at Ramtirth (Nashik); Shaiva akhadas at Kushavarta Tirth (Trimbakeshwar)",
+      "display": "Reported (official FAQ): Vaishnava akhadas bathe at Ramtirth in Nashik, Shaiva akhadas at Kushavarta Tirth in Trimbakeshwar",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official FAQ (page read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "kumbh",
+      "notes": "The Authority's FAQ and its 'What is an akhada' page say 13 akhadas recognised by the Akhil Bharatiya Akhada Parishad take part: 10 Shaiva and 3 Vaishnava (Bairagi). Order and timings are decided jointly by the Akhada Parishad and the administration; nothing about the order has been published.",
+      "appliesTo": [
+        "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/",
+        "/discover-nashik/kushavarta-kund/"
+      ]
+    },
+    {
+      "id": "kumbh.kushavarta.description",
+      "subject": "Kushavarta Tirth, Trimbakeshwar",
+      "fact": "What Kushavarta Tirth is",
+      "value": "A square tank with stone ghats and a mandapa, close to the Trimbakeshwar temple, regarded as the visible source of the Godavari",
+      "display": "Reported (official portal): a square tank with stone ghats and a mandapa, a short distance from the temple, regarded as the visible source of the Godavari",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official portal: Parikrama and Pilgrimage Routes",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/parikrama-and-pilgrimage-routes"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "kumbh",
+      "notes": "The portal also says the present structure is attributed to Sardar Raosaheb Parnerkar of Indore (temple-area information) and that Shaiva sadhus, especially Naga sadhus, take their Amrut Snan there. No coordinates, opening hours or entry rules are published, so the page carries no geo data.",
+      "appliesTo": [
+        "/discover-nashik/kushavarta-kund/"
+      ]
+    },
+    {
+      "id": "kumbh.kushavarta.timings",
+      "subject": "Kushavarta Tirth, Trimbakeshwar",
+      "fact": "Visiting hours and access rules",
+      "value": "Not yet announced",
+      "display": "Not yet announced: no official visiting hours or entry rules for Kushavarta Tirth found",
+      "status": "not_verified",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official portal: Parikrama and Pilgrimage Routes (no hours given)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/parikrama-and-pilgrimage-routes"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "trimbakeshwar-devasthan",
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "kumbh",
+      "notes": "Checked the Authority's portal on 1 Dec 2026 and found no published hours; the Trimbakeshwar Devasthan Trust site was not opened in this check, so the Trust is still to be asked. Do not fill from general knowledge.",
+      "appliesTo": [
+        "/discover-nashik/kushavarta-kund/"
+      ]
+    },
+    {
+      "id": "kumbh.stay.official-advice",
+      "subject": "Stay during the Simhastha",
+      "fact": "Official accommodation advice",
+      "value": "Book only through official or trusted channels, beware fake booking sites, arrive the day before an Amrut Snan, rooms near Ramtirth go early",
+      "display": "Reported (official FAQ): book early through official or trusted channels; beware fake booking websites and agents; arrive the day before an Amrut Snan, never on the morning",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official FAQ: 'Where can I stay' and 'When should I plan to arrive' (read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "kumbh",
+      "notes": "The FAQ also says that at large Kumbhs the government sets up a tent city where one can stay for a fee, and asks readers to watch for official announcements on where it will be at this Simhastha. Nothing about an official tent city has been published.",
+      "appliesTo": [
+        "/blog/dharamshalas-ashrams-nashik-kumbh-2027/",
+        "/blog/hotels-near-trimbakeshwar/",
+        "/blog/where-to-stay-nashik-kumbh-mela/"
+      ]
+    },
+    {
+      "id": "kumbh.stay.official-tentcity",
+      "subject": "Stay during the Simhastha",
+      "fact": "Official tent city for pilgrims",
+      "value": "Not yet announced",
+      "display": "Not yet announced: the Authority's FAQ says to watch official announcements for the tent city location and facilities",
+      "status": "not_verified",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official FAQ: 'Where can I stay during the Mela?' (read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "transport",
+      "notes": "The portal describes tent cities as a feature of large Kumbhs and says location and facilities will be announced. Press reports of a private tent-city SOP are covered on the where-to-stay guide.",
+      "appliesTo": [
+        "/blog/dharamshalas-ashrams-nashik-kumbh-2027/",
+        "/blog/where-to-stay-nashik-kumbh-mela/"
+      ]
+    },
+    {
+      "id": "kumbh.transport.nashik-trimbak",
+      "subject": "Travel between Nashik and Trimbakeshwar",
+      "fact": "Road distance and time between the two Kumbh towns, per the Authority",
+      "value": "About 28 km; about an hour by bus or taxi on an ordinary day, several hours during the Mela",
+      "display": "Reported (official FAQ): about 28 km, about an hour on an ordinary day, several hours during the Mela with roads closed and diversions",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official FAQ: 'How do I travel between Nashik and Trimbakeshwar?' (read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "transport",
+      "notes": "The FAQ advises pilgrims to stay in one place and bathe there, and says Nashik–Trimbakeshwar travel during the Mela will be part of the Authority's transport plan, to be published. The Local Transport Guide gives 28 to 30 km.",
+      "appliesTo": [
+        "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/",
+        "/blog/hotels-near-trimbakeshwar/"
+      ]
+    },
+    {
+      "id": "kumbh.parking.official",
+      "subject": "Kumbh roads, traffic and parking",
+      "fact": "Official park-and-ride rule on Snan days",
+      "value": "Park at outer parking, take the official shuttle to inner parking, walk to the ghat; timings and final plan to be published",
+      "display": "Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official portal: Directions to Ghats and Parking (read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/directions-to-ghats-and-parking"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "transport",
+      "notes": "The portal lists outer and inner parking locations by entry road for Nashik and Trimbakeshwar; shuttle timings and the final traffic plan are 'to be published closer to the Mela'. It also warns that map apps may not show Mela closures. Press-reported figures sit in kumbh.parking.plan.",
+      "appliesTo": [
+        "/blog/hotels-near-trimbakeshwar/",
+        "/blog/where-to-stay-nashik-kumbh-mela/",
+        "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/",
+        "/discover-nashik/kushavarta-kund/"
+      ]
+    },
+    {
+      "id": "kumbh.crowd.advice",
+      "subject": "Visiting the Simhastha with extra needs",
+      "fact": "Official advice for elderly, disabled, pregnant visitors and families with small children",
+      "value": "Avoid Amrut Snan days; travel with a companion; choose quieter days and hours",
+      "display": "Reported (official portal): avoid the Amrut Snan days, travel with a companion who stays with you, choose quieter days and cooler hours",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official portal: Accessibility Guidance (read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/accessibility-guidance"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "accessibility",
+      "notes": "Also from the portal: carry medicines with prescriptions, an identity card and a card with name, a relative's mobile number and where you are staying; steps at the ghats can be wet and slippery; police, volunteers and help desks are there to help.",
+      "appliesTo": [
+        "/kumbh-mela-2027/elderly-children-wheelchair-guide/",
+        "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/"
+      ]
+    },
+    {
+      "id": "kumbh.accessibility.arrangements",
+      "subject": "Visiting the Simhastha with extra needs",
+      "fact": "Wheelchairs, accessible toilets and help desks at the Mela",
+      "value": "Not yet announced",
+      "display": "Not yet announced: the Authority says arrangements will be announced as confirmed and shown on its facilities map",
+      "status": "not_verified",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official portal: Accessibility Guidance (read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/accessibility-guidance"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "accessibility",
+      "notes": "Do not state that any specific wheelchair, ramp, toilet or help-desk arrangement exists until the Authority publishes it.",
+      "appliesTo": [
+        "/kumbh-mela-2027/elderly-children-wheelchair-guide/"
+      ]
+    },
+    {
+      "id": "safety.helplines.official",
+      "subject": "Emergency and helpline numbers",
+      "fact": "National and state helplines listed by the Authority",
+      "value": "112 emergency; 108 ambulance; 104 health; 1077 disaster control room; 1098 child helpline; 181 women helpline",
+      "display": "Reported (official FAQ): 112 emergency, 108 ambulance, 104 health helpline, 1077 disaster control room, 1098 child helpline, 181 women helpline",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official FAQ: 'What are the emergency numbers?' (read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "safety",
+      "notes": "The FAQ also lists 101 for fire. A Lost and Found service 'will be added' to the portal; none is published yet. Use these numbers, not numbers from other websites.",
+      "appliesTo": [
+        "/kumbh-mela-2027/elderly-children-wheelchair-guide/",
+        "/discover-nashik/kushavarta-kund/"
+      ]
+    },
+    {
+      "id": "kumbh.stay.private-tentcity",
+      "subject": "Stay during the Simhastha",
+      "fact": "Private tent cities for pilgrims",
+      "value": "Reported: an Authority SOP lets approved private operators run tent cities in Nashik and Trimbakeshwar between March and December 2027; no approved list or prices published",
+      "display": "Reported (press, 29 Sep 2026): an Authority SOP lets approved private operators run tent cities; no approved list, prices or booking site published",
+      "status": "reported",
+      "source": {
+        "sourceId": "freepressjournal",
+        "name": "Free Press Journal: private tent cities to expand accommodation for Simhastha 2027 pilgrims",
+        "url": "https://www.freepressjournal.in/pune/nashik-private-tent-cities-to-expand-accommodation-for-simhastha-2027-pilgrims"
+      },
+      "leads": [
+        "https://www.punekarnews.in/?p=245938"
+      ],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka",
+        "divcom-approvals"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "transport",
+      "notes": "Press report; the Authority's own notice was not opened by an editor. Details are on the where-to-stay guide. Check that any operator you book with has the Authority's approval.",
+      "appliesTo": [
+        "/blog/where-to-stay-nashik-kumbh-mela/",
+        "/blog/dharamshalas-ashrams-nashik-kumbh-2027/"
+      ]
+    },
+    {
+      "id": "kumbh.stay.dharamshala-list",
+      "subject": "Stay during the Simhastha",
+      "fact": "An official or sourced list of dharamshalas and ashrams for pilgrims",
+      "value": "Not yet announced",
+      "display": "Not yet announced: no official list of dharamshalas, ashrams or community halls for pilgrims found",
+      "status": "not_verified",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official portal: Facilities Directory and FAQ (no accommodation list found, 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/facilities-directory"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "accommodation",
+      "notes": "We have not published or endorsed any property. Terms, rates and availability of every dharamshala and ashram are for that place to state.",
+      "appliesTo": [
+        "/blog/dharamshalas-ashrams-nashik-kumbh-2027/"
+      ]
+    },
+    {
+      "id": "kumbh.sadhugram.locations",
+      "subject": "Simhastha Kumbh Mela 2026–28: akhada camps",
+      "fact": "Proposed Sadhugram (akhada camp) areas",
+      "value": "Proposed: Nashik Sadhugram in the Tapovan area, and one at Trimbakeshwar; final locations to be published",
+      "display": "Reported (official portal): proposed Sadhugram at Tapovan in Nashik and one at Trimbakeshwar; locations may change",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "NTKMA official portal: Akhada Camp Locations (read 1 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/akhara-camp-locations"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "kumbh",
+      "notes": "The portal says the locations are proposed from NTKMA planning data and may change, and asks visitors not to enter akhada camps without permission. Whether pilgrims may stay in akhada camps has not been announced.",
+      "appliesTo": [
+        "/blog/dharamshalas-ashrams-nashik-kumbh-2027/"
+      ]
+    },
+    {
+      "id": "area.gangapur-road.distance",
+      "subject": "Gangapur Road, Nashik",
+      "fact": "Distance from Gangapur Road to Ramtirth (Ramkund)",
+      "value": "Not yet confirmed",
+      "display": "Not yet confirmed: no sourced road distance from Gangapur Road to Ramkund",
+      "status": "not_verified",
+      "source": {
+        "sourceId": "editorial",
+        "name": "No published figure found; needs a Google Maps measurement by the editor",
+        "url": null
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "nashik-city-police"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-01",
+      "topic": "accommodation",
+      "notes": "Gangapur Road is a long road, so a single figure needs a named start point. No figure is derived by arithmetic. Added to VERIFY.md.",
+      "appliesTo": [
+        "/blog/where-to-stay-nashik-kumbh-mela/"
+      ]
     }
   ]
 }

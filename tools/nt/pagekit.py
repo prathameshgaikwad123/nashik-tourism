@@ -71,7 +71,7 @@ def page_head(title, lede=None, crumbs=None, eyebrow=None, extra="", bc_label="B
 def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, og_image=None,
            og_alt=None, robots="index, follow, max-image-preview:large", extra_head="",
            analytics=True, page_type="WebPage", modified=None, published=None, name=None,
-           raw_title=False, preload_css=None, lang="en"):
+           raw_title=False, preload_css=None, lang="en", og_size=(1200, 630)):
     url = SITE + path
     full_title = title if raw_title or "NashikTourism" in title else "%s – NashikTourism.com" % title
     og = og_image or OG_DEFAULT
@@ -116,8 +116,8 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
   <meta property="og:site_name" content="NashikTourism.com" />
   <meta property="og:locale" content="%(locale)s" />
   <meta property="og:image" content="%(og)s" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:width" content="%(ogw)s" />
+  <meta property="og:image:height" content="%(ogh)s" />
   <meta property="og:image:alt" content="%(alt)s" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="%(title)s" />
@@ -157,7 +157,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
 </body>
 </html>
 """ % {"lang": lang, "locale": {"mr": "mr_IN", "hi": "hi_IN"}.get(lang, "en_IN"), "title": esc(full_title), "desc": esc(description), "url": url, "robots": robots,
-       "og": esc(og), "alt": esc(alt), "extra_head": ("\n  " + extra_head) if extra_head else "",
+       "og": esc(og), "alt": esc(alt), "ogw": og_size[0], "ogh": og_size[1], "extra_head": ("\n  " + extra_head) if extra_head else "",
        "ld": ld, "style": style, "nav": chrome.nav_html(path), "body": body,
        "footer": chrome.footer_html(path), "scripts": scripts}
 

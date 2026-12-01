@@ -1161,7 +1161,7 @@ Kumbh hub
 
 A guide to the Simhastha Kumbh Mela (सिंहस्थ कुंभमेळा / सिंहस्थ कुंभ मेला) at Nashik and Trimbakeshwar. The Mela dates are verified; other arrangements are still being confirmed. Every fact here shows how sure we are and where it comes from.
 
-Facts last checked: 25 November 2026Phase: Mela open
+Facts last checked: 1 December 2026Phase: Mela open
 
 Countdown to the Amrut Snan
 
@@ -1675,7 +1675,7 @@ Information status
 
 Last updated
 
-25 Nov 2026
+1 Dec 2026
 
 Last verified
 
@@ -1683,7 +1683,7 @@ Last verified
 
 Last reviewed
 
-25 Nov 2026
+1 Dec 2026
 
 Sources to check
 
@@ -2565,7 +2565,7 @@ URL: https://nashiktourism.com/blog/where-to-stay-nashik-kumbh-mela/
 Hotels & Stay
 7 min read
 
-By the NashikTourism.com Editorial Team · Last updated 25 Nov 2026 · Published 5 Apr 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 1 Dec 2026 · Published 5 Apr 2026 · Last verified: Not yet verified against official sources
 
 The Godavari ghatsNashikRamkundPanchavati, NashikTrimbakeshwarBeside Kushavarta Tirth
 
@@ -2614,6 +2614,25 @@ Peaceful option
 ### Gangapur / Deolali Area
 
 Quieter outskirts. Suits those who want peace, but you would need to travel to the ghats on Snan days; check the distance and transport.
+
+## Area by area: distance, who it suits and snan-day access
+
+The Nashik Simhastha has two bathing sites, Ramtirth in Nashik and Kushavarta Tirth in Trimbakeshwar, about 28 km apart by the Authority's reckoning ◐Reported, not confirmed. The Authority advises pilgrims to stay in one place and bathe there, and to arrive the day before an Amrut Snan. The table shows each area's distance with its status. “Who it may suit” is our own judgement, not a fact.
+
+Where to stay by area: distance, who it suits and snan-day access
+| Area | Distance and status | Who it may suit | Snan-day access
+
+| Panchavati | Ramtirth (Ramkund), where the Vaishnava akhadas bathe, is in Panchavati. ◐Reported, not confirmed To the Trimbakeshwar temple by road: About 30–31 km ✓Verified 22 Nov 2026 | Pilgrims bathing at Ramtirth who can manage short walks. Expect high demand. | Vehicles are kept away from the ghats on snan days and you walk from the inner parking. ◐Reported, not confirmed
+
+| Trimbakeshwar | Close to the temple and Kushavarta Tirth, where the Shaiva akhadas bathe. ◐Reported, not confirmed From the Nashik CBS: About 29–30 km ✓Verified 22 Nov 2026 | Pilgrims bathing at Kushavarta on 12 September 2027 or visiting the Jyotirlinga. | Four approach roads with outer and inner parking; no ghat named yet. See hotels near Trimbakeshwar.
+
+| Nashik Road | About 8–14 km from Ramkund (sources differ). ⚠Sources differ Station to Trimbakeshwar: About 37–39 km ✓Verified 22 Nov 2026 | Arrivals by train who want the station close. | The Authority says pick-up points from railway stations will be published closer to the Mela. Arrive the day before.
+
+| Gangapur Road | Not yet confirmed. ○Not yet verified | Visitors who prefer quieter outskirts and can travel to the ghat. | The Authority lists an outer parking (Tomato Market) and an inner parking (NMC School) on Gangapur Road; the ghat for it is not yet announced.
+
+| Igatpuri (overflow) | To Trimbakeshwar by road: Not yet confirmed ○Not yet verified | Only if Nashik and Trimbakeshwar are full. We have no sourced distance, journey time or snan-day plan. | Not covered by the Authority's parking and routes pages that we read.
+
+Distances shown as Verified are Google Maps road routes measured on 22 November 2026. Where a figure is not yet confirmed we show none and never add or subtract one figure to get another. For more on each stay type, read our guides to dharamshalas and ashrams and hotels near Trimbakeshwar, and see Ramkund or Trimbakeshwar to decide where to bathe.
 
 ## Types of Accommodation
 
@@ -2813,7 +2832,7 @@ Published
 
 Last updated
 
-25 Nov 2026
+1 Dec 2026
 
 Last verified
 
@@ -2828,6 +2847,8 @@ Sources to check
 Details can change. Confirm before travelling.
 
 Change history
+
+- 1 Dec 2026 — Added an area-by-area table (distance status, who it suits, snan-day access) and links to the new dharamshala and Trimbakeshwar hotel guides.
 
 - 25 Nov 2026 — Added the reported NTKMA tent city rules (Free Press Journal and Punekar News, 29 September 2026) and a tent city FAQ; retitled the page around Kumbh Mela 2027 accommodation.
 
@@ -2849,10 +2870,13 @@ Change history
 -
 -
 -
+-
 
 ### Contents
 
 - Best Areas to Stay
+
+- Area by area
 
 - Types of Accommodation
 
