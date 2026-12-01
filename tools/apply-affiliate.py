@@ -22,7 +22,9 @@ from nt import aeo  # noqa: E402
 from nt.paths import ROOT  # noqa: E402
 
 PARTNER_HOSTS = {h: p for p in aeo.money()["affiliates"]["partners"].values() for h in p["hosts"]}
-OTHER = re.compile(r"(oyo(rooms)?|redbus|yatra|cleartrip|abhibus|tripadvisor)\.", re.I)
+# Booking / OTA domains. Cab-booking and travel-planning sites that we CITE as sources of a distance (savaari, ixigo, uber) are
+# not booking links on this site and are deliberately not listed.
+OTHER = re.compile(r"(oyo(rooms)?|redbus|yatra|cleartrip|abhibus|tripadvisor|easemytrip|expedia|trivago|airbnb|hotels)\.", re.I)
 A_TAG = re.compile(r"<a\s[^>]*>", re.S)
 
 
@@ -34,8 +36,7 @@ def partner_for(href):
     return None
 
 
-def fix(m):
-    tag = m.group(0)
+def fix_tag(tag):
     hm = re.search(r'\bhref="([^"]*)"', tag)
     if not hm:
         return tag
@@ -61,6 +62,45 @@ def fix(m):
     return new
 
 
+LINK = re.compile(r"(<a\s[^>]*>)(.*?)(</a>)", re.S)
+MARK = '<span class="aff-mark">Affiliate link</span>'
+DISC_B, DISC_E = "<!-- BEGIN:NT-AFF-DISCLOSURE -->", "<!-- END:NT-AFF-DISCLOSURE -->"
+DISC_RE = re.compile(r"[ \t]*" + re.escape(DISC_B) + r".*?" + re.escape(DISC_E) + r"\n?", re.S)
+MARK_RE = re.compile(r"[ \t]?" + re.escape(MARK))
+DISCLOSURE = (DISC_B + '\n<p class="aff-disclosure" role="note">This page has affiliate links. We may earn a commission if you book through them, at no extra cost to you; '
+              'listings are not paid for and commission never changes ranking or verification status. <a href="/editorial-policy/#affiliate">How this works</a>.</p>\n' + DISC_E + "\n")
+ARTICLE_OPEN = re.compile(r'(<article class="article-body"[^>]*>\n?)')
+FIRST_SECTION = re.compile(r'(<section class="sec[ "])')
+
+
+def is_affiliate(tag):
+    hm = re.search(r'\bdata-aff-base="([^"]*)"|\bhref="([^"]*)"', tag)
+    base = (hm.group(1) or hm.group(2)) if hm else ""
+    return bool(partner_for(base) or OTHER.search(base))
+
+
+def process(html):
+    """Rewrite each booking link (rel + params), put the visible marker after it, and the disclosure line at the top of <main>."""
+    html = MARK_RE.sub("", html)
+    html = DISC_RE.sub("", html)
+    n = [0]
+
+    def one(m):
+        tag = fix_tag(m.group(1))
+        if not is_affiliate(tag):
+            return m.group(0)
+        n[0] += 1
+        return tag + m.group(2) + m.group(3) + " " + MARK
+    html = LINK.sub(one, html)
+    if n[0] and "</main>" in html:
+        # Top of the content, below the page head (the head sits under the fixed header, so the line goes after it):
+        # first thing inside the article, or, on a hub page with no article, before its first section.
+        html, k = ARTICLE_OPEN.subn(lambda m: m.group(1) + DISCLOSURE, html, count=1)
+        if not k:
+            html = FIRST_SECTION.sub(lambda m: DISCLOSURE + m.group(1), html, count=1)
+    return html
+
+
 def main():
     check = "--check" in sys.argv
     changed = links = 0
@@ -70,7 +110,7 @@ def main():
                 continue
             full = os.path.join(dp, n)
             before = open(full, encoding="utf-8").read()
-            after = A_TAG.sub(fix, before)
+            after = process(before)
             links += sum(1 for _ in A_TAG.finditer(before) if False)
             if after != before:
                 changed += 1

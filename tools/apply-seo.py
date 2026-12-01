@@ -174,8 +174,22 @@ def fix_jsonld(html, path, modified, posts):
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl, html, flags=re.S)
 
 
+CRUMB_LABELS = {"/about/": "About this site", "/contact/": "Contact"}
+
+
+def ensure_breadcrumb(html, path):
+    """BreadcrumbList sitewide: the hand-written About and Contact pages carried none."""
+    if path not in CRUMB_LABELS or "BreadcrumbList" in html:
+        return html
+    node = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": CRUMB_LABELS[path], "item": SITE + path}]}
+    return html.replace("</head>", '  <script type="application/ld+json">%s</script>\n</head>' % json.dumps(node, ensure_ascii=False, separators=(",", ":")), 1)
+
+
 def process(html, path, posts, modified):
     html = fix_head(html, path, posts)
+    html = ensure_breadcrumb(html, path)
     i, j = html.find("<main"), html.rfind("</main>")
     if i > 0 and j > i:
         body = re.sub(r"<img\s[^>]*>", lambda m: fix_img(m.group(0)), html[i:j])

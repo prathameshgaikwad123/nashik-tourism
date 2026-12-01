@@ -27,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
-from nt import aeo, content, countdown, lifecycle, pagekit, render, store  # noqa: E402
+from nt import aeo, content, countdown, lifecycle, pagekit, render, statuslang, store  # noqa: E402
 from nt.paths import ROOT, SITE  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,23 +44,18 @@ def tpl(name):
         return fh.read()
 
 
-def status_line(fid, facts, fallback):
-    f = facts.get(fid)
-    if not f:
-        return fallback
-    return {"verified": "Verified " + (render.fmt_date(f.get("verifiedAt"), short=True) if f.get("verifiedAt") else ""),
-            "reported": "Reported, not yet confirmed",
-            "not_verified": "Not yet verified",
-            "disputed": "Sources differ"}[f["status"]]
+def status_line(fid, facts):
+    f = facts[fid]
+    return statuslang.label(f["status"], f.get("verifiedAt"))
 
 
 def intent_tiles(facts):
     tiles = [
-        ("Trimbakeshwar timings?", "Hours not yet confirmed. See what we know.", "/discover-nashik/trimbakeshwar/#quick-facts"),
+        ("Trimbakeshwar timings?", "See what we know, and how sure we are.", "/discover-nashik/trimbakeshwar/#quick-facts"),
         ("How do I reach Nashik?", "Air, train, bus and road, with official sources.", "/transport/"),
-        ("When are the Kumbh dates?", status_line("kumbh.snan.1", facts, "Reported") + ".", "/kumbh-mela-2027/#dates"),
-        ("Do I need a Kumbh pass?", "None announced that we can find. " + status_line("kumbh.pass.general", facts, "") + ".", "/kumbh-mela-2027/#passes"),
-        ("Kumbh parking and roads?", "No official plan located yet.", "/kumbh-mela-2027/#parking-roads"),
+        ("When are the Kumbh dates?", "First Amrut Snan: " + status_line("kumbh.snan.1", facts) + ".", "/kumbh-mela-2027/#dates"),
+        ("Do I need a Kumbh pass?", "General-visitor pass: " + status_line("kumbh.pass.general", facts) + ".", "/kumbh-mela-2027/#passes"),
+        ("Kumbh parking and roads?", "Parking plan: " + status_line("kumbh.parking.plan", facts) + ".", "/kumbh-mela-2027/#parking-roads"),
         ("Where should I stay?", "Areas and options, and how to book.", "/blog/where-to-stay-nashik-kumbh-mela/"),
         ("Is it accessible?", "Access status of each place, honestly marked.", "/accessible-nashik/"),
         ("What&rsquo;s on?", "Events, each with its source.", "/events/"),
@@ -87,7 +82,7 @@ def now_strip(built):
         <p class="nc-label">Next event</p><p class="nc-main">%s</p>
         <p class="nc-sub">%s &middot; %s</p><p class="nc-stamp">%s &middot; Last checked %s</p></a>""" % (
             render.esc(nxt["id"]), render.esc(nxt["title"]), render.esc(render.fmt_date(nxt["date"], weekday=True)), render.esc(nxt["location"]),
-            "Verified" if nxt["verificationStatus"] == "verified" else "Reported, not yet confirmed",
+            statuslang.label("verified" if nxt["verificationStatus"] == "verified" else "reported"),
             render.esc(render.fmt_date(nxt["lastCheckedAt"], short=True)) if nxt.get("lastCheckedAt") else "not recorded")
     else:
         ev = """<div class="now-card"><p class="nc-label">Next event</p><p class="nc-main">None listed</p>
@@ -112,7 +107,7 @@ def kumbh_block(prof, facts):
     <div class="kumbh-card">
       <p class="kc-kicker">Simhastha Kumbh Mela 2026&ndash;28 &middot; %s</p>
       <h2 id="k-h">Kumbh Mela 2027</h2>
-      <p>The Simhastha comes to Nashik and Trimbakeshwar. Dates and arrangements are still being confirmed, so each date here is marked with how sure we are.</p>
+      <p>The Simhastha comes to Nashik and Trimbakeshwar. %s</p>
       <ul class="kc-dates">%s</ul>
       <p class="kc-caveat">Check with the official authority before travelling. <a class="lb-link" href="/kumbh-mela-2027/#dates">What is confirmed, and what is not</a></p>
       <div class="kc-actions">
@@ -121,7 +116,7 @@ def kumbh_block(prof, facts):
         <a class="btn btn-secondary" href="/kumbh-mela-2027/#passes">Passes: what is known</a>
       </div>
     </div></div></section>""" % ("" if prof["id"] in ("preparation", "mela_open", "peak", "extended") else " hidden",
-                                  render.esc(prof["label"]),
+                                  render.esc(prof["label"]), statuslang.dates_card_sentence(),
                                   d("kumbh.mela.opening", "Mela opens") + d("kumbh.snan.1", "1st Amrut Snan") + d("kumbh.snan.2", "2nd Amrut Snan") + d("kumbh.snan.3.nashik", "3rd Amrut Snan (Nashik)"))
     reduced = """<section class="sec sec-stone" data-phase-id="post_kumbh evergreen"%s aria-labelledby="kr-h"><div class="inner">
     <h2 class="sec-title" id="kr-h">Kumbh Mela: guides and history</h2>
@@ -223,9 +218,7 @@ def main():
 """ % (GUIDES_BEGIN, guides_cards(), GUIDES_END)
 
     trust = tpl("trust.html")
-    trust = trust.replace("""      <p>Timings, fees and festival arrangements change, and Kumbh Mela plans in particular are still being finalised. Please confirm details with official sources close to your travel date.</p>
-    </div>""", """      <p>Timings, fees and festival arrangements change, and Kumbh Mela plans in particular are still being finalised. Please confirm details with official sources close to your travel date.</p>
-    </div>""")
+    trust = trust.replace("@@KUMBH_PLANS@@", statuslang.plans_clause())
     trust = trust.replace("</section>", """  <p class="trust-more"><a href="/editorial-policy/">How we verify what we publish</a> &middot; <a href="/sources/">Our sources</a> &middot; <a href="/disclaimer/">Disclaimer</a></p>
 </section>""", 1)
 

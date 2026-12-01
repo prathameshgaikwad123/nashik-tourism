@@ -66,6 +66,56 @@ class Templates(unittest.TestCase):
         self.assertEqual(offenders, [], "status text must come from the data (chips), not from a template:\n" + "\n".join(offenders))
 
 
+class HomepageAndKumbhTemplates(unittest.TestCase):
+    """The homepage and every Kumbh generator: status SENTENCES, not just chips, must come from facts.json (nt/statuslang.py)."""
+    BANNED = re.compile(r"still being confirmed|still being finalised|verified by our editors|checked them on|All of these dates are|"
+                        r"are <strong>verified|dates are verified", re.I)
+    LABELS = re.compile(r"Reported, not yet confirmed|Not yet verified|Verified</strong>")   # the vocabulary lives in render.FACT_BADGES only
+    FILES = ["build-home.py", "build-kumbh.py", "templates/home/hero.html", "templates/home/trust.html", "templates/home/about.html",
+             "templates/home/explore.html", "templates/home/plan.html", "templates/home/dur.html", "templates/home/split.html"]
+
+    def test_no_typed_status_sentence_in_home_or_kumbh_templates(self):
+        offenders = []
+        for rel in self.FILES:
+            path = os.path.join(TOOLS, rel)
+            if not os.path.exists(path):
+                continue
+            src = open(path, encoding="utf-8").read()
+            texts = [n for n in strings_in(ast.parse(src))] if rel.endswith(".py") else [src]
+            for t in texts:
+                t = re.sub(r"\s+", " ", t)
+                for m in list(self.BANNED.finditer(t)) + list(self.LABELS.finditer(t)):
+                    offenders.append("%s: %r" % (rel, m.group(0)))
+        self.assertEqual(offenders, [], "status sentences must come from nt/statuslang.py:\n" + "\n".join(offenders))
+
+    def test_built_pages_agree_with_the_fact_file(self):
+        from nt import statuslang
+        home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        hub = open(os.path.join(ROOT, "kumbh-mela-2027", "index.html"), encoding="utf-8").read()
+        if statuslang.summary()["all"]:
+            self.assertNotIn("Dates and arrangements are still being confirmed", home)
+            self.assertNotIn("Dates and arrangements are still being confirmed", hub)
+            self.assertIn("These dates are marked Verified", home)
+        self.assertIn(statuslang.dates_card_sentence(), home)
+        self.assertIn(statuslang.hub_lede(), hub)
+
+    def test_flipping_a_fact_changes_every_sentence(self):
+        from unittest import mock
+        from nt import statuslang, store
+        data = json.load(open(os.path.join(REPO, "data", "facts.json"), encoding="utf-8"))
+        for f in data["facts"]:
+            if f["id"] == "kumbh.snan.2":
+                f["status"] = "reported"
+        real = store.load
+        with mock.patch.object(store, "load", lambda n: data if n == "facts" else real(n)):
+            self.assertNotIn("These dates are marked Verified", statuslang.dates_card_sentence())
+            self.assertIn("5 of these 6 dates", statuslang.dates_card_sentence())
+            self.assertIn("5 of the 6", statuslang.hub_notice())
+            self.assertIn("5 of these 6", statuslang.dates_sec_sub())
+            self.assertIn("5 of 6", statuslang.live_sub())
+            self.assertIn("5 of these 6", statuslang.faq_dates_sentence())
+
+
 class BuiltPages(unittest.TestCase):
     LEGACY = ("Amrut Snan Dates (official)", "Mela Dates (reported)", "Kumbh Mela 2027 (official dates)", "Kumbh 2027 Dates (reported)", "Reported Dates")
 
