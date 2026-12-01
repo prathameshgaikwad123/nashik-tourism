@@ -26,7 +26,13 @@
       ],
       "origin": "manual",
       "approvedBy": null,
-      "approvedAt": null
+      "approvedAt": null,
+      "image": {
+        "url": "https://res.cloudinary.com/duhuxaukd/image/upload/f_jpg,q_auto,c_fill,g_auto,ar_16:9,w_1600/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg",
+        "width": 1600,
+        "height": 900,
+        "alt": "The Godavari riverfront at Nashik at dusk"
+      }
     }
   ]
 }

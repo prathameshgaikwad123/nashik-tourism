@@ -121,5 +121,17 @@
   "analytics": {
     "_note": "GA4 (existing measurement ID) is on the home, discover, plan and destination pages and on every page added in this phase. sitewide=true makes apply-chrome add it to the remaining legacy guides too — a decision for the site owner, so it ships off.",
     "sitewide": false
+  },
+  "news": {
+    "_note": "Google News / Discover. Every published update needs an image at least 1200px wide (validate-data fails otherwise). defaultImage is a photograph the site already owns (source 4032x2268, served here at 1600x900); cms.py uses it when an editor does not pass a more specific one.",
+    "publicationName": "NashikTourism.com",
+    "language": "en",
+    "minImageWidth": 1200,
+    "defaultImage": {
+      "url": "https://res.cloudinary.com/duhuxaukd/image/upload/f_jpg,q_auto,c_fill,g_auto,ar_16:9,w_1600/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": "The Godavari riverfront at Nashik at dusk"
+    }
   }
 }

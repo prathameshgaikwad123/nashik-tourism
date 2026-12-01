@@ -78,6 +78,7 @@ def robots():
     out.append("\n" + rules_txt)
     out.append("\n# ---------- Sitemap ----------")
     out.append("Sitemap: %s/sitemap.xml" % SITE)
+    out.append("Sitemap: %s/news-sitemap.xml" % SITE)
     return "\n".join(out) + "\n"
 
 

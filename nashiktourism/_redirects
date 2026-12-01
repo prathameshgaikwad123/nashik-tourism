@@ -81,6 +81,7 @@
 /transport/trimbakeshwar-to-panchavati-ramkund /transport/trimbakeshwar-to-panchavati-ramkund/ 301
 /transport/trimbakeshwar-to-sula-vineyards /transport/trimbakeshwar-to-sula-vineyards/ 301
 /updates /updates/ 301
+/updates/2026-10-04-kumbh-figure-withdrawn /updates/2026-10-04-kumbh-figure-withdrawn/ 301
 /updates/archive /updates/archive/ 301
 
 # --- .html -> clean URL (every real page) ---
@@ -139,4 +140,5 @@
 /transport/trimbakeshwar-to-panchavati-ramkund.html /transport/trimbakeshwar-to-panchavati-ramkund/ 301
 /transport/trimbakeshwar-to-sula-vineyards.html /transport/trimbakeshwar-to-sula-vineyards/ 301
 /updates.html /updates/ 301
+/updates/2026-10-04-kumbh-figure-withdrawn.html /updates/2026-10-04-kumbh-figure-withdrawn/ 301
 /updates/archive.html /updates/archive/ 301

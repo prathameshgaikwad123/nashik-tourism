@@ -89,20 +89,30 @@ def find(items, key, value, label):
 
 
 # ── updates ──────────────────────────────────────────────────────────────────
+def news_image(a):
+    """The update's image: --image-url/--image-width/--image-height/--image-alt, else the site's own default (data/site-config.json > news)."""
+    cfg = store.load("site-config")["news"]
+    if getattr(a, "image_url", None):
+        return {"url": a.image_url, "width": int(a.image_width or 0), "height": int(a.image_height or 0), "alt": a.image_alt or ""}
+    print("  using the site default image; pass --image-url/--image-width/--image-height/--image-alt for a specific one")
+    return dict(cfg["defaultImage"])
+
+
 def update_new(a):
     if a.category not in enums.UPDATE_CATEGORIES:
         die("category must be one of: " + ", ".join(enums.UPDATE_CATEGORIES))
     if a.status not in enums.UPDATE_STATUS:
         die("status must be one of: " + ", ".join(enums.UPDATE_STATUS))
-    pub = a.published or today()
-    uid = "%s-%s" % (pub, slug(a.title))
+    pub = a.published or store.now().isoformat(timespec="seconds")   # a full IST timestamp, so the visible time is real
+    uid = "%s-%s" % (pub[:10], slug(a.title))
     with Txn() as t:
         data = store.load("updates")
         if any(u["id"] == uid for u in data["updates"]):
             die("an update with id %s already exists" % uid)
         rec = {"id": uid, "title": a.title, "summary": a.summary, "category": a.category, "status": a.status,
                "contentStatus": "draft", "sourceId": a.source_id, "sourceName": a.source_name,
-               "sourceUrl": a.source_url, "publishedAt": pub, "verifiedAt": None, "lastCheckedAt": today(),
+               "sourceUrl": a.source_url, "publishedAt": pub, "verifiedAt": None, "lastCheckedAt": store.now().isoformat(timespec="seconds"),
+               "image": news_image(a),
                "expiresAt": a.expires, "author": a.author, "tags": [x for x in (a.tags or "").split(",") if x],
                "relatedPages": [x for x in (a.related or "").split(",") if x], "origin": "manual",
                "approvedBy": None, "approvedAt": None}
@@ -213,7 +223,8 @@ def candidate_approve(a):
                "sourceName": c["sourceName"], "sourceUrl": c["sourceUrl"], "publishedAt": a.published_at,
                "verifiedAt": today() if c.get("sourceTier") == "official" else None, "lastCheckedAt": today(),
                "expiresAt": a.expires, "author": a.approved_by, "tags": ex.get("tags", []), "relatedPages": [],
-               "origin": "pipeline", "candidateId": c["id"], "approvedBy": a.approved_by, "approvedAt": today()}
+               "origin": "pipeline", "candidateId": c["id"], "approvedBy": a.approved_by, "approvedAt": today(),
+               "image": dict(store.load("site-config")["news"]["defaultImage"])}
         data["updates"].append(rec)
         store.dump("updates", data)
         t.commit()
@@ -283,6 +294,7 @@ def main():
     n.add_argument("--source-name", required=True); n.add_argument("--source-url"); n.add_argument("--source-id")
     n.add_argument("--published"); n.add_argument("--expires"); n.add_argument("--tags"); n.add_argument("--related")
     n.add_argument("--author", required=True)
+    n.add_argument("--image-url"); n.add_argument("--image-width"); n.add_argument("--image-height"); n.add_argument("--image-alt")
     n.set_defaults(fn=update_new)
     l = u.add_parser("list"); l.add_argument("--state"); l.set_defaults(fn=update_list)
     pu = u.add_parser("publish"); pu.add_argument("id"); pu.add_argument("--approved-by"); pu.add_argument("--verified", action="store_true")

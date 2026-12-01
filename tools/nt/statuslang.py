@@ -7,6 +7,7 @@ reverse), every sentence below changes with it on the next build.
 from . import store
 from .render import FACT_BADGES, esc, fmt_date
 
+DEVANAGARI = '<span lang="mr">सिंहस्थ कुंभमेळा</span> / <span lang="hi">सिंहस्थ कुंभ मेला</span>'
 SNAN_DATES = ["kumbh.mela.opening", "kumbh.snan.1", "kumbh.snan.2", "kumbh.snan.3.nashik", "kumbh.snan.3.trimbak", "kumbh.mela.closing"]
 ARRANGEMENTS = ["kumbh.pass.general", "kumbh.parking.plan", "kumbh.portal.status", "kumbh.health.plan", "kumbh.entry.charge"]
 
@@ -51,7 +52,7 @@ def arrangements_sentence():
 
 def hub_lede(ids=SNAN_DATES):
     s = summary(ids)
-    lead = "A guide to the Simhastha Kumbh Mela at Nashik and Trimbakeshwar. "
+    lead = "A guide to the Simhastha Kumbh Mela (%s) at Nashik and Trimbakeshwar. " % DEVANAGARI
     tail = "Every fact here shows how sure we are and where it comes from."
     if s["all"] and not arrangements_open():
         return lead + tail

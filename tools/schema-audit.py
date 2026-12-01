@@ -30,6 +30,8 @@ def kind(path):
         return "home"
     if path.startswith("/mr/") or path.startswith("/hi/"):
         return "translated guide"
+    if path.startswith("/updates/") and path not in ("/updates/", "/updates/archive/"):
+        return "update (news)"
     if path.startswith("/blog/") and path != "/blog/":
         return "blog guide"
     if path.startswith("/transport/") and path != "/transport/":
@@ -83,6 +85,12 @@ def main():
             art = next((n for n in nodes if n.get("@type") == "Article"), None)
             if not art or not art.get("dateModified"):
                 problems.append("%s: guide without Article.dateModified" % path)
+        if k == "update (news)":
+            art = next((n for n in nodes if n.get("@type") == "NewsArticle"), None)
+            if not art or not art.get("dateModified") or not art.get("datePublished"):
+                problems.append("%s: update page without NewsArticle datePublished/dateModified" % path)
+            elif (art.get("author") or {}).get("@type") != "Organization" or not art.get("image") or art["image"][0].get("width", 0) < 1200:
+                problems.append("%s: NewsArticle needs the Organization author and an image at least 1200px wide" % path)
         if path not in ("/", "/404.html") and not noindex and "BreadcrumbList" not in types:
             problems.append("%s: no BreadcrumbList" % path)
         if "Event" in types and path != "/events/":

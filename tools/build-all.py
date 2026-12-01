@@ -49,6 +49,7 @@ STEPS = [
     ("apply-hreflang.py", "reciprocal hreflang on the five English/Marathi page pairs"),
     ("apply-chrome.py", "shared header, footer and /site.js on every page"),
     ("build-home-guides.py", "the homepage's latest-guide cards"),
+    ("build-news-sitemap.py", "news-sitemap.xml (updates published in the last 48 hours)"),
     ("build-search.py", "search index and /search/"),
     ("build-sitemap.py", "sitemap.xml"),
     ("build-seo-files.py", "robots.txt, _redirects, llms.txt, llms-full.txt, IndexNow key"),

@@ -187,8 +187,19 @@ def ensure_breadcrumb(html, path):
     return html.replace("</head>", '  <script type="application/ld+json">%s</script>\n</head>' % json.dumps(node, ensure_ascii=False, separators=(",", ":")), 1)
 
 
+ROBOTS_META = '<meta name="robots" content="index, follow, max-image-preview:large" />'
+
+
+def ensure_robots(html):
+    """Every page states index, follow, max-image-preview:large (Discover needs the large-image permission); a page-level noindex is left alone."""
+    if re.search(r'<meta name="robots"', html):
+        return html
+    return re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + "\n  " + ROBOTS_META, html, count=1)
+
+
 def process(html, path, posts, modified):
     html = fix_head(html, path, posts)
+    html = ensure_robots(html)
     html = ensure_breadcrumb(html, path)
     i, j = html.find("<main"), html.rfind("</main>")
     if i > 0 and j > i:

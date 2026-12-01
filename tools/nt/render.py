@@ -238,12 +238,23 @@ def meta_dl(rows):
         "<div><dt>%s</dt><dd>%s</dd></div>" % (esc(k), v) for k, v in rows)
 
 
+def update_modified(u):
+    """When an update last changed: the newest of verified / last checked / published (dateModified for NewsArticle)."""
+    vals = [u.get(k) for k in ("verifiedAt", "lastCheckedAt", "publishedAt") if u.get(k)]
+    return max(vals, key=lambda v: str(store.parse_dt(v).astimezone(store.IST))) if vals else None
+
+
+def update_url(u):
+    return "/updates/%s/" % u["id"]
+
+
 def update_card(u, when=None, tag="h3", compact=False):
     st = effective_status(u, when)
     source = (ext_link(u["sourceUrl"], esc(u["sourceName"]), item=u["id"])
               if u.get("sourceUrl") else esc(u["sourceName"]))
     rows = [("Source", source),
             ("Published", time_tag(u.get("publishedAt"))),
+            ("Updated", time_tag(update_modified(u))),
             ("Verified", time_tag(u["verifiedAt"]) if u.get("verifiedAt") else "Not yet verified"),
             ("Last checked", time_tag(u.get("lastCheckedAt")))]
     if u.get("expiresAt"):
@@ -255,14 +266,14 @@ def update_card(u, when=None, tag="h3", compact=False):
         related = '<ul class="uc-related" aria-label="Related pages">%s</ul>' % links
     return """<article class="update-card" id="u-%(id)s" data-category="%(cat)s" data-status="%(st)s" data-tags="%(tags)s"%(exp)s>
   <div class="uc-top"><span class="tag">%(cat)s</span>%(badge)s</div>
-  <%(tag)s class="uc-title">%(title)s</%(tag)s>
+  <%(tag)s class="uc-title"><a href="%(href)s">%(title)s</a></%(tag)s>
   <p class="uc-summary">%(summary)s</p>
   %(meta)s%(related)s
 </article>""" % {
         "id": esc(u["id"]), "cat": esc(u["category"]), "st": esc(st),
         "tags": esc(u["category"].lower() + " " + st),
         "exp": (' data-expires="%s"' % esc(store.parse_dt(u["expiresAt"], end_of_day=True).isoformat())) if u.get("expiresAt") else "",
-        "badge": update_badge(st), "tag": tag, "title": esc(u["title"]),
+        "badge": update_badge(st), "tag": tag, "title": esc(u["title"]), "href": update_url(u),
         "summary": esc(u["summary"]), "meta": meta_dl(rows), "related": related}
 
 

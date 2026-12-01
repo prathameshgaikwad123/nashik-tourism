@@ -152,6 +152,14 @@ def check_updates(r, data, sources):
         pub, exp = store.parse_dt(u.get("publishedAt")), store.parse_dt(u.get("expiresAt"), end_of_day=True)
         if pub and exp and exp < pub:
             r.err(w, "expiresAt is before publishedAt")
+        if u.get("contentStatus") in (enums.LIVE_CONTENT_STATUS + ["archived"]):
+            news = store.load("site-config").get("news", {})
+            minw = news.get("minImageWidth", 1200)
+            im = u.get("image") or {}
+            if not _url_ok(im.get("url")) or not im.get("alt"):
+                r.err(w, "a published update needs an image with an https url and alt text (Google News / Discover)")
+            elif not isinstance(im.get("width"), int) or im["width"] < minw or not isinstance(im.get("height"), int) or im["height"] <= 0:
+                r.err(w, "update image must be at least %dpx wide (declared %r x %r)" % (minw, im.get("width"), im.get("height")))
         if _is_live(u):
             if u.get("status") == "confirmed":
                 if not u.get("verifiedAt"):
