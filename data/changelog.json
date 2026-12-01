@@ -408,6 +408,18 @@
       "path": "/transport/trimbakeshwar-to-sula-vineyards/",
       "type": "published",
       "summary": "Guide published: Trimbakeshwar to Sula Vineyards. Every distance and time carries its status and source; nothing is marked Verified."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "/kumbh-mela-2027/plan-my-trip/",
+      "type": "published",
+      "summary": "Kumbh trip enquiry form published (Formspree; explicit consent for sharing with up to three travel partners)."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "/privacy/",
+      "type": "published",
+      "summary": "Privacy notice published: what the contact and trip enquiry forms collect, partner sharing, deletion."
     }
   ]
 }

@@ -30,7 +30,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import countdown, i18n, lifecycle  # noqa: E402
+from nt import aeo, countdown, i18n, lifecycle  # noqa: E402
 
 SITE = "https://nashiktourism.com"
 
@@ -408,7 +408,7 @@ def footer_html(page="/"):
       <p class="footer-brand-name">Nashik Tourism</p>
       <p>An independent, continuously verified guide to Nashik &mdash; the Godavari ghats, Trimbakeshwar, the vineyards, the Western Ghats and Simhastha Kumbh Mela 2026&ndash;28.</p>
       <p class="footer-follow">Follow us</p>
-      %(social)s
+      %(social)s%(wa)s
     </div>
     <nav class="footer-cols" aria-label="Footer">
       <h2 class="sr-only">Site navigation</h2>
@@ -461,6 +461,7 @@ def footer_html(page="/"):
           <li><a href="/editorial-policy/">Editorial Policy</a></li>
           <li><a href="/sources/">Our Sources</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/advertise/">Advertise</a></li>
           <li><a href="/sitemap.xml">Sitemap</a></li>
@@ -472,7 +473,7 @@ def footer_html(page="/"):
     <span>&copy; 2026 NashikTourism.com &mdash; an independent travel guide. Not affiliated with any government body or official tourism authority.</span>
     <span>Made with &hearts; for Nashik</span>
   </div>
-</footer>""" % {"dest": dest, "kl": kl, "social": social_html("footer-social")}
+</footer>""" % {"dest": dest, "kl": kl, "social": social_html("footer-social"), "wa": aeo.whatsapp_cta("footer-wa", "WhatsApp channel")}
 
 
 # The shared behaviour lives in one cached file instead of a copy inlined into

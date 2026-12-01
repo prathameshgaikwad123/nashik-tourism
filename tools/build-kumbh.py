@@ -95,6 +95,11 @@ FAQS_RAW = [
 ]
 
 
+def WA_ROW():
+    url = aeo.whatsapp_url()
+    return '<p class="link-row">%s</p>' % aeo.whatsapp_cta() if url else ""
+
+
 def faq_pairs():
     """The FAQ with its one status sentence supplied by nt/statuslang.py (read from facts.json at build time)."""
     return [(q, a.replace("@@DATES_STATUS@@", statuslang.faq_dates_sentence())) for q, a in FAQS_RAW]
@@ -346,9 +351,10 @@ def live_updates_page():
   <p class="sec-sub">%s</p>
   %s
   <p class="sec-sub">Moving between the two Kumbh sites? See the <a href="/blog/trimbakeshwar-to-nashik-distance-route/">distance from Nashik to Trimbakeshwar by road</a>.</p>
+  %s
   <p class="link-row"><a class="btn btn-outline" href="/kumbh-mela-2027/">Kumbh hub</a><a class="btn btn-outline" href="/updates/">All updates</a><a class="btn btn-outline" href="/sources/">Our sources</a></p>
 </div></section>
-""" % (lst, statuslang.live_sub(), ev) + phase_json()
+""" % (lst, statuslang.live_sub(), ev, WA_ROW()) + phase_json()
     html = pagekit.render(
         "/kumbh-mela-2027/live-updates/", "Kumbh live updates: verified notices with sources",
         "Verified notices about the Simhastha Kumbh Mela, each with its source, publication, verification and last-checked times. Items expire automatically and archive after the Mela.",

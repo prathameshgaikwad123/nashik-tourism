@@ -138,7 +138,7 @@ class ThemeAndBand(unittest.TestCase):
     def test_band_on_hub_guides_and_marathi_pages_but_not_elsewhere(self):
         for path in all_pages():
             has = "NT-KUMBH-BAND" in read(path)
-            want = "kumbh" in path and path != "/kumbh-mela-2027/live-updates/"
+            want = "kumbh" in path and path not in ("/kumbh-mela-2027/live-updates/", "/kumbh-mela-2027/plan-my-trip/", "/kumbh-mela-2027/stay-directory/")
             self.assertEqual(has, want, path)
 
     def test_band_images_are_only_ones_the_repo_already_owns_and_all_have_alt(self):

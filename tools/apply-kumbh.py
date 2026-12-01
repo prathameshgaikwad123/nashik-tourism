@@ -75,7 +75,7 @@ def strip(html, pair):
 
 
 HEAD_END = re.compile(r'(<section class="page-head">.*?</section>\n?)', re.S)
-NO_BAND = {"/kumbh-mela-2027/live-updates/"}      # a data page; the band is for the hub and the guides
+NO_BAND = {"/kumbh-mela-2027/live-updates/", "/kumbh-mela-2027/plan-my-trip/", "/kumbh-mela-2027/stay-directory/"}      # data and form pages; the band is for the hub and the guides
 
 
 def attach(html, extra, path):

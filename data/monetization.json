@@ -34,7 +34,8 @@
     "_note": "Provider wiring is read from the environment at build time: NT_SIGNUP_FORM_ACTION (a form POST URL from Buttondown / Mailchimp / Formspree / Google Forms) and/or NT_WHATSAPP_CHANNEL_URL. With neither set, the block links to the contact form so it never shows a dead button.",
     "heading": "Kumbh 2027 updates",
     "text": "Get a short message when a verified Kumbh notice changes: dates, passes, roads or transport. No spam, and you can leave at any time.",
-    "fallbackHref": "/contact/?topic=kumbh_updates"
+    "fallbackHref": "/contact/?topic=kumbh_updates",
+    "whatsappChannelUrl": ""
   },
   "affiliates": {
     "_note": "Affiliate parameters per partner host. Set via environment, e.g. NT_AFFILIATE_MAKEMYTRIP='affid=123&utm_source=nt' (querystring, no leading ?). Unset = plain link. Hosts listed here get rel=\"sponsored nofollow noopener\" either way.",
@@ -69,5 +70,9 @@
     "plausibleDomainEnv": "NT_PLAUSIBLE_DOMAIN",
     "cloudflareBeaconEnv": "NT_CF_BEACON_TOKEN",
     "_note": "GA4 already runs. These add a cookieless counter only when the env var is set at build time."
+  },
+  "enquiry": {
+    "_note": "Kumbh trip enquiry form. NT_ENQUIRY_FORM_ACTION (a dedicated Formspree form URL) overrides fallbackFormAction. The fallback is the existing /contact/ Formspree form; the enquiry sets its own _subject so it can be filtered. Partner sharing happens by a person, only for enquiries that gave consent.",
+    "fallbackFormAction": "https://formspree.io/f/mrerqbek"
   }
 }

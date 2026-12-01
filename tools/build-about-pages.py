@@ -101,6 +101,10 @@ def advertise_page():
   <h2 id="formats">What you can sponsor</h2>
   <div class="adv-grid">%(formats)s</div>
 
+  <h2 id="list-your-property">List your property</h2>
+  <p>Hotels, guest houses, dharamshalas and approved tent cities near Ramkund and Trimbakeshwar can be featured in our Kumbh 2027 stay directory. Each listing shows the property&rsquo;s name, area, type and a short plain description, with a link to its own site. Every listing carries a visible <span class="sponsored-label">Sponsored</span> badge and a <code>rel="sponsored nofollow"</code> link, is never marked Verified, and does not change our independent guides or rankings. The directory is not public until it has enough listings to be useful. Tell us about your property and we will reply with the terms.</p>
+  <p><a class="btn btn-purple" href="/contact/?topic=business_listing">List your property</a></p>
+
   <h2 id="independence">Editorial independence and labelling</h2>
   <ul>
     <li><strong>Sponsored content is always labelled</strong> with a visible <span class="sponsored-label">Sponsored</span> tag and a disclosure line on the page.</li>
