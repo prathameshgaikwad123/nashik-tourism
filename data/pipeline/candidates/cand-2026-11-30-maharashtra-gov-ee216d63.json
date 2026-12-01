@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-11-30-maharashtra-gov-ee216d63",
+  "createdAt": "2026-11-30T01:57:50.941624+05:30",
+  "origin": "monitor",
+  "sourceId": "maharashtra-gov",
+  "sourceName": "Government of Maharashtra",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.maharashtra.gov.in/",
+  "extracted": {
+    "title": "Change detected on Government of Maharashtra",
+    "summary": "परिषद सभागृह,सहावा मजला विस्तार इमारत येथील स्टेजवर मागील बाजूस व्हिडिओ वॉल...",
+    "category": "Government",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "परिषद सभागृह,सहावा मजला विस्तार इमारत येथील स्टेजवर मागील बाजूस व्हिडिओ वॉल...\nमौलाना आझाद अल्पसंख्याक आर्थिक विकास महामंडळ, मुंबई या कार्यालयातील व्यवस्थापकीय संचालक व अन्य रिक्त पदांवर प्रतिनियुक्तीने नियुक्ती करणेसाठी...\nसामाजिक न्याय विभागांतर्गत कार्यरत शासकीय वसतिगृहे आणि शासकीय निवासी शाळांसाठी वॉटर कुलर संचाची खरेदी...\nसन 2026-27 साठी देशांतर्गत शिष्यवृत्ती मुदतवाढ जाहिरात...",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
