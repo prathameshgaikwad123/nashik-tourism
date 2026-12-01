@@ -1,0 +1,32 @@
+@charset "UTF-8";
+/* Human-readable view of sitemap.xml and news-sitemap.xml. Browsers only: search engines ignore it.
+   Plain CSS on the XML (no XSLT: Chrome removed XSLT support in 2026, CSS keeps working everywhere).
+   Self-hosted on purpose; referenced by the <?xml-stylesheet?> line that tools/build-sitemap.py and
+   tools/build-news-sitemap.py write at the top of each sitemap. Element names match by local name, so the
+   sitemap, image, xhtml and news namespaces all work without declarations. */
+urlset { display: block; max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; background: #faf8f5; color: #1c1530;
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+urlset::before { content: "Sitemap – NashikTourism.com"; display: block; font-size: 1.5rem; font-weight: 800; color: #2d1b69; }
+urlset::after { content: "Generated from the site's own data on every build. For people; search engines read the XML underneath."; display: block; margin-top: 18px; font-size: .82rem; color: #6b6480; }
+url { display: block; margin: 10px 0; padding: 10px 14px; background: #fff; border: 1px solid #e6e0ee; border-radius: 10px; }
+url > loc { display: block; font-weight: 700; color: #2d1b69; word-break: break-all; }
+lastmod { display: block; font-size: .84rem; color: #6b6480; }
+lastmod::before { content: "Last modified: "; }
+link { display: inline-block; margin: 6px 6px 0 0; padding: 1px 9px; border-radius: 99px; background: #efeaf7; color: #2d1b69; font-size: .76rem; font-weight: 700; }
+link::before { content: attr(hreflang); }
+image { display: block; margin-top: 4px; font-size: .78rem; color: #6b6480; word-break: break-all; }
+image > loc { display: inline; font-weight: 400; color: inherit; }
+image::before { content: "Image: "; font-weight: 700; }
+news { display: block; margin-top: 4px; }
+news > title { display: block; font-weight: 600; }
+news publication, news publication_date { display: inline; font-size: .84rem; color: #6b6480; margin-right: 8px; }
+news publication_date::before { content: "Published: "; }
+news name, news language { display: inline; }
+news language::before { content: " · "; }
+@media (prefers-color-scheme: dark) {
+  urlset { background: #120d22; color: #f1edf9; }
+  urlset::before, url > loc { color: #c9b8ff; }
+  url { background: #1b1432; border-color: #2f2650; }
+  lastmod, image, urlset::after, news publication, news publication_date { color: #a79fc0; }
+  link { background: #2a2148; color: #c9b8ff; }
+}
