@@ -197,39 +197,66 @@ MR_NAV = [
 ]
 
 
+HI_NAV = [
+    ("/hi/kumbh-mela-2027/", "कुंभ मेला 2027", "तिथियाँ, स्थान, क्या उम्मीद करें"),
+    ("/hi/kumbh-mela-2027-snan-tithiyan/", "स्नान तिथियाँ", "अमृत स्नान की तारीखें"),
+    ("/hi/kumbh-mela-e-pass/", "ई-पास", "पंजीकरण और पास: क्या घोषित है"),
+    ("/hi/kumbh-mela-mein-rehne-ki-vyavastha/", "ठहरने की व्यवस्था", "कहाँ रुकें, तंबू नगरी"),
+    ("/hi/trimbakeshwar-se-nashik-doori/", "नाशिक–त्र्यंबकेश्वर दूरी", "किलोमीटर, समय, रास्ता"),
+]
+LOCALE = {
+    "mr": {"nav": MR_NAV, "menu": "मुख्य मेनू", "logo_alt": "नाशिक टूरिझम", "open": "मेनू उघडा", "close": "मेनू बंद करा", "choose": "भाषा निवडा",
+           "foot_nav": "तळटीप मेनू", "foot_h2": "मराठी मार्गदर्शक", "foot_h3": "कुंभमेळा मार्गदर्शक",
+           "blurb": "नाशिक आणि सिंहस्थ कुंभमेळा 2026–28 साठी स्वतंत्र, सतत पडताळले जाणारे मार्गदर्शक. प्रत्येक माहितीसोबत तिचा स्रोत आणि ती कधी तपासली ते दिलेले असते.",
+           "legal": "स्वतंत्र प्रवास मार्गदर्शक. कोणत्याही सरकारी यंत्रणेशी किंवा अधिकृत पर्यटन प्राधिकरणाशी संलग्न नाही.", "love": "नाशिकसाठी प्रेमाने तयार केले"},
+    "hi": {"nav": HI_NAV, "menu": "मुख्य मेनू", "logo_alt": "नाशिक टूरिज़्म", "open": "मेनू खोलें", "close": "मेनू बंद करें", "choose": "भाषा चुनें",
+           "foot_nav": "पाद मेनू", "foot_h2": "हिंदी मार्गदर्शिकाएँ", "foot_h3": "कुंभ मेला मार्गदर्शिकाएँ",
+           "blurb": "नाशिक और सिंहस्थ कुंभ मेला 2026–28 के लिए एक स्वतंत्र, लगातार जाँची जाने वाली मार्गदर्शिका। हर जानकारी के साथ उसका स्रोत और उसे कब जाँचा गया, यह दिया होता है।",
+           "legal": "स्वतंत्र यात्रा मार्गदर्शिका। किसी सरकारी निकाय या आधिकारिक पर्यटन प्राधिकरण से संबद्ध नहीं।", "love": "नाशिक के लिए प्रेम से बनाया गया"},
+}
+
+
 def lang_toggle(page, in_menu=False):
-    """'EN | मराठी' linking to the page's twin; '' when the page has none."""
-    twin = i18n.twin(page)
-    if not twin:
+    """'EN | मराठी | हिन्दी' for the languages this page exists in (nt/i18n.py: lang_links); '' when it belongs to no cluster.
+    The current language is a span, the others are links. Hindi is offered from English and Marathi pages only once it is live."""
+    links = i18n.lang_links(page)
+    if not links:
         return ""
-    if i18n.is_marathi(page):
-        label = "भाषा निवडा"
-        cur_en, cur_mr = '<a href="%s" hreflang="en" lang="en">EN</a>' % twin, '<span aria-current="true" lang="mr">मराठी</span>'
-    else:
-        label = "Choose language"
-        cur_en, cur_mr = '<span aria-current="true">EN</span>', '<a href="%s" hreflang="mr" lang="mr">मराठी</a>' % twin
+    cur = i18n.lang_of(page)
+    label = {"en": "Choose language"}.get(cur) or LOCALE[cur]["choose"]
+    parts = []
+    for lang, path in links:
+        name = i18n.LANG_NAMES[lang]
+        attr = "" if lang == "en" and cur == "en" else ' lang="%s"' % lang
+        if lang == cur:
+            parts.append('<span aria-current="true"%s>%s</span>' % (attr if lang != "en" else "", name))
+        else:
+            parts.append('<a href="%s" hreflang="%s" lang="%s">%s</a>' % (path, lang, lang, name))
     cls = "lang-toggle lang-toggle-menu" if in_menu else "lang-toggle"
-    return '<div class="%s" role="group" aria-label="%s">%s<span class="lt-sep" aria-hidden="true">|</span>%s</div>\n      ' % (cls, label, cur_en, cur_mr)
+    return '<div class="%s" role="group" aria-label="%s">%s</div>\n      ' % (cls, label, '<span class="lt-sep" aria-hidden="true">|</span>'.join(parts))
 
 
-def nav_html_mr(page):
-    """Header for the five Marathi pages: Marathi labels, the five Marathi pages only, no search box
-    (search is English-only), logo returns to the Marathi Kumbh page. Same classes as the English header
+def nav_html_loc(page):
+    """Header for the five Marathi or five Hindi pages: own-language labels, the five pages of that language only, no search box
+    (search is English-only), logo returns to that language's Kumbh page. Same classes as the English header
     so style.css and site.js drive it unchanged."""
+    lang = i18n.lang_of(page)
+    L = LOCALE[lang]
+    hub = L["nav"][0][0]
     def top(href, label):
         cur = ' aria-current="page"' if page == href else ""
         cls = ' class="active"' if page == href else ""
         return '      <li><a href="%s"%s%s>%s</a></li>' % (href, cls, cur, label)
-    items = "\n".join(top(h, l) for h, l, _s in MR_NAV)
+    items = "\n".join(top(h, l) for h, l, _s in L["nav"])
     tiles = "\n    ".join(
         '<li><a href="%s" class="mm-tile"%s><span class="mm-t">%s</span><span class="mm-s">%s</span></a></li>'
-        % (h, ' aria-current="page"' if page == h else "", l, sub) for h, l, sub in MR_NAV)
-    return countdown.strip_html("mr") + """
-<nav class="nav solid" id="mainNav" aria-label="मुख्य मेनू">
+        % (h, ' aria-current="page"' if page == h else "", l, sub) for h, l, sub in L["nav"])
+    return countdown.strip_html(lang) + """
+<nav class="nav solid" id="mainNav" aria-label="%(menu)s">
   <div class="nav-inner">
     <span class="nav-glass" aria-hidden="true"></span>
-    <a href="/mr/kumbhmela-2027/" class="nav-logo">
-      <img src="/logo-nav-240.webp" srcset="/logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="नाशिक टूरिझम" width="95" height="80" />
+    <a href="%(hub)s" class="nav-logo">
+      <img src="/logo-nav-240.webp" srcset="/logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="%(logo_alt)s" width="95" height="80" />
     </a>
     <ul class="nav-menu">
       <li class="nav-pill-li" aria-hidden="true"><span class="nav-pill"></span></li>
@@ -237,7 +264,7 @@ def nav_html_mr(page):
     </ul>
     <div class="nav-tools">
       %(toggle)s
-      <button class="hamburger" id="hamburger" type="button" aria-label="मेनू उघडा" data-label-open="मेनू उघडा" data-label-close="मेनू बंद करा" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="%(open)s" data-label-open="%(open)s" data-label-close="%(close)s" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
@@ -247,37 +274,39 @@ def nav_html_mr(page):
   <ul class="mm-tiles">
     %(tiles)s
   </ul>
-</div>""" % {"items": items, "tiles": tiles, "toggle": lang_toggle(page), "toggle_menu": lang_toggle(page, in_menu=True)}
+</div>""" % {"items": items, "tiles": tiles, "toggle": lang_toggle(page), "toggle_menu": lang_toggle(page, in_menu=True),
+       "menu": L["menu"], "hub": hub, "logo_alt": L["logo_alt"], "open": L["open"], "close": L["close"]}
 
 
-def footer_html_mr(page):
-    links = "".join('<li><a href="%s">%s</a></li>' % (h, l) for h, l, _s in MR_NAV)
+def footer_html_loc(page):
+    L = LOCALE[i18n.lang_of(page)]
+    links = "".join('<li><a href="%s">%s</a></li>' % (h, l) for h, l, _s in L["nav"])
     return """<footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="/logo-white.png" alt="नाशिक टूरिझम" width="112" height="112" loading="lazy" decoding="async" />
+      <img src="/logo-white.png" alt="%(logo_alt)s" width="112" height="112" loading="lazy" decoding="async" />
       <p class="footer-brand-name">NashikTourism.com</p>
-      <p>नाशिक आणि सिंहस्थ कुंभमेळा 2026–28 साठी स्वतंत्र, सतत पडताळले जाणारे मार्गदर्शक. प्रत्येक माहितीसोबत तिचा स्रोत आणि ती कधी तपासली ते दिलेले असते.</p>
+      <p>%(blurb)s</p>
     </div>
-    <nav class="footer-cols" aria-label="तळटीप मेनू">
-      <h2 class="sr-only">मराठी मार्गदर्शक</h2>
+    <nav class="footer-cols" aria-label="%(foot_nav)s">
+      <h2 class="sr-only">%(foot_h2)s</h2>
       <div class="footer-col">
-        <h3>कुंभमेळा मार्गदर्शक</h3>
+        <h3>%(foot_h3)s</h3>
         <ul>%(links)s</ul>
       </div>
     </nav>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2026 NashikTourism.com &mdash; स्वतंत्र प्रवास मार्गदर्शक. कोणत्याही सरकारी यंत्रणेशी किंवा अधिकृत पर्यटन प्राधिकरणाशी संलग्न नाही.</span>
-    <span>नाशिकसाठी प्रेमाने तयार केले</span>
+    <span>&copy; 2026 NashikTourism.com &mdash; %(legal)s</span>
+    <span>%(love)s</span>
   </div>
-</footer>""" % {"links": links}
+</footer>""" % dict(L, links=links)
 
 
 def nav_html(page="/"):
     """Header contents for `page` (an absolute site path, e.g. '/blog/')."""
-    if i18n.is_marathi(page):
-        return nav_html_mr(page)
+    if i18n.lang_of(page) != "en":
+        return nav_html_loc(page)
     here = section_of(page)
 
     def top(href, label):
@@ -397,8 +426,8 @@ def nav_html(page="/"):
 
 def footer_html(page="/"):
     """A navigation hub, grouped the way the site is actually organised."""
-    if i18n.is_marathi(page):
-        return footer_html_mr(page)
+    if i18n.lang_of(page) != "en":
+        return footer_html_loc(page)
     dest = "".join('<li><a href="%s">%s</a></li>' % (h, l) for h, l in DESTINATION_LINKS)
     kl = kumbh_label()
     return """<footer>

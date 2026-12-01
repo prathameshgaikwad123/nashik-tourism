@@ -80,7 +80,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
         "@type": page_type, "@id": url + "#webpage", "url": url,
         "name": name or title, "description": description,
         "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#organization"},
-        "inLanguage": "mr" if lang == "mr" else "en-IN",
+        "inLanguage": lang if lang in ("mr", "hi") else "en-IN",
     }]
     if modified:
         graph[0]["dateModified"] = modified
@@ -93,7 +93,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
     ld = ld.replace("</", "<\\/")
 
     mr = lang == "mr"
-    font_head = DEVANAGARI_FONT if mr else ""
+    font_head = DEVANAGARI_FONT if lang in ("mr", "hi") else ""
     extra_head = "\n  ".join(x for x in (font_head, extra_head, aeo.bing_meta(), aeo.analytics_head()) if x)
     style = "\n  <style>\n%s\n  </style>" % css if css else ""
     scripts = chrome.SITE_JS + ("\n\n" + chrome.GA if (analytics and ga_enabled()) else "")
@@ -156,7 +156,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
 %(scripts)s
 </body>
 </html>
-""" % {"lang": lang, "locale": "mr_IN" if mr else "en_IN", "title": esc(full_title), "desc": esc(description), "url": url, "robots": robots,
+""" % {"lang": lang, "locale": {"mr": "mr_IN", "hi": "hi_IN"}.get(lang, "en_IN"), "title": esc(full_title), "desc": esc(description), "url": url, "robots": robots,
        "og": esc(og), "alt": esc(alt), "extra_head": ("\n  " + extra_head) if extra_head else "",
        "ld": ld, "style": style, "nav": chrome.nav_html(path), "body": body,
        "footer": chrome.footer_html(path), "scripts": scripts}

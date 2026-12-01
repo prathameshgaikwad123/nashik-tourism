@@ -97,7 +97,7 @@ class LangAttribute(unittest.TestCase):
 
 class Toggle(unittest.TestCase):
     def test_toggle_only_on_pages_with_a_twin(self):
-        pairs = {p for pair in i18n.PAIRS for p in pair}
+        pairs = {p for pair in i18n.PAIRS for p in pair} | set(i18n.HI_PATHS)   # the Hindi pages carry the switcher too
         for path in all_pages():
             has = 'class="lang-toggle' in read(path)
             self.assertEqual(has, path in pairs, "toggle presence wrong on %s" % path)

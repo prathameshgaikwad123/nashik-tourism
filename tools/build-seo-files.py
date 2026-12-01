@@ -22,7 +22,7 @@ import sys
 from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import store  # noqa: E402
+from nt import i18n, store  # noqa: E402
 from nt.paths import DATA, REPO, ROOT, SITE  # noqa: E402
 
 # ── robots.txt ───────────────────────────────────────────────────────────────
@@ -218,7 +218,10 @@ def llms(pages, cfg):
            "Region: Nashik district, Maharashtra, India. Pages show a \"Last updated\" and \"Last verified\" date.",
            "", "Full text of the main pages: %s/llms-full.txt" % SITE, ""]
     missing = []
-    for sec in cfg["sections"]:
+    sections = list(cfg["sections"])
+    if i18n.hindi_live():
+        sections.insert(3, {"title": "हिन्दी (Hindi): original Hindi pages, not translations", "pages": list(i18n.HI_PATHS)})
+    for sec in sections:
         out.append("## " + sec["title"])
         out.append("")
         for path in sec["pages"]:

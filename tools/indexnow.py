@@ -47,6 +47,9 @@ def changed_urls(since):
         if not os.path.isfile(os.path.join(REPO, f)):
             continue   # deleted or renamed pages are redirected now; never submit them as changed
         rel = f[len("nashiktourism/"):]
+        text = open(os.path.join(REPO, f), encoding="utf-8", errors="ignore").read(4000)
+        if 'name="robots" content="noindex' in text:
+            continue   # a noindex page (the unproofread Hindi layer, the empty stay directory) is never submitted
         if rel == "index.html":
             urls.append("/")
         elif rel.endswith("/index.html"):

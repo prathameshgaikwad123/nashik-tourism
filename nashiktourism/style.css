@@ -1383,15 +1383,15 @@ h1, h2, h3 { overflow-wrap: break-word; }
    Montserrat and Lato have no Devanagari glyphs; the Marathi page head loads Noto Sans Devanagari
    (tools/nt/pagekit.py) and these rules put it first at every breakpoint. Letter-spacing breaks
    conjuncts and text-transform means nothing in Devanagari, so both are switched off. */
-:lang(mr) {
+:is(:lang(mr), :lang(hi)) {
   --font-display: 'Noto Sans Devanagari', 'Mukta', 'Nirmala UI', 'Kohinoor Devanagari', 'Mangal', system-ui, sans-serif;
   --font-body: 'Noto Sans Devanagari', 'Mukta', 'Nirmala UI', 'Kohinoor Devanagari', 'Mangal', system-ui, sans-serif;
   --ls-heading: 0; --ls-eyebrow: 0;
 }
-html:lang(mr) body { line-height: 1.8; }
-:lang(mr) h1, :lang(mr) h2, :lang(mr) h3, :lang(mr) h4, :lang(mr) .mm-t, :lang(mr) .nav-menu > li > a, :lang(mr) .ph-eyebrow, :lang(mr) .qa-label { letter-spacing: 0; text-transform: none; line-height: 1.4; }
-:lang(mr) .nav-menu > li > a, :lang(mr) .dropdown a, :lang(mr) .mm-list a, :lang(mr) .lang-toggle { letter-spacing: 0; text-transform: none; }
-:lang(mr) .article-body p, :lang(mr) .article-body li { line-height: 1.85; }
+html:is(:lang(mr), :lang(hi)) body { line-height: 1.8; }
+:is(:lang(mr), :lang(hi)) h1, :is(:lang(mr), :lang(hi)) h2, :is(:lang(mr), :lang(hi)) h3, :is(:lang(mr), :lang(hi)) h4, :is(:lang(mr), :lang(hi)) .mm-t, :is(:lang(mr), :lang(hi)) .nav-menu > li > a, :is(:lang(mr), :lang(hi)) .ph-eyebrow, :is(:lang(mr), :lang(hi)) .qa-label { letter-spacing: 0; text-transform: none; line-height: 1.4; }
+:is(:lang(mr), :lang(hi)) .nav-menu > li > a, :is(:lang(mr), :lang(hi)) .dropdown a, :is(:lang(mr), :lang(hi)) .mm-list a, :is(:lang(mr), :lang(hi)) .lang-toggle { letter-spacing: 0; text-transform: none; }
+:is(:lang(mr), :lang(hi)) .article-body p, :is(:lang(mr), :lang(hi)) .article-body li { line-height: 1.85; }
 
 /* ═══ Kumbh strip: thin, dismissible, sitewide ═══════════════════════════════════
    Fixed above the header. Its height is reserved by --strip-h on <html> from first paint (and body padding-top

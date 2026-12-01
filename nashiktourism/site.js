@@ -192,7 +192,8 @@
       if (!m) return;
       var n = Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - today) / 864e5);
       if (n < 0) return;                       // already past: keep the build-time text rather than guess
-      var mr = el.getAttribute('data-lang') === 'mr';
+      var lang = el.getAttribute('data-lang'), mr = lang === 'mr';
+      if (lang === 'hi') { el.textContent = n === 0 ? 'आज' : n === 1 ? '1 दिन' : n + ' दिन'; return; }
       el.textContent = mr ? (n === 0 ? 'आज' : n === 1 ? '1 दिवस' : n + ' दिवस') : (n === 0 ? 'today' : n === 1 ? '1 day' : n + ' days');
     });
   })();

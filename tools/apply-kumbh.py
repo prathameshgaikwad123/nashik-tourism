@@ -27,7 +27,7 @@ from nt.render import esc  # noqa: E402
 
 BAND = ("<!-- BEGIN:NT-KUMBH-BAND -->", "<!-- END:NT-KUMBH-BAND -->")
 CD = ("<!-- BEGIN:NT-KUMBH-COUNTDOWN -->", "<!-- END:NT-KUMBH-COUNTDOWN -->")
-HUBS = {"/kumbh-mela-2027/": "en", "/mr/kumbhmela-2027/": "mr"}
+HUBS = {"/kumbh-mela-2027/": "en", "/mr/kumbhmela-2027/": "mr", "/hi/kumbh-mela-2027/": "hi"}
 CLD = "https://res.cloudinary.com/duhuxaukd/image/upload/"
 HERO_PHOTO = "v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg"   # the homepage hero: the Godavari riverfront at dusk
 
@@ -43,6 +43,10 @@ def dest_image(slug):
 def slots(lang):
     ramkund, ramkund_alt = dest_image("panchavati")
     trimbak, trimbak_alt = dest_image("trimbakeshwar")
+    if lang == "hi":
+        return [(HERO_PHOTO, "शाम के समय नाशिक में गोदावरी नदी का किनारा", "गोदावरी के घाट", "नाशिक"),
+                (ramkund, "पंचवटी में रामकुंड के पास गोदावरी की ओर उतरती सीढ़ियाँ", "रामकुंड", "पंचवटी, नाशिक"),
+                (trimbak, "नाशिक के पश्चिम की पहाड़ियों की पृष्ठभूमि में त्र्यंबकेश्वर मंदिर", "त्र्यंबकेश्वर", "कुशावर्त तीर्थ के पास")]
     if lang == "mr":
         return [(HERO_PHOTO, "संध्याकाळच्या वेळी नाशिकमधील गोदावरी नदीकाठ", "गोदावरीचा काठ", "नाशिक"),
                 (ramkund, "पंचवटीतील रामकुंडाजवळ गोदावरीकडे उतरणाऱ्या पायऱ्या", "रामकुंड", "पंचवटी, नाशिक"),
@@ -59,15 +63,16 @@ def band_html(lang):
         figs.append('<figure class="kb-fig"><img src="%sw_640/%s" srcset="%sw_480/%s 480w, %sw_640/%s 640w, %sw_960/%s 960w" sizes="(min-width: 900px) 360px, 90vw" '
                     'alt="%s" width="640" height="427" loading="lazy" decoding="async" /><figcaption><strong>%s</strong><span>%s</span></figcaption></figure>'
                     % (base, img, base, img, base, img, base, img, esc(alt), esc(cap), esc(sub)))
-    label = "कुंभमेळा: घाट आणि तीर्थस्थळे" if lang == "mr" else "The two Kumbh sites and the river between them"
+    label = {"mr": "कुंभमेळा: घाट आणि तीर्थस्थळे", "hi": "कुंभ मेला: घाट और तीर्थस्थल"}.get(lang, "The two Kumbh sites and the river between them")
     return '%s<section class="kumbh-band" aria-label="%s"><div class="kb-inner" tabindex="0">%s</div></section>%s\n' % (BAND[0], esc(label), "".join(figs), BAND[1])
 
 
 def cd_html(lang):
-    lead = ("<p class=\"kc-lead\">%s</p>" % ("पडताळलेली किंवा वृत्तांनुसार असलेली तारीखच येथे गणली जाते; ती कोणत्या स्थितीत आहे ते खाली दिसते." if lang == "mr"
-                                              else "Counted from the date in our fact file, with the same status label and source as the rest of the site."))
+    lead = ("<p class=\"kc-lead\">%s</p>" % {"mr": "पडताळलेली किंवा वृत्तांनुसार असलेली तारीखच येथे गणली जाते; ती कोणत्या स्थितीत आहे ते खाली दिसते.",
+                                              "hi": "केवल सत्यापित या रिपोर्ट की गई तारीख़ की ही गिनती होती है; वह किस स्थिति में है, यह नीचे दिखता है."}.get(
+        lang, "Counted from the date in our fact file, with the same status label and source as the rest of the site."))
     return '%s<section class="kumbh-countdown" aria-label="%s"><div class="kcd-inner">%s%s</div></section>%s\n' % (
-        CD[0], "उलटगणती" if lang == "mr" else "Countdown", countdown.module_html(lang, cls="kc-count"), lead, CD[1])
+        CD[0], {"mr": "उलटगणती", "hi": "उलटी गिनती"}.get(lang, "Countdown"), countdown.module_html(lang, cls="kc-count"), lead, CD[1])
 
 
 def strip(html, pair):
@@ -92,7 +97,7 @@ def attach(html, extra, path):
 
 
 def apply(html, path):
-    lang = "mr" if i18n.is_marathi(path) else "en"
+    lang = i18n.lang_of(path)
     html = strip(strip(html, BAND), CD)
     html, n = re.subn(r'<main id="main"(?: class="[^"]*")?>', '<main id="main" class="kumbh-theme">', html, count=1)
     if n != 1:

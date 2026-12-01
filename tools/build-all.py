@@ -36,6 +36,7 @@ STEPS = [
     ("build-enquiry.py", "the Kumbh trip enquiry form and /privacy/"),
     ("build-stay-directory.py", "the stay directory (noindex until it has 5 sponsored listings)"),
     ("build-marathi.py", "the five Marathi pages under /mr/"),
+    ("build-hindi.py", "the five Hindi pages under /hi/ (noindex until proofread)"),
     ("build-nashik-now.py", "/nashik-now/"),
     ("build-home.py", "the homepage"),
     ("build-article-nav.py", "in-article contents and reading progress"),

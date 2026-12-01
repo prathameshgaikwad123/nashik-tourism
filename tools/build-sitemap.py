@@ -123,7 +123,7 @@ def main():
             base = posts.get(loc.strip("/").split("/")[-1])
         else:
             base = PRIOR.get(loc)
-        if loc in i18n.MR_PATHS or (loc.startswith("/updates/") and loc not in ("/updates/", "/updates/archive/")):   # these pages carry their own dateModified
+        if loc in i18n.MR_PATHS or loc in i18n.HI_PATHS or (loc.startswith("/updates/") and loc not in ("/updates/", "/updates/archive/")):   # these pages carry their own dateModified
             m = re.search(r'"dateModified": "(\d{4}-\d{2}-\d{2})"', html)
             base = m.group(1) if m else None
         entries.append((loc, newest(base, derived.get(loc)), page_images(html)))

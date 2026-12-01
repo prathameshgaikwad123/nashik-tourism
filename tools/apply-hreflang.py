@@ -28,6 +28,8 @@ CANON_RE = re.compile(r'(<link rel="canonical" href="[^"]+"\s*/>\n)')
 
 
 def block(path):
+    if not i18n.alternates(path):
+        return ""      # a noindex Hindi page carries no hreflang
     lines = ['  <link rel="alternate" hreflang="%s" href="%s" />' % (lang, url) for lang, url in i18n.alternates(path)]
     return "  %s\n%s\n  %s\n" % (BEGIN, "\n".join(lines), END)
 
@@ -47,8 +49,8 @@ def apply(html, path):
 def main():
     check = "--check" in sys.argv
     changed = 0
-    for en, mr in i18n.PAIRS:
-        for path in (en, mr):
+    for cl in i18n.CLUSTERS:
+        for path in (cl["en"], cl["mr"], cl["hi"]):
             full = file_for(path)
             if not os.path.isfile(full):
                 raise SystemExit("ERROR: %s does not exist; build it before apply-hreflang" % path)
@@ -58,7 +60,7 @@ def main():
                 changed += 1
                 if not check:
                     open(full, "w", encoding="utf-8").write(after)
-    print("%s %d page(s) (%d pairs)" % ("would update" if check else "updated", changed, len(i18n.PAIRS)))
+    print("%s %d page(s) (%d clusters)" % ("would update" if check else "updated", changed, len(i18n.CLUSTERS)))
 
 
 if __name__ == "__main__":
