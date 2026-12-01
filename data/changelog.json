@@ -420,6 +420,42 @@
       "path": "/privacy/",
       "type": "published",
       "summary": "Privacy notice published: what the contact and trip enquiry forms collect, partner sharing, deletion."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "/blog/dharamshalas-ashrams-nashik-kumbh-2027/",
+      "type": "published",
+      "summary": "Guide published: pilgrim stay types, booking and scam warnings, what the Authority has and has not announced."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "/blog/hotels-near-trimbakeshwar/",
+      "type": "published",
+      "summary": "Guide published: Trimbakeshwar town or Nashik city, snan-day park-and-ride, what to check before paying."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/",
+      "type": "published",
+      "summary": "Guide published: the two Simhastha bathing sites compared, with dates from the Authority's FAQ."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "/discover-nashik/kushavarta-kund/",
+      "type": "published",
+      "summary": "Guide published: Kushavarta Kund (Kushavarta Tirth) at Trimbakeshwar. Visiting hours not yet announced."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "/kumbh-mela-2027/elderly-children-wheelchair-guide/",
+      "type": "published",
+      "summary": "Guide published: Kumbh Mela with elderly parents, children or a wheelchair, with a printable checklist."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "/blog/where-to-stay-nashik-kumbh-mela/",
+      "type": "updated",
+      "summary": "Added an area-by-area table (distance status, who it suits, snan-day access) and links to the new dharamshala and Trimbakeshwar hotel guides."
     }
   ]
 }

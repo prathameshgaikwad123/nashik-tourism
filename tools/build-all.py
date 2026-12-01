@@ -33,6 +33,7 @@ STEPS = [
     ("build-transport.py", "/transport/"),
     ("build-accessible.py", "/accessible-nashik/"),
     ("build-kumbh.py", "the Kumbh hub and live updates"),
+    ("build-articles.py", "Kumbh articles batch 1: stay, Trimbakeshwar hotels, Ramkund or Trimbakeshwar, Kushavarta, elderly guide, where-to-stay area table"),
     ("build-enquiry.py", "the Kumbh trip enquiry form and /privacy/"),
     ("build-stay-directory.py", "the stay directory (noindex until it has 5 sponsored listings)"),
     ("build-marathi.py", "the five Marathi pages under /mr/"),

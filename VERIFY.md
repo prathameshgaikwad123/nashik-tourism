@@ -112,3 +112,19 @@ and `measuredOn` in `data/distances.json` (the 22 Nov precedent). Claude Code do
 
 Still carrying an unsourced number outside `distances.json`: fact `dest.sula.distance` ("15 km", Not yet verified) and the
 Sula line in `tools/build-destinations.py`. They are labelled, but the same rule applies: source it or remove it.
+
+
+## Kumbh articles batch 1 (added 1 Dec 2026)
+
+All new facts are `reported` or `not_verified`, read from the Authority's own portal (https://simhasthamahakumbh.maharashtra.gov.in/) on 1 Dec 2026. None is marked Verified; an editor verifies with `cms.py fact verify`.
+
+| Item | Today | What the editor does |
+|---|---|---|
+| Ramtirth to Kushavarta, "about 28 km" (portal FAQ) versus our Google Maps Ramkund to Trimbakeshwar temple, 30–31 km | Both shown side by side, never reconciled | None needed unless the Authority corrects its figure |
+| Kushavarta Tirth visiting hours and entry rules | Not yet announced (`kumbh.kushavarta.timings`) | Ask the Trimbakeshwar Devasthan Trust (its site was not opened); then set the fact |
+| Kushavarta coordinates | Not published, so the page carries no `geo` | Add `geo` to the TouristAttraction JSON-LD in `tools/articles/p5_kushavarta.py` only after a verified position |
+| Gangapur Road to Ramkund distance | Not yet confirmed (`area.gangapur-road.distance`) | Measure on Google Maps from a named start point |
+| Igatpuri to Trimbakeshwar | Not yet confirmed (`distances.json` row `igatpuri`) | Measure on Google Maps |
+| Wheelchair, accessible-toilet and help-desk arrangements at the Mela | Not yet announced (`kumbh.accessibility.arrangements`) | Re-read the portal's Accessibility Guidance and facilities map weekly |
+| Real photographs of Kushavarta and Ramkund | Placeholder illustrations only (and the five hero files are not in the repo yet) | Add a CC BY / CC BY-SA / CC0 photo from Wikimedia Commons with a visible credit line and a row in `/sources/` |
+
