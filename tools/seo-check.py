@@ -159,7 +159,7 @@ def main():
         for k in ("og:title", "og:description", "og:url", "og:image", "twitter:card"):
             if not p.meta.get(k):
                 err(path, "missing " + k)
-        want_lang = "mr" if path.startswith("/mr/") else "en"
+        want_lang = {"mr": "mr", "hi": "hi"}.get(path.split("/")[1], "en") if path.startswith(("/mr/", "/hi/")) else "en"
         if p.lang != want_lang:
             err(path, "html lang is %r, expected %r" % (p.lang, want_lang))
         if "viewport" not in p.meta:
@@ -332,7 +332,8 @@ def main():
                 inbound[target].add(path)
             if frag and frag not in pages[target].ids and frag != "top":
                 err(path, "broken anchor %s (no id=%r on %s)" % (href, frag, target))
-            if target in pages and "noindex" in pages[target].meta.get("robots", "") and target not in ("/search/",):
+            if (target in pages and "noindex" in pages[target].meta.get("robots", "") and target not in ("/search/",)
+                    and "noindex" not in pages[path].meta.get("robots", "")):   # a noindex page may link to its own noindex siblings
                 warn(path, "links to noindex page %s" % target)
     for path in sorted(indexable - {"/", "/404.html"}):
         if not inbound[path]:

@@ -18,10 +18,10 @@ import datetime as dt
 from . import i18n, store
 from .render import FACT_BADGES, esc, fmt_date
 
-ORDER = [("kumbh.snan.1", "First Amrut Snan", "पहिल्या अमृत स्नानाला"),
-         ("kumbh.snan.2", "Second Amrut Snan", "दुसऱ्या अमृत स्नानाला"),
-         ("kumbh.snan.3.nashik", "Third Amrut Snan (Nashik)", "तिसऱ्या अमृत स्नानाला (नाशिक)"),
-         ("kumbh.snan.3.trimbak", "Third Amrut Snan (Trimbakeshwar)", "तिसऱ्या अमृत स्नानाला (त्र्यंबकेश्वर)")]
+ORDER = [("kumbh.snan.1", "First Amrut Snan", "पहिल्या अमृत स्नानाला", "पहला अमृत स्नान"),
+         ("kumbh.snan.2", "Second Amrut Snan", "दुसऱ्या अमृत स्नानाला", "दूसरा अमृत स्नान"),
+         ("kumbh.snan.3.nashik", "Third Amrut Snan (Nashik)", "तिसऱ्या अमृत स्नानाला (नाशिक)", "तीसरा अमृत स्नान (नाशिक)"),
+         ("kumbh.snan.3.trimbak", "Third Amrut Snan (Trimbakeshwar)", "तिसऱ्या अमृत स्नानाला (त्र्यंबकेश्वर)", "तीसरा अमृत स्नान (त्र्यंबकेश्वर)")]
 QUALIFYING = ("verified", "reported")
 
 
@@ -29,7 +29,7 @@ def target(now=None):
     """The dict describing what to count down to, or None when no date qualifies."""
     facts = {f["id"]: f for f in store.load("facts")["facts"]}
     today = (now or store.now()).date()
-    for fid, en, mr in ORDER:
+    for fid, en, mr, hi in ORDER:
         f = facts.get(fid)
         if not f:
             return None
@@ -41,12 +41,14 @@ def target(now=None):
             continue              # that snan has taken place; the next one is the target
         if f["status"] not in QUALIFYING:
             return None
-        return {"id": fid, "label_en": en, "label_mr": mr, "date": d, "days": (d - today).days, "status": f["status"],
+        return {"id": fid, "label_en": en, "label_mr": mr, "label_hi": hi, "date": d, "days": (d - today).days, "status": f["status"],
                 "verifiedAt": f.get("verifiedAt"), "source": f.get("source") or {}}
     return None
 
 
 def days_text(n, lang="en"):
+    if lang == "hi":
+        return "आज" if n == 0 else ("1 दिन" if n == 1 else "%d दिन" % n)
     if lang == "mr":
         return "आज" if n == 0 else ("1 दिवस" if n == 1 else "%d दिवस" % n)
     return "today" if n == 0 else ("1 day" if n == 1 else "%d days" % n)
@@ -55,7 +57,10 @@ def days_text(n, lang="en"):
 def status_chip(t, lang="en"):
     """The same chip vocabulary and colours used elsewhere. `reported` carries its source link."""
     glyph = FACT_BADGES[t["status"]][0]
-    if lang == "mr":
+    if lang == "hi":
+        txt = i18n.STATUS_HI[t["status"]] + ((" " + i18n.hi_date(t["verifiedAt"])) if t["status"] == "verified" and t["verifiedAt"] else "")
+        src_label = "स्रोत"
+    elif lang == "mr":
         txt = i18n.STATUS_MR[t["status"]] + ((" " + i18n.mr_date(t["verifiedAt"])) if t["status"] == "verified" and t["verifiedAt"] else "")
         src_label = "स्रोत"
     else:
@@ -68,6 +73,8 @@ def status_chip(t, lang="en"):
 
 
 def date_text(t, lang="en"):
+    if lang == "hi":
+        return i18n.hi_date(t["date"], weekday=True)
     return i18n.mr_date(t["date"], weekday=True) if lang == "mr" else fmt_date(t["date"], weekday=True)
 
 
@@ -75,9 +82,16 @@ def strip_html(lang="en"):
     """The sitewide bar above the header. Height is reserved by CSS (--strip-h), so it cannot shift layout;
     the dismissed state is read by a tiny inline script BEFORE the bar paints, so a dismissed visitor never sees it flash."""
     t = target()
-    hub = "/mr/kumbhmela-2027/" if lang == "mr" else "/kumbh-mela-2027/"
+    hub = {"mr": "/mr/kumbhmela-2027/", "hi": "/hi/kumbh-mela-2027/"}.get(lang, "/kumbh-mela-2027/")
     boot = ("<script>try{if(sessionStorage.getItem('nt-strip-off')==='1')document.documentElement.classList.add('strip-off')}catch(e){}</script>")
-    if lang == "mr":
+    if lang == "hi":
+        label, link, close, region = "सिंहस्थ कुंभ मेला 2026–28", "कुंभ मार्गदर्शिका", "कुंभ मेला पट्टी बंद करें", "कुंभ मेला उलटी गिनती"
+        if t:
+            mid = ('<span class="ks-count"><strong data-countdown="%s" data-lang="hi">%s</strong> शेष: %s</span> <span class="ks-status">%s</span>'
+                   % (t["date"].isoformat(), days_text(t["days"], "hi"), esc(t["label_hi"]), status_chip(t, "hi")))
+        else:
+            mid = '<span class="ks-count">अमृत स्नान की तारीख अभी तय नहीं</span>'
+    elif lang == "mr":
         label, link, close, region = "सिंहस्थ कुंभमेळा 2026–28", "कुंभ मार्गदर्शक", "कुंभमेळा पट्टी बंद करा", "कुंभमेळा उलटगणती"
         if t:
             mid = ('<span class="ks-count"><strong data-countdown="%s" data-lang="mr">%s</strong> %s</span> <span class="ks-status">%s</span>'
@@ -101,13 +115,15 @@ def strip_html(lang="en"):
 def module_html(lang="en", cls="kc-count"):
     """The larger module for the homepage hero and the Kumbh hub. Same decision, same labels."""
     t = target()
-    if lang == "mr":
+    if lang == "hi":
+        title, none = "अगले अमृत स्नान तक", "तारीख अभी तय नहीं। सत्यापित या रिपोर्ट की गई तारीख मिलते ही उलटी गिनती यहाँ दिखेगी।"
+    elif lang == "mr":
         title, none = "पुढील अमृत स्नानापर्यंत", "अमृत स्नानाची तारीख अद्याप निश्चित नाही. पडताळलेली तारीख जाहीर होताच ती येथे दिसेल."
     else:
         title, none = "Countdown to the Amrut Snan", "Date not yet confirmed. The countdown appears here once a verified or reported date is available."
     if not t:
         return '<div class="%s kc-count-none" data-countdown-module><p class="kc-title">%s</p><p class="kc-none">%s</p></div>' % (cls, title, none)
-    label = t["label_mr"] if lang == "mr" else t["label_en"]
+    label = {"mr": t["label_mr"], "hi": t["label_hi"]}.get(lang, t["label_en"])
     return ('<div class="%s" data-countdown-module><p class="kc-title">%s</p>'
             '<p class="kc-num"><strong data-countdown="%s" data-lang="%s">%s</strong></p>'
             '<p class="kc-meta">%s &middot; %s</p><p class="kc-status">%s</p></div>'

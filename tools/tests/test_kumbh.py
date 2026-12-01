@@ -163,7 +163,7 @@ class ThemeAndBand(unittest.TestCase):
 
     def test_countdown_module_only_on_the_two_hubs(self):
         for path in all_pages():
-            self.assertEqual("NT-KUMBH-COUNTDOWN" in read(path), path in ("/kumbh-mela-2027/", "/mr/kumbhmela-2027/"), path)
+            self.assertEqual("NT-KUMBH-COUNTDOWN" in read(path), path in ("/kumbh-mela-2027/", "/mr/kumbhmela-2027/", "/hi/kumbh-mela-2027/"), path)
 
 
 class HomepageHero(unittest.TestCase):
