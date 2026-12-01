@@ -20,7 +20,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import aeo, content, lifecycle, pagekit, render, store  # noqa: E402
+from nt import aeo, content, lifecycle, pagekit, render, statuslang, store  # noqa: E402
 import chrome  # noqa: E402
 
 CSS = """    .k-sec h2 { font-family: var(--font-display); font-size: clamp(1.3rem, 4.6vw, 1.9rem); font-weight: 800; letter-spacing: var(--ls-heading); line-height: var(--lh-heading); color: var(--ink); margin-bottom: var(--s-2); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
@@ -79,11 +79,11 @@ GUIDES = [
     ("Sula and Trimbak", "Trimbakeshwar to Sula Vineyards", "Pairing the temple with a vineyard visit.", "/transport/trimbakeshwar-to-sula-vineyards/"),
 ]
 
-FAQS = [
+FAQS_RAW = [
     ("What does Simhastha mean?",
      "The Simhastha Kumbh is held when Jupiter (Guru) is in Leo (Simha Rashi). In the traditional account, drops of amrit fell at Nashik, and bathing in the Godavari during this period is held to be spiritually meritorious."),
     ("When is the Nashik Kumbh Mela?",
-     "The Mela opens with the Dhwajarohan (flag-hoisting) on 31 October 2026 and concludes with the Dhwajavatarana (flag-lowering) on 24 July 2028. The main Amrut Snan dates are 2 August, 31 August and 11&ndash;12 September 2027. These dates are <strong>verified against the Authority&rsquo;s official FAQ</strong> (last updated 17 November 2026) &mdash; see <a href=\"#dates\">dates and sources</a>."),
+     "The Mela opens with the Dhwajarohan (flag-hoisting) on 31 October 2026 and concludes with the Dhwajavatarana (flag-lowering) on 24 July 2028. The main Amrut Snan dates are 2 August, 31 August and 11&ndash;12 September 2027. @@DATES_STATUS@@ &mdash; see <a href=\"#dates\">dates and sources</a>."),
     ("Is there a charge to attend the Kumbh Mela?",
      "We have not been able to confirm. Earlier versions of this guide said there is no charge; we have not found an official statement either way. Ask the Authority &mdash; see <a href=\"/sources/\">our sources</a>."),
     ("Do I need a pass or to register?",
@@ -93,6 +93,11 @@ FAQS = [
     ("Can foreign nationals attend?",
      "We have found no announcement restricting foreign visitors, but have not been able to confirm the position with the Authority. Foreign nationals need a valid Indian visa to enter India &mdash; see our <a href=\"/blog/nashik-kumbh-mela-for-international-tourists/\">guide for international visitors</a>."),
 ]
+
+
+def faq_pairs():
+    """The FAQ with its one status sentence supplied by nt/statuslang.py (read from facts.json at build time)."""
+    return [(q, a.replace("@@DATES_STATUS@@", statuslang.faq_dates_sentence())) for q, a in FAQS_RAW]
 
 
 def fact_row(label, fid, facts, note=None):
@@ -137,7 +142,7 @@ def hub():
 
     head = pagekit.page_head(
         "Nashik Kumbh Mela 2027 &mdash; <em>Simhastha</em> guide",
-        "A guide to the Simhastha Kumbh Mela at Nashik and Trimbakeshwar. Dates and arrangements are still being confirmed, so every fact here shows how sure we are and where it comes from.",
+        statuslang.hub_lede(),
         crumbs=[("Home", "/"), ("Kumbh Mela 2027", None)], eyebrow="Kumbh hub",
         extra='<p class="ph-stamp"><span>Facts last checked: <strong>%s</strong></span><span>Phase: <strong>%s</strong></span></p>' % (
             render.esc(render.fmt_date(stamp) if stamp else "not recorded"), render.esc(prof["label"])))
@@ -146,7 +151,7 @@ def hub():
     glance = """<section class="sec k-sec" id="at-a-glance" aria-labelledby="h-glance"><div class="inner">
   %(qa)s
   <div class="status-notice" role="note"><p class="sn-title">What is confirmed, and what is not</p>
-  <p>The Mela dates on this page were verified by our editors on 22 November 2026 against the Authority&rsquo;s official FAQ. Other figures, such as attendance and spending, have not been verified. Items marked <strong>Reported</strong> come from credible reporting or an official page we have located but not yet re-read; items marked <strong>Sources differ</strong> show every figure with what it counts. The Authority&rsquo;s own announcements are the source of truth &mdash; see <a href="/sources/">our sources</a>.</p></div>
+  <p>%(notice)s Other figures, such as attendance and spending, have not been verified. Items marked <strong>Reported</strong> come from credible reporting or an official page we have located but not yet re-read; items marked <strong>Sources differ</strong> show every figure with what it counts. The Authority&rsquo;s own announcements are the source of truth &mdash; see <a href="/sources/">our sources</a>.</p></div>
   <h2 id="h-glance">The Kumbh at a glance</h2>
   <p class="sec-sub">Short answers first; the detail follows.</p>
   <div class="glance">
@@ -161,7 +166,7 @@ def hub():
         "dist": "about 30&ndash;31 km (Google Maps, 22 Nov 2026)",
         "open": render.fact_inline("kumbh.mela.opening", facts, flag=False),
         "close": render.fact_inline("kumbh.mela.closing", facts, flag=False),
-        "qa": qa, "recent": (('<a href="/updates/#u-%s">%s</a> (%s).' % (render.esc(kumbh_live[0]["id"]), render.esc(kumbh_live[0]["title"]), render.esc(render.fmt_date(kumbh_live[0]["publishedAt"], short=True))))
+        "notice": statuslang.hub_notice(), "qa": qa, "recent": (('<a href="/updates/#u-%s">%s</a> (%s).' % (render.esc(kumbh_live[0]["id"]), render.esc(kumbh_live[0]["title"]), render.esc(render.fmt_date(kumbh_live[0]["publishedAt"], short=True))))
                    if kumbh_live else "Nothing new is published. See <a href=\"/kumbh-mela-2027/live-updates/\">live updates</a>.")}
 
     def date_tr(label, fid, note=""):
@@ -179,13 +184,13 @@ def hub():
         date_tr("Nagar Pradakshina (Nashik)", "kumbh.nagar-pradakshina")])
     dates = """<section class="sec sec-alt k-sec" id="dates" aria-labelledby="h-dates"><div class="inner">
   <h2 id="h-dates">When is the Nashik Kumbh Mela 2027? Dates and calendar</h2>
-  <p class="sec-sub">All of these dates are <strong>Verified</strong>: our editors checked them on 22 November 2026 against the Authority&rsquo;s official FAQ (<a href="https://simhasthamahakumbh.maharashtra.gov.in/faqs" rel="noopener noreferrer" data-track="official_source_click" data-track-item="ntka-faq">simhasthamahakumbh.maharashtra.gov.in/faqs</a>, last updated 17 November 2026). The official term is <strong>Amrut Snan</strong>; the spelling Amrut Snan is also common. Arrangements for each day have not been announced.</p>
+  <p class="sec-sub">%(sub)s (<a href="https://simhasthamahakumbh.maharashtra.gov.in/faqs" rel="noopener noreferrer" data-track="official_source_click" data-track-item="ntka-faq">simhasthamahakumbh.maharashtra.gov.in/faqs</a>, last updated 17 November 2026). The official term is <strong>Amrut Snan</strong>; the spelling Amrut Snan is also common. Arrangements for each day have not been announced.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Table: Kumbh Mela 2027 dates with their status and source">
   <table class="key-facts"><caption>Kumbh Mela 2027 dates: verified status and the source of each</caption>
     <thead><tr><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Source</th><th scope="col">Note</th></tr></thead>
     <tbody>%(rows)s</tbody></table></div>
   <p class="prose" style="margin-top:var(--s-5);">Other bathing days (Parva Snan) fall between these dates; our <a href="/blog/kumbh-mela-2027-all-snan-dates/">full calendar guide</a> lists them, and it is being re-checked. Dates also appear as <a href="/events/">events</a>.</p>
-</div></section>""" % {"rows": date_rows}
+</div></section>""" % {"rows": date_rows, "sub": statuslang.dates_sec_sub()}
 
     locations = """<section class="sec k-sec" id="locations" aria-labelledby="h-loc"><div class="inner"><span id="two-locations" class="anchor-alias"></span>
   <h2 id="h-loc">Two locations: Ramkund and Kushavarta</h2>
@@ -286,7 +291,7 @@ def hub():
            "Ask your doctor or pharmacist what is suitable for you."),
         pk("Ghat day bag", ["One change of clothes in a waterproof bag, and a plastic bag for wet clothes", "ID in a waterproof pouch, a small amount of cash, phone and power bank", "Water bottle, ORS sachets and a few biscuits, a small towel, rubber chappals", "Leave at the hotel: laptop, camera, valuables, jewellery, excess cash and a heavy backpack"])])}
 
-    faq_items = "".join('<details class="faq-item"><summary>%s</summary><div class="faq-answer"><p>%s</p></div></details>' % (render.esc(q), a) for q, a in FAQS)
+    faq_items = "".join('<details class="faq-item"><summary>%s</summary><div class="faq-answer"><p>%s</p></div></details>' % (render.esc(q), a) for q, a in faq_pairs())
     faqs = """<section class="sec sec-alt k-sec" id="faqs" aria-labelledby="h-faq"><div class="inner">
   <h2 id="h-faq">Frequently asked questions</h2>
   %s
@@ -308,7 +313,7 @@ def hub():
             + '<section class="sec"><div class="inner">%s</div></section>\n' % verify + phase_json())
 
     faq_ld = {"@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": render.plain(a)}} for q, a in FAQS]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": render.plain(a)}} for q, a in faq_pairs()]}
     html = pagekit.render(
         "/kumbh-mela-2027/", "Nashik Kumbh Mela 2027: Dates, Guide, Stay and Passes",
         "Nashik Simhastha Kumbh Mela 2027 guide: official dates, where to stay, passes, roads and safety, each marked verified, reported or unconfirmed, with sources.",
@@ -338,12 +343,12 @@ def live_updates_page():
   <p class="sec-sub">Kumbh items archive automatically when they expire, and all live Kumbh items move to the <a href="/updates/archive/">archive</a> after the Mela closes.</p>
   %s
   <h2 class="sec-title" style="margin-top:var(--s-10);">Next dates</h2>
-  <p class="sec-sub">Verified against the Authority&rsquo;s official FAQ on 22 November 2026.</p>
+  <p class="sec-sub">%s</p>
   %s
   <p class="sec-sub">Moving between the two Kumbh sites? See the <a href="/blog/trimbakeshwar-to-nashik-distance-route/">distance from Nashik to Trimbakeshwar by road</a>.</p>
   <p class="link-row"><a class="btn btn-outline" href="/kumbh-mela-2027/">Kumbh hub</a><a class="btn btn-outline" href="/updates/">All updates</a><a class="btn btn-outline" href="/sources/">Our sources</a></p>
 </div></section>
-""" % (lst, ev) + phase_json()
+""" % (lst, statuslang.live_sub(), ev) + phase_json()
     html = pagekit.render(
         "/kumbh-mela-2027/live-updates/", "Kumbh live updates: verified notices with sources",
         "Verified notices about the Simhastha Kumbh Mela, each with its source, publication, verification and last-checked times. Items expire automatically and archive after the Mela.",

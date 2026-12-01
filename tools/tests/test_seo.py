@@ -61,13 +61,14 @@ class Affiliate(unittest.TestCase):
         mod = load_script("apply-affiliate")
         tag = '<a href="https://www.makemytrip.com/hotels/nashik-hotels.html" class="b">Hotels</a>'
         os.environ["NT_AFFILIATE_MAKEMYTRIP"] = "affid=42"
-        once = mod.A_TAG.sub(mod.fix, tag)
-        twice = mod.A_TAG.sub(mod.fix, once)
+        page = '<main id="main"><article class="article-body">%s</article></main>' % tag
+        once = mod.process(page)
+        twice = mod.process(once)
         self.assertEqual(once, twice)
         self.assertIn("affid=42", once)
         self.assertIn("sponsored", once)
         os.environ.pop("NT_AFFILIATE_MAKEMYTRIP")
-        back = mod.A_TAG.sub(mod.fix, once)
+        back = mod.process(once)
         self.assertNotIn("affid", back)
         self.assertNotIn("data-aff-base", back)
 
