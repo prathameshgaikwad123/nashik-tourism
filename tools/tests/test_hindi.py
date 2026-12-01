@@ -30,6 +30,7 @@ def alternates(h):
     return re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*/>', head(h))
 
 
+@unittest.skipIf(i18n.hindi_live(), "the Hindi layer is published (i18n.hindiIndexable is true); see class Published")
 class AwaitingProofread(unittest.TestCase):
     def test_flag_is_off_in_the_repo(self):
         self.assertFalse(i18n.hindi_live(), "flip i18n.hindiIndexable only after a native speaker has proofread /hi/")
@@ -71,12 +72,15 @@ class AwaitingProofread(unittest.TestCase):
                 self.assertIn('href="%s"' % href, sw)
             self.assertIn('aria-current="true" lang="hi"', sw)
 
+
+
+class IndexNow(unittest.TestCase):
     def test_indexnow_never_submits_a_noindex_page(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("indexnow", os.path.join(TOOLS, "indexnow.py"))
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
-        paths = [("nashiktourism/%s/index.html" % p.strip("/")) for p in i18n.HI_PATHS]
+        paths = ["nashiktourism/kumbh-mela-2027/stay-directory/index.html"]   # noindex until it has 5 listings
         fake = mock.Mock(stdout="\n".join(paths))
         with mock.patch("subprocess.run", return_value=fake):
             self.assertEqual(m.changed_urls("HEAD~1"), [])
@@ -91,6 +95,39 @@ class WhenPublished(unittest.TestCase):
                     self.assertEqual(i18n.alternates(p), want)
                 self.assertEqual([l for l, _ in i18n.lang_links(cl["en"])], ["en", "mr", "hi"])
                 self.assertEqual(i18n.lang_links("/about/"), [])
+
+
+@unittest.skipUnless(i18n.hindi_live(), "the Hindi layer is not published yet")
+class Published(unittest.TestCase):
+    """With i18n.hindiIndexable true: indexable, four reciprocal alternates, in the sitemap and llms.txt, offered in the switcher."""
+
+    def test_pages_are_indexable_with_identical_reciprocal_alternates(self):
+        for cl in i18n.CLUSTERS:
+            want = [("en", SITE + cl["en"]), ("mr", SITE + cl["mr"]), ("hi", SITE + cl["hi"]), ("x-default", SITE + cl["en"])]
+            for p in (cl["en"], cl["mr"], cl["hi"]):
+                self.assertEqual(sorted(alternates(read(p))), sorted(want), p)
+        for p in i18n.HI_PATHS:
+            h = read(p)
+            self.assertIn('<meta name="robots" content="index, follow, max-image-preview:large"', h)
+            self.assertEqual(re.findall(r'<link rel="canonical" href="([^"]+)"', head(h)), [SITE + p])
+
+    def test_sitemap_and_llms_list_them_with_alternates(self):
+        xml = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+        llms = open(os.path.join(ROOT, "llms.txt"), encoding="utf-8").read()
+        for cl in i18n.CLUSTERS:
+            m = re.search(r"<loc>%s%s</loc>(.*?)</url>" % (re.escape(SITE), re.escape(cl["hi"])), xml, re.S)
+            self.assertIsNotNone(m, cl["hi"])
+            self.assertIn('hreflang="hi" href="%s%s"' % (SITE, cl["hi"]), m.group(1))
+            self.assertRegex(m.group(1), r"<lastmod>")
+            self.assertIn(SITE + cl["hi"], llms)
+
+    def test_switcher_offers_all_three_languages_everywhere(self):
+        for cl in i18n.CLUSTERS:
+            for p in (cl["en"], cl["mr"], cl["hi"]):
+                sw = re.search(r'class="lang-toggle".*?</div>', read(p), re.S).group(0)
+                for href in (cl["en"], cl["mr"], cl["hi"]):
+                    if href != p:
+                        self.assertIn('href="%s"' % href, sw, p)
 
 
 class HindiContent(unittest.TestCase):
