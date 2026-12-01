@@ -225,10 +225,32 @@ def affiliate_link(url, text, cls="", track="accommodation_click"):
     return "<a%s>%s</a>" % (attrs, text)
 
 
+def whatsapp_url():
+    """The WhatsApp channel URL from configuration (env NT_WHATSAPP_CHANNEL_URL, else data/monetization.json signup.whatsappChannelUrl).
+    Empty, or not https, means no channel."""
+    url = (os.environ.get("NT_WHATSAPP_CHANNEL_URL", "").strip() or str(money()["signup"].get("whatsappChannelUrl", "")).strip())
+    return url if url.startswith("https://") else ""
+
+
+def whatsapp_cta(cls="wa-cta", label="Follow our WhatsApp channel for Kumbh updates"):
+    """One component, used on the Kumbh hub, the live-updates page and the footer. Renders NOTHING while no channel URL is configured,
+    so there is never a dead button."""
+    url = whatsapp_url()
+    if not url:
+        return ""
+    return '<a class="btn btn-outline %s" href="%s" rel="noopener" data-track="signup_whatsapp">%s</a>' % (esc(cls), esc(url), esc(label))
+
+
+def enquiry_action():
+    """Where the Kumbh trip enquiry form posts. NT_ENQUIRY_FORM_ACTION (its own Formspree form) when set; otherwise the site's existing
+    Formspree integration (the /contact/ form), with the subject line 'Kumbh trip enquiry' so the inbox can filter it."""
+    return os.environ.get("NT_ENQUIRY_FORM_ACTION", "").strip() or str(money().get("enquiry", {}).get("fallbackFormAction", ""))
+
+
 def signup_block(topic="kumbh-2027"):
     cfg = money()["signup"]
     action = os.environ.get("NT_SIGNUP_FORM_ACTION", "").strip()
-    wa = os.environ.get("NT_WHATSAPP_CHANNEL_URL", "").strip()
+    wa = whatsapp_url()
     parts = []
     if action:
         parts.append('<form class="signup-form" action="%s" method="post" data-track="signup_submit">'
@@ -236,7 +258,7 @@ def signup_block(topic="kumbh-2027"):
                      '<input id="su-%s" name="email" type="email" required autocomplete="email" />'
                      '<button class="btn btn-purple" type="submit">Subscribe</button></div></form>' % (esc(action), esc(topic), esc(topic)))
     if wa:
-        parts.append('<a class="btn btn-outline" href="%s" rel="noopener" data-track="signup_whatsapp">Follow on WhatsApp</a>' % esc(wa))
+        parts.append(whatsapp_cta(label="Follow on WhatsApp"))
     if not parts:
         parts.append('<a class="btn btn-purple" href="%s" data-track="signup_contact">Ask to be updated</a>' % esc(cfg["fallbackHref"]))
     return ('<aside class="signup-block" aria-labelledby="su-h-%s"><h2 id="su-h-%s">%s</h2><p>%s</p>%s</aside>'

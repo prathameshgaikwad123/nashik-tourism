@@ -1456,3 +1456,9 @@ html.strip-off .kumbh-strip { display: none; }
 .aff-mark { display: inline-block; margin-left: 4px; padding: 1px 7px; border: 1px solid var(--border-strong); border-radius: var(--r-pill); background: var(--stone); color: var(--stone-ink); font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; line-height: 1.5; white-space: nowrap; vertical-align: middle; }
 .aff-disclosure { max-width: var(--wrap); margin: var(--s-3) auto 0; padding: var(--s-2) var(--gutter); font-size: 0.82rem; line-height: 1.5; color: var(--stone-ink); }
 .aff-disclosure a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Kumbh trip enquiry call-to-action: one block in the page, never a pop-up */
+.trip-cta { margin: var(--s-8) auto; max-width: var(--wrap); padding: var(--s-5) var(--s-6); background: var(--white); border: 1px solid var(--border-strong); border-left: 5px solid var(--saffron-deep); border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.trip-cta h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; margin: 0 0 var(--s-2); border: 0; padding: 0; }
+.trip-cta p { margin: 0 0 var(--s-3); color: var(--body-clr); }
+.footer-wa { margin-top: var(--s-3); }

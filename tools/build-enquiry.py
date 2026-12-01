@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""
+/kumbh-mela-2027/plan-my-trip/ (the Kumbh trip enquiry form) and /privacy/.
+
+Backend: Formspree, which the site already uses for /contact/. No database. The form posts to NT_ENQUIRY_FORM_ACTION when
+that repository variable is set, otherwise to the existing contact form with its own subject line (data/monetization.json >
+enquiry). site.js submits it without leaving the page; with JavaScript off it is an ordinary POST.
+
+Consent: a required checkbox with the plain wording below. Nothing is shared by the site itself: a person at NashikTourism.com reads each
+enquiry and passes it on only to a partner, only when the enquirer ticked the box.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nt import aeo, pagekit, statuslang, store  # noqa: E402
+from nt.render import esc, fmt_date  # noqa: E402
+
+PATH = "/kumbh-mela-2027/plan-my-trip/"
+CONSENT = ("I agree that NashikTourism.com may share these details with up to three verified travel partners, who will contact me about my trip. "
+           "I can ask for my details to be deleted at any time through the contact page.")
+
+CSS = """    .enq { max-width: 720px; }
+    .enq .field { display: grid; gap: 6px; margin-bottom: var(--s-4); }
+    .enq label, .enq legend { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .enq .opt { font-weight: 400; color: var(--stone-ink); }
+    .enq input[type=text], .enq input[type=tel], .enq input[type=email], .enq input[type=number], .enq select { width: 100%; min-height: 48px; padding: 0 var(--s-3); border: 1.5px solid var(--border-strong); border-radius: var(--r-md); background: #fff; font: inherit; color: var(--ink); }
+    .enq input:focus-visible, .enq select:focus-visible, .enq .consent input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .enq .row2 { display: grid; gap: var(--s-4); } @media (min-width: 640px) { .enq .row2 { grid-template-columns: 1fr 1fr; } }
+    .enq fieldset { border: 0; padding: 0; margin: 0 0 var(--s-4); }
+    .enq .consent { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-4); background: var(--stone); border-radius: var(--r-lg); margin: var(--s-5) 0; }
+    .enq .consent input { width: 24px; height: 24px; flex: none; margin-top: 2px; }
+    .enq .consent label { font-weight: 400; font-size: 0.95rem; line-height: 1.55; }
+    .enq .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .enq .fine { font-size: 0.88rem; color: var(--stone-ink); }
+    .enq [role=alert] { padding: var(--s-3) var(--s-4); background: #FCE6D8; border-radius: var(--r-md); color: #8F3B0E; margin-bottom: var(--s-4); }
+    .enq .ok { padding: var(--s-5); background: #E3F3EC; border-radius: var(--r-lg); color: #0B5B3D; }"""
+
+BUDGET = ["Under ₹10,000", "₹10,000 to ₹25,000", "₹25,000 to ₹50,000", "Above ₹50,000"]
+STAYS = [("dharamshala_ashram", "Dharamshala or ashram"), ("budget_hotel", "Budget hotel"), ("mid_hotel", "Mid-range hotel"),
+         ("premium_hotel", "Premium hotel"), ("undecided", "Undecided")]
+LANGS = [("hindi", "Hindi"), ("marathi", "Marathi"), ("gujarati", "Gujarati"), ("english", "English")]
+
+
+def snan_options():
+    """The Amrut Snan dates come from facts.json, with the status word beside each from the same data (a Reported date reads Reported)."""
+    labels = [("kumbh.snan.1", "1st Amrut Snan"), ("kumbh.snan.2", "2nd Amrut Snan"), ("kumbh.snan.3.nashik", "3rd Amrut Snan (Nashik)"),
+              ("kumbh.snan.3.trimbak", "3rd Amrut Snan (Trimbakeshwar)")]
+    out = []
+    for f, (fid, name) in zip(statuslang.facts([i for i, _ in labels]), labels):
+        out.append('<option value="%s">%s: %s (%s)</option>' % (esc(fid), esc(name), esc(fmt_date(f["value"], short=True)), esc(statuslang.label(f["status"]))))
+    return "".join(out)
+
+
+def select(name, label, options, required=True, note=""):
+    opts = "".join('<option value="%s">%s</option>' % (esc(v), esc(t)) for v, t in options)
+    return ('<div class="field"><label for="%(n)s">%(l)s%(o)s</label><select id="%(n)s" name="%(n)s"%(r)s><option value="" disabled selected>Choose one</option>%(opts)s</select>%(note)s</div>'
+            % {"n": name, "l": esc(label), "o": "" if required else ' <span class="opt">(optional)</span>', "r": " required" if required else "", "opts": opts, "note": note})
+
+
+def form_html(action=None):
+    action = action or aeo.enquiry_action()
+    dates = ('<div class="field"><label for="dates">Approximate dates</label><select id="dates" name="dates" required><option value="" disabled selected>Choose one</option>%s'
+             '<option value="a_month">A month, not a snan date (write it below)</option><option value="not_decided">Not decided yet</option></select></div>'
+             '<div class="field"><label for="month">Month, if you chose &ldquo;a month&rdquo; <span class="opt">(optional)</span></label><input id="month" name="month" type="text" autocomplete="off" /></div>' % snan_options())
+    return """<form id="enquiryForm" class="enq" action="%(action)s" method="POST" data-track="enquiry_submit">
+  <input type="hidden" name="_subject" value="Kumbh trip enquiry" />
+  <input type="hidden" name="topic" value="kumbh_trip_enquiry" />
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="row2">
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" required autocomplete="name" /></div>
+    <div class="field"><label for="phone">Phone (WhatsApp)</label><input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></div>
+  </div>
+  <div class="field"><label for="email">Email <span class="opt">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" /></div>
+  <div class="row2">
+    <div class="field"><label for="from">Travelling from (city and state)</label><input id="from" name="travelling_from" type="text" required autocomplete="address-level2" /></div>
+    <div class="field"><label for="group">Group size</label><input id="group" name="group_size" type="number" min="1" max="200" inputmode="numeric" required /></div>
+  </div>
+  %(dates)s
+  %(budget)s
+  %(stay)s
+  %(lang)s
+  <div class="consent"><input id="consent" name="consent" type="checkbox" value="yes" required /><label for="consent">%(consent)s</label></div>
+  <p id="enqError" role="alert" tabindex="-1" hidden></p>
+  <button class="btn btn-purple submit-btn" type="submit">Send my enquiry</button>
+  <p class="fine">NashikTourism.com does not take bookings or payments and does not sell anything on this page. See the <a href="/privacy/">privacy notice</a>.</p>
+</form>
+<div id="enqSuccess" class="enq ok" role="status" hidden><p><strong>Thank you. We have your enquiry.</strong> A person at NashikTourism.com reads each one. If you ticked the box, we may pass your details to a travel partner, who will contact you on the phone number you gave.</p></div>""" % {
+        "action": esc(action), "dates": dates,
+        "budget": select("budget", "Budget for the whole trip, per person, not counting travel to Nashik", [(b, b) for b in BUDGET]),
+        "stay": select("accommodation", "Accommodation type", STAYS), "lang": select("language", "Language you prefer to be contacted in", LANGS),
+        "consent": esc(CONSENT)}
+
+
+def enquiry_page():
+    pf = statuslang.facts(["kumbh.pass.general"])[0]
+    facts_note = "A general-visitor Kumbh pass: %s." % esc(statuslang.label(pf["status"], pf.get("verifiedAt")))
+    body = pagekit.page_head("Plan my Kumbh trip", "Tell us roughly when and how you want to come. We read every enquiry; with your consent, a verified travel partner may contact you.",
+                             crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", None)], eyebrow="Kumbh Mela 2027") + """
+<section class="sec"><div class="inner">
+  <div class="status-notice" role="note"><p class="sn-title">Before you send</p>
+  <p>%(note)s This form is not a booking and not a pass. See <a href="/kumbh-mela-2027/#passes">passes and registration</a>. Anyone who asks you to pay for a Kumbh &ldquo;pass&rdquo; is not acting for the Authority.</p></div>
+  %(form)s
+</div></section>
+""" % {"note": facts_note, "form": form_html()}
+    html = pagekit.render(PATH, "Plan my Kumbh trip: enquiry form", "Send a short Kumbh Mela 2027 trip enquiry: dates, group size, budget and stay type. With your consent, a verified travel partner may contact you.",
+                          body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", PATH)], css=CSS, raw_title=True)
+    pagekit.write(PATH, html)
+
+
+PRIVACY = """
+<section class="sec"><div class="inner prose" style="max-width:760px">
+  <p>This notice covers the details you give us through the contact form and the Kumbh trip enquiry form. NashikTourism.com is an independent travel guide, published by the NashikTourism.com Editorial Team.</p>
+  <h2 id="what-we-collect">What we collect</h2>
+  <p><strong>Contact form:</strong> the name, email address, topic and message you type. <strong>Trip enquiry form:</strong> your name, WhatsApp phone number, email (if you give one), where you are travelling from, group size, approximate dates, budget band, accommodation type and preferred language, plus whether you ticked the consent box. Forms are handled by Formspree, which passes each submission to us by email. We keep no database of enquiries.</p>
+  <h2 id="travel-partners">Sharing with travel partners</h2>
+  <p>If you tick the consent box on the trip enquiry form, we may share those details with up to three verified travel partners, who will contact you about your trip. A person at NashikTourism.com does this by hand, enquiry by enquiry. We do not share the details of anyone who did not tick the box, and we do not sell your details. Partners decide their own prices and terms; we do not take bookings or payments, and a partner never changes what we publish or how we verify it (see our <a href="/editorial-policy/#affiliate">editorial policy</a>).</p>
+  <h2 id="deletion">Deletion and correction</h2>
+  <p>You can ask us to delete or correct your details at any time through the <a href="/contact/?topic=privacy">contact page</a> (choose &ldquo;Privacy: delete or correct my details&rdquo;). We will remove them from our email records and tell any partner who received them to do the same.</p>
+  <h2 id="analytics">Analytics and cookies</h2>
+  <p>This site uses Google Analytics to count visits and which pages are read, and a browser setting stored for the session to remember that you dismissed the Kumbh bar. We do not use advertising profiles of our own.</p>
+  <h2 id="changes">Changes and contact</h2>
+  <p>If this notice changes, the new version replaces this page. Questions: <a href="/contact/?topic=privacy">contact us</a>.</p>
+</div></section>
+"""
+
+
+def privacy_page():
+    head = pagekit.page_head("Privacy notice", "What the contact and trip enquiry forms collect, who may see it, and how to have it deleted.",
+                             crumbs=[("Home", "/"), ("Privacy", None)], eyebrow="Privacy")
+    html = pagekit.render("/privacy/", "Privacy notice", "What the NashikTourism.com contact and Kumbh trip enquiry forms collect, who may see it, and how to ask for deletion.",
+                          head + PRIVACY, crumbs=[("Home", "/"), ("Privacy", "/privacy/")], raw_title=True, modified=store.today().isoformat())
+    pagekit.write("/privacy/", html)
+
+
+if __name__ == "__main__":
+    enquiry_page()
+    privacy_page()
+    print("built %s and /privacy/ (form posts to %s)" % (PATH, aeo.enquiry_action()))

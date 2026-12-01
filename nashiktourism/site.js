@@ -735,4 +735,33 @@
       });
     });
   })();
+  /* ─────────────────────────────────────────────────────────────────────────
+     KUMBH TRIP ENQUIRY — same Formspree submit as the contact form, no page
+     change; without JavaScript the form is an ordinary POST. Errors and success
+     go to live regions. The honeypot field is never shown to a person.
+     ───────────────────────────────────────────────────────────────────────── */
+  (function enquiryForm() {
+    var form = $('#enquiryForm');
+    if (!form || !window.fetch) return;
+    var success = $('#enqSuccess');
+    var note = $('#enqError');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = $('.submit-btn', form);
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.textContent = 'Sending…'; btn.disabled = true; }
+      if (note) { note.hidden = true; note.textContent = ''; }
+      var fail = function (msg) {
+        if (btn) { btn.textContent = label; btn.disabled = false; }
+        if (note) { note.textContent = msg; note.hidden = false; note.focus(); }
+      };
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then(function (res) {
+        if (!res.ok) return fail('Something went wrong sending your enquiry. Please try again, or use the contact page.');
+        form.hidden = true;
+        if (success) { success.hidden = false; success.setAttribute('tabindex', '-1'); success.focus(); }
+      }).catch(function () {
+        fail('We could not reach the server. Please check your connection and try again.');
+      });
+    });
+  })();
 })();
