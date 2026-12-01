@@ -20,7 +20,7 @@ import sys
 from xml.sax.saxutils import escape as xesc
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import content, enums, pagekit, render, store  # noqa: E402
+from nt import aeo, content, enums, pagekit, render, store  # noqa: E402
 from nt.paths import ROOT, SITE  # noqa: E402
 
 LEGEND = [
@@ -38,6 +38,7 @@ CSS = """    .legend { display: grid; gap: var(--s-3); margin-top: var(--s-4); }
     .how-box summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; color: var(--ink); }
     .feed-links { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
     .feed-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+    .update-figure { margin: 0 0 var(--s-5); } .update-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-lg); }
     .group-h { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--ink); margin: var(--s-8) 0 var(--s-3); }"""
 
 FEED_HEAD = ('<link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />\n'
@@ -153,6 +154,47 @@ def archive_page():
     return len(arch)
 
 
+def news_image(u):
+    return u["image"]
+
+
+def update_page(u):
+    """One indexable page per published update: NewsArticle JSON-LD, visible published and updated times (IST when the record carries a time),
+    the item's own image (at least 1200px wide, enforced by validate-data), a link to its source."""
+    path = render.update_url(u)
+    img = news_image(u)
+    modified = render.update_modified(u)
+    published = u["publishedAt"]
+    byline = ('<p class="byline" data-byline>By the NashikTourism.com Editorial Team &middot; Published %s &middot; Updated %s</p>'
+              % (render.time_tag(published), render.time_tag(modified)))
+    crumbs = [("Home", "/"), ("Updates", "/updates/"), (u["title"], None)]
+    head = pagekit.page_head(render.esc(u["title"]), render.esc(u["summary"]).split(". ")[0] + ".", crumbs=crumbs, eyebrow=u["category"], extra=byline)
+    fig = ('<figure class="update-figure"><img src="%s" alt="%s" width="%d" height="%d" decoding="async" /></figure>'
+           % (render.esc(img["url"]), render.esc(img["alt"]), img["width"], img["height"]))
+    body = head + """
+<section class="sec"><div class="inner">
+  %s
+  %s
+  <p class="link-row"><a class="btn btn-outline" href="/updates/">All live updates</a><a class="btn btn-outline" href="/updates/archive/">Update archive</a></p>
+</div></section>
+""" % (fig, render.update_card(u, tag="h2"))
+    art = aeo.article_ld(path, u["title"], u["summary"][:300], published, modified, img["url"], kind="NewsArticle")
+    art["image"] = [{"@type": "ImageObject", "url": img["url"], "width": img["width"], "height": img["height"]}]
+    art["articleSection"] = u["category"]
+    html = pagekit.render(path, u["title"], u["summary"][:200], body, crumbs=[("Home", "/"), ("Updates", "/updates/"), (u["title"], path)],
+                          css=CSS, jsonld=[art, aeo.organization_ld()], page_type="WebPage", modified=modified, published=published,
+                          og_image=img["url"], og_alt=img["alt"])
+    html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />', 1)
+    pagekit.write(path, html)
+
+
+def update_pages():
+    items = [u for u in content.all_updates() if u.get("contentStatus") in (enums.LIVE_CONTENT_STATUS + ["archived"])]
+    for u in items:
+        update_page(u)
+    return len(items)
+
+
 def _iso(value):
     d = store.parse_dt(value)
     return d.astimezone(store.IST).isoformat() if d else None
@@ -163,7 +205,7 @@ def feeds():
     updated = _iso(content.latest_stamp(live, "lastCheckedAt", "verifiedAt", "publishedAt")) or _iso(store.today().isoformat())
     entries = []
     for u in live:
-        link = "%s/updates/#u-%s" % (SITE, u["id"])
+        link = SITE + render.update_url(u)
         mod = _iso(u.get("verifiedAt") or u["publishedAt"])
         entries.append("""  <entry>
     <id>tag:nashiktourism.com,2026:update:%(id)s</id>
@@ -194,7 +236,7 @@ def feeds():
 
     jf = {"version": "https://jsonfeed.org/version/1.1", "title": "NashikTourism.com verified updates",
           "home_page_url": SITE + "/updates/", "feed_url": SITE + "/updates/feed.json", "language": "en-IN",
-          "items": [{"id": "tag:nashiktourism.com,2026:update:" + u["id"], "url": "%s/updates/#u-%s" % (SITE, u["id"]),
+          "items": [{"id": "tag:nashiktourism.com,2026:update:" + u["id"], "url": SITE + render.update_url(u),
                      "title": u["title"], "content_text": u["summary"], "date_published": _iso(u["publishedAt"]),
                      "date_modified": _iso(u.get("verifiedAt") or u["publishedAt"]), "tags": [u["category"]] + list(u.get("tags") or []),
                      "_source": {"name": u["sourceName"], "url": u.get("sourceUrl"),
@@ -210,7 +252,8 @@ def main():
     n_live = updates_page()
     n_arch = archive_page()
     feeds()
-    print("updates: %d live, %d archived; wrote /updates/, /updates/archive/, feed.xml, feed.json" % (n_live, n_arch))
+    n_pages = update_pages()
+    print("updates: %d live, %d archived; wrote /updates/, /updates/archive/, %d update pages, feed.xml, feed.json" % (n_live, n_arch, n_pages))
 
 
 if __name__ == "__main__":

@@ -22,7 +22,8 @@ def update(**kw):
     u = {"id": "u1", "title": "Ramkund steps repainted", "summary": "Work finished.", "category": "Local",
          "status": "confirmed", "contentStatus": "published", "sourceName": "Nashik Municipal Corporation",
          "sourceUrl": "https://example.gov.in/x", "publishedAt": "2026-10-01", "verifiedAt": "2026-10-02",
-         "lastCheckedAt": "2026-10-03", "expiresAt": None, "author": "Ed", "tags": []}
+         "lastCheckedAt": "2026-10-03", "expiresAt": None, "author": "Ed", "tags": [],
+         "image": {"url": "https://example.com/i.jpg", "width": 1600, "height": 900, "alt": "A photo"}}
     u.update(kw)
     return u
 

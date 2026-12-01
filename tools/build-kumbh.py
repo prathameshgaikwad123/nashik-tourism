@@ -146,7 +146,7 @@ def hub():
         ("accessibility", "Access"), ("guides", "Guides"), ("what-to-pack", "Packing"), ("figures", "Figures"), ("faqs", "FAQs")])
 
     head = pagekit.page_head(
-        "Nashik Kumbh Mela 2027 &mdash; <em>Simhastha</em> guide",
+        "Nashik <em>Simhastha</em> Kumbh Mela 2027 &mdash; guide",
         statuslang.hub_lede(),
         crumbs=[("Home", "/"), ("Kumbh Mela 2027", None)], eyebrow="Kumbh hub",
         extra='<p class="ph-stamp"><span>Facts last checked: <strong>%s</strong></span><span>Phase: <strong>%s</strong></span></p>' % (
@@ -320,7 +320,7 @@ def hub():
     faq_ld = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": render.plain(a)}} for q, a in faq_pairs()]}
     html = pagekit.render(
-        "/kumbh-mela-2027/", "Nashik Kumbh Mela 2027: Dates, Guide, Stay and Passes",
+        "/kumbh-mela-2027/", "Nashik Simhastha Kumbh Mela 2027: Dates, Stay, Passes",
         "Nashik Simhastha Kumbh Mela 2027 guide: official dates, where to stay, passes, roads and safety, each marked verified, reported or unconfirmed, with sources.",
         body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/")], css=CSS, jsonld=[faq_ld], raw_title=True,
         modified=stamp)
@@ -337,8 +337,8 @@ def live_updates_page():
       <p>We publish an update only when an editor has checked its source, so nothing here means nothing has been verified yet &mdash; not that nothing is happening. The official source is the Authority; see <a href="/sources/">our sources</a>.</p></div>"""
     ev = ('<div class="event-list">%s</div>' % "".join(render.event_card(e) for e in up_events)) if up_events else ""
     head = pagekit.page_head(
-        "Kumbh live updates",
-        "Verified notices about the Simhastha Kumbh Mela &mdash; transport, roads, safety, government announcements &mdash; each with its source and the time it was last checked.",
+        "Simhastha Kumbh Mela live updates",
+        "Verified notices about the Simhastha Kumbh Mela (" + statuslang.DEVANAGARI + ") &mdash; transport, roads, safety, government announcements &mdash; each with its source and the time it was last checked.",
         crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Live updates", None)], eyebrow="Kumbh Mela",
         extra='<p class="ph-stamp"><span>Last checked: <strong>%s</strong></span><span>Phase: <strong>%s</strong></span></p>' % (
             render.esc(render.fmt_dt(stamp) if stamp else "not yet"), render.esc(prof["label"])))
@@ -356,7 +356,7 @@ def live_updates_page():
 </div></section>
 """ % (lst, statuslang.live_sub(), ev, WA_ROW()) + phase_json()
     html = pagekit.render(
-        "/kumbh-mela-2027/live-updates/", "Kumbh live updates: verified notices with sources",
+        "/kumbh-mela-2027/live-updates/", "Simhastha Kumbh Mela live updates: verified notices",
         "Verified notices about the Simhastha Kumbh Mela, each with its source, publication, verification and last-checked times. Items expire automatically and archive after the Mela.",
         body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Live updates", "/kumbh-mela-2027/live-updates/")],
         css=CSS, raw_title=True, page_type="CollectionPage", extra_head='<link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />')
