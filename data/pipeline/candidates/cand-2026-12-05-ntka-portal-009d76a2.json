@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-05-ntka-portal-009d76a2",
+  "createdAt": "2026-12-05T13:08:38.690830+05:30",
+  "origin": "monitor",
+  "sourceId": "ntka-portal",
+  "sourceName": "Official Simhastha Kumbh website (Nashik-Trimbakeshwar Kumbh Mela Authority)",
+  "sourceTier": "official",
+  "sourceUrl": "https://simhasthamahakumbh.maharashtra.gov.in/",
+  "extracted": {
+    "title": "Change detected on Official Simhastha Kumbh website (Nashik-Trimbakeshwar Kumbh Mela Authority)",
+    "summary": "द्वारका सर्कल इंटरचेंजचे ८० टक्के काम पूर्ण; जानेवारीत वाहतुकीसाठी खुला होणार 26-11-2026",
+    "category": "Kumbh",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "द्वारका सर्कल इंटरचेंजचे ८० टक्के काम पूर्ण; जानेवारीत वाहतुकीसाठी खुला होणार 26-11-2026\nNashik's Dwarka Circle set for major traffic relief; interchange project 80% complete, opening targeted by January-end26-11-2026",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

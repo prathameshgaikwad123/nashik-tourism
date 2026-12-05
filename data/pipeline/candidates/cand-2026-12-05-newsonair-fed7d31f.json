@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-05-newsonair-fed7d31f",
+  "createdAt": "2026-12-05T13:08:38.690830+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "Vande Bharat Sleeper services record 112% occupancy, carry 6.31 lakh passengers from January to N...",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "34 mins ago | National\nVande Bharat Sleeper services record 112% occupancy, carry 6.31 lakh passengers from January to N...\nIndian Railways' Vande Bharat Sleeper services have recorded an overall occupancy of 112% and carried over 6.31 lakh passengers between January and November this year. The six services are operating on the Howrah-Guwahati (Kamakhya), Banaras-Delhi and Mumbai-Bengaluru routes.\nThe first Vande Bharat Sleeper service was introduced on the Howrah-Guwahati (Kamakhya) route in January this year. During the period, the service recorded an occupancy of 112%. Meanwhile, the Mumbai-Bengaluru Vande Bharat...\nParliament’s Winter Session scheduled from December 21 to 30\nPM Modi to attend DGP-IGP Conference; narcotics control and security issues in focus\nRajya Sabha Secretariat asks State Legislatures to ratify Women’s Reservation Bill before P...\nSC forms five-judge Bench to examine validity of Election Commissioners’ appointment law\nVande Bharat Sleeper services record 112% occupancy, carry 6.31 lakh passengers from January to November 2026\nIndia exports 910 kg of organic chamomile flowers to Germany for first time\nFormer US NSA John Bolton sentenced to six months in pris",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
