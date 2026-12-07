@@ -33,15 +33,20 @@ LINK_PITRA = "https://trimbakeshwarpandit.org/pitra-dosh-nivaran-puja-in-trimbak
 LINK_KAAL = "https://trimbakeshwarpandit.org/kaal-sarp-dosh-puja-nashik-maharashtra-at-trimbakeshwar-temple/"
 
 CSS = """    .pv-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10000; background: #B3261E; color: #fff; text-align: center;
-      font: 700 0.85rem/1.35 system-ui, sans-serif; padding: 0.5rem 0.75rem; letter-spacing: 0.02em; }
-    body { padding-top: 3.4rem; }
+      font: 400 0.72rem/1.3 system-ui, sans-serif; padding: 0.3rem 0.75rem; letter-spacing: 0.01em; }
+    body { padding-top: 1.9rem; }
+    .page-head { position: relative; overflow: hidden; isolation: isolate; }
+    .page-head .ph-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
+    .page-head::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,10,26,0.78), rgba(13,10,26,0.86)); }
+    .page-head h1 { font-size: clamp(1.3rem, 3.1vw, 2.1rem); font-weight: 600; line-height: 1.25; max-width: 30ch; }
+    .page-head .sponsored-label { font-weight: 600; font-size: 0.62rem; letter-spacing: 0.08em; padding: 0.1rem 0.5rem; }
+    .page-head .byline { font-weight: 400; }
     .spons-box { background: #FFF6DA; border: 1px solid rgba(127,92,24,0.45); border-left: 5px solid #E8731A; border-radius: 8px; padding: 0.9rem 1rem; margin: 0 0 1.5rem; color: #3b2a00; }
     .spons-box p { margin: 0; }
     .spons-hero { width: 100%; height: auto; border-radius: 10px; margin: 0 0 1.25rem; display: block; }
     .spons-top { margin: 0 0 0.75rem; }"""
 
 BODY = """
-    <img class="spons-hero" src="%(img)s" alt="%(alt)s" width="1600" height="900" fetchpriority="high" />
     <div class="spons-box" data-sponsored-disclosure><p><strong>Sponsored post.</strong> This is a sponsored post written by a partner. NashikTourism.com has not verified the services or claims of the sites it links to. For our own sourced guide, see <a href="/discover-nashik/trimbakeshwar/">Trimbakeshwar Temple, Nashik &ndash; Visitor Guide</a>.</p></div>
 
     <h2 id="introduction">Introduction</h2>
@@ -108,9 +113,10 @@ def build():
     byline = ('<p class="byline" data-byline>Sponsored post &middot; Published <time datetime="%s">7 Dec 2026</time> '
               '&middot; Not verified by NashikTourism.com</p>' % PUBLISHED)
     head = pagekit.page_head(H1, None, crumbs=crumbs[:-1] + [("Trimbakeshwar Pilgrimage Guide", None)], eyebrow=None, extra=byline)
+    head = head.replace('<section class="page-head">', '<section class="page-head">\n  <img class="ph-bg" src="%s" alt="%s" width="1600" height="900" fetchpriority="high" />' % (IMG, esc(ALT)), 1)
     head = head.replace("<h1", '<div class="spons-top"><span class="sponsored-label" data-sponsored>Sponsored</span></div>\n<h1', 1)   # badge sits above the H1
     art = '<div class="article-wrap">\n  <article class="article-body" data-reading-body>%s  </article>\n</div>' % (
-        BODY % {"img": IMG, "alt": esc(ALT), "pitra": LINK_PITRA, "kaal": LINK_KAAL, "rel": REL})
+        BODY % {"pitra": LINK_PITRA, "kaal": LINK_KAAL, "rel": REL})
     banner = '<div class="pv-banner" role="status">PREVIEW &mdash; not published. Goes live after payment confirmation.</div>'
     art_ld = aeo.article_ld(path, TITLE, DESC, PUBLISHED, PUBLISHED, SITE + OG)
     art_ld["author"] = {"@type": "Organization", "name": "Sponsored post"}

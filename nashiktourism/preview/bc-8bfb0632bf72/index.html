@@ -130,8 +130,14 @@
   </script>
   <style>
     .pv-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10000; background: #B3261E; color: #fff; text-align: center;
-      font: 700 0.85rem/1.35 system-ui, sans-serif; padding: 0.5rem 0.75rem; letter-spacing: 0.02em; }
-    body { padding-top: 3.4rem; }
+      font: 400 0.72rem/1.3 system-ui, sans-serif; padding: 0.3rem 0.75rem; letter-spacing: 0.01em; }
+    body { padding-top: 1.9rem; }
+    .page-head { position: relative; overflow: hidden; isolation: isolate; }
+    .page-head .ph-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
+    .page-head::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,10,26,0.78), rgba(13,10,26,0.86)); }
+    .page-head h1 { font-size: clamp(1.3rem, 3.1vw, 2.1rem); font-weight: 600; line-height: 1.25; max-width: 30ch; }
+    .page-head .sponsored-label { font-weight: 600; font-size: 0.62rem; letter-spacing: 0.08em; padding: 0.1rem 0.5rem; }
+    .page-head .byline { font-weight: 400; }
     .spons-box { background: #FFF6DA; border: 1px solid rgba(127,92,24,0.45); border-left: 5px solid #E8731A; border-radius: 8px; padding: 0.9rem 1rem; margin: 0 0 1.5rem; color: #3b2a00; }
     .spons-box p { margin: 0; }
     .spons-hero { width: 100%; height: auto; border-radius: 10px; margin: 0 0 1.25rem; display: block; }
@@ -289,6 +295,7 @@
 
 <main id="main">
 <div class="pv-banner" role="status">PREVIEW &mdash; not published. Goes live after payment confirmation.</div><section class="page-head">
+  <img class="ph-bg" src="/img/blog/trimbakeshwar-pilgrimage-guide-hero.webp" alt="Trimbakeshwar Temple with illustrations of temple visit, Kaal Sarp Dosh and Pitra Dosh puja" width="1600" height="900" fetchpriority="high" />
   <div class="ph-inner">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/blog/">Guides</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Trimbakeshwar Pilgrimage Guide</span></nav>
     
@@ -300,7 +307,6 @@
 </section>
 <div class="article-wrap">
   <article class="article-body" data-reading-body>
-    <img class="spons-hero" src="/img/blog/trimbakeshwar-pilgrimage-guide-hero.webp" alt="Trimbakeshwar Temple with illustrations of temple visit, Kaal Sarp Dosh and Pitra Dosh puja" width="1600" height="900" fetchpriority="high" />
     <div class="spons-box" data-sponsored-disclosure><p><strong>Sponsored post.</strong> This is a sponsored post written by a partner. NashikTourism.com has not verified the services or claims of the sites it links to. For our own sourced guide, see <a href="/discover-nashik/trimbakeshwar/">Trimbakeshwar Temple, Nashik &ndash; Visitor Guide</a>.</p></div>
 
     <h2 id="introduction">Introduction</h2>
