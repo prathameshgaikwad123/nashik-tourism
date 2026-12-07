@@ -23,7 +23,10 @@ def main_of(h):
 
 
 def without_strip(h):
-    return re.sub(r'<div class="kumbh-strip".*?</button></div></div>', "", h, flags=re.S)
+    """Drop the site-wide Kumbh strip and the 'Going for Kumbh 2027?' block: both quote the Kumbh DATES' status from facts.json,
+    not any distance. This test is about distances."""
+    h = re.sub(r'<div class="kumbh-strip".*?</button></div></div>', "", h, flags=re.S)
+    return re.sub(r'<!-- BEGIN:NT-KUMBH-BLOCK -->.*?<!-- END:NT-KUMBH-BLOCK -->', "", h, flags=re.S)
 
 
 class RoutePages(unittest.TestCase):

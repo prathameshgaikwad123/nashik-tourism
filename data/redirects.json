@@ -2,6 +2,11 @@
   "_about": "Every URL that no longer exists (or never did, but gets traffic) and the page that replaced it. tools/build-seo-files.py turns this into nashiktourism/_redirects (Cloudflare Pages / Netlify syntax, all 301). tools/tests/test_seo.py fails the build if a target is missing or if an internal link still points at a source. Add a row here whenever a URL moves or is retired; never delete one.",
   "redirects": [
     {
+      "from": "/blog/nashik-kumbh-mela-2027-complete-guide/",
+      "to": "/kumbh-mela-2027/",
+      "why": "PR E3 item 8, approved by the editor on 7 Dec 2026: the 771-word pointer page competed with the Kumbh hub for the same terms; it held no fact the hub lacks"
+    },
+    {
       "from": "/blog/nashik-ramkund-ghat-guide/",
       "to": "/blog/ramkund-ghat-nashik-guide/",
       "why": "word-order variant that gets Search Console impressions (PR E1)"

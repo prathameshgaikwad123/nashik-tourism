@@ -46,6 +46,8 @@ STEPS = [
     ("apply-seo.py", "social tags, image sizes and sponsored-link marking on hand-written pages"),
     ("apply-affiliate.py", "sponsored/nofollow rel and optional affiliate parameters on booking links"),
     ("apply-enquiry-cta.py", "one enquiry call-to-action block on the Kumbh hub, stay and reach guides"),
+    ("apply-kumbh-block.py", "the contextual 'Going for Kumbh 2027?' block on the distance hub, transport pages, Trimbakeshwar, Panchavati and Ramkund"),
+    ("apply-contextual-links.py", "in-body contextual links into the Kumbh hub, where-to-stay and snan-dates pages (data/contextual-links.json)"),
     ("apply-fact-cards.py", "the Kumbh dates sidebar card, generated from facts.json on every hand-written guide"),
     ("apply-kumbh.py", "Kumbh visual identity: theme class, imagery band and countdown on the Kumbh pages"),
     ("apply-hreflang.py", "reciprocal hreflang on the five English/Marathi page pairs"),

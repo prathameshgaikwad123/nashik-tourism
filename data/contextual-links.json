@@ -1,0 +1,70 @@
+{
+  "_about": "In-body contextual links into the three Kumbh target pages (PR E3 item 7), applied by tools/apply-contextual-links.py. Each row: the page, a regex that locates a heading or paragraph, and the sentence inserted as a new paragraph after the first </p> that follows it. Sentences use only claims already on the site.",
+  "links": [
+    {
+      "page": "/blog/how-to-reach-nashik-for-kumbh-mela/",
+      "after": "<h2 id=\"tips\">",
+      "html": "Planning around the bathing days? Check the <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates for 2027</a> first, and read <a href=\"/blog/where-to-stay-nashik-kumbh-mela/\">where to stay for the Nashik Kumbh Mela</a> before you pick a base. Our <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a> shows how sure we are of each fact."
+    },
+    {
+      "page": "/blog/best-time-to-visit-nashik/",
+      "after": "<h2 id=\"summary-by-travel-type\">",
+      "html": "Travelling for the Simhastha Kumbh Mela instead? See the <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates</a> and our <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a>. Rooms near the ghats may be in demand around those dates, so read <a href=\"/blog/where-to-stay-nashik-kumbh-mela/\">where to stay in Nashik for the Kumbh</a> early."
+    },
+    {
+      "page": "/blog/nashik-2-day-itinerary/",
+      "after": "<h2 id=\"practical-notes\">",
+      "html": "Travelling during the Kumbh Mela? Check the <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates</a> before you fix your days, and see <a href=\"/blog/where-to-stay-nashik-kumbh-mela/\">where to stay for the Nashik Kumbh Mela</a>."
+    },
+    {
+      "page": "/discover-nashik/kushavarta-kund/",
+      "after": "<h2 id=\"snan-days\">",
+      "html": "The dates of the Amrut Snan, including the one at Kushavarta Tirth, are on our <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">snan dates page</a>. For the wider picture read the <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a>, and for rooms near Trimbakeshwar see <a href=\"/blog/where-to-stay-nashik-kumbh-mela/\">where to stay for the Nashik Kumbh Mela</a>."
+    },
+    {
+      "page": "/blog/nashik-kumbh-mela-for-senior-citizens-2027/",
+      "after": "<h2 id=\"best-dates-for-senior-citizens-at-nashik-kumbh-2027\">",
+      "html": "The official bathing dates are on our <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates page</a>, and the crowd advice we have found, each item marked with its status, is in the <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a>."
+    },
+    {
+      "page": "/blog/nashik-kumbh-mela-for-women-solo-travellers/",
+      "after": "<h2 id=\"best-dates-to-visit-for-women-travelling-solo\">",
+      "html": "The official bathing dates are on our <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates page</a>. The <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a> covers passes, roads and safety, with a status on every fact."
+    },
+    {
+      "page": "/blog/sadhugram-nashik-kumbh-mela-2027-visitor-guide/",
+      "after": "<h2 id=\"best-time-to-visit-sadhugram-during-kumbh-2027\">",
+      "html": "The dates of the main bathing days are on our <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates page</a>; the <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 hub</a> explains what is confirmed and what is not."
+    },
+    {
+      "page": "/blog/dharamshalas-ashrams-nashik-kumbh-2027/",
+      "after": "<h2 id=\"snan-days\">",
+      "html": "Check the <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates</a> before you book, and see the <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a> for the status of passes and roads."
+    },
+    {
+      "page": "/blog/hotels-near-trimbakeshwar/",
+      "after": "<h2 id=\"snan-days\">",
+      "html": "The dates themselves are on our <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates page</a>, and the <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a> lists what has and has not been announced."
+    },
+    {
+      "page": "/blog/where-to-stay-nashik-kumbh-mela/",
+      "after": "<h2 id=\"tips\">",
+      "html": "Book around the <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">official Amrut Snan dates</a>, not around guesses, and read the <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a> for the status of passes and roads."
+    },
+    {
+      "page": "/accessible-nashik/",
+      "after": "id=\"places\"",
+      "html": "For the Simhastha Kumbh Mela itself, the <a href=\"/kumbh-mela-2027/#h-acc\">Kumbh Mela 2027 guide</a> has a section on accessibility at the Kumbh, with what is and is not yet announced."
+    },
+    {
+      "page": "/transport/",
+      "after": "id=\"g-reach\"",
+      "html": "Travelling for the Kumbh? The <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a> shows what has been announced about roads, parking and special services, and <a href=\"/blog/where-to-stay-nashik-kumbh-mela/\">where to stay for the Nashik Kumbh Mela</a> covers where to base yourself."
+    },
+    {
+      "page": "/kumbh-mela-2027/stay-directory/",
+      "after": "Every property below pays to be listed",
+      "html": "Looking for dates and arrangements first? See the <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a> and the <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates</a>."
+    }
+  ]
+}

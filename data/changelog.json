@@ -129,12 +129,6 @@
     },
     {
       "date": "2026-11-22",
-      "path": "/blog/nashik-kumbh-mela-2027-complete-guide/",
-      "type": "restructured",
-      "summary": "Added a short quick answer at the top, a byline crediting the NashikTourism.com Editorial Team and per-page structured data (Article, breadcrumbs, FAQ where the page has one). Body content unchanged."
-    },
-    {
-      "date": "2026-11-22",
       "path": "/blog/how-to-reach-nashik-for-kumbh-mela/",
       "type": "restructured",
       "summary": "Added a short quick answer at the top, a byline crediting the NashikTourism.com Editorial Team and per-page structured data (Article, breadcrumbs, FAQ where the page has one). Body content unchanged."
@@ -456,6 +450,12 @@
       "path": "/blog/where-to-stay-nashik-kumbh-mela/",
       "type": "updated",
       "summary": "Added an area-by-area table (distance status, who it suits, snan-day access) and links to the new dharamshala and Trimbakeshwar hotel guides."
+    },
+    {
+      "date": "2026-12-07",
+      "path": "/kumbh-mela-2027/",
+      "type": "restructured",
+      "summary": "The short \"Nashik Kumbh Mela 2027 Guide\" pointer page in the blog now redirects here (editor-approved, 7 Dec 2026). It held no fact that this page lacks; the dates, links and sources it showed are all on this hub."
     }
   ]
 }

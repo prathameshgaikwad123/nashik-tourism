@@ -57,7 +57,6 @@ QUICK_ANSWER = ("The Nashik Kumbh Mela 2027 (Simhastha) opens with the Dhwajaroh
                 "2027 (Trimbakeshwar), per the Authority&rsquo;s official FAQ. No general-visitor pass has been announced.")
 
 GUIDES = [
-    ("First-time pilgrims", "Nashik Kumbh Mela 2027: the complete guide", "Start here: what the Mela is and how a visit works.", "/blog/nashik-kumbh-mela-2027-complete-guide/"),
     ("Dates", "All Kumbh Mela 2027 snan dates", "The full calendar of bathing dates in our earlier guide.", "/blog/kumbh-mela-2027-all-snan-dates/"),
     ("Senior citizens", "Kumbh Mela for senior citizens", "Planning, health and ghat safety for older pilgrims.", "/blog/nashik-kumbh-mela-for-senior-citizens-2027/"),
     ("Women and solo travellers", "Kumbh Mela for women and solo travellers", "Practical guidance for travelling alone or as a woman.", "/blog/nashik-kumbh-mela-for-women-solo-travellers/"),

@@ -10,14 +10,16 @@ from nt.render import esc, ext_link
 from . import common
 
 PATH = "/blog/trimbakeshwar-to-nashik-distance-route/"
-TITLE = "Nashik to Trimbakeshwar Distance (and Back): km & Time"
+TITLE_TPL = "Nashik to Trimbakeshwar Distance (and Back): %s km"   # km from data/distances.json (headline.cbsKm)
 H1 = "Nashik to Trimbakeshwar Distance (and Back): km, Time & Routes from Station, CBS and Ramkund"
-DESC = "Trimbakeshwar is about 29–30 km from Nashik CBS (55–60 min) and 37–39 km from Nashik Road station. Google Maps, 22 Nov 2026. Distance table, bus, jeep, cab."
+# PR E3 item 9: the snippet no longer gives the whole answer; it points at what the page adds. Only claims already on the page.
+DESC = "Bus, cab or shared jeep from Nashik to Trimbakeshwar: where each leaves from, what we have not verified, and what changes on Kumbh snan days."
 
 
 def build():
     D = common.distances()
     h = D["headline"]
+    TITLE = TITLE_TPL % h["cbsKm"]
     cbs, station = common.row("cbs"), common.row("station")
     quick = ("Nashik to Trimbakeshwar is about %s km by road from Nashik city (CBS), roughly %s, and about %s km (roughly %s) from Nashik Road "
              "railway station; Trimbakeshwar to Nashik is the same distance in the other direction. Measured on Google Maps on 22 November 2026; times vary with traffic."
@@ -71,6 +73,7 @@ def build():
     <h2 id="is-there-a-train-to-trimbakeshwar">Is there a train to Trimbakeshwar?</h2>
     <p>We have not found a direct rail service to Trimbakeshwar. The nearest major station is <strong>Nashik Road</strong> (about 37&ndash;39 km by road, measured on Google Maps on 22 November 2026; see the table). The usual approach is to reach Nashik, by train to Nashik Road or by road, and continue to Trimbakeshwar by bus, jeep or cab. Confirm services on the railways&rsquo; own systems (<a href="/sources/">Indian Railways, Central Railway and NTES</a>). The full station-to-temple guide is at <a href="/transport/nashik-road-station-to-trimbakeshwar/">Nashik Road station to Trimbakeshwar</a>.</p>
 
+    <span id="the-route-what-you-pass-on-the-way"></span><!-- alias: Google still shows a jump link to this earlier id -->
     <h2 id="what-you-pass-on-the-way">What do you pass between Nashik and Trimbakeshwar?</h2>
     <p>Places commonly mentioned along or near the route include:</p>
     <ul>
