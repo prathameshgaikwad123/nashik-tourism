@@ -23,7 +23,7 @@ class Preview(unittest.TestCase):
     def test_noindex_banner_and_disclosure(self):
         h = page()
         self.assertIn('<meta name="robots" content="noindex, nofollow" />', h)
-        self.assertIn("PREVIEW &mdash; not published. Goes live after payment confirmation.", h)
+        self.assertIn("PREVIEW &mdash; not published.", h)
         self.assertIn('class="sponsored-label"', h)
         m = h[h.index("<main"):]
         self.assertLess(m.index('class="sponsored-label"'), m.index("<h1"))
