@@ -468,6 +468,12 @@
       "path": "/transport/trimbakeshwar-to-sula-vineyards/",
       "type": "updated",
       "summary": "Now shows about 25–30 km, roughly 35–45 minutes by car, labelled the editor's estimate (not a Google Maps measurement, credited to no source), with a link to check live traffic on Google Maps."
+    },
+    {
+      "date": "2026-12-07",
+      "path": "/discover-nashik/trimbakeshwar/",
+      "type": "updated",
+      "summary": "Rebuilt as the main Trimbakeshwar temple guide: darshan timings and queue, dress and entry rules, the main pujas, Kushavarta and nearby temples, nearest station and airport (linking the transport pages), where to stay, Kumbh 2027 changes read from the fact file, and nine more FAQs. Every timing or rule we could not source reads Not yet verified."
     }
   ]
 }

@@ -24,7 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome
-from nt import content, render, store
+from nt import aeo, content, render, store
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      "..", "nashiktourism"))
@@ -61,6 +61,10 @@ def _load_destinations():
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides"))
 from guides import places as PLACES_PAGE  # noqa: E402  (the "Places to visit in Nashik" section)
+
+from dest_extra import trimbakeshwar as _TRIMBAK  # noqa: E402  (PR E4: the main temple guide's extra sections)
+
+EXTRAS = {"trimbakeshwar": _TRIMBAK}      # slug -> module with after_history(), reach(), stay(), kumbh_changes(), NAV, FAQS, TITLE, DESCRIPTION
 
 DESTINATIONS = _load_destinations()
 # Category assignments and the contextual next step are fields of the record.
@@ -249,6 +253,10 @@ def build(dest):
     slug = dest["slug"]
     url = "%s/discover-nashik/%s/" % (SITE, slug)
     src, srcset = hero_img(dest)
+    x = EXTRAS.get(slug)
+    if x:
+        dest = dict(dest, faqs=list(dest["faqs"]) + list(x.FAQS), title=x.TITLE, meta=x.DESCRIPTION)
+    modified = aeo.modified_for("/discover-nashik/%s/" % slug, {"published": x.PUBLISHED if x else None, "lastVerified": dest.get("lastVerified")})
 
     why = "\n".join("        <p>%s</p>" % p for p in dest["why"])
     tips = "\n".join("          <li>%s</li>" % t for t in dest["tips"])
@@ -356,7 +364,7 @@ def build(dest):
         "inLanguage": "en-IN"
       },
       %(breadcrumb)s,
-      %(faq_schema)s,
+      %(faq_schema)s,%(article_ld)s
       {
         "@type": "TouristAttraction",
         "@id": "%(url)s#attraction",
@@ -406,7 +414,7 @@ def build(dest):
       <li><a href="#why-visit">Why visit</a></li>
       <li><a href="#see-do">Things to see</a></li>
       <li><a href="#significance">History</a></li>
-      <li><a href="#how-to-reach">How to reach</a></li>%(nav_kumbh)s
+%(nav_x1)s      <li><a href="#how-to-reach">How to reach</a></li>%(nav_x2)s%(nav_kumbh)s
       <li><a href="#accessibility">Accessibility</a></li>
       <li><a href="#best-time">Best time</a></li>
       <li><a href="#nearby">Nearby</a></li>
@@ -418,6 +426,7 @@ def build(dest):
   <div class="dest-wrap">
     <article class="dest-body">
 
+%(byline)s
 %(facts)s
 
       <section id="why-visit">
@@ -435,13 +444,18 @@ def build(dest):
         <p>%(significance)s</p>
       </section>
 
+%(x_history)s
+
       <section id="how-to-reach">
         <h2>How to reach %(name)s</h2>
         <p>%(name)s is in Nashik district, Maharashtra. Nashik itself is reachable by train, bus, road and air, and our <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik guide</a> sets out the options from Mumbai, Pune and Delhi.</p>
 %(reach_extra)s
+%(x_reach)s
       </section>
 
+%(x_stay)s
 %(during_kumbh)s
+%(x_kumbh)s
 %(access)s
 
       <section id="best-time">
@@ -536,6 +550,12 @@ def build(dest):
         "faq_schema": faq_schema,
         "facts": quick_facts_html(dest),
         "reach_extra": reach_extra_html(dest),
+        "x_history": x.after_history() if x else "", "x_reach": x.reach() if x else "", "x_stay": x.stay() if x else "",
+        "x_kumbh": x.kumbh_changes() if x else "",
+        "byline": aeo.byline(modified, None, x.PUBLISHED) if x else "",
+        "article_ld": ("\n      " + json.dumps(x.article_ld("/discover-nashik/%s/" % slug, modified), ensure_ascii=False, indent=2).replace("\n", "\n      ") + ",") if x else "",
+        "nav_x1": "".join('      <li><a href="#%s">%s</a></li>\n' % n for n in x.NAV[:4]) if x else "",
+        "nav_x2": "".join('\n      <li><a href="#%s">%s</a></li>' % n for n in x.NAV[4:]) if x else "",
         "during_kumbh": kumbh_section_html(dest),
         "nav_kumbh": ('\n      <li><a href="#during-kumbh">During Kumbh</a></li>' if dest.get("kumbhRole") else ""),
         "access": access_section_html(dest),
