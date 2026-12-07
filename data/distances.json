@@ -1,7 +1,7 @@
 {
   "_about": "Road distances to Trimbakeshwar, behind the distance hub and the two transport pages. status uses the same vocabulary as facts.json: verified needs verifiedBy + verifiedAt + a source an editor read; reported = published by the named sources but not yet measured by an editor; disputed = the sources disagree (every figure is shown); not_verified = no supporting source yet. Rows marked verified were measured by the site's editor on Google Maps; all other rows are reported, disputed or not verified.",
   "checkedOn": "2026-11-22",
-  "method": "Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured.",
+  "method": "Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement.",
   "headline": {
     "cbsKm": "29–30",
     "stationKm": "37–39",
@@ -9,7 +9,12 @@
     "cbsTime": "55–60 minutes",
     "stationTime": "1 hour 15 minutes",
     "ramkundTime": "1 hour",
-    "driveTime": "55–60 minutes"
+    "driveTime": "55–60 minutes",
+    "shirdiKm": "100–110",
+    "shirdiTime": "2.5–3 hours",
+    "shirdiTimeBusy": "3–3.5 hours",
+    "sulaKm": "25–30",
+    "sulaTime": "35–45 minutes"
   },
   "rows": [
     {
@@ -97,13 +102,15 @@
     },
     {
       "id": "sula",
-      "origin": "Sula Vineyards",
-      "km": "Not yet confirmed",
+      "origin": "Sula Vineyards (from the Trimbakeshwar temple)",
+      "km": "About 25–30 km",
       "status": "not_verified",
-      "time": "Not yet confirmed",
+      "time": "Roughly 35–45 minutes by car; check live traffic",
       "timeStatus": "not_verified",
+      "label": "Editor's estimate — not a Google Maps measurement",
       "cheapest": "Not yet confirmed",
-      "notes": "No published road figure to Trimbakeshwar has been found, and none is derived here: a distance is never computed by adding or subtracting other figures. Needs a Google Maps measurement (Trimbakeshwar temple to Sula Vineyards) by the editor.",
+      "notes": "Editor's estimate. No published page we found gives this figure, so it is credited to no source, and it is not a Google Maps measurement. Check live traffic before you set out.",
+      "liveMapUrl": "https://www.google.com/maps/dir/?api=1&origin=Trimbakeshwar+Jyotirling+Mandir&destination=Sula+Vineyards+Nashik&travelmode=driving",
       "sources": []
     },
     {
@@ -188,23 +195,34 @@
     {
       "id": "shirdi",
       "origin": "Shirdi",
-      "km": "About 76–125 km (sources differ widely)",
-      "status": "disputed",
-      "time": "Not yet confirmed",
-      "timeStatus": "not_verified",
+      "km": "About 100–110 km",
+      "status": "reported",
+      "time": "About 2.5–3 hours in normal traffic; 3–3.5 hours on weekends or festival days",
+      "timeStatus": "reported",
       "cheapest": "Not yet confirmed",
-      "notes": "Published figures disagree widely (about 76, 90 and 125 km, with a 144 km alternative route reported); none is measured. Flagged for a Google Maps measurement by the editor. Check a maps app for your route.",
+      "notes": "By road via Sinnar and Nashik, as reported by a cab operator (editor's choice of source, 7 Dec 2026). It is not a Google Maps measurement by our editor. Other published figures are listed on the Shirdi guide.",
       "sources": [
         {
-          "name": "Savaari: Shirdi to Trimbakeshwar (about 125 km)",
+          "name": "Samruddhi Cabs: Shirdi to Trimbakeshwar distance, route and travel time (dated 4 Oct 2026; accessed 7 Dec 2026)",
+          "url": "https://samruddhicabs.com/blog/shirdi-to-trimbakeshwar-distance-route-travel-time"
+        }
+      ],
+      "sourceDate": "2026-10-04",
+      "accessedOn": "2026-12-07",
+      "otherFigures": [
+        {
+          "km": "about 125 km (144 km by a longer route)",
+          "name": "Savaari: Shirdi to Trimbakeshwar",
           "url": "https://www.savaari.com/blog/shirdi/shirdi-to-trimbakeshwar/"
         },
         {
-          "name": "Kiomoi: distance in Trimbakeshwar (about 90 km)",
+          "km": "about 90 km",
+          "name": "Kiomoi: distance in Trimbakeshwar",
           "url": "https://www.kiomoi.com/attractions/trimbakeshwar-in-nashik/distance-1972"
         },
         {
-          "name": "Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)",
+          "km": "about 76 km",
+          "name": "Maharashtra Planet: How to reach Trimbakeshwar",
           "url": "https://maharashtraplanet.com/?p=2959"
         }
       ]

@@ -7,6 +7,7 @@
 # status 301 and "preserve query string" on. Canonical tags already name the apex.
 
 # --- retired / mistyped URLs ---
+/blog/nashik-kumbh-mela-2027-complete-guide/ /kumbh-mela-2027/ 301
 /blog/nashik-ramkund-ghat-guide/ /blog/ramkund-ghat-nashik-guide/ 301
 /discover-nagshik/igatpuri/ /discover-nashik/igatpuri/ 301
 /blog/nashik-2-day-itinerary.html /blog/nashik-2-day-itinerary/ 301
@@ -40,7 +41,6 @@
 /blog/kumbh-mela-2027-all-snan-dates /blog/kumbh-mela-2027-all-snan-dates/ 301
 /blog/naga-sadhus-kumbh-mela-nashik-2027 /blog/naga-sadhus-kumbh-mela-nashik-2027/ 301
 /blog/nashik-2-day-itinerary /blog/nashik-2-day-itinerary/ 301
-/blog/nashik-kumbh-mela-2027-complete-guide /blog/nashik-kumbh-mela-2027-complete-guide/ 301
 /blog/nashik-kumbh-mela-2027-parking-shuttle-bus /blog/nashik-kumbh-mela-2027-parking-shuttle-bus/ 301
 /blog/nashik-kumbh-mela-e-pass-registration-2027 /blog/nashik-kumbh-mela-e-pass-registration-2027/ 301
 /blog/nashik-kumbh-mela-for-international-tourists /blog/nashik-kumbh-mela-for-international-tourists/ 301
@@ -63,6 +63,7 @@
 /discover-nashik/sula-vineyards /discover-nashik/sula-vineyards/ 301
 /discover-nashik/trimbakeshwar /discover-nashik/trimbakeshwar/ 301
 /editorial-policy /editorial-policy/ 301
+/embed/kumbh-2027-dates /embed/kumbh-2027-dates/ 301
 /events /events/ 301
 /hi/kumbh-mela-2027-snan-tithiyan /hi/kumbh-mela-2027-snan-tithiyan/ 301
 /hi/kumbh-mela-2027 /hi/kumbh-mela-2027/ 301
@@ -82,6 +83,7 @@
 /mr/trimbakeshwar-te-nashik-antar /mr/trimbakeshwar-te-nashik-antar/ 301
 /nashik-now /nashik-now/ 301
 /plan-your-trip /plan-your-trip/ 301
+/press /press/ 301
 /privacy /privacy/ 301
 /search /search/ 301
 /sources /sources/ 301
@@ -108,7 +110,6 @@
 /blog/is-nashik-worth-visiting.html /blog/is-nashik-worth-visiting/ 301
 /blog/kumbh-mela-2027-all-snan-dates.html /blog/kumbh-mela-2027-all-snan-dates/ 301
 /blog/naga-sadhus-kumbh-mela-nashik-2027.html /blog/naga-sadhus-kumbh-mela-nashik-2027/ 301
-/blog/nashik-kumbh-mela-2027-complete-guide.html /blog/nashik-kumbh-mela-2027-complete-guide/ 301
 /blog/nashik-kumbh-mela-2027-parking-shuttle-bus.html /blog/nashik-kumbh-mela-2027-parking-shuttle-bus/ 301
 /blog/nashik-kumbh-mela-e-pass-registration-2027.html /blog/nashik-kumbh-mela-e-pass-registration-2027/ 301
 /blog/nashik-kumbh-mela-for-international-tourists.html /blog/nashik-kumbh-mela-for-international-tourists/ 301
@@ -132,6 +133,7 @@
 /discover-nashik/sula-vineyards.html /discover-nashik/sula-vineyards/ 301
 /discover-nashik/trimbakeshwar.html /discover-nashik/trimbakeshwar/ 301
 /editorial-policy.html /editorial-policy/ 301
+/embed/kumbh-2027-dates.html /embed/kumbh-2027-dates/ 301
 /events.html /events/ 301
 /hi/kumbh-mela-2027-snan-tithiyan.html /hi/kumbh-mela-2027-snan-tithiyan/ 301
 /hi/kumbh-mela-2027.html /hi/kumbh-mela-2027/ 301
@@ -151,6 +153,7 @@
 /mr/trimbakeshwar-te-nashik-antar.html /mr/trimbakeshwar-te-nashik-antar/ 301
 /nashik-now.html /nashik-now/ 301
 /plan-your-trip.html /plan-your-trip/ 301
+/press.html /press/ 301
 /privacy.html /privacy/ 301
 /search.html /search/ 301
 /sources.html /sources/ 301

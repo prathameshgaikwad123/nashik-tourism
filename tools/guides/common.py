@@ -30,13 +30,13 @@ def src_links(r):
 
 
 def km_cell(r):
-    return '%s<br>%s' % (esc(r["km"]), aeo.claim(r["status"], date=(r.get("measuredOn") or CHECKED), short=True))
+    return '%s<br>%s' % (esc(r["km"]), aeo.claim(r["status"], date=(r.get("measuredOn") or CHECKED), short=True, label=r.get("label")))
 
 
 def time_cell(r):
     t = esc(r["time"])
     if r["time"] != "Not yet confirmed":
-        t += "<br>" + aeo.claim(r["timeStatus"], date=(r.get("measuredOn") if r["timeStatus"] == "verified" else None), short=True)
+        t += "<br>" + aeo.claim(r["timeStatus"], date=(r.get("measuredOn") if r["timeStatus"] == "verified" else None), short=True, label=r.get("label"))
     return t
 
 
@@ -50,9 +50,20 @@ def notes_cell(r):
     out = esc(r["notes"])
     if r["id"] in ROW_GUIDES and not r.get("_no_guide_link"):
         out += '<br><a href="%s">Full guide for this route</a>' % ROW_GUIDES[r["id"]]
+    if r.get("liveMapUrl"):
+        out += '<br><a href="%s" rel="noopener noreferrer" target="_blank">Check live traffic on Google Maps</a>' % esc(r["liveMapUrl"])
     if s:
         out += '<br><span class="muted">Sources: %s</span>' % "; ".join(s)
     return out
+
+
+def headline():
+    return distances()["headline"]
+
+
+def other_figures(r):
+    """'about 125 km (144 km by a longer route) (Savaari: ...); about 90 km (Kiomoi: ...)': the other published figures, from the row."""
+    return "; ".join("%s (%s)" % (esc(o["km"]), ext_link(o["url"], esc(o["name"]), item="route-source")) for o in r.get("otherFigures", []))
 
 
 def matrix(ids=None, caption="Road distance to Trimbakeshwar from each starting point"):

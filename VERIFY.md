@@ -31,9 +31,10 @@ Everything below is still open.
 
 | Figure | Currently shown | Suggested source / how |
 |---|---|---|
-| Tapovan, Kapaleshwar, Sula Vineyards, Igatpuri | Not yet confirmed | Google Maps |
+| Tapovan, Kapaleshwar, Igatpuri | Not yet confirmed | Google Maps |
 | Nashik (Ozar) airport | About 40–55 km (sources differ) | Google Maps; AAI page; also confirm which scheduled flights operate |
-| Mumbai, Pune, Shirdi | 166–193 / 209–240 / 76–125 km (sources differ) | Google Maps, NHAI route; Shirdi range is too wide to be useful |
+| Mumbai, Pune | 166–193 / 209–240 km (sources differ) | Google Maps, NHAI route |
+| Shirdi | About 100–110 km, 2.5–3 h (3–3.5 h weekends/festivals), **Reported** | Cab operator's figure (Samruddhi Cabs, dated 4 Oct 2026, accessed 7 Dec 2026), chosen by the editor on 7 Dec 2026; not a Google Maps measurement. Measure on Google Maps to verify |
 | Ramkund is about 2 km from the CBS | Reported (travel listings) | Google Maps |
 | Panchavati to Nashik Road station | 14 km (district site) vs 8 km (earlier copy): disputed | Google Maps; fact `transport.nashik-road.distance` |
 | Kalaram, Sita Gufa, Sundarnarayan distances from the CBS | 2.5–3, 2.7, 2 km (reported) | nashik.gov.in places of interest; Google Maps |
@@ -85,7 +86,7 @@ Everything below is still open.
 | Satkar and Kapila restaurants (earlier copy, not re-verified) | Panchavati page, food section | Site visit |
 | Sula: address side (Gangapur Road), hours, tasting price | Sula page, `dest.sula.*` facts | sulawines.com |
 | Quick answers on 19 guides | `data/pages.json` > `quickAnswer` | Each restates the page's own claims and hedges; read once |
-| Hindi and Marathi quick-answer text | hub, `lang` blocks | Native-speaker proofread |
+| Hindi and Marathi quick-answer text | hub, `lang` blocks | Native-speaker proofread: **confirmed by the editor on 7 Dec 2026** (reported to Claude by the site owner; no reviewer name recorded). `/hi/` and `/mr/` stay indexable (PR E2, no behaviour change) |
 
 ## 7. Owner decisions (not facts)
 
@@ -105,8 +106,8 @@ and `measuredOn` in `data/distances.json` (the 22 Nov precedent). Claude Code do
 
 | Route | Today | Notes |
 |---|---|---|
-| Trimbakeshwar temple to Sula Vineyards | Not yet verified, no published figure | The earlier unsourced "about 15 km west of Nashik" was removed; no figure is ever derived from other rows |
-| Shirdi to Trimbakeshwar | Sources differ (about 76, 90, 125 km; a 144 km alternative) | The 76 km end looks wrong; Maps decides. The 125 km / about 3 hr figure comes from a cab-booking aggregator, so it is listed as one of several, not as the answer |
+| Trimbakeshwar temple to Sula Vineyards | About 25–30 km, roughly 35–45 min by car; labelled **Editor's estimate, not a Google Maps measurement**; credited to no source | Editor's decision, 7 Dec 2026. The earlier unsourced "about 15 km west of Nashik" was removed; no figure is ever derived from other rows. Measure on Google Maps to verify |
+| Shirdi to Trimbakeshwar | Reported: about 100–110 km via Sinnar and Nashik (cab operator); other published figures (about 76, 90, 125 km; a 144 km alternative) shown lower on the page | Editor chose the Samruddhi Cabs page on 7 Dec 2026. Maps decides before this can be Verified |
 | Nashik (Ozar) airport to Trimbakeshwar | Sources differ (about 40 to 55 km) | Also needs the time |
 | Tapovan, Kapaleshwar, Igatpuri | Not yet verified | |
 

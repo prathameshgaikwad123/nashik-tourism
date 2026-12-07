@@ -1,23 +1,6 @@
 {
   "_about": "Per-page editorial metadata for hand-written pages. tools/apply-verification.py reads it to inject the 'how current is this guide' notice and the verification block into each guide. topic sets how soon the page needs re-review (data/site-config.json > freshness.pageReviewDays). notice picks the wording. Set lastVerified + verificationStatus when an editor has checked the page against its sources; the badge and the content-health report update on the next build.",
   "pages": {
-    "/blog/nashik-kumbh-mela-2027-complete-guide/": {
-      "template": "article",
-      "topic": "kumbh",
-      "notice": "kumbh",
-      "published": "2026-04-05",
-      "lastReviewed": null,
-      "lastVerified": null,
-      "verificationStatus": "not_verified",
-      "sources": [
-        "ntka",
-        "divcom-gr",
-        "dgipr",
-        "pib"
-      ],
-      "showDates": true,
-      "quickAnswer": "This page is a short pointer to our main Nashik Kumbh Mela 2027 guide. The Simhastha runs from 31 October 2026 to 24 July 2028, per the Authority's official FAQ, but many arrangements are not yet announced. Use the Kumbh hub, live updates and sources, where every fact shows its status and source."
-    },
     "/blog/how-to-reach-nashik-for-kumbh-mela/": {
       "template": "article",
       "topic": "transport",

@@ -1,5 +1,6 @@
 """/hi/trimbakeshwar-se-nashik-doori/ — original Hindi guide; English twin: /blog/trimbakeshwar-to-nashik-distance-route/"""
 import json
+import re
 import os
 
 from nt.paths import DATA
@@ -27,8 +28,8 @@ ROWS = {
                 ["गूगल मैप्स: रामकुंड, पंचवटी से त्र्यंबकेश्वर ज्योतिर्लिंग मंदिर, सड़क मार्ग, 22 नवंबर 2026"]),
     "tapovan": ("तपोवन", NY, None, NY, NY, "कोई प्रकाशित आँकड़ा नहीं मिला; मैप ऐप पर देखें। संपादक द्वारा गूगल मैप्स पर मापना बाकी है।", []),
     "kapaleshwar": ("कपालेश्वर मंदिर", NY, None, NY, NY, "कोई प्रकाशित आँकड़ा नहीं मिला; मैप ऐप पर देखें। संपादक द्वारा गूगल मैप्स पर मापना बाकी है।", []),
-    "sula": ("सुला वाइनयार्ड्स", NY, None, NY, NY,
-             "त्र्यंबकेश्वर तक का सड़क आँकड़ा कहीं प्रकाशित नहीं मिला, और हम उसे दूसरे आँकड़ों को जोड़-घटाकर नहीं निकालते। संपादक द्वारा गूगल मैप्स पर मापना बाकी है।", []),
+    "sula": ("सुला वाइनयार्ड्स (त्र्यंबकेश्वर मंदिर से)", "लगभग {sulaKm} किमी", "@sulaKm", "कार से करीब {sulaTimeN} मिनट; लाइव ट्रैफ़िक जाँच लें", NY,
+             "संपादक का अनुमान। हमें कोई प्रकाशित पृष्ठ नहीं मिला जो यह आँकड़ा देता हो, इसलिए इसे किसी स्रोत का नहीं बताया गया, और यह गूगल मैप्स की माप नहीं है। निकलने से पहले लाइव ट्रैफ़िक जाँच लें।", []),
     "airport": ("नाशिक (ओझर) हवाई अड्डा", "लगभग 40–55 किमी (स्रोतों में मतभेद)", "40–55", NY,
                 "अभी तय नहीं; पहले से बुक की गई टैक्सी सामान्य विकल्प है",
                 "ज़्यादातर सूचियों में लगभग 40 किमी, एक जगह लगभग 55 किमी। इस हवाई अड्डे के भरोसे योजना बनाने से पहले देख लें कि कौन-सी उड़ानें चल रही हैं।",
@@ -40,18 +41,38 @@ ROWS = {
     "pune": ("पुणे", "लगभग 209–240 किमी (स्रोतों में मतभेद)", "209–240", NY, NY,
              "कौन-सा रास्ता गिना गया, इस पर अनुमान लगभग 209 से लगभग 240 किमी तक बदलते हैं।",
              ["रोम2रियो: पुणे से त्र्यंबकेश्वर (सड़क से लगभग 231 किमी)", "महाराष्ट्र प्लैनेट: त्र्यंबकेश्वर कैसे पहुँचें (लगभग 209 किमी)", "घुमक्कड़: त्र्यंबकेश्वर ज्योतिर्लिंग यात्रा (240 किमी)"]),
-    "shirdi": ("शिर्डी", "लगभग 76–125 किमी (स्रोतों में भारी अंतर)", "76–125", NY, NY,
-               "प्रकाशित आँकड़े बहुत अलग-अलग हैं (लगभग 76, 90 और 125 किमी; वैकल्पिक रास्ता 144 किमी) और एक भी मापा हुआ नहीं। संपादक द्वारा गूगल मैप्स पर मापना बाकी है; तब तक मैप ऐप देखें।",
-               ["सावारी: शिर्डी से त्र्यंबकेश्वर (लगभग 125 किमी)", "कियोमोई: त्र्यंबकेश्वर में दूरी (लगभग 90 किमी)", "महाराष्ट्र प्लैनेट: त्र्यंबकेश्वर कैसे पहुँचें (लगभग 76 किमी)"]),
+    "shirdi": ("शिर्डी", "लगभग {shirdiKm} किमी", "@shirdiKm", "सामान्य ट्रैफ़िक में करीब {shirdiTimeN} घंटे; सप्ताहांत या त्योहार के दिन {shirdiBusyN} घंटे", NY,
+               "सिन्नर और नाशिक होकर सड़क मार्ग; एक कैब ऑपरेटर का प्रकाशित आँकड़ा (रिपोर्ट किया गया), हमारे संपादक की गूगल मैप्स माप नहीं। अन्य साइटों के अलग आँकड़े शिर्डी मार्गदर्शिका में दिए हैं।",
+               ["समृद्धि कैब्स: शिर्डी से त्र्यंबकेश्वर दूरी, मार्ग और यात्रा-समय (4 अक्टूबर 2026 का पृष्ठ; 7 दिसंबर 2026 को देखा गया)"]),
 }
+
+
+LABEL = "संपादक का अनुमान — गूगल मैप्स की माप नहीं"   # shown instead of the status word on a row that carries `label` in distances.json (the editor's estimate)
+
+
+def chip_for(r, key):
+    html = c.chip(r[key], r.get("measuredOn"))
+    if r.get("label"):
+        html = re.sub(r"</span>[^<]*</span>$", "</span>%s</span>" % esc(LABEL), html)
+    return html
+
+
+def tokens(h):
+    """The Shirdi and Sula figures, from data/distances.json headline, so no Shirdi or Sula figure is typed in this file."""
+    return {"shirdiKm": h["shirdiKm"], "shirdiTimeN": h["shirdiTime"].split(" ")[0], "shirdiBusyN": h["shirdiTimeBusy"].split(" ")[0],
+            "sulaKm": h["sulaKm"], "sulaTimeN": h["sulaTime"].split(" ")[0]}
 
 
 def table():
     dist = json.load(open(os.path.join(DATA, "distances.json"), encoding="utf-8"))
+    tok = tokens(dist["headline"])
     body = []
     for r in dist["rows"]:
         origin, km, guard, time_, cheap, notes, names = ROWS[r["id"]]
-        if guard:
+        km, time_, notes = km.format(**tok), time_.format(**tok), notes.format(**tok)
+        if guard and guard.startswith("@"):
+            assert dist["headline"][guard[1:]] in r["km"], "distances.json changed for %s (%s): update wording" % (r["id"], r["km"])
+        elif guard:
             assert guard in r["km"], "distances.json changed for %s (%s): update Hindi wording" % (r["id"], r["km"])
         else:
             assert r["km"] == "Not yet confirmed", "distances.json now has a figure for %s: add Hindi wording" % r["id"]
@@ -59,9 +80,9 @@ def table():
         links = "; ".join(ext_link(sr["url"], esc(n), item="hi-distance-" + r["id"]) for sr, n in zip(r.get("sources", []), names))
         time_cell = esc(time_)
         if time_ != NY:
-            time_cell += "<br>" + c.chip(r["timeStatus"], r.get("measuredOn"))
+            time_cell += "<br>" + chip_for(r, "timeStatus")
         body.append('<tr><th scope="row">%s</th><td>%s<br>%s</td><td>%s</td><td>%s</td><td>%s%s</td></tr>' % (
-            esc(origin), esc(km), c.chip(r["status"], r.get("measuredOn")), time_cell, esc(cheap), notes,
+            esc(origin), esc(km), chip_for(r, "status"), time_cell, esc(cheap), notes,
             ('<br><span class="muted">स्रोत: %s</span>' % links) if links else ""))
     return ('<div class="table-scroll" tabindex="0" role="region" aria-label="तालिका: हर शुरुआती जगह से त्र्यंबकेश्वर तक सड़क की दूरी">'
             '<table class="key-facts dist-matrix"><caption>हर शुरुआती जगह से त्र्यंबकेश्वर तक सड़क की दूरी</caption><thead><tr>'

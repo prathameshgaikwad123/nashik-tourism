@@ -149,7 +149,7 @@ class HindiContent(unittest.TestCase):
                 self.assertFalse(re.search(r"[A-Za-z]{3,}", label.replace("EN", "")), "%s: %r" % (p, label))
 
     def test_every_chip_uses_the_hindi_vocabulary(self):
-        vocab = set(i18n.STATUS_HI.values())
+        vocab = set(i18n.STATUS_HI.values()) | {"संपादक का अनुमान — गूगल मैप्स की माप नहीं"}     # + the Sula estimate label (PR E5)
         for p in i18n.HI_PATHS:
             for txt in re.findall(r'<span class="st st-fact st-\w+"><span class="st-i"[^>]*>[^<]*</span>([^<]*)</span>', read(p)):
                 head_ = "सत्यापित" if txt.startswith("सत्यापित ") else txt

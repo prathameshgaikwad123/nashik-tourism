@@ -46,7 +46,9 @@ def all_pages():
     for dp, _d, files in os.walk(ROOT):
         if "index.html" in files:
             rel = os.path.relpath(os.path.join(dp, "index.html"), ROOT).replace(os.sep, "/")
-            out.append("/" if rel == "index.html" else "/" + rel[:-len("index.html")])
+            path = "/" if rel == "index.html" else "/" + rel[:-len("index.html")]
+            if not path.startswith("/embed/"):          # standalone iframe card: no site chrome, theme or strip
+                out.append(path)
     return sorted(out)
 
 

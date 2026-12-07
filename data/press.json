@@ -1,0 +1,10 @@
+{
+  "_about": "Contact details and image list for /press/. contactEmail is null until the site owner supplies a press address; /press/ then links to the contact form (topic: press). Never invent an address.",
+  "contactEmail": null,
+  "images": [
+    {"file": "/img/blog/dharamshalas-ashrams-hero.webp", "square": "/img/blog/dharamshalas-ashrams-hero-square.webp", "alt": "Illustration for the dharamshalas and ashrams stay guide"},
+    {"file": "/img/blog/hotels-near-trimbakeshwar-hero.webp", "square": "/img/blog/hotels-near-trimbakeshwar-hero-square.webp", "alt": "Illustration for the hotels near Trimbakeshwar guide"},
+    {"file": "/img/kumbh/elderly-children-guide-hero.webp", "square": "/img/kumbh/elderly-children-guide-hero-square.webp", "alt": "Illustration for the Kumbh guide for elderly visitors and children"},
+    {"file": "/img/kumbh/ramkund-or-trimbakeshwar-hero.webp", "square": "/img/kumbh/ramkund-or-trimbakeshwar-hero-square.webp", "alt": "Illustration for the Ramkund or Trimbakeshwar guide"}
+  ]
+}
