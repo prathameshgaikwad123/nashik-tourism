@@ -38,7 +38,7 @@ CSS = """    .pv-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 1
     .page-head { position: relative; overflow: hidden; isolation: isolate; }
     .page-head .ph-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
     .page-head::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,10,26,0.78), rgba(13,10,26,0.86)); }
-    .page-head h1 { font-size: clamp(1.3rem, 3.1vw, 2.1rem); font-weight: 600; line-height: 1.25; max-width: 30ch; }
+    .page-head h1 { font-size: clamp(1.3rem, 3.1vw, 2.1rem); font-weight: 600; line-height: 1.25; max-width: 46ch; }
     .page-head .sponsored-label { font-weight: 600; font-size: 0.62rem; letter-spacing: 0.08em; padding: 0.1rem 0.5rem; }
     .page-head .byline { font-weight: 400; }
     .spons-box { background: #FFF6DA; border: 1px solid rgba(127,92,24,0.45); border-left: 5px solid #E8731A; border-radius: 8px; padding: 0.9rem 1rem; margin: 0 0 1.5rem; color: #3b2a00; }
