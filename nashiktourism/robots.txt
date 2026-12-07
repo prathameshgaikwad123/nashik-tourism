@@ -50,6 +50,8 @@ User-agent: Bytespider
 User-agent: *
 
 Allow: /
+# Private preview pages (noindex, never linked)
+Disallow: /preview/
 # Private / utility paths
 Disallow: /login
 Disallow: /admin
