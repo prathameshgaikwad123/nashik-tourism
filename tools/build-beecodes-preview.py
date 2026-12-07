@@ -118,7 +118,7 @@ def build():
     head = head.replace("<h1", '<div class="spons-top"><span class="sponsored-label" data-sponsored>Sponsored</span></div>\n<h1', 1)   # badge sits above the H1
     art = '<div class="article-wrap">\n  <article class="article-body" data-reading-body>%s  </article>\n</div>' % (
         BODY % {"img": IMG, "alt": esc(ALT), "pitra": LINK_PITRA, "kaal": LINK_KAAL, "rel": REL})
-    banner = '<div class="pv-banner" role="status">PREVIEW &mdash; not published. Goes live after payment confirmation.</div>'
+    banner = '<div class="pv-banner" role="status">PREVIEW &mdash; not published.</div>'
     art_ld = aeo.article_ld(path, TITLE, DESC, PUBLISHED, PUBLISHED, SITE + OG)
     art_ld["author"] = {"@type": "Organization", "name": "Sponsored post"}
     html = pagekit.render(path, TITLE, DESC, banner + head + "\n" + art, crumbs=crumbs, jsonld=[art_ld, aeo.organization_ld()], css=CSS,
