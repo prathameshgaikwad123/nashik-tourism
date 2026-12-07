@@ -70,6 +70,17 @@ class LivePost(unittest.TestCase):
         for f in ("facts.json",):
             self.assertNotIn("pilgrimage-guide-kaal", open(os.path.join(DATA, f), encoding="utf-8").read())
 
+    def test_blog_index_card_is_one_labelled_card_in_the_kumbh_group(self):
+        idx = read("blog/index.html")
+        self.assertEqual(idx.count('href="%s"' % PATH), 1)
+        group = idx[idx.index('id="kumbh-mela" aria-labelledby'):idx.index('id="nashik-guides" aria-labelledby')]
+        card = group[group.index('class="gcard gcard-spons"'):]
+        card = card[:card.index("</a>")]
+        self.assertIn('data-tags="kumbh-mela sponsored"', card)
+        self.assertIn('data-sponsored>Sponsored</span>', card)
+        order = [m.start() for m in re.finditer(r'<a class="gcard', group)]
+        self.assertEqual(group.index('class="gcard gcard-spons"'), order[4] + len('<a '), "sponsored card is the 5th card")
+
     def test_no_editorial_page_links_to_it(self):
         me = os.path.join(ROOT, PATH.strip("/"), "index.html")
         allowed = os.path.join(ROOT, "blog", "index.html")
