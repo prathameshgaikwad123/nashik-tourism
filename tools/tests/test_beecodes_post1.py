@@ -1,4 +1,6 @@
-"""BEECODES sponsored post #1 (private preview): noindex everywhere, unlinked, two sponsored links, no editorial placement."""
+"""BEECODES sponsored post #1 (live after payment): Sponsored badge and disclosure, two sponsored links, indexable, in the sitemap and blog
+index only, and the old preview URL is gone."""
+import html as htmllib
 import json
 import os
 import re
@@ -9,62 +11,86 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from nt.paths import DATA, ROOT  # noqa: E402
 
 CFG = json.load(open(os.path.join(DATA, "beecodes-post1.json"), encoding="utf-8"))
-PATH = "/preview/bc-%s/" % CFG["previewId"]
+PATH = CFG["finalPath"]
 
 
 def page():
     return open(os.path.join(ROOT, PATH.strip("/"), "index.html"), encoding="utf-8").read()
 
 
-class Preview(unittest.TestCase):
-    def test_id_is_12_hex(self):
+def read(name):
+    return open(os.path.join(ROOT, name), encoding="utf-8").read()
+
+
+class LivePost(unittest.TestCase):
+    def test_is_live_and_preview_id_is_12_hex(self):
+        self.assertEqual(CFG["mode"], "live")
         self.assertRegex(CFG["previewId"], r"^[0-9a-f]{12}$")
 
-    def test_noindex_banner_and_disclosure(self):
+    def test_indexable_without_banner(self):
         h = page()
-        self.assertIn('<meta name="robots" content="noindex, nofollow" />', h)
-        self.assertIn("PREVIEW &mdash; not published.", h)
-        self.assertIn('class="sponsored-label"', h)
-        m = h[h.index("<main"):]
+        self.assertNotIn("noindex", h)
+        self.assertNotIn("pv-banner", h)
+        self.assertNotIn("PREVIEW", h)
+        self.assertIn('<link rel="canonical" href="https://nashiktourism.com%s" />' % PATH, h)
+
+    def test_badge_above_h1_and_disclosure_before_first_h2(self):
+        m = page()
+        m = m[m.index("<main"):]
         self.assertLess(m.index('class="sponsored-label"'), m.index("<h1"))
         self.assertLess(m.index("data-sponsored-disclosure"), m.index("<h2"))
-        self.assertIn("By ", "By ")  # byline is not the Editorial Team
-        self.assertNotIn("Editorial Team</a>", h[h.index("data-byline"):h.index("data-byline") + 300])
+        self.assertIn("This is a sponsored post written by a partner.", m)
+        self.assertIn("Sponsored post &middot; Published", m)
+        self.assertNotIn("Editorial Team</a>", m[m.index("data-byline"):m.index("data-byline") + 300])
 
-    def test_exactly_two_external_links_all_sponsored_nofollow(self):
+    def test_exactly_two_external_links_all_sponsored_nofollow_and_bold(self):
         h = page()
-        main = h[h.index('<main'):h.index('</main>')]
+        main = h[h.index("<main"):h.index("</main>")]
         ext = re.findall(r'<a\s[^>]*href="https?://(?!nashiktourism\.com)[^"]*"[^>]*>', main)
         self.assertEqual(len(ext), 2, ext)
         for tag in ext:
             self.assertIn('rel="sponsored nofollow"', tag)
+        self.assertEqual(len(re.findall(r'<strong><a href="https://trimbakeshwarpandit\.org/[^"]*" rel="sponsored nofollow">', main)), 2)
         self.assertNotIn("best-pandit-in-trimbakeshwar-who-is", h)
 
-    def test_schema_has_no_faq(self):
+    def test_schema_article_and_breadcrumbs_no_faq(self):
         h = page()
         self.assertIn('"Article"', h)
         self.assertIn('"BreadcrumbList"', h)
         self.assertNotIn("FAQPage", h)
 
-    def test_hidden_from_every_public_surface(self):
-        for f in ("sitemap.xml", "llms.txt", "llms-full.txt", "search-index.json", "posts.json"):
-            self.assertNotIn("/preview/", open(os.path.join(ROOT, f), encoding="utf-8").read(), f)
-        self.assertIn("Disallow: /preview/", open(os.path.join(ROOT, "robots.txt")).read())
-        self.assertIn("X-Robots-Tag: noindex", open(os.path.join(ROOT, "_headers")).read())
+    def test_in_sitemap_and_blog_index_marked_sponsored_nowhere_else(self):
+        url = "https://nashiktourism.com" + PATH
+        self.assertIn("<loc>%s</loc>" % url, read("sitemap.xml"))
+        idx = read("blog/index.html")
+        self.assertIn('href="%s"' % PATH, idx)
+        self.assertIn("data-sponsored>Sponsored</span>", idx)
+        for f in ("llms.txt", "llms-full.txt", "search-index.json", "posts.json", "index.html"):
+            self.assertNotIn(PATH, read(f), f)
+        for f in ("facts.json",):
+            self.assertNotIn("pilgrimage-guide-kaal", open(os.path.join(DATA, f), encoding="utf-8").read())
 
-    def test_no_page_links_to_the_preview(self):
+    def test_no_editorial_page_links_to_it(self):
         me = os.path.join(ROOT, PATH.strip("/"), "index.html")
+        allowed = os.path.join(ROOT, "blog", "index.html")
         for dp, _d, files in os.walk(ROOT):
             for n in files:
-                if n.endswith((".html", ".xml", ".json", ".txt", ".js")):
+                if n.endswith(".html"):
                     full = os.path.join(dp, n)
-                    if full != me:
-                        self.assertNotIn(CFG["previewId"], open(full, encoding="utf-8", errors="ignore").read(), full)
+                    if full not in (me, allowed):
+                        self.assertNotIn(PATH, open(full, encoding="utf-8").read(), full)
 
-    def test_images_in_budget(self):
-        for f, w in (("img/blog/trimbakeshwar-pilgrimage-guide-hero.webp", 1600), ("img/blog/trimbakeshwar-pilgrimage-guide-og.webp", 1200)):
+    def test_preview_url_is_gone(self):
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "preview", "bc-" + CFG["previewId"])))
+        for dp, _d, files in os.walk(ROOT):
+            for n in files:
+                if n.endswith((".html", ".xml", ".txt")):
+                    self.assertNotIn(CFG["previewId"], open(os.path.join(dp, n), encoding="utf-8", errors="ignore").read(), n)
+
+    def test_images_and_title(self):
+        for f in ("img/blog/trimbakeshwar-pilgrimage-guide-hero.webp", "img/blog/trimbakeshwar-pilgrimage-guide-og.webp"):
             self.assertLess(os.path.getsize(os.path.join(ROOT, f)), 250 * 1024)
-        self.assertLessEqual(len(__import__("html").unescape(re.search(r"<title>(.*?)</title>", page()).group(1))), 60)
+        self.assertLessEqual(len(htmllib.unescape(re.search(r"<title>(.*?)</title>", page()).group(1))), 60)
 
 
 if __name__ == "__main__":

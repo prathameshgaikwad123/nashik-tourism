@@ -244,7 +244,7 @@ def main():
             n = len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1))).split())
             if not 40 <= n <= 60:
                 err(path, "quick answer is %d words (must be 40-60)" % n)
-        elif "data-reading-body" in raw and "noindex" not in raw[:6000]:
+        elif "data-reading-body" in raw and "noindex" not in raw[:6000] and "data-sponsored-disclosure" not in raw:   # a partner post carries no answer box
             err(path, "guide has no quick answer")
 
     # Sponsored content is never "Verified", and its outbound links are sponsored + nofollow.

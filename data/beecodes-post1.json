@@ -1,6 +1,7 @@
 {
-  "_about": "BEECODES sponsored post #1. mode 'preview' serves the page at /preview/bc-<previewId>/ (noindex, nofollow, banner, not in sitemap or blog index). The editor must say 'BEECODES paid' before it moves to finalPath. previewId is random and fixed once generated.",
-  "mode": "preview",
+  "_about": "BEECODES sponsored post #1. 'live' = the editor confirmed BEECODES paid (2026-12-07): the page is served at finalPath, indexable, in the sitemap and listed in the blog index marked Sponsored. The old /preview/bc-<previewId>/ folder is deleted on every build, so that link is dead. previewId is kept only so the build can remove it.",
+  "mode": "live",
   "previewId": "8bfb0632bf72",
-  "finalPath": "/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/"
+  "finalPath": "/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/",
+  "paidConfirmedOn": "2026-12-07"
 }

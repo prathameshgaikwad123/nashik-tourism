@@ -39,6 +39,8 @@ SKIP = {"nav-template.html", "404.html"}
 
 def og_image_for(slug, posts):
     p = posts.get(slug)
+    if p and p.get("image", "").startswith(SITE + "/img/"):
+        return p["image"]                      # a self-hosted image (the sponsored partner post)
     if p and "/upload/" in p.get("image", ""):
         head, tail = p["image"].split("/upload/", 1)
         if not re.match(r"^[a-z]_", tail):
@@ -214,6 +216,10 @@ def process(html, path, posts, modified):
 def main():
     check = "--check" in sys.argv
     posts = {p["slug"]: p for p in json.load(open(os.path.join(ROOT, "posts.json"), encoding="utf-8"))}
+    sp = json.load(open(os.path.join(ROOT, "..", "data", "beecodes-post1.json"), encoding="utf-8"))
+    if sp.get("mode") == "live":               # the paid post is not in posts.json; give apply-seo its own image, title and date
+        posts[sp["finalPath"].strip("/").split("/")[-1]] = {"title": "Trimbakeshwar Pilgrimage Guide: Kaal Sarp & Pitra Dosh Puja", "date": "2026-12-07",
+                                                           "image": SITE + "/img/blog/trimbakeshwar-pilgrimage-guide-og.webp"}
     newest = {}
     for e in store.load("changelog")["entries"]:
         p = e["path"].split("#")[0]
