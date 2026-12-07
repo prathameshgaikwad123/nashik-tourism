@@ -85,7 +85,7 @@ Everything below is still open.
 | Satkar and Kapila restaurants (earlier copy, not re-verified) | Panchavati page, food section | Site visit |
 | Sula: address side (Gangapur Road), hours, tasting price | Sula page, `dest.sula.*` facts | sulawines.com |
 | Quick answers on 19 guides | `data/pages.json` > `quickAnswer` | Each restates the page's own claims and hedges; read once |
-| Hindi and Marathi quick-answer text | hub, `lang` blocks | Native-speaker proofread |
+| Hindi and Marathi quick-answer text | hub, `lang` blocks | Native-speaker proofread: **confirmed by the editor on 7 Dec 2026** (reported to Claude by the site owner; no reviewer name recorded). `/hi/` and `/mr/` stay indexable (PR E2, no behaviour change) |
 
 ## 7. Owner decisions (not facts)
 
