@@ -13,11 +13,12 @@ Usage:  python3 tools/build-beecodes-preview.py
 """
 import json
 import os
+import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt import aeo, pagekit  # noqa: E402
-from nt.paths import DATA, SITE  # noqa: E402
+from nt.paths import DATA, ROOT, SITE  # noqa: E402
 from nt.render import esc  # noqa: E402
 
 TITLE = "Trimbakeshwar Pilgrimage Guide: Kaal Sarp & Pitra Dosh Puja"
@@ -45,6 +46,8 @@ CSS = """    .pv-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 1
     .spons-box p { margin: 0; }
     .spons-hero { width: 100%; height: auto; border-radius: 10px; margin: 0 0 1.25rem; display: block; }
     .spons-top { margin: 0 0 0.75rem; }"""
+
+CSS_LIVE = "\n".join(l for l in CSS.splitlines() if not l.lstrip().startswith((".pv-banner", "font: 400 0.72rem", "body { padding-top")))
 
 BODY = """
     <img class="spons-hero" src="%(img)s" alt="%(alt)s" width="1600" height="900" loading="lazy" />
@@ -107,9 +110,15 @@ BODY = """
 def build():
     with open(os.path.join(DATA, "beecodes-post1.json"), encoding="utf-8") as fh:
         cfg = json.load(fh)
-    if cfg["mode"] != "preview":
-        raise SystemExit("ERROR: only the private preview (STEP 1) is implemented; go-live waits for 'BEECODES paid'")
-    path = "/preview/bc-%s/" % cfg["previewId"]
+    live = cfg["mode"] == "live"
+    old = os.path.join(ROOT, "preview", "bc-%s" % cfg["previewId"])
+    if live and os.path.isdir(old):
+        shutil.rmtree(old)                      # the preview link stops working (404; a static host cannot send 410 from _redirects)
+        try:
+            os.rmdir(os.path.dirname(old))      # drop /preview/ itself once empty
+        except OSError:
+            pass
+    path = cfg["finalPath"] if live else "/preview/bc-%s/" % cfg["previewId"]
     crumbs = [("Home", "/"), ("Guides", "/blog/"), ("Trimbakeshwar Pilgrimage Guide", path)]
     byline = ('<p class="byline" data-byline>Sponsored post &middot; Published <time datetime="%s">7 Dec 2026</time> '
               '&middot; Not verified by NashikTourism.com</p>' % PUBLISHED)
@@ -118,15 +127,15 @@ def build():
     head = head.replace("<h1", '<div class="spons-top"><span class="sponsored-label" data-sponsored>Sponsored</span></div>\n<h1', 1)   # badge sits above the H1
     art = '<div class="article-wrap">\n  <article class="article-body" data-reading-body>%s  </article>\n</div>' % (
         BODY % {"img": IMG, "alt": esc(ALT), "pitra": LINK_PITRA, "kaal": LINK_KAAL, "rel": REL})
-    banner = '<div class="pv-banner" role="status">PREVIEW &mdash; not published.</div>'
+    banner = "" if live else '<div class="pv-banner" role="status">PREVIEW &mdash; not published.</div>'
     art_ld = aeo.article_ld(path, TITLE, DESC, PUBLISHED, PUBLISHED, SITE + OG)
     art_ld["author"] = {"@type": "Organization", "name": "Sponsored post"}
-    html = pagekit.render(path, TITLE, DESC, banner + head + "\n" + art, crumbs=crumbs, jsonld=[art_ld, aeo.organization_ld()], css=CSS,
-                          raw_title=True, og_image=SITE + OG, og_alt=ALT, robots="noindex, nofollow", modified=PUBLISHED,
+    html = pagekit.render(path, TITLE, DESC, banner + head + "\n" + art, crumbs=crumbs, jsonld=[art_ld, aeo.organization_ld()], css=CSS if not live else CSS_LIVE,
+                          raw_title=True, og_image=SITE + OG, og_alt=ALT, robots="index, follow, max-image-preview:large" if live else "noindex, nofollow", modified=PUBLISHED,
                           published=PUBLISHED, og_size=(1200, 675))
     html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />', 1)
     pagekit.write(path, html)
-    print("built private preview " + path)
+    print("built %s %s" % ("LIVE sponsored post" if live else "private preview", path))
 
 
 if __name__ == "__main__":

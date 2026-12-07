@@ -26,6 +26,7 @@ Also fixed here, because they were properties of the generated markup:
 
 Usage:  python3 tools/build-blog.py
 """
+import json
 import os
 import sys
 
@@ -140,6 +141,35 @@ def card(post, cat_cls, featured=False):
         iso, pretty, read, P.short_title(post), P.trim(post["excerpt"]))
 
 
+def sponsored_group():
+    """The paid BEECODES post, listed ONLY here, in its own group and marked Sponsored (it is not in posts.json, so the homepage, search
+    index and every editorial listing leave it out). Present only once the editor has confirmed payment (mode 'live')."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bc1", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-beecodes-preview.py"))
+    bc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bc)
+    cfg = json.load(open(os.path.join(P.ROOT, "..", "data", "beecodes-post1.json"), encoding="utf-8"))
+    if cfg.get("mode") != "live":
+        return []
+    return ["""      <section class="guide-group" id="sponsored" aria-labelledby="h-sponsored">
+        <h2 id="h-sponsored">Sponsored</h2>
+        <p class="gg-sub">Written by a partner and labelled as sponsored. NashikTourism.com has not verified the services or claims of the sites it links to.</p>
+        <div class="guide-grid">
+        <a class="gcard" href="%s" data-tags="sponsored" data-search="%s">
+          <div class="gcard-img">
+            <img src="%s" width="600" height="338" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <p class="gmeta"><span class="sponsored-label" data-sponsored>Sponsored</span><time datetime="%s">7 Dec 2026</time></p>
+            <h3>%s</h3>
+            <p>%s</p>
+            <span class="rlink">Read the sponsored post <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        </div>
+      </section>""" % (cfg["finalPath"], P.esc((bc.TITLE + " " + bc.DESC + " sponsored").lower()), bc.OG, bc.PUBLISHED, P.esc(bc.TITLE), P.esc(bc.DESC))]
+
+
 def build():
     all_posts = P.load()
     all_posts.sort(key=lambda p: p.get("date", ""), reverse=True)
@@ -174,6 +204,8 @@ def build():
 %s
         </div>
       </section>""" % (anchor, anchor, anchor, heading, standfirst, cards))
+
+    groups.extend(sponsored_group())
 
     f_cls = P.CATEGORIES.get(featured.get("category", ""), ("cat-default",))[0]
     f_mins = P.reading_time(featured["slug"])
