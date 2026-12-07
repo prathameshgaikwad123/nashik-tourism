@@ -7,6 +7,7 @@
 # status 301 and "preserve query string" on. Canonical tags already name the apex.
 
 # --- retired / mistyped URLs ---
+/blog/nashik-ramkund-ghat-guide/ /blog/ramkund-ghat-nashik-guide/ 301
 /discover-nagshik/igatpuri/ /discover-nashik/igatpuri/ 301
 /blog/nashik-2-day-itinerary.html /blog/nashik-2-day-itinerary/ 301
 /blog/best-type-to-visit-nashik/ /blog/best-time-to-visit-nashik/ 301

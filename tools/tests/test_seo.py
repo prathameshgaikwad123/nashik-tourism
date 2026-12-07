@@ -114,6 +114,10 @@ class DeliberateNotFounds(unittest.TestCase):
     def test_requested_search_console_redirects_exist(self):
         rows = {r["from"]: r["to"] for r in json.load(open(os.path.join(REPO, "data", "redirects.json"), encoding="utf-8"))["redirects"]}
         self.assertEqual(rows["/blog/best-places-to-visit-in-nashik/"], "/discover-nashik/")
+        self.assertEqual(rows["/blog/nashik-ramkund-ghat-guide/"], "/blog/ramkund-ghat-nashik-guide/")   # PR E1
+        self.assertTrue(os.path.isfile(os.path.join(REPO, "nashiktourism", "blog", "ramkund-ghat-nashik-guide", "index.html")))
+        self.assertIn("/blog/nashik-ramkund-ghat-guide/ /blog/ramkund-ghat-nashik-guide/ 301",
+                      open(os.path.join(REPO, "nashiktourism", "_redirects"), encoding="utf-8").read())
 
 
 class Distances(unittest.TestCase):
@@ -198,6 +202,8 @@ class SitemapStylesheet(unittest.TestCase):
 
     def test_sitemaps_reference_the_local_css(self):
         for name in ("sitemap.xml", "news-sitemap.xml"):
+            if not os.path.exists(os.path.join(REPO, "nashiktourism", name)):
+                continue    # news-sitemap.xml exists only while NEWS_SITEMAP_ENABLED and an update is in the window
             with open(os.path.join(REPO, "nashiktourism", name), encoding="utf-8") as fh:
                 head = fh.read(400)
             self.assertIn('<?xml-stylesheet type="text/css" href="/sitemap.css"?>', head, name)
@@ -208,4 +214,5 @@ class SitemapStylesheet(unittest.TestCase):
     def test_sitemap_is_still_well_formed_xml(self):
         import xml.dom.minidom
         for name in ("sitemap.xml", "news-sitemap.xml"):
-            xml.dom.minidom.parse(os.path.join(REPO, "nashiktourism", name))
+            if os.path.exists(os.path.join(REPO, "nashiktourism", name)):
+                xml.dom.minidom.parse(os.path.join(REPO, "nashiktourism", name))

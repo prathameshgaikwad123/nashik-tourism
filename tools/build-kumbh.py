@@ -128,6 +128,9 @@ def live_band(prof):
   <span class="lb-text">%s</span></div></div>""" % ("" if prof["liveBand"] else " hidden", text)
 
 
+HUB_PUBLISHED = "2026-11-21"   # first commit of the hub generator
+
+
 def phase_json():
     import json
     return '<script type="application/json" id="nt-phases">%s</script>' % json.dumps(lifecycle.client_payload()).replace("</", "<\\/")
@@ -150,7 +153,8 @@ def hub():
         statuslang.hub_lede(),
         crumbs=[("Home", "/"), ("Kumbh Mela 2027", None)], eyebrow="Kumbh hub",
         extra='<p class="ph-stamp"><span>Facts last checked: <strong>%s</strong></span><span>Phase: <strong>%s</strong></span></p>' % (
-            render.esc(render.fmt_date(stamp) if stamp else "not recorded"), render.esc(prof["label"])))
+            render.esc(render.fmt_date(stamp) if stamp else "not recorded"), render.esc(prof["label"]))
+        + aeo.byline((stamp or HUB_PUBLISHED)[:10], None, HUB_PUBLISHED))
 
     qa = aeo.quick_answer(QUICK_ANSWER)
     glance = """<section class="sec k-sec" id="at-a-glance" aria-labelledby="h-glance"><div class="inner">
@@ -319,11 +323,15 @@ def hub():
 
     faq_ld = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": render.plain(a)}} for q, a in faq_pairs()]}
+    # Article with dateModified, same pattern as the blog guides (PR E1). datePublished is the date the hub was first committed.
+    hub_desc = "Nashik Simhastha Kumbh Mela 2027 guide: official dates, where to stay, passes, roads and safety, each marked verified, reported or unconfirmed, with sources."
+    art_ld = aeo.article_ld("/kumbh-mela-2027/", "Nashik Simhastha Kumbh Mela 2027: Dates, Stay, Passes", hub_desc,
+                            HUB_PUBLISHED, (stamp or HUB_PUBLISHED)[:10], pagekit.OG_DEFAULT)
     html = pagekit.render(
         "/kumbh-mela-2027/", "Nashik Simhastha Kumbh Mela 2027: Dates, Stay, Passes",
         "Nashik Simhastha Kumbh Mela 2027 guide: official dates, where to stay, passes, roads and safety, each marked verified, reported or unconfirmed, with sources.",
-        body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/")], css=CSS, jsonld=[faq_ld], raw_title=True,
-        modified=stamp)
+        body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/")], css=CSS, jsonld=[art_ld, faq_ld, aeo.organization_ld()], raw_title=True,
+        modified=stamp, published=HUB_PUBLISHED)
     html = html.replace("</head>", '  <meta name="nt-section" content="kumbh" />\n</head>', 1)
     pagekit.write("/kumbh-mela-2027/", html)
 

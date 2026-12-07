@@ -124,6 +124,8 @@
   },
   "news": {
     "_note": "Google News / Discover. Every published update needs an image at least 1200px wide (validate-data fails otherwise). defaultImage is a photograph the site already owns (source 4032x2268, served here at 1600x900); cms.py uses it when an editor does not pass a more specific one.",
+    "NEWS_SITEMAP_ENABLED": false,
+    "_NEWS_SITEMAP_ENABLED": "false = /news-sitemap.xml is not generated and robots.txt does not list it (the site does not publish news daily, so the 48-hour window is usually empty and Search Console flags an empty news sitemap). Set true, or set the env var NEWS_SITEMAP_ENABLED=true, during the Mela when updates are daily. When true the file is still skipped if it would have zero <url> entries. NewsArticle schema and timestamps on /updates/ pages are unaffected.",
     "publicationName": "NashikTourism.com",
     "language": "en",
     "minImageWidth": 1200,

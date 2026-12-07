@@ -4,7 +4,7 @@ Which page types output which JSON-LD types, and whether the rules hold.
 
     python3 tools/schema-audit.py          # table + rule check (exit 1 on a violation)
 
-Rules (PR D1): Organization + WebSite (with SearchAction) on the home page; Article with dateModified on guides;
+Rules (PR D1): Organization + WebSite (no SearchAction, removed in PR E1) on the home page; Article with dateModified on guides;
 BreadcrumbList on every page except the home page; Event only where its date is Verified (tools/check-event-jsonld.py
 holds the field-level check). No other schema types may appear.
 """
@@ -20,7 +20,7 @@ from nt.paths import ROOT  # noqa: E402
 
 ALLOWED = {"Organization", "WebSite", "WebPage", "CollectionPage", "Article", "BreadcrumbList", "FAQPage", "Event", "TouristDestination",
            "TouristAttraction", "NewsArticle", "ItemList", "ListItem", "Question", "Answer", "ImageObject", "Place", "PostalAddress",
-           "SearchAction", "EntryPoint", "Blog", "AboutPage", "ContactPage"}   # Blog/AboutPage already on the hubs; none is added by PR D1
+           "Blog", "AboutPage", "ContactPage"}   # Blog/AboutPage already on the hubs; none is added by PR D1
 TOP = {"Organization", "WebSite", "WebPage", "CollectionPage", "Article", "BreadcrumbList", "FAQPage", "Event", "TouristDestination", "NewsArticle", "AboutPage", "ContactPage"}
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 
@@ -79,8 +79,10 @@ def main():
                 problems.append("%s: schema type %s is not in the allowed list" % (path, t))
         if path == "/":
             site = next((n for n in nodes if n.get("@type") == "WebSite"), None)
-            if "Organization" not in types or not site or (site.get("potentialAction") or {}).get("@type") != "SearchAction":
-                problems.append("/: needs Organization + WebSite with SearchAction")
+            if "Organization" not in types or not site:
+                problems.append("/: needs Organization + WebSite")
+            if site and site.get("potentialAction"):
+                problems.append("/: WebSite must not carry a SearchAction (retired; Googlebot crawls the template URL)")
         if k in ("blog guide", "route guide", "translated guide") or (k == "destination" and "Article" in types):
             art = next((n for n in nodes if n.get("@type") == "Article"), None)
             if not art or not art.get("dateModified"):
