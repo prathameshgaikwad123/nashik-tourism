@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-07-maharashtra-gov-2e5b78dd",
+  "createdAt": "2026-12-07T01:56:47.909418+05:30",
+  "origin": "monitor",
+  "sourceId": "maharashtra-gov",
+  "sourceName": "Government of Maharashtra",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.maharashtra.gov.in/",
+  "extracted": {
+    "title": "Change detected on Government of Maharashtra",
+    "summary": "पर्यटन विभागाच्या कार्यालयीन कामकाजासाठी संगणक प्रिंटर टोनर रिफिलिंग आणि नवीन टोनर खरेदी करण्याबाबत पुरवठादारांकडून दरपत्रके...",
+    "category": "Government",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "पर्यटन विभागाच्या कार्यालयीन कामकाजासाठी संगणक प्रिंटर टोनर रिफिलिंग आणि नवीन टोनर खरेदी करण्याबाबत पुरवठादारांकडून दरपत्रके...\nआर्थोस्कोपि इंम्पलांट करिता स्थानिक...\nवैज्ञानिक सहायक गट-क (Cyber &TASI) व वैज्ञानिक अधिकारी, गट-ब (Cyber &TASI) ही पदे करार...\nमहाराजा सयाजीराव गायकवाड सारथी गुणवंत मुला-मुलींना परदेशात उच्च शिक्षणासाठी शिष्यवृत्ती योजना सन 2026-27 जाहिरात टप्पा-...\nमंत्रालयीन अवर सचिव/कक्ष अधिकारी संवर्गातून सेवानिवृत्त झालेल्या अधिकऱ्‍यांची कंत्राटी/करार पध्दतीने नियुक्तीची...\nमहाराष्ट्र शैक्षणिक दौरा ‘म्युझियम ऑन व्हील्स’...\nनवीन पायाभूत वर्ष 2022-23 नुसार सन 2025-26 करिता स्थूल राज्य उत्पन्नाचे अस्थायी...\nशासकीय वाहन क्र. MH01AN 0654विक्रीची निविदा...",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-07-maharashtra-tourism-864f2175",
+  "createdAt": "2026-12-07T01:56:47.909418+05:30",
+  "origin": "monitor",
+  "sourceId": "maharashtra-tourism",
+  "sourceName": "Maharashtra Tourism (MTDC)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.maharashtratourism.gov.in/",
+  "extracted": {
+    "title": "Change detected on Maharashtra Tourism (MTDC)",
+    "summary": "A tribute to Bharat Ratna Dr. Babasaheb Ambedkar.",
+    "category": "Tourism",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "A tribute to Bharat Ratna Dr. Babasaheb Ambedkar.\nHave you ever visited Chaityabhoomi?\nCan you sum up Maharashtra in one say?\nA Tribute to the Father of the Indian Navy. #maharashtra #indiannaval #navyparade",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
