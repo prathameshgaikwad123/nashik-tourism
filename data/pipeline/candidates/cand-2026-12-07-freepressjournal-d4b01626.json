@@ -1,0 +1,34 @@
+{
+  "id": "cand-2026-12-07-freepressjournal-d4b01626",
+  "createdAt": "2026-12-07T13:29:51.905556+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Nashik: Eight Athletes Complete Oman Ironman Challenge, Including 51-Year-Old Doctor",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "medical"
+    ]
+  },
+  "excerpt": "Nashik: Eight Athletes Complete Oman Ironman Challenge, Including 51-Year-Old Doctor\nFake Liquor Racket Busted In Pune; 5 Arrested, Stock Worth ₹34.10 Lakh Seized\nPune: Bishnoi Gang Link Under Scanner After Youth's Abduction & Murder In Manchar\nPune: Electric Car Catches Fire On Busy Karvenagar DP Road, Vehicle Completely Gutted\nPune: Ambegaon Farmers Spend Up To ₹2,000 Per Tanker To Save Drying Onion Crops\nPune Residents Struggle With Changing Weather As Cold & Cough Cases Spike\nPune Railway Job Fraud: 63-Year-Old Man Duped Of ₹6.5 Lakh On Promise Of Securing Employment For His Son Under Sports Quota\nA 63-year-old Pune man was allegedly cheated of ₹6.5 lakh by a person who promised to secure a... Read More\nPune Hit-And-Run Case: 40-Year-Old Gym Trainer Arrested After Car Fatally Hits Unidentified Pedestrian In Koregaon Park\nA 40-year-old gym trainer was arrested for allegedly fatally hitting a pedestrian with his car in... Read More\nPune Cyber Fraud: 43-Year-Old Man Loses ₹4.4 Lakh While Trying To Book Accommodation At Shri Gajanan Maharaj Sansthan Online\nA 43-year-old Pune man allegedly lost ₹4.4 lakh to a cyber fraudster while trying to book... Read More\nPune Airport Bomb Threat",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

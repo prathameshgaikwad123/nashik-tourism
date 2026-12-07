@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-07-lokmat-times-nashik-0189a207",
+  "createdAt": "2026-12-07T13:29:51.905556+05:30",
+  "origin": "monitor",
+  "sourceId": "lokmat-times-nashik",
+  "sourceName": "Lokmat Times — Nashik",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.lokmattimes.com/nashik/",
+  "extracted": {
+    "title": "Change detected on Lokmat Times — Nashik",
+    "summary": "Nashik : Nashik Accident: Speeding Dumper Crushes Two-Wheeler in Satpur, One Dead, Another Seriously Injured; CCTV Footage Surfaces",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Nashik : Nashik Accident: Speeding Dumper Crushes Two-Wheeler in Satpur, One Dead, Another Seriously Injured; CCTV Footage Surfaces\nDue to the strong impact, both riders fell onto the road and came under the rear wheels of the dumper truck. The vehicle stopped at the spot after the driver realised something was wrong. ...\nMaharashtra :Devendra Fadnavis Highlights Mumbai Coastal Road, Metro Expansion And Vadhavan Port After 2 Years In Office",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

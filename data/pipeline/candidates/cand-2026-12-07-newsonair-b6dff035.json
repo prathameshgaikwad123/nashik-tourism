@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-07-newsonair-b6dff035",
+  "createdAt": "2026-12-07T13:29:51.905556+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "President Droupadi Murmu to confer Shilp Guru and National Handicrafts Awards 2025 on December 11",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "23 mins ago | National\nPresident Droupadi Murmu to confer Shilp Guru and National Handicrafts Awards 2025 on December 11\nPresident Droupadi Murmu will confer the Shilp Guru and National Handicrafts Awards for the year 2025 on master craftspersons at a ceremony that will be held on Friday in New Delhi.\nThe award ceremony will recognise excellence in craftsmanship, creativity and innovation, and the contribution of craftspersons towards the preservation and promotion of India’s rich handicraft heritage. Union Minister of Textiles, Giriraj Singh, and the Minister of State for Textiles, Pabitra Margherita, will also ...\nUnion Minister Kiren Rijiju visits Mount Nebo in Jordan ahead of High-Level Conference on Humanit...\nIndian Navy will commission indigenously designed & constructed DSC A21 in Mumbai on Dec 8\nPM Modi to inaugurate India Biennale 2026 at Purana Qila in New Delhi today\nCivil Aviation Ministry launches Hub & Spoke flight operations from Guwahati to 14 internati...\nDefence Minister Rajnath Singh pays tribute to armed forces personnel on Armed Forces Flag Day\nUnion Minister Kiren Rijiju visits Mount Nebo in Jordan ahead of High-Level Conference on Humanity in War\nNorth Korea",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
