@@ -63,7 +63,7 @@ Road distance to Trimbakeshwar from each starting point
 
 | Kapaleshwar temple | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
-| Sula Vineyards | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published road figure to Trimbakeshwar has been found, and none is derived here: a distance is never computed by adding or subtracting other figures. Needs a Google Maps measurement (Trimbakeshwar temple to Sula Vineyards) by the editor. Full guide for this route
+| Sula Vineyards (from the Trimbakeshwar temple) | About 25–30 km ○Editor's estimate — not a Google Maps measurement | Roughly 35–45 minutes by car; check live traffic ○Editor's estimate — not a Google Maps measurement | Not yet confirmed | Editor's estimate. No published page we found gives this figure, so it is credited to no source, and it is not a Google Maps measurement. Check live traffic before you set out. Full guide for this route Check live traffic on Google Maps
 
 | Nashik (Ozar) airport | About 40–55 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed; a pre-booked taxi is the usual choice | Most listings say about 40 km; one says about 55 km. Confirm which flights are operating before you plan around this airport. Full guide for this route Sources: Ixigo: Trimbak (airport about 40 km); Maharashtra Planet: How to reach Trimbakeshwar (about 40 km); EaseIndiaTrip: How to reach Trimbakeshwar (about 55 km)
 
@@ -73,9 +73,9 @@ Road distance to Trimbakeshwar from each starting point
 
 | Pune | About 209–240 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed | Estimates run from about 209 km to about 240 km depending on the route counted. Sources: Rome2Rio: Pune to Trimbakeshwar (about 231 km by road); Maharashtra Planet: How to reach Trimbakeshwar (about 209 km); Ghumakkar: Trimbakeshwar Jyotirling yatra (240 km)
 
-| Shirdi | About 76–125 km (sources differ widely) ⚠Sources differ | Not yet confirmed | Not yet confirmed | Published figures disagree widely (about 76, 90 and 125 km, with a 144 km alternative route reported); none is measured. Flagged for a Google Maps measurement by the editor. Check a maps app for your route. Full guide for this route Sources: Savaari: Shirdi to Trimbakeshwar (about 125 km); Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
+| Shirdi | About 100–110 km ◐Reported, not confirmed | About 2.5–3 hours in normal traffic; 3–3.5 hours on weekends or festival days ◐Reported, not confirmed | Not yet confirmed | By road via Sinnar and Nashik, as reported by a cab operator (editor's choice of source, 7 Dec 2026). It is not a Google Maps measurement by our editor. Other published figures are listed on the Shirdi guide. Full guide for this route Sources: Samruddhi Cabs: Shirdi to Trimbakeshwar distance, route and travel time (dated 4 Oct 2026; accessed 7 Dec 2026)
 
-How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
 For five starting points we have a full guide: Nashik Road railway station to Trimbakeshwar, Trimbakeshwar to Panchavati and Ramkund, Shirdi to Trimbakeshwar, Nashik airport to Trimbakeshwar and Trimbakeshwar to Sula Vineyards.
 
@@ -381,7 +381,7 @@ Road distance to Trimbakeshwar: Nashik Road station compared with the CBS
 
 | Nashik Road railway station | About 37–39 km ✓Verified 22 Nov 2026 | Roughly 1 hr 15 min ✓Verified 22 Nov 2026 | Bus or auto to the CBS, then an MSRTC bus to Trimbakeshwar (reported); or a taxi direct | Google Maps showed routes of 37.3, 38.0 and 38.8 km, taking 1 hr 15 min to 1 hr 21 min. Nashik Road is further than the city centre. See the dedicated station guide. Full guide for this route Sources: Google Maps: Nashik Road railway station to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026
 
-How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
 Google Maps showed driving routes of 37.3, 38.0 and 38.8 km, measured on 22 November 2026; other sources give 36 to 40 km depending on the route counted. Because Nashik Road is several kilometres from the city centre, it is further than the CBS (about 29–30 km, also measured on Google Maps). Trimbakeshwar to Nashik Road railway station is the same distance in the other direction.
 
@@ -564,7 +564,7 @@ Road distance to Trimbakeshwar from Ramkund, Panchavati and nearby
 
 | Kapaleshwar temple | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
-How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
 Google Maps showed driving routes of 30.3, 30.5 and 31.1 km from Ramkund to Trimbakeshwar Jyotirling Mandir (measured 22 November 2026; times vary with traffic). That is close to the Nashik CBS figure (about 29–30 km, also measured). The distance is the same from Ramkund to Trimbakeshwar as from Trimbakeshwar to Ramkund. Tapovan and Kapaleshwar temple are in the same part of the city.
 
@@ -681,20 +681,20 @@ Change history
 
 ------------------------------------------------------------------------
 
-# Shirdi to Trimbakeshwar: Distance, Time and How to Travel
+# Shirdi to Trimbakeshwar: 100–110 km, 2.5–3 Hours by Road
 URL: https://nashiktourism.com/transport/shirdi-to-trimbakeshwar/
 
 Transport
 
-# Shirdi to Trimbakeshwar: Distance, Bus, Shared Jeep, Cab and Self-Drive Options
+# Shirdi to Trimbakeshwar: About 100–110 km, 2.5–3 Hours by Road
 
-Two of Maharashtra's best-known pilgrimages, about a morning's drive apart: what is reported, what is disputed, and what to check.
+Two of Maharashtra's best-known pilgrimages, about a morning's drive apart: the route, the time, and how to travel.
 
-By the NashikTourism.com Editorial Team · Last updated 30 Nov 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
+By the NashikTourism.com Editorial Team · Last updated 7 Dec 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
 
 Quick answer
 
-Published figures for Shirdi to Trimbakeshwar disagree: about 76 km, about 90 km and about 125 km by road, plus a longer 144 km alternative route. Sources differ and none is verified; our editor has not yet measured it on Google Maps. Plan on a cab or a change at Nashik, and check a live map first.
+Shirdi to Trimbakeshwar is about 100–110 km by road via Sinnar and Nashik, roughly 2.5–3 hours in normal traffic and 3–3.5 hours on weekends or festival days, as reported by a cab operator (4 October 2026). Our editor has not measured it on Google Maps. A pre-booked cab is the simplest choice; check a live map first.
 
 How to read the figures on this page
 
@@ -712,20 +712,24 @@ The Mela and Amrut Snan dates are marked Verified (checked 22 Nov 2026 against t
 
 - Plan my Kumbh trip: send an enquiry
 
-Many pilgrims combine Shirdi and Trimbakeshwar (also written Trimbak or Tryambakeshwar) on one trip. This guide covers the road between them. The published distances disagree widely, so we show every figure with its source rather than choosing one. The full table for other starting points is in the Nashik to Trimbakeshwar distance guide.
+Many pilgrims combine Shirdi and Trimbakeshwar (also written Trimbak or Tryambakeshwar) on one trip. This guide covers the road between them via Sinnar and Nashik. The lead figure is a cab operator’s published figure, so it is marked Reported, not Verified; other published figures are listed lower on the page. The full table for other starting points is in the Nashik to Trimbakeshwar distance guide.
 
 Trimbakeshwar Temple, the end of the route.
 
 ## How far is Trimbakeshwar from Shirdi?
 
-Road distance to Trimbakeshwar from Shirdi: the published figures differ
+Road distance to Trimbakeshwar from Shirdi: reported figure
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
 
-| Shirdi | About 76–125 km (sources differ widely) ⚠Sources differ | Not yet confirmed | Not yet confirmed | Published figures disagree widely (about 76, 90 and 125 km, with a 144 km alternative route reported); none is measured. Flagged for a Google Maps measurement by the editor. Check a maps app for your route. Full guide for this route Sources: Savaari: Shirdi to Trimbakeshwar (about 125 km); Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
+| Shirdi | About 100–110 km ◐Reported, not confirmed | About 2.5–3 hours in normal traffic; 3–3.5 hours on weekends or festival days ◐Reported, not confirmed | Not yet confirmed | By road via Sinnar and Nashik, as reported by a cab operator (editor's choice of source, 7 Dec 2026). It is not a Google Maps measurement by our editor. Other published figures are listed on the Shirdi guide. Full guide for this route Sources: Samruddhi Cabs: Shirdi to Trimbakeshwar distance, route and travel time (dated 4 Oct 2026; accessed 7 Dec 2026)
 
-How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
-The published figures, none of them measured by us: about 125 km via NH60 and about 144 km by the longer Aurangabad–Nashik route (Savaari: Shirdi to Trimbakeshwar, a cab-booking site), about 90 km (Kiomoi) and about 76 km (Maharashtra Planet). The spread is too wide to use for planning, so the distance is ⚠Sources differ and the time is ○Not yet verified. This route is flagged for a Google Maps measurement by our editor; until then, trust a live map over any figure here. Trimbakeshwar to Shirdi is the same road in the other direction.
+About 100–110 km by road via Sinnar and Nashik, and about 2.5–3 hours in normal traffic (3–3.5 hours on weekends or festival days), according to Samruddhi Cabs: Shirdi to Trimbakeshwar distance, route and travel time (dated 4 Oct 2026; accessed 7 Dec 2026), a cab operator (page dated 4 Oct 2026, accessed 7 Dec 2026) ◐Reported, not confirmed. It is not a Google Maps measurement by our editor. Trimbakeshwar to Shirdi is the same road in the other direction.
+
+### Other figures you may see
+
+Other sites publish different distances for this route, and we have not measured any of them: about 125 km (144 km by a longer route) (Savaari: Shirdi to Trimbakeshwar); about 90 km (Kiomoi: distance in Trimbakeshwar); about 76 km (Maharashtra Planet: How to reach Trimbakeshwar). ⚠Sources differ Use these only as a sense of the spread, and trust a live map over any figure here.
 
 ## How do you travel from Shirdi to Trimbakeshwar: bus, shared jeep, cab or self-drive?
 
@@ -733,13 +737,13 @@ The published figures, none of them measured by us: about 125 km via NH60 and ab
 
 - Shared jeep: A shared jeep from Shirdi to Trimbakeshwar is not something we have found documented. Do not rely on one; ask locally. ○Not yet verified
 
-- Cab or taxi: The practical door-to-door choice for a family or a group. We publish no fare because none is verified. Agree the fare, tolls, waiting time and whether it includes the return before you set off. ○Not yet verified
+- Cab or taxi: The practical door-to-door choice for a family or a group, and the route the lead figure comes from. We publish no fare because none is verified. Agree the fare, tolls, waiting time and whether it includes the return before you set off. ○Not yet verified
 
-- Self-drive: One cab-booking site names NH60 as the shortest route and the Aurangabad–Nashik highway as an alternative, both with tolls; we have not checked that. Tolls, road works and closures change. Use a live maps app on the day, and do not assume parking close to the temple or the Kushavarta Kund on busy days.
+- Self-drive: The route reported runs via Sinnar and Nashik; we have not checked it ourselves. Tolls, road works and closures change. Use a live maps app on the day, and do not assume parking close to the temple or the Kushavarta Kund on busy days.
 
 ## How long does it really take?
 
-We have no verified time for this journey ○Not yet verified. One cab-booking site says about three hours, which we have not timed or confirmed. Allow more for tolls, the Nashik city stretch, a meal and a darshan queue at Trimbakeshwar, and far more on festival and Amrut Snan days. If you want to be back in Shirdi the same day, do not leave the return to chance: confirm the last bus or agree a return cab first.
+The cab operator reports about 2.5–3 hours in normal traffic and 3–3.5 hours on weekends or festival days ◐Reported, not confirmed. We have not timed the journey ourselves. Allow more for tolls, the Nashik city stretch, a meal and a darshan queue at Trimbakeshwar, and far more on Amrut Snan days. If you want to be back in Shirdi the same day, do not leave the return to chance: confirm the last bus or agree a return cab first.
 
 ## What changes during Kumbh Mela 2027?
 
@@ -747,9 +751,9 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 ## Quick answers in Marathi and Hindi
 
-शिर्डी ते त्र्यंबकेश्वर किती कि.मी.? प्रकाशित आकडे वेगवेगळे आहेत (स्रोतांत मतभेद): सुमारे 76, सुमारे 90 आणि सुमारे 125 कि.मी., तसेच 144 कि.मी.चा पर्यायी मार्ग. यांपैकी एकही पडताळलेला नाही; आम्ही अद्याप मोजलेले नाही. निघण्यापूर्वी नकाशा अ‍ॅपवर तपासा.
+शिर्डी ते त्र्यंबकेश्वर किती कि.मी.? सिन्नर आणि नाशिकमार्गे रस्त्याने सुमारे 100–110 कि.मी., सामान्य वाहतुकीत सुमारे 2.5–3 तास (शनिवार-रविवार किंवा सणाच्या दिवशी 3–3.5 तास), असे एका कॅब ऑपरेटरने नोंदवले आहे (नोंदवलेले, अद्याप पडताळलेले नाही; आम्ही गूगल मॅप्सवर मोजलेले नाही). निघण्यापूर्वी नकाशा अ‍ॅपवर तपासा.
 
-शिर्डी से त्र्यंबकेश्वर कितने किलोमीटर? प्रकाशित आँकड़े अलग-अलग हैं (स्रोतों में मतभेद): लगभग 76, लगभग 90 और लगभग 125 किमी, साथ में 144 किमी का वैकल्पिक मार्ग। इनमें से कोई भी सत्यापित नहीं है; हमने अभी इसे मापा नहीं है। निकलने से पहले मैप ऐप पर जाँच लें।
+शिर्डी से त्र्यंबकेश्वर कितने किलोमीटर? सिन्नर और नाशिक होकर सड़क मार्ग से लगभग 100–110 किमी, सामान्य ट्रैफ़िक में करीब 2.5–3 घंटे (सप्ताहांत या त्योहार के दिन 3–3.5 घंटे), ऐसा एक कैब ऑपरेटर ने बताया है (रिपोर्ट किया गया, अभी सत्यापित नहीं; हमने गूगल मैप्स पर नहीं मापा)। निकलने से पहले मैप ऐप पर जाँच लें।
 
 ## What to see and read next
 
@@ -765,7 +769,9 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 ## Sources, by claim
 
-- Shirdi to Trimbakeshwar distance and time (published figures that disagree; none authoritative) Savaari: Shirdi to Trimbakeshwar; Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
+- Shirdi to Trimbakeshwar distance and time (cab operator, reported; dated 4 Oct 2026, accessed 7 Dec 2026) Samruddhi Cabs: Shirdi to Trimbakeshwar distance, route and travel time (dated 4 Oct 2026; accessed 7 Dec 2026)
+
+- Other published figures (shown lower on the page; none measured by us) Savaari: Shirdi to Trimbakeshwar (about 125 km (144 km by a longer route)); Kiomoi: distance in Trimbakeshwar (about 90 km); Maharashtra Planet: How to reach Trimbakeshwar (about 76 km)
 
 - MSRTC bus services Maharashtra State Road Transport Corporation (MSRTC)
 
@@ -775,11 +781,11 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 ### How far is Trimbakeshwar from Shirdi?
 
-Published figures disagree: about 76 km, about 90 km and about 125 km (with a 144 km alternative route). Sources differ, and none is verified; check a live map.
+About 100–110 km by road via Sinnar and Nashik, as reported by a cab operator (Samruddhi Cabs, page dated 4 October 2026). It is a reported figure, not one our editor measured on Google Maps. Other sites publish different figures, listed on this page.
 
 ### How long does it take to go from Shirdi to Trimbakeshwar?
 
-We have no verified time. One cab-booking site says about three hours; allow more for tolls, traffic and queues.
+About 2.5–3 hours in normal traffic and 3–3.5 hours on weekends or festival days, according to the same cab operator (reported, not verified). Allow more for tolls, traffic and the darshan queue.
 
 ### Is there a direct bus from Shirdi to Trimbakeshwar?
 
@@ -795,7 +801,7 @@ For most families and groups a pre-booked cab is the simplest; agree fare, tolls
 
 ### Can I visit Shirdi and Trimbakeshwar on the same day?
 
-It is possible on a quiet day if you start early, but the time is unverified and there is a darshan queue at Trimbakeshwar, so it may be a long day. On Kumbh dates we advise against it.
+It is possible on a quiet day if you start early, but with a reported 2.5–3 hours each way and a darshan queue at Trimbakeshwar it may be a long day. On Kumbh dates we advise against it.
 
 ### Is Trimbakeshwar to Shirdi the same distance?
 
@@ -817,7 +823,7 @@ Published
 
 Last updated
 
-30 Nov 2026
+7 Dec 2026
 
 Last verified
 
@@ -839,13 +845,15 @@ Details can change. Confirm before travelling.
 
 Change history
 
+- 7 Dec 2026 — Lead figure is now about 100–110 km by road via Sinnar and Nashik, 2.5–3 hours (3–3.5 on weekends or festival days), from a cab operator's page dated 4 Oct 2026, marked Reported (editor's choice of source, accessed 7 Dec 2026). The other published figures moved to an 'Other figures you may see' note.
+
 - 30 Nov 2026 — Guide published: Shirdi to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified.
 
 ### Key facts
 
-- Road distanceAbout 76–125 km (sources differ widely) ⚠Sources differ
+- Road distanceAbout 100–110 km ◐Reported, not confirmed
 
-- TimeNot yet confirmed ○Not yet verified
+- TimeAbout 2.5–3 hours in normal traffic; 3–3.5 hours on weekends or festival days ◐Reported, not confirmed
 
 - Direct trainNone found
 
@@ -904,7 +912,7 @@ Road distance to Trimbakeshwar from Nashik (Ozar) airport: the published figures
 
 | Nashik (Ozar) airport | About 40–55 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed; a pre-booked taxi is the usual choice | Most listings say about 40 km; one says about 55 km. Confirm which flights are operating before you plan around this airport. Full guide for this route Sources: Ixigo: Trimbak (airport about 40 km); Maharashtra Planet: How to reach Trimbakeshwar (about 40 km); EaseIndiaTrip: How to reach Trimbakeshwar (about 55 km)
 
-How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
 Most listings say about 40 km (Ixigo, Maharashtra Planet); one says about 55 km (EaseIndiaTrip). The figure is ⚠Sources differ and the journey time is ○Not yet verified. Sources: Ixigo: Trimbak (airport about 40 km); Maharashtra Planet: How to reach Trimbakeshwar (about 40 km); EaseIndiaTrip: How to reach Trimbakeshwar (about 55 km). The distance from Trimbakeshwar to the airport is the same road in the other direction. Before you build a plan around this airport, confirm with the operator and the Airports Authority which flights are actually running.
 
@@ -1045,20 +1053,20 @@ Change history
 
 ------------------------------------------------------------------------
 
-# Trimbakeshwar to Sula Vineyards: Distance and Options
+# Trimbakeshwar to Sula Vineyards: About 25–30 km by Car
 URL: https://nashiktourism.com/transport/trimbakeshwar-to-sula-vineyards/
 
 Transport
 
-# Trimbakeshwar to Sula Vineyards: Distance, Bus, Shared Jeep, Cab and Self-Drive Options
+# Trimbakeshwar to Sula Vineyards: About 25–30 km, Bus, Shared Jeep, Cab and Self-Drive Options
 
-From the Jyotirlinga to the vineyards: what we can say, and what we cannot yet.
+From the Jyotirlinga to the vineyards: our editor's estimate, what it is and is not, and how to check it.
 
-By the NashikTourism.com Editorial Team · Last updated 30 Nov 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
+By the NashikTourism.com Editorial Team · Last updated 7 Dec 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
 
 Quick answer
 
-We have found no published road distance or time from Trimbakeshwar to Sula Vineyards, so both are not yet verified, and we do not work one out from other figures. Check Google Maps for your route before you set out. A cab is the practical choice for both stops; allow extra time on Kumbh days.
+From the Trimbakeshwar temple to Sula Vineyards is about 25–30 km, roughly 35–45 minutes by car; check live traffic. This is our editor's estimate, not a Google Maps measurement, and no published source gives it. A cab is the practical choice for both stops; allow extra time on Kumbh days.
 
 How to read the figures on this page
 
@@ -1076,20 +1084,20 @@ The Mela and Amrut Snan dates are marked Verified (checked 22 Nov 2026 against t
 
 - Plan my Kumbh trip: send an enquiry
 
-Many visitors pair the Trimbakeshwar temple with a vineyard visit. This guide covers the journey from Trimbakeshwar (also written Trimbak or Tryambakeshwar) to Sula Vineyards. Honest answer first: nobody we could find publishes a road distance for this exact pair, and we will not manufacture one by adding or subtracting other figures, because the roads differ. See the Sula Vineyards guide and the distance hub.
+Many visitors pair the Trimbakeshwar temple with a vineyard visit. This guide covers the journey from the Trimbakeshwar temple (also written Trimbak or Tryambakeshwar) to Sula Vineyards. Honest answer first: the figure below is our editor’s estimate. We found no published page that gives this road distance, so we credit no source, and we have not measured it on Google Maps. See the Sula Vineyards guide and the distance hub.
 
 Trimbakeshwar Temple, the end of the route.
 
 ## How far is Sula Vineyards from Trimbakeshwar?
 
-Road distance to Trimbakeshwar from Sula Vineyards: no published figure yet
+Road distance from the Trimbakeshwar temple to Sula Vineyards: editor's estimate
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
 
-| Sula Vineyards | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published road figure to Trimbakeshwar has been found, and none is derived here: a distance is never computed by adding or subtracting other figures. Needs a Google Maps measurement (Trimbakeshwar temple to Sula Vineyards) by the editor. Full guide for this route
+| Sula Vineyards (from the Trimbakeshwar temple) | About 25–30 km ○Editor's estimate — not a Google Maps measurement | Roughly 35–45 minutes by car; check live traffic ○Editor's estimate — not a Google Maps measurement | Not yet confirmed | Editor's estimate. No published page we found gives this figure, so it is credited to no source, and it is not a Google Maps measurement. Check live traffic before you set out. Full guide for this route Check live traffic on Google Maps
 
-How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured. Always check the live route on a maps app for your own starting point.
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
-There is no published figure for the road from Trimbakeshwar to Sula ○Not yet verified, and we have not measured it. It has been flagged for a Google Maps measurement by our editor; until that is done, use a live map. Sula Vineyards’ own site is the place to check opening hours and tasting arrangements.
+About 25–30 km, roughly 35–45 minutes by car; check live traffic on Google Maps. ○Editor's estimate — not a Google Maps measurement It is an estimate by our editor, not a Google Maps measurement and not taken from any published source. Sula Vineyards’ own site is the place to check opening hours and tasting arrangements.
 
 ## How do you travel from Trimbakeshwar to Sula Vineyards: bus, shared jeep, cab or self-drive?
 
@@ -1099,11 +1107,11 @@ There is no published figure for the road from Trimbakeshwar to Sula ○Not yet 
 
 - Cab or taxi: The practical door-to-door option for a half-day combining both stops. Agree the fare, waiting time at each stop and the return before you set off; no fares are verified.
 
-- Self-drive: Use a live maps app for the route. Do not assume parking close to the Trimbakeshwar temple or the Kushavarta Kund on busy days; check Sula’s own arrangements for its visitor hours.
+- Self-drive: Use a live maps app for the route (check live traffic on Google Maps). Do not assume parking close to the Trimbakeshwar temple or the Kushavarta Kund on busy days; check Sula’s own arrangements for its visitor hours.
 
 ## How long does it really take?
 
-We have no verified time for this journey ○Not yet verified. It runs through or around Nashik, so allow for city traffic, and add time for a darshan queue at Trimbakeshwar and any tasting at Sula. Do not plan a tight connection, and keep the return leg flexible.
+Our editor’s estimate is roughly 35–45 minutes by car ○Editor's estimate — not a Google Maps measurement; it is not a measured time, so check live traffic on Google Maps. It runs through or around Nashik, so allow for city traffic, and add time for a darshan queue at Trimbakeshwar and any tasting at Sula. Do not plan a tight connection, and keep the return leg flexible.
 
 ## What changes during Kumbh Mela 2027?
 
@@ -1111,9 +1119,9 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 
 ## Quick answers in Marathi and Hindi
 
-त्र्यंबकेश्वर ते सुला व्हाइनयार्ड्स किती कि.मी.? या दोन ठिकाणांमधील रस्त्याचे प्रकाशित अंतर आम्हाला सापडले नाही (अद्याप पडताळलेले नाही), आणि आम्ही ते इतर आकड्यांवरून काढत नाही. निघण्यापूर्वी नकाशा अ‍ॅपवर तपासा.
+त्र्यंबकेश्वर ते सुला व्हाइनयार्ड्स किती कि.मी.? सुमारे 25–30 कि.मी., कारने साधारण 35–45 मिनिटे; थेट वाहतूक तपासा. हा आमच्या संपादकाचा अंदाज आहे, गूगल मॅप्सवरील मोजमाप नाही, आणि कोणताही प्रकाशित स्रोत हे अंतर देत नाही. निघण्यापूर्वी नकाशा अ‍ॅपवर तपासा.
 
-त्र्यंबकेश्वर से सुला वाइनयार्ड्स कितने किलोमीटर? इन दोनों स्थानों के बीच सड़क की प्रकाशित दूरी हमें नहीं मिली (अभी सत्यापित नहीं), और हम इसे अन्य आँकड़ों से नहीं निकालते। निकलने से पहले मैप ऐप पर जाँच लें।
+त्र्यंबकेश्वर से सुला वाइनयार्ड्स कितने किलोमीटर? लगभग 25–30 किमी, कार से करीब 35–45 मिनट; लाइव ट्रैफ़िक जाँच लें। यह हमारे संपादक का अनुमान है, गूगल मैप्स की माप नहीं, और कोई प्रकाशित स्रोत यह दूरी नहीं देता। निकलने से पहले मैप ऐप पर जाँच लें।
 
 ## What to see and read next
 
@@ -1131,6 +1139,8 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 
 - Visiting Sula (hours and tastings: check its own site) Sula Vineyards (official site)
 
+- Live route and traffic (a maps link, not a source for our figure) Google Maps: Trimbakeshwar Jyotirling Mandir to Sula Vineyards
+
 - MSRTC bus services Maharashtra State Road Transport Corporation (MSRTC)
 
 - Kumbh dates and arrangements Nashik–Trimbakeshwar Kumbh Mela Authority (Office of the Divisional Commissioner, Nashik)
@@ -1139,11 +1149,11 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 
 ### How far is Sula Vineyards from Trimbakeshwar?
 
-We have not found a published road distance, so it is not yet verified. We do not work one out by adding or subtracting other figures, because the roads differ. Check a live map.
+About 25–30 km, roughly 35–45 minutes by car; check live traffic. This is our editor's estimate, not a Google Maps measurement, and no published page we found gives the figure.
 
 ### How long does it take to go from Trimbakeshwar to Sula?
 
-We have no verified time. It runs through or around Nashik; allow generously and far longer on Kumbh days.
+Roughly 35–45 minutes by car, as an editor's estimate that we have not measured. It runs through or around Nashik; allow generously and far longer on Kumbh days.
 
 ### Is there a bus from Trimbakeshwar to Sula Vineyards?
 
@@ -1159,11 +1169,11 @@ A cab for a half-day is the simplest: agree fare, waiting time and return in adv
 
 ### Can I visit Trimbakeshwar and Sula on the same day?
 
-On a quiet day it is possible if you start early, but we have no verified times. On Kumbh dates we advise doing them on separate days.
+On a quiet day it is possible if you start early, but our time is an estimate and there is a darshan queue at Trimbakeshwar. On Kumbh dates we advise doing them on separate days.
 
 ### Is Sula to Trimbakeshwar the same distance as Trimbakeshwar to Sula?
 
-It is the same road, so the kilometres are the same once a figure is published; the time depends on traffic.
+It is the same road, so the kilometres are the same; the time depends on traffic.
 
 ### How will Kumbh Mela 2027 affect this journey?
 
@@ -1181,7 +1191,7 @@ Published
 
 Last updated
 
-30 Nov 2026
+7 Dec 2026
 
 Last verified
 
@@ -1203,13 +1213,15 @@ Details can change. Confirm before travelling.
 
 Change history
 
+- 7 Dec 2026 — Now shows about 25–30 km, roughly 35–45 minutes by car, labelled the editor's estimate (not a Google Maps measurement, credited to no source), with a link to check live traffic on Google Maps.
+
 - 30 Nov 2026 — Guide published: Trimbakeshwar to Sula Vineyards. Every distance and time carries its status and source; nothing is marked Verified.
 
 ### Key facts
 
-- Road distanceNot yet confirmed ○Not yet verified
+- Road distanceAbout 25–30 km ○Editor's estimate — not a Google Maps measurement
 
-- TimeNot yet confirmed ○Not yet verified
+- TimeRoughly 35–45 minutes by car; check live traffic ○Not yet verified
 
 ### Related
 
@@ -1576,7 +1588,7 @@ These guides were written before official arrangements were published. They are 
 
 - Ramkund to TrimbakTrimbakeshwar to Panchavati and RamkundTravelling between the two bathing sites.
 
-- From ShirdiShirdi to TrimbakeshwarPublished distances disagree; what to check.
+- From ShirdiShirdi to TrimbakeshwarRoute, travel time and options by cab, bus or self-drive.
 
 - From the airportNashik airport to TrimbakeshwarThe last leg from Ozar airport.
 
@@ -5329,7 +5341,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 | कपालेश्वर मंदिर | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा. संपादकाने गूगल मॅप्सवर मोजणे बाकी.
 
-| सुला व्हाइनयार्ड्स | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | त्र्यंबकेश्वरपर्यंतचा रस्त्याचा आकडा प्रकाशित सापडला नाही, आणि आम्ही तो इतर आकड्यांची बेरीज-वजाबाकी करून काढत नाही. संपादकाने गूगल मॅप्सवर मोजणे बाकी.
+| सुला व्हाइनयार्ड्स (त्र्यंबकेश्वर मंदिरापासून) | सुमारे 25–30 कि.मी. ○संपादकाचा अंदाज — गूगल मॅप्सवरील मोजमाप नाही | कारने साधारण 35–45 मिनिटे; थेट वाहतूक तपासा ○संपादकाचा अंदाज — गूगल मॅप्सवरील मोजमाप नाही | अद्याप निश्चित नाही | संपादकाचा अंदाज. हा आकडा देणारे कोणतेही प्रकाशित पान आम्हाला सापडले नाही, म्हणून तो कोणत्याही स्रोताचा म्हणून दिलेला नाही, आणि ते गूगल मॅप्सवरील मोजमाप नाही. निघण्यापूर्वी थेट वाहतूक तपासा.
 
 | नाशिक (ओझर) विमानतळ | सुमारे 40–55 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही; आगाऊ बुक केलेली टॅक्सी हा नेहमीचा पर्याय | बहुतेक यादींत सुमारे 40 कि.मी., एका ठिकाणी सुमारे 55 कि.मी. या विमानतळाभोवती योजना आखण्यापूर्वी कोणती उड्डाणे सुरू आहेत ते तपासा. स्रोत: इक्सिगो: त्र्यंबक (विमानतळ सुमारे 40 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 40 कि.मी.); इझइंडियाट्रिप: त्र्यंबकेश्वरला कसे जावे (सुमारे 55 कि.मी.)
 
@@ -5339,7 +5351,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 | पुणे | सुमारे 209–240 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही | कोणता मार्ग धरला यावर अंदाज सुमारे 209 ते सुमारे 240 कि.मी. असे बदलतात. स्रोत: रोम2रिओ: पुणे ते त्र्यंबकेश्वर (रस्त्याने सुमारे 231 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 209 कि.मी.); घुमक्कड: त्र्यंबकेश्वर ज्योतिर्लिंग यात्रा (240 कि.मी.)
 
-| शिर्डी | सुमारे 76–125 कि.मी. (स्रोतांत प्रचंड तफावत) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित आकडे खूप वेगवेगळे आहेत (सुमारे 76, 90 आणि 125 कि.मी.; पर्यायी मार्ग 144 कि.मी.) आणि एकही मोजलेला नाही. संपादकाने गूगल मॅप्सवर मोजणे बाकी; तोवर नकाशा अ‍ॅपवर पाहा. स्रोत: सावरी: शिर्डी ते त्र्यंबकेश्वर (सुमारे 125 कि.मी.); कियोमोई: त्र्यंबकेश्वरमधील अंतर (सुमारे 90 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 76 कि.मी.)
+| शिर्डी | सुमारे 100–110 कि.मी. ◐वृत्तांनुसार, अद्याप पुष्टी नाही | सामान्य वाहतुकीत सुमारे 2.5–3 तास; शनिवार-रविवार किंवा सणाच्या दिवशी 3–3.5 तास ◐वृत्तांनुसार, अद्याप पुष्टी नाही | अद्याप निश्चित नाही | सिन्नर आणि नाशिकमार्गे रस्ता; एका कॅब ऑपरेटरने प्रकाशित केलेला आकडा (नोंदवलेला), आमच्या संपादकाचे गूगल मॅप्सवरील मोजमाप नाही. इतर साइट्सचे वेगळे आकडे शिर्डी मार्गदर्शिकेत दिले आहेत. स्रोत: समृद्धी कॅब्स: शिर्डी ते त्र्यंबकेश्वर अंतर, मार्ग आणि प्रवासाचा वेळ (४ ऑक्टोबर २०२६ चे पान; ७ डिसेंबर २०२६ रोजी पाहिले)
 
 आम्ही कसे मोजले. सीबीएस, नाशिक रोड स्थानक आणि रामकुंड या तीन ओळी 22 नोव्हेंबर 2026 रोजी सकाळी सुमारे 11:50 वाजता त्र्यंबकेश्वर ज्योतिर्लिंग मंदिरापर्यंतच्या गूगल मॅप्सच्या वाहन मार्गांवरून मोजल्या आहेत; वाहतुकीनुसार वेळ बदलते. बाकीच्या ओळी त्यात नाव दिलेल्या प्रकाशित स्रोतांवरून जमवल्या आहेत आणि अजून मोजलेल्या नाहीत. निघण्यापूर्वी तुमच्या स्वतःच्या सुरुवातीच्या ठिकाणासाठी नकाशा अ‍ॅपवर थेट मार्ग पाहा.
 

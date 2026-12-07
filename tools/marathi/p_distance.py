@@ -1,5 +1,6 @@
 """/mr/trimbakeshwar-te-nashik-antar/ — original Marathi guide; English twin: /blog/trimbakeshwar-to-nashik-distance-route/"""
 import json
+import re
 import os
 
 from nt.paths import DATA
@@ -29,8 +30,8 @@ ROWS = {
                 "प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा. संपादकाने गूगल मॅप्सवर मोजणे बाकी.", []),
     "kapaleshwar": ("कपालेश्वर मंदिर", "अद्याप निश्चित नाही", None, "अद्याप निश्चित नाही", "अद्याप निश्चित नाही",
                     "प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा. संपादकाने गूगल मॅप्सवर मोजणे बाकी.", []),
-    "sula": ("सुला व्हाइनयार्ड्स", "अद्याप निश्चित नाही", None, "अद्याप निश्चित नाही", "अद्याप निश्चित नाही",
-             "त्र्यंबकेश्वरपर्यंतचा रस्त्याचा आकडा प्रकाशित सापडला नाही, आणि आम्ही तो इतर आकड्यांची बेरीज-वजाबाकी करून काढत नाही. संपादकाने गूगल मॅप्सवर मोजणे बाकी.", []),
+    "sula": ("सुला व्हाइनयार्ड्स (त्र्यंबकेश्वर मंदिरापासून)", "सुमारे {sulaKm} कि.मी.", "@sulaKm", "कारने साधारण {sulaTimeN} मिनिटे; थेट वाहतूक तपासा", "अद्याप निश्चित नाही",
+             "संपादकाचा अंदाज. हा आकडा देणारे कोणतेही प्रकाशित पान आम्हाला सापडले नाही, म्हणून तो कोणत्याही स्रोताचा म्हणून दिलेला नाही, आणि ते गूगल मॅप्सवरील मोजमाप नाही. निघण्यापूर्वी थेट वाहतूक तपासा.", []),
     "airport": ("नाशिक (ओझर) विमानतळ", "सुमारे 40–55 कि.मी. (स्रोतांत मतभेद)", "40–55", "अद्याप निश्चित नाही",
                 "अद्याप निश्चित नाही; आगाऊ बुक केलेली टॅक्सी हा नेहमीचा पर्याय",
                 "बहुतेक यादींत सुमारे 40 कि.मी., एका ठिकाणी सुमारे 55 कि.मी. या विमानतळाभोवती योजना आखण्यापूर्वी कोणती उड्डाणे सुरू आहेत ते तपासा.",
@@ -43,18 +44,38 @@ ROWS = {
     "pune": ("पुणे", "सुमारे 209–240 कि.मी. (स्रोतांत मतभेद)", "209–240", "अद्याप निश्चित नाही", "अद्याप निश्चित नाही",
              "कोणता मार्ग धरला यावर अंदाज सुमारे 209 ते सुमारे 240 कि.मी. असे बदलतात.",
              ["रोम2रिओ: पुणे ते त्र्यंबकेश्वर (रस्त्याने सुमारे 231 कि.मी.)", "महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 209 कि.मी.)", "घुमक्कड: त्र्यंबकेश्वर ज्योतिर्लिंग यात्रा (240 कि.मी.)"]),
-    "shirdi": ("शिर्डी", "सुमारे 76–125 कि.मी. (स्रोतांत प्रचंड तफावत)", "76–125", "अद्याप निश्चित नाही", "अद्याप निश्चित नाही",
-               "प्रकाशित आकडे खूप वेगवेगळे आहेत (सुमारे 76, 90 आणि 125 कि.मी.; पर्यायी मार्ग 144 कि.मी.) आणि एकही मोजलेला नाही. संपादकाने गूगल मॅप्सवर मोजणे बाकी; तोवर नकाशा अ‍ॅपवर पाहा.",
-               ["सावरी: शिर्डी ते त्र्यंबकेश्वर (सुमारे 125 कि.मी.)", "कियोमोई: त्र्यंबकेश्वरमधील अंतर (सुमारे 90 कि.मी.)", "महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 76 कि.मी.)"]),
+    "shirdi": ("शिर्डी", "सुमारे {shirdiKm} कि.मी.", "@shirdiKm", "सामान्य वाहतुकीत सुमारे {shirdiTimeN} तास; शनिवार-रविवार किंवा सणाच्या दिवशी {shirdiBusyN} तास", "अद्याप निश्चित नाही",
+               "सिन्नर आणि नाशिकमार्गे रस्ता; एका कॅब ऑपरेटरने प्रकाशित केलेला आकडा (नोंदवलेला), आमच्या संपादकाचे गूगल मॅप्सवरील मोजमाप नाही. इतर साइट्सचे वेगळे आकडे शिर्डी मार्गदर्शिकेत दिले आहेत.",
+               ["समृद्धी कॅब्स: शिर्डी ते त्र्यंबकेश्वर अंतर, मार्ग आणि प्रवासाचा वेळ (४ ऑक्टोबर २०२६ चे पान; ७ डिसेंबर २०२६ रोजी पाहिले)"]),
 }
+
+
+LABEL = "संपादकाचा अंदाज — गूगल मॅप्सवरील मोजमाप नाही"   # shown instead of the status word on a row that carries `label` in distances.json (the editor's estimate)
+
+
+def chip_for(r, key):
+    html = c.chip(r[key], r.get("measuredOn"))
+    if r.get("label"):
+        html = re.sub(r"</span>[^<]*</span>$", "</span>%s</span>" % esc(LABEL), html)
+    return html
+
+
+def tokens(h):
+    """The Shirdi and Sula figures, from data/distances.json headline, so no Shirdi or Sula figure is typed in this file."""
+    return {"shirdiKm": h["shirdiKm"], "shirdiTimeN": h["shirdiTime"].split(" ")[0], "shirdiBusyN": h["shirdiTimeBusy"].split(" ")[0],
+            "sulaKm": h["sulaKm"], "sulaTimeN": h["sulaTime"].split(" ")[0]}
 
 
 def table():
     dist = json.load(open(os.path.join(DATA, "distances.json"), encoding="utf-8"))
+    tok = tokens(dist["headline"])
     body = []
     for r in dist["rows"]:
         origin, km, guard, time_, cheap, notes, names = ROWS[r["id"]]
-        if guard:
+        km, time_, notes = km.format(**tok), time_.format(**tok), notes.format(**tok)
+        if guard and guard.startswith("@"):
+            assert dist["headline"][guard[1:]] in r["km"], "distances.json changed for %s (%s): update wording" % (r["id"], r["km"])
+        elif guard:
             assert guard in r["km"], "distances.json changed for %s (%s): update Marathi wording" % (r["id"], r["km"])
         else:
             assert r["km"] == "Not yet confirmed", "distances.json now has a figure for %s: add Marathi wording" % r["id"]
@@ -62,9 +83,9 @@ def table():
         links = "; ".join(ext_link(sr["url"], esc(n), item="mr-distance-" + r["id"]) for sr, n in zip(r.get("sources", []), names))
         time_cell = esc(time_)
         if time_ != "अद्याप निश्चित नाही":
-            time_cell += "<br>" + c.chip(r["timeStatus"], r.get("measuredOn"))
+            time_cell += "<br>" + chip_for(r, "timeStatus")
         body.append('<tr><th scope="row">%s</th><td>%s<br>%s</td><td>%s</td><td>%s</td><td>%s%s</td></tr>' % (
-            esc(origin), esc(km), c.chip(r["status"], r.get("measuredOn")), time_cell, esc(cheap), notes,
+            esc(origin), esc(km), chip_for(r, "status"), time_cell, esc(cheap), notes,
             ('<br><span class="muted">स्रोत: %s</span>' % links) if links else ""))
     return ('<div class="table-scroll" tabindex="0" role="region" aria-label="तक्ता: प्रत्येक सुरुवातीच्या ठिकाणाहून त्र्यंबकेश्वरपर्यंत रस्त्याचे अंतर">'
             '<table class="key-facts dist-matrix"><caption>प्रत्येक सुरुवातीच्या ठिकाणाहून त्र्यंबकेश्वरपर्यंत रस्त्याचे अंतर</caption><thead><tr>'

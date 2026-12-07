@@ -184,7 +184,7 @@ class MarathiContent(unittest.TestCase):
             self.assertNotIn("st-verified", rest, mr)
 
     def test_every_status_chip_uses_the_marathi_vocabulary(self):
-        vocab = set(i18n.STATUS_MR.values())
+        vocab = set(i18n.STATUS_MR.values()) | {"संपादकाचा अंदाज — गूगल मॅप्सवरील मोजमाप नाही"}     # + the Sula estimate label (PR E5)
         for mr in i18n.MR_PATHS:
             for txt in re.findall(r'<span class="st st-fact st-\w+"><span class="st-i"[^>]*>[^<]*</span>([^<]*)</span>', read(mr)):
                 head = txt.split(" ")[0] if txt.startswith("पडताळले ") else txt

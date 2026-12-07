@@ -85,16 +85,28 @@ class RoutePages(unittest.TestCase):
             self.assertNotIn('href="%s"' % p, header, "the Plan menu carries the hub only, not %s" % p)
         self.assertIn('<a href="/transport/">Transport hub</a>', header)
 
-    def test_shirdi_shows_the_disagreement_not_one_aggregator_figure(self):
+    def test_shirdi_leads_with_the_reported_cab_operator_figure_and_keeps_the_others_lower(self):
         h = read("/transport/shirdi-to-trimbakeshwar/")
         m = main_of(h)
-        self.assertIn("st-disputed", m)
-        for figure in ("76", "90", "125", "144"):
-            self.assertIn(figure + " km", m)
-        quick = re.search(r'class="qa-text">(.*?)</p>', m, re.S).group(1)
-        self.assertIn("none is verified", quick)
-        self.assertNotIn("Nearly 3 hr", m)
-        self.assertNotIn("reported, one source", m)
+        d = json.load(open(os.path.join(ROOT, "..", "data", "distances.json"), encoding="utf-8"))
+        km = d["headline"]["shirdiKm"]
+        title = re.search(r"<title>(.*?)</title>", h).group(1)
+        desc = re.search(r'name="description" content="([^"]*)"', h).group(1)
+        self.assertLessEqual(len(title), 60)
+        self.assertLessEqual(len(desc), 155)
+        for where, text in (("title", title), ("h1", re.search(r"<h1>(.*?)</h1>", m).group(1)), ("desc", desc), ("schema", h)):
+            self.assertIn(km, text, where)
+        self.assertNotRegex(desc.lower(), r"sources differ|none is verified")
+        self.assertIn("st-reported", m)
+        self.assertNotIn("st-verified", re.sub(r'<!-- BEGIN:NT-KUMBH-BLOCK -->.*?<!-- END:NT-KUMBH-BLOCK -->', "", m, flags=re.S))
+        self.assertIn("samruddhicabs.com", m)
+        self.assertIn("Other figures you may see", m)
+        self.assertLess(m.index(km), m.index("Other figures you may see"))
+        for figure in ("76", "90", "125"):
+            self.assertGreater(m.index(figure + " km"), m.index("Other figures you may see"))
+        self.assertIn("Sources differ", m)       # the label stays, on the other-figures note
+        faq = re.search(r'"@type": "FAQPage".*', h, re.S).group(0)
+        self.assertIn(km, faq)
 
     def test_sula_carries_no_unsourced_number_and_nothing_derived(self):
         m = main_of(read("/transport/trimbakeshwar-to-sula-vineyards/"))
@@ -107,6 +119,11 @@ class RoutePages(unittest.TestCase):
         rows = json.load(open(os.path.join(ROOT, "..", "data", "distances.json"), encoding="utf-8"))["rows"]
         for r in rows:
             if r.get("sources"):
+                continue
+            if r.get("label"):      # PR E5: the only unsourced figure allowed is one openly labelled as the editor's estimate, never verified
+                self.assertEqual(r["label"], "Editor's estimate — not a Google Maps measurement", r["id"])
+                self.assertEqual((r["status"], r["timeStatus"]), ("not_verified", "not_verified"), r["id"])
+                self.assertNotRegex(r["notes"] + r["time"], r"(?i)verified (by|on)|google maps (showed|measured)", r["id"])
                 continue
             self.assertEqual(r["km"], "Not yet confirmed", r["id"])
             self.assertNotRegex(r["notes"], r"\d+\s*km", "unsourced row %s states a number in its notes" % r["id"])

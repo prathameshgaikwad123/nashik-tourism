@@ -127,7 +127,7 @@ STATUS_WORD = {"verified": "Verified", "reported": "Reported, not confirmed",
                "disputed": "Sources differ", "not_verified": "Not yet verified"}
 
 
-def claim(status, source_name=None, source_url=None, date=None, short=False):
+def claim(status, source_name=None, source_url=None, date=None, short=False, label=None):
     """Per-claim status chip. Verified: 'Verified <date> against <source>'.
     Anything else keeps its honest label."""
     from .render import badge, FACT_BADGES
@@ -140,6 +140,8 @@ def claim(status, source_name=None, source_url=None, date=None, short=False):
         txt = STATUS_WORD[status]
         if date and not short:
             txt += ", checked %s" % fmt_date(date, short=True)
+    if label:                      # a row-specific honest label (e.g. "Editor's estimate"); the status class, and so the styling, is unchanged
+        txt = label
     return '<span class="st st-fact st-%s"><span class="st-i" aria-hidden="true">%s</span>%s</span>' % (esc(status), glyph, esc(txt))
 
 

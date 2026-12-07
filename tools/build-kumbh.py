@@ -73,7 +73,7 @@ GUIDES = [
     ("Between the two sites", "Nashik to Trimbakeshwar distance", "Distance, bus, jeep and cab between the Kumbh sites.", "/blog/trimbakeshwar-to-nashik-distance-route/"),
     ("From the station", "Nashik Road station to Trimbakeshwar", "The last leg from Nashik's main railhead.", "/transport/nashik-road-station-to-trimbakeshwar/"),
     ("Ramkund to Trimbak", "Trimbakeshwar to Panchavati and Ramkund", "Travelling between the two bathing sites.", "/transport/trimbakeshwar-to-panchavati-ramkund/"),
-    ("From Shirdi", "Shirdi to Trimbakeshwar", "Published distances disagree; what to check.", "/transport/shirdi-to-trimbakeshwar/"),
+    ("From Shirdi", "Shirdi to Trimbakeshwar", "Route, travel time and options by cab, bus or self-drive.", "/transport/shirdi-to-trimbakeshwar/"),
     ("From the airport", "Nashik airport to Trimbakeshwar", "The last leg from Ozar airport.", "/transport/nashik-airport-to-trimbakeshwar/"),
     ("Sula and Trimbak", "Trimbakeshwar to Sula Vineyards", "Pairing the temple with a vineyard visit.", "/transport/trimbakeshwar-to-sula-vineyards/"),
 ]
