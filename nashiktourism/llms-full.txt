@@ -1749,6 +1749,13 @@ Tell us your dates, group size and budget. With your consent, a verified travel 
 
 Plan my Kumbh trip
 
+## Use this on your site
+
+Show the Amrut Snan dates, each with its status and last-checked date, on your own page. Copy the code below and keep the credit line visible under the card.
+<iframe src="https://nashiktourism.com/embed/kumbh-2027-dates/" title="Kumbh Mela 2027 Amrut Snan dates" width="100%" height="470" style="border:0;max-width:480px;" loading="lazy"></iframe>
+<p>Source: <a href="https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/">NashikTourism.com</a></p>
+Source: NashikTourism.com
+
 ##
 
 ## How current is this page?
@@ -1978,6 +1985,13 @@ The Mela concludes on 24 July 2028. By tradition, Kartik month (October–Novemb
 Lock in accommodation now — especially if planning for Amrut Snan dates
 
 Search Nashik Hotels Affiliate link
+
+## Use this on your site
+
+Show the Amrut Snan dates, each with its status and last-checked date, on your own page. Copy the code below and keep the credit line visible under the card.
+<iframe src="https://nashiktourism.com/embed/kumbh-2027-dates/" title="Kumbh Mela 2027 Amrut Snan dates" width="100%" height="470" style="border:0;max-width:480px;" loading="lazy"></iframe>
+<p>Source: <a href="https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/">NashikTourism.com</a></p>
+Source: NashikTourism.com
 
 ## Frequently Asked Questions
 

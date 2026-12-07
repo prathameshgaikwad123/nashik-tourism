@@ -172,6 +172,8 @@ def main():
                 continue
             full = os.path.join(dirpath, name)
             page = page_path(full)
+            if page.startswith("/embed/"):
+                continue            # embeddable iframe cards carry no site chrome
             with open(full, encoding="utf-8") as fh:
                 before = fh.read()
             after, notes = apply(before, page)

@@ -112,7 +112,7 @@ def kumbh_pages():
         if "index.html" in files:
             rel = os.path.relpath(os.path.join(dp, "index.html"), ROOT).replace(os.sep, "/")
             path = "/" if rel == "index.html" else "/" + rel[:-len("index.html")]
-            if "kumbh" in path:
+            if "kumbh" in path and not path.startswith("/embed/"):
                 out.append(path)
     return sorted(out)
 

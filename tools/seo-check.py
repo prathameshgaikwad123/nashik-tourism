@@ -156,7 +156,8 @@ def main():
                 err(path, "expected exactly one canonical, found %d" % len(p.canonical))
             elif p.canonical[0] != want:
                 err(path, "canonical %s != %s" % (p.canonical[0], want))
-        for k in ("og:title", "og:description", "og:url", "og:image", "twitter:card"):
+        standalone = path.startswith("/embed/") and noindex      # iframe card: no share cards, no site chrome, so no skip link
+        for k in () if standalone else ("og:title", "og:description", "og:url", "og:image", "twitter:card"):
             if not p.meta.get(k):
                 err(path, "missing " + k)
         want_lang = {"mr": "mr", "hi": "hi"}.get(path.split("/")[1], "en") if path.startswith(("/mr/", "/hi/")) else "en"
@@ -164,7 +165,7 @@ def main():
             err(path, "html lang is %r, expected %r" % (p.lang, want_lang))
         if "viewport" not in p.meta:
             err(path, "missing viewport meta")
-        if not p.has_skip:
+        if not p.has_skip and not standalone:
             err(path, "missing skip link")
         if p.has_main != 1:
             err(path, "expected one <main>, found %d" % p.has_main)

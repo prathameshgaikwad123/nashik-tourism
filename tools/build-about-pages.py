@@ -8,12 +8,13 @@ data/monetization.json; nothing is hard-coded here.
 
     python3 tools/build-about-pages.py
 """
+import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt import aeo, pagekit, store  # noqa: E402
-from nt.paths import SITE  # noqa: E402
+from nt.paths import DATA, SITE  # noqa: E402
 from nt.render import esc, fmt_date  # noqa: E402
 
 CSS = """    .doc { max-width: 760px; margin: 0 auto; padding: var(--s-10) var(--gutter) var(--s-16); }
@@ -71,6 +72,19 @@ def editorial_team_page():
     pagekit.write(a["path"], html)
 
 
+def badge_html():
+    """Copy-paste snippets: one per listing in data/listings.json, or a template until the first listing exists."""
+    def snippet(lid):
+        return ('<a href="%s/kumbh-mela-2027/stay-directory/#l-%s"><img src="%s/img/badge/listed-on-nashiktourism.svg" '
+                'alt="Listed on NashikTourism.com" width="220" height="56"></a>') % (SITE, lid, SITE)
+    with open(os.path.join(DATA, "listings.json"), encoding="utf-8") as fh:
+        listings = json.load(fh)["listings"]
+    if not listings:
+        return ('<p>Your snippet is issued with your listing, with your listing id in the link. The directory is not live yet, so the link will point to a page that is not indexed until it holds at least five listings. Template:</p>'
+                '<pre class="embed-code"><code>%s</code></pre>' % esc(snippet("YOUR-LISTING-ID")))
+    return "".join('<h3>%s</h3><pre class="embed-code"><code>%s</code></pre>' % (esc(l["name"]), esc(snippet(l["id"]))) for l in listings)
+
+
 def advertise_page():
     cfg = aeo.money()
     stats = cfg["audienceStats"]
@@ -105,6 +119,11 @@ def advertise_page():
   <p>Hotels, guest houses, dharamshalas and approved tent cities near Ramkund and Trimbakeshwar can be featured in our Kumbh 2027 stay directory. Each listing shows the property&rsquo;s name, area, type and a short plain description, with a link to its own site. Every listing carries a visible <span class="sponsored-label">Sponsored</span> badge and a <code>rel="sponsored nofollow"</code> link, is never marked Verified, and does not change our independent guides or rankings. The directory is not public until it has enough listings to be useful. Tell us about your property and we will reply with the terms.</p>
   <p><a class="btn btn-purple" href="/contact/?topic=business_listing">List your property</a></p>
 
+  <h2 id="badge">&ldquo;Listed on NashikTourism.com&rdquo; badge</h2>
+  <p>If your property is featured in our stay directory you may show this badge on your own site. It is a plain, visible link to your listing; keep it as shown.</p>
+  <p><img src="/img/badge/listed-on-nashiktourism.svg" alt="Listed on NashikTourism.com" width="220" height="56"></p>
+  %(badge)s
+
   <h2 id="independence">Editorial independence and labelling</h2>
   <ul>
     <li><strong>Sponsored content is always labelled</strong> with a visible <span class="sponsored-label">Sponsored</span> tag and a disclosure line on the page.</li>
@@ -119,7 +138,7 @@ def advertise_page():
   <p>Tell us what you offer, who it is for and the dates you have in mind. We reply to every enquiry that fits the rules above.</p>
   <p><a class="btn btn-purple" href="%(contact)s">Enquire about advertising</a></p>
 </div></div></section>
-""" % {"stats": stats_html, "formats": fm, "contact": esc(cfg["advertise"]["contact"])}
+""" % {"stats": stats_html, "formats": fm, "contact": esc(cfg["advertise"]["contact"]), "badge": badge_html()}
     html = pagekit.render("/advertise/", "Advertise with NashikTourism.com",
                           "Sponsored guides, featured listings and Kumbh-season placements on an independent Nashik guide. Clear labelling, editorial independence, no unmeasured traffic claims.",
                           body, crumbs=[("Home", "/"), ("Advertise", "/advertise/")], css=CSS, raw_title=True)
