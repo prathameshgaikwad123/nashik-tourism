@@ -63,13 +63,13 @@ BODY = """
     <h2 id="popular-religious-activities-and-rituals-in-trimbakeshwar">Popular Religious Activities and Rituals in Trimbakeshwar</h2>
     <p>The devotees perform several religious activities during their Trimbakeshwar pilgrimage. A majority of the devotees start their spiritual journey with Lord Shiva&rsquo;s darshan at Trimbakeshwar Temple. They pray, attend traditional worship, and ask for blessings for peace and welfare.</p>
     <p>Rudrabhishek is one of the significant forms of worshipping Lord Shiva. In this ritual, the devotees present or provide sacred substances/items to the Shiva Lingam, and the Pandits recite Vedic mantras and Rudra hymns.</p>
-    <p>Devotees practise Rudrabhishek as a form of spiritual cleansing, devotion, and worship of Lord Shiva. Vedic astrology links rituals such as Kaal Sarp Dosh Puja Nashik and <a href="%(pitra)s" %(rel)s>Pitra Dosh Nivaran Puja in Trimbakeshwar</a> to planetary influences and ancestral practices.</p>
+    <p>Devotees practise Rudrabhishek as a form of spiritual cleansing, devotion, and worship of Lord Shiva. Vedic astrology links rituals such as Kaal Sarp Dosh Puja Nashik and <strong><a href="%(pitra)s" %(rel)s>Pitra Dosh Nivaran Puja in Trimbakeshwar</a></strong> to planetary influences and ancestral practices.</p>
 
     <h2 id="kaal-sarp-dosh-puja-in-trimbakeshwar-nashik">Kaal Sarp Dosh Puja in Trimbakeshwar, Nashik</h2>
     <p>According to traditional Vedic astrology, Kaal Sarp Dosh occurs when all seven major planets occupy positions between Rahu and Ketu in a person&rsquo;s birth chart or Kundali.</p>
     <p>Astrologers have various interpretations of this planetary combination and believe it brings trouble, hindrances, and personal experiences.</p>
     <p>Rahu and Ketu are of special importance in Vedic astrology. Vedic astrology refers to Rahu and Ketu as shadow planets or lunar nodes and associates them with desire, detachment, transformation, and karmic experiences.</p>
-    <p>Trimbakeshwar temple&rsquo;s religious association with Lord Shiva and its Vedic ritual practices attract devotees who visit the town to perform <a href="%(kaal)s" %(rel)s>Kaal Sarp Dosh Puja Nashik</a>.</p>
+    <p>Trimbakeshwar temple&rsquo;s religious association with Lord Shiva and its Vedic ritual practices attract devotees who visit the town to perform <strong><a href="%(kaal)s" %(rel)s>Kaal Sarp Dosh Puja Nashik</a></strong>.</p>
     <p>Many devotees visit Trimbakeshwar to conduct Kaal Sarp Dosh Puja and get spiritual guidance from experienced pandits.</p>
     <p>The pandit will usually check the astrological details before giving details about the required puja arrangements. Depending on the prescribed vidhi, the ritual may include Ganesh worship, Sankalp, Navagraha Puja, and the chanting of specific Rahu-Ketu mantras.</p>
     <p>Devotees should also be aware that astrology is a traditional belief system and that there is no particular outcome for money, health, or relationships that can be guaranteed by conducting any particular ritual.</p>
