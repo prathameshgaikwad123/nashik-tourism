@@ -63,10 +63,8 @@ def organization_ld():
 def website_ld():
     return {"@type": "WebSite", "@id": WEBSITE_ID, "url": SITE + "/", "name": "Nashik Tourism",
             "description": "An independent, continuously verified guide to Nashik, Maharashtra: temples, vineyards, the Simhastha Kumbh Mela, transport, accessibility and events.",
-            "publisher": {"@id": ORG_ID}, "inLanguage": "en-IN",
-            "potentialAction": {"@type": "SearchAction",
-                                "target": {"@type": "EntryPoint", "urlTemplate": SITE + "/search/?q={search_term_string}"},
-                                "query-input": "required name=search_term_string"}}
+            "publisher": {"@id": ORG_ID}, "inLanguage": "en-IN"}
+    # No SearchAction: Google retired the sitelinks search box and Googlebot began crawling the literal template URL (PR E1).
 
 
 def article_ld(path, headline, description, published, modified, image=None, kind="Article", about=None):

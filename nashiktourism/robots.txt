@@ -68,4 +68,3 @@ Disallow: /*?utm_
 
 # ---------- Sitemap ----------
 Sitemap: https://nashiktourism.com/sitemap.xml
-Sitemap: https://nashiktourism.com/news-sitemap.xml

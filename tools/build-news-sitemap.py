@@ -2,7 +2,9 @@
 """
 /news-sitemap.xml — a Google News sitemap: published updates from the LAST 48 HOURS only (Google ignores older items and
 asks for no more than 1,000). Each item is the update's own page, /updates/<id>/, which carries the NewsArticle JSON-LD.
-An empty window writes a valid, empty <urlset>. The daily rebuild keeps the window current. Referenced from robots.txt.
+Gated by NEWS_SITEMAP_ENABLED (tools/nt/newsflag.py, default false): when off, no file is written and any stale file is removed.
+When on, the file is written only if it would hold at least one <url> (an empty <urlset> is a Search Console error), and a
+stale file is removed otherwise. robots.txt lists it only while the file exists.
 
 Being listed here does not enrol the site in Google News: that is done in Google Publisher Center (a person, not this script).
 """
@@ -12,7 +14,7 @@ import sys
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import enums, render, store  # noqa: E402
+from nt import enums, newsflag, render, store  # noqa: E402
 from nt.paths import ROOT, SITE  # noqa: E402
 
 WINDOW = dt.timedelta(hours=48)
@@ -46,10 +48,22 @@ def xml(now=None):
 
 
 def main():
+    path = os.path.join(ROOT, "news-sitemap.xml")
+    if not newsflag.enabled():
+        if os.path.exists(path):
+            os.remove(path)
+        print("news-sitemap.xml: NEWS_SITEMAP_ENABLED is false, not generated")
+        return
     body = xml()
-    with open(os.path.join(ROOT, "news-sitemap.xml"), "w", encoding="utf-8") as fh:
+    n = body.count("<url>")
+    if n == 0:
+        if os.path.exists(path):
+            os.remove(path)
+        print("news-sitemap.xml: enabled, but no update in the last 48 hours, so no file is written")
+        return
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write(body)
-    print("news-sitemap.xml: %d item(s) from the last 48 hours" % body.count("<url>"))
+    print("news-sitemap.xml: %d item(s) from the last 48 hours" % n)
 
 
 if __name__ == "__main__":

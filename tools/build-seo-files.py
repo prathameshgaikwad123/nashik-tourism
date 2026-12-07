@@ -78,7 +78,8 @@ def robots():
     out.append("\n" + rules_txt)
     out.append("\n# ---------- Sitemap ----------")
     out.append("Sitemap: %s/sitemap.xml" % SITE)
-    out.append("Sitemap: %s/news-sitemap.xml" % SITE)
+    if os.path.exists(os.path.join(ROOT, "news-sitemap.xml")):   # only while NEWS_SITEMAP_ENABLED wrote one (build-news-sitemap.py runs first)
+        out.append("Sitemap: %s/news-sitemap.xml" % SITE)
     return "\n".join(out) + "\n"
 
 

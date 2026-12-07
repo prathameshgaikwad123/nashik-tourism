@@ -140,9 +140,32 @@ class NewsSitemap(unittest.TestCase):
         self.assertIn('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"', doc)
         self.assertNotIn("<url>", doc)
 
-    def test_built_file_and_robots_reference(self):
-        self.assertTrue(os.path.exists(os.path.join(ROOT, "news-sitemap.xml")))
-        self.assertIn("Sitemap: https://nashiktourism.com/news-sitemap.xml", open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read())
+    def test_flag_is_off_by_default_and_site_has_no_news_sitemap(self):
+        from nt import newsflag
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("NEWS_SITEMAP_ENABLED", None)
+            self.assertFalse(newsflag.enabled())
+        self.assertIs(store.load("site-config")["news"]["NEWS_SITEMAP_ENABLED"], False)
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "news-sitemap.xml")))
+        self.assertNotIn("news-sitemap", open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read())
+
+    def test_env_var_overrides_the_config_flag(self):
+        from nt import newsflag
+        with mock.patch.dict(os.environ, {"NEWS_SITEMAP_ENABLED": "true"}):
+            self.assertTrue(newsflag.enabled())
+        with mock.patch.dict(os.environ, {"NEWS_SITEMAP_ENABLED": "false"}):
+            self.assertFalse(newsflag.enabled())
+
+    def test_enabled_but_empty_window_writes_no_file(self):
+        mod = script("build-news-sitemap")
+        data = {"updates": self.fake(("a", "2026-12-03T08:00:00+05:30"))}
+        real = store.load
+        out = os.path.join(ROOT, "news-sitemap.xml")
+        with mock.patch.dict(os.environ, {"NEWS_SITEMAP_ENABLED": "true"}), \
+                mock.patch.object(store, "load", lambda n: data if n == "updates" else real(n)), \
+                mock.patch.object(store, "now", lambda: store.parse_dt("2027-06-01T00:00:00+05:30")):
+            mod.main()
+        self.assertFalse(os.path.exists(out))
 
 
 class SimhasthaTitles(unittest.TestCase):
