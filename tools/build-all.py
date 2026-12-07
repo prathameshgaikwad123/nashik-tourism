@@ -25,6 +25,7 @@ STEPS = [
     ("build-guides.py", "distance hub, transport guides and Bhandardara"),
     ("build-about-pages.py", "author page and /advertise/"),
     ("build-blog.py", "the static guide index"),
+    ("build-beecodes-preview.py", "BEECODES sponsored post #1: PRIVATE preview only (noindex, unlinked)"),
     ("build-disclaimer.py", "the disclaimer page"),
     ("build-updates.py", "/updates/, the archive and the feeds"),
     ("build-events.py", "/events/"),
