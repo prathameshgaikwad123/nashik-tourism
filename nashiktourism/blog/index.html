@@ -154,6 +154,45 @@
       .guide-bar-inner { padding:var(--s-2) var(--gutter); }
       .guide-search { flex:1 1 100%; order:-1; }
     }
+    /* ---- compact layout: thumbnails reachable without a long scroll ---- */
+    .blog-hero { padding:6.5rem var(--gutter) 1.6rem; }
+    .blog-hero .lede { font-size:0.95rem; margin:0; }
+    .feature-band { padding:var(--s-6) var(--gutter) var(--s-4) !important; }
+    .feature-band > div:first-child { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }   /* kept for the heading outline and aria-labelledby, not shown */
+    .feature { grid-template-columns:340px 1fr; }
+    .feature-img img { height:100%; min-height:190px; }
+    .feature-body { padding:var(--s-5) var(--s-6); }
+    .feature-body h2 { font-size:1.25rem; }
+    .feature-body p:not(.gmeta) { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .guides { padding-top:var(--s-6); }
+    .guide-group { margin-bottom:var(--s-8); padding:0 !important; }
+    .guide-group > h2 { font-size:1.1rem; margin-bottom:var(--s-3); }
+    .guide-group > p.gg-sub { display:none; }
+    .guide-grid { grid-template-columns:repeat(4,1fr); gap:var(--s-4); }
+    .gcard-img img { height:120px; }
+    .gcard-body { padding:var(--s-3); }
+    .gcard h3 { font-size:0.9rem; line-height:1.3; margin-bottom:0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .gcard-body > p:not(.gmeta), .gcard .rlink { display:none; }
+    .gcard .gmeta { display:none; }
+    .guides { padding-top:var(--s-3) !important; }
+    .guide-bar { margin-bottom:0; }
+    .gcard-img { position:relative; }
+    .gcard-spons { border:2px solid #E8731A; background:#FFF6DA; }
+    .gcard-spons .gcard-body h3 { color:#3b2a00; }
+    .gcard-spons .gcard-img img { object-position:50% 12%; }
+    .spons-badge { position:absolute; bottom:8px; left:8px; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+    @media(max-width:1000px){ .guide-grid { grid-template-columns:repeat(3,1fr); } }
+    @media(max-width:640px){
+      .blog-hero { padding:5.5rem var(--gutter) 1rem; }
+      .blog-hero h1 { font-size:1.6rem; margin-bottom:0; }
+      .feature { grid-template-columns:120px 1fr; }
+      .feature-body { padding:var(--s-3); }
+      .feature-body h2 { font-size:0.95rem; }
+      .feature-body p:not(.gmeta), .feature .rlink { display:none; }
+      .feature-img img { min-height:110px; }
+      .guide-grid { grid-template-columns:repeat(2,1fr); gap:var(--s-3); }
+      .gcard-img img { height:92px; }
+        }
   </style>
 </head>
 <body>
@@ -416,6 +455,12 @@
             <span class="rlink">Read the guide <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
+        <a class="gcard gcard-spons" href="/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/" data-tags="kumbh-mela sponsored" data-search="trimbakeshwar pilgrimage guide: kaal sarp &amp; pitra dosh puja a sponsored guide to planning a trimbakeshwar pilgrimage: the temple visit, kaal sarp dosh and pitra dosh puja, choosing a pandit, travel tips and the best time to visit. sponsored">
+          <div class="gcard-img"><span class="sponsored-label spons-badge" data-sponsored>Sponsored</span>
+            <img src="/img/blog/trimbakeshwar-pilgrimage-guide-og.webp" width="600" height="338" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body"><h3>Trimbakeshwar Pilgrimage Guide: Kaal Sarp &amp; Pitra Dosh Puja</h3></div>
+        </a>
         <a class="gcard" href="/blog/pind-daan-nashik-kumbh-mela-2027/" data-tags="kumbh-mela" data-search="pind daan at nashik kumbh mela 2027 – rituals and how to find a priest an independent introduction to pind daan at nashik: what the ritual is, where it is traditionally performed at ramkund, and how to find a priest. fees are not listed here; agree any fee beforehand and confirm details with your priest. kumbh mela">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265815/Hindu_priest_performing_Pind_Daan_ritual_at_Ramkund_Nashik_beside_Godavari_river_devotee_family_seated_respectfully_ritual_items_like_pind_offerings_flowers_brass_plates_sacred_thread_incense_smoke_risin_obdkyk.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265815/Hindu_priest_performing_Pind_Daan_ritual_at_Ramkund_Nashik_beside_Godavari_river_devotee_family_seated_respectfully_ritual_items_like_pind_offerings_flowers_brass_plates_sacred_thread_incense_smoke_risin_obdkyk.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1777265815/Hindu_priest_performing_Pind_Daan_ritual_at_Ramkund_Nashik_beside_Godavari_river_devotee_family_seated_respectfully_ritual_items_like_pind_offerings_flowers_brass_plates_sacred_thread_incense_smoke_risin_obdkyk.jpg 1200w"
@@ -619,23 +664,6 @@
             <h3>Nashik Kumbh Mela 2027 for International Tourists – Visa, Safety &amp; Complete Guide</h3>
             <p>A planning guide for international tourists considering Nashik Kumbh Mela 2027: where to check visa rules, how to reach Nashik from abroad, safety&hellip;</p>
             <span class="rlink">Read the guide <span aria-hidden="true">&rarr;</span></span>
-          </div>
-        </a>
-        </div>
-      </section>
-      <section class="guide-group" id="sponsored" aria-labelledby="h-sponsored">
-        <h2 id="h-sponsored">Sponsored</h2>
-        <p class="gg-sub">Written by a partner and labelled as sponsored. NashikTourism.com has not verified the services or claims of the sites it links to.</p>
-        <div class="guide-grid">
-        <a class="gcard" href="/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/" data-tags="sponsored" data-search="trimbakeshwar pilgrimage guide: kaal sarp &amp; pitra dosh puja a sponsored guide to planning a trimbakeshwar pilgrimage: the temple visit, kaal sarp dosh and pitra dosh puja, choosing a pandit, travel tips and the best time to visit. sponsored">
-          <div class="gcard-img">
-            <img src="/img/blog/trimbakeshwar-pilgrimage-guide-og.webp" width="600" height="338" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <p class="gmeta"><span class="sponsored-label" data-sponsored>Sponsored</span><time datetime="2026-12-07">7 Dec 2026</time></p>
-            <h3>Trimbakeshwar Pilgrimage Guide: Kaal Sarp &amp; Pitra Dosh Puja</h3>
-            <p>A sponsored guide to planning a Trimbakeshwar pilgrimage: the temple visit, Kaal Sarp Dosh and Pitra Dosh puja, choosing a pandit, travel tips and the best time to visit.</p>
-            <span class="rlink">Read the sponsored post <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
         </div>
