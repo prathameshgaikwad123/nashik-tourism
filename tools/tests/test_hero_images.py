@@ -37,7 +37,7 @@ class Heroes(unittest.TestCase):
         t = open(os.path.join(REPO, "docs", "IMAGE-REGISTER.md"), encoding="utf-8").read()
         for n in HEROES:
             self.assertIn("/img/hero/%s-hero.webp" % n, t)
-        self.assertEqual(t.count("AI-generated illustration, owned by NashikTourism.com"), 3)
+        self.assertEqual(t.count("AI-generated illustration, owned by NashikTourism.com"), 4)
 
 
 if __name__ == "__main__":
