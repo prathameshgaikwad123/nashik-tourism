@@ -16,9 +16,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from articles import kit, p1_dharamshalas, p2_hotels_trimbak, p3_where_to_stay, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly  # noqa: E402
+from articles import kit, p1_dharamshalas, p2_hotels_trimbak, p3_where_to_stay, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly, p7_things_to_do_trimbak  # noqa: E402
 
-PAGES = [p1_dharamshalas, p2_hotels_trimbak, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly]
+PAGES = [p1_dharamshalas, p2_hotels_trimbak, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly, p7_things_to_do_trimbak]
 
 
 def main():
