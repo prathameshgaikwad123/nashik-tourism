@@ -3,6 +3,11 @@
 Every distance is a published figure with its source; none is derived by arithmetic. Igatpuri to Pune has no source we found, so it says so.
 Nothing is Verified. Crowd level and stay type have no measured data and say so.
 """
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from articles import kit as _kit  # noqa: E402
 from nt import aeo, articlekit
 from nt.render import ext_link
 
@@ -92,6 +97,11 @@ def build():
     ]
     side = articlekit.sidebar(articlekit.side_links("Guides", [("/discover-nashik/igatpuri/", "Igatpuri"), ("/discover-nashik/bhandardara/", "Bhandardara"),
                                                                ("/blog/best-time-to-visit-nashik/", "Best time to visit Nashik"), ("/blog/nashik-2-day-itinerary/", "Nashik in two days")]))
+    fig, og, _missing = _kit.hero("/img/hero/igatpuri-vs-bhandardara-hero.webp",
+                                  "Illustration of the Sahyadri hills in the monsoon: a misty slope with several waterfalls above a winding road on one side, and a lake with a dam spillway on the other.",
+                                  "Illustration: AI-generated artwork, not a photograph of either place.")
+    body = fig + body
     articlekit.build(PATH, title=TITLE, h1=H1, lede="Distances, seasons, sights, stay and crowds side by side, with a plain verdict and a source for every figure.",
                      description=DESC, crumbs=[("Home", "/"), ("Guides", "/blog/"), ("Igatpuri vs Bhandardara", None)], body=body, side=side, faq=faq, quick=quick,
-                     published=CHECKED, topic_label="Nature and weekend trips")
+                     published=CHECKED, topic_label="Nature and weekend trips", image=og,
+                     og_size=(1200, 630) if og else (1200, 630), og_alt="Illustration of Igatpuri waterfalls and Bhandardara lake" if og else None)

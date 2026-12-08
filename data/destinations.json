@@ -254,8 +254,9 @@
       "title": "Sula Vineyards, Nashik – Visitor Guide",
       "kicker": "Wine &middot; Leisure",
       "img": null,
-      "unsplash": "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb",
-      "alt": "Rows of vines on a vineyard estate in the hills near Nashik",
+      "unsplash": null,
+      "local": "/img/hero/sula-vineyards",
+      "alt": "Illustration of a vineyard estate near Nashik at sunset: rows of vines, a white tiled-roof building under a bougainvillea pergola, a lake and flat-topped hills.",
       "lede": "Sula is the best-known name in Indian wine and the estate that made Nashik a wine destination. It sits in the hills outside the city, and it is open to visitors for vineyard tours and tastings.",
       "why": [
         "A vineyard visit is the clearest illustration of how many different cities Nashik contains at once. You can spend a morning at the ghats in Panchavati and an afternoon on a terrace looking over vines, and the two feel like different countries.",
@@ -336,8 +337,9 @@
       "images": [
         {
           "cloudinary": null,
-          "unsplash": "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb",
-          "alt": "Rows of vines on a vineyard estate in the hills near Nashik"
+          "unsplash": null,
+          "local": "/img/hero/sula-vineyards-hero.webp",
+          "alt": "Illustration of a vineyard estate near Nashik at sunset: rows of vines, a white tiled-roof building under a bougainvillea pergola, a lake and flat-topped hills."
         }
       ],
       "location": {

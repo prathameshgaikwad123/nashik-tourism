@@ -205,12 +205,17 @@ def verify_section_html(d):
 
 
 def img_url(dest, transform):
+    if dest.get("local"):
+        return dest["local"] + "-hero.webp"
     if dest.get("unsplash"):
         return "%s?%s&q=75&auto=format&fit=crop" % (dest["unsplash"], transform)
     return "%s/%s/%s" % (CLD, transform, dest["img"])
 
 
 def hero_img(dest):
+    if dest.get("local"):
+        b = dest["local"]
+        return b + "-hero.webp", "%s-hero-800.webp 800w, %s-hero.webp 1600w" % (b, b)
     if dest.get("unsplash"):
         base = dest["unsplash"]
         srcset = ", ".join("%s?w=%d&q=75&auto=format&fit=crop %dw" % (base, w, w)
@@ -223,6 +228,8 @@ def hero_img(dest):
 
 
 def og_img(dest):
+    if dest.get("local"):
+        return SITE + dest["local"] + "-og.webp"
     if dest.get("unsplash"):
         return dest["unsplash"] + "?w=1200&h=630&q=75&auto=format&fit=crop"
     return "%s/f_auto,q_auto,c_fill,g_auto,w_1200,h_630/%s" % (CLD, dest["img"])
@@ -874,7 +881,10 @@ PLAN_ROWS = [
 def build_discover_hub():
     cards = []
     for d in DESTINATIONS:
-        if d.get("unsplash"):
+        if d.get("local"):
+            src = d["local"] + "-hero-800.webp"
+            srcset = "%s-hero-800.webp 800w, %s-hero.webp 1600w" % (d["local"], d["local"])
+        elif d.get("unsplash"):
             src = d["unsplash"] + "?w=560&q=75&auto=format&fit=crop"
             srcset = ", ".join("%s?w=%d&q=75&auto=format&fit=crop %dw" % (d["unsplash"], w, w)
                                for w in (400, 560, 900))

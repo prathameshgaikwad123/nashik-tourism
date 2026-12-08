@@ -98,6 +98,9 @@ def hero(img_path, alt, caption, credit=None):
     cap = esc(caption) + ((" " + credit) if credit else "")
     fig = ('<figure class="art-hero"><img src="%s" alt="%s" width="1600" height="900" fetchpriority="high" decoding="async" />'
            '<figcaption>%s</figcaption></figure>' % (esc(img_path), esc(alt), cap))
+    og = img_path.replace("-hero.webp", "-og.webp")
+    if og != img_path and os.path.isfile(os.path.join(ROOT, og.strip("/"))) and webp_size(os.path.join(ROOT, og.strip("/"))) == (1200, 630):
+        return fig, SITE + og, None
     return fig, SITE + img_path, None
 
 
@@ -141,5 +144,5 @@ def build(spec):
     articlekit.build(spec["path"], title=spec["title"], h1=spec["h1"], lede=spec["lede"], description=spec["desc"],
                      crumbs=articlekit.crumbs_for(CRUMB[spec["path"]], spec["parent"]), body=body, side=side, faq=spec["faq"],
                      quick=spec["quick"], published=spec.get("published", TODAY), topic_label=spec["label"], image=og, about=spec.get("about"),
-                     css=spec.get("css", ""), extra_ld=[f() for f in spec.get("extra_ld", [])], og_size=(1600, 900) if og else (1200, 630), og_alt=spec["hero"][1] if og else None,
+                     css=spec.get("css", ""), extra_ld=[f() for f in spec.get("extra_ld", [])], og_size=(1200, 630) if (og and og.endswith("-og.webp")) else ((1600, 900) if og else (1200, 630)), og_alt=spec["hero"][1] if og else None,
                      extra_head=square_meta(spec["hero"][0], spec["hero"][1]) if og else "")
