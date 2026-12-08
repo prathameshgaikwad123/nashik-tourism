@@ -185,7 +185,57 @@ def apply_heli(html):
     return _put(html, "G6-FAQ", _faq_block(HELI_FAQS), before=FAQ_ANCHOR)
 
 
+# ── G7: pind daan ────────────────────────────────────────────────────────────
+def _pp():
+    f = _f("pindaan.pitru-paksha.2027")
+    a, b = f["alternatives"]
+    return f, a, b
+
+
+def pinddaan_top():
+    f, a, b = _pp()
+    items = [
+        ("<strong>Where:</strong> traditionally at Ramkund in Nashik (see <a href=\"/discover-nashik/panchavati/\">Panchavati</a>); Narayan Nagbali and Tripindi Shraddha at Trimbakeshwar. Whether pind daan is also done at Kushavarta Tirth there is not confirmed; ask your priest.", "not_verified", CHECKED),
+        ("<strong>Cost:</strong> no sourced fee list exists. It depends on the ritual, its length, the materials and the priest. Agree the total and what it includes before you start.", "not_verified", CHECKED),
+        ("<strong>Pitru Paksha 2027:</strong> 15 to 29 September in most panchang listings, ending on Sarva Pitru Amavasya; one listing is a day later. Confirm with your priest&rsquo;s panchang.", "disputed", CHECKED),
+    ]
+    rows = [
+        ("Main site in Nashik", "Ramkund, on the Godavari", "reported", ("Traditional account; no official source", None), CHECKED),
+        ("Trimbakeshwar rituals", "Narayan Nagbali and Tripindi Shraddha, multi-day, by priests there", "reported", ("Traditional account; no official source", None), CHECKED),
+        ("Priest fee", "No sourced figure. Varies with ritual and priest", "not_verified", ("No source found", None), None),
+        ("Sarva Pitru Amavasya 2027", esc(a["value"].split(";")[0]) + "; one listing says 30 September", "disputed", (a["source"]["name"], a["source"]["url"]), f["lastCheckedAt"]),
+    ]
+    return ('<section class="x-top">\n<h2 id="pind-daan-quick-answers">Pind daan in Nashik: quick answers</h2>\n%s\n<h3>Key facts</h3>\n%s\n</section>'
+            % (common.answer_box(items, "Pind daan quick answers"), common.facts_table(rows, "Pind daan key facts")))
+
+
+def pinddaan_dates():
+    f, a, b = _pp()
+    return ('<h2 id="pitru-paksha-2027-dates">When Is Pitru Paksha 2027? Dates for Pind Daan</h2>\n'
+            '<p>%s <strong>Pitru Paksha 2027 is listed as running 15 to 29 September, with Sarva Pitru Amavasya on 29 September 2027.</strong> One listing gives 30 September for Sarva Pitru Amavasya, so the sources differ by a day. Tithis can differ by location, so confirm the day with your priest&rsquo;s Nashik panchang.</p>\n'
+            '<ul>\n<li><a href="%s" rel="noopener" target="_blank">%s</a>: %s</li>\n<li><a href="%s" rel="noopener" target="_blank">%s</a>: %s</li>\n</ul>\n'
+            '<p class="qa-checked">Last checked %s. We could not open the Drik Panchang page directly; these dates come from its search listing and two other panchang sites, and have not been confirmed.</p>'
+            % (render.fact_badge(f["status"]), esc(a["source"]["url"]), esc(a["source"]["name"]), esc(a["value"]), esc(b["source"]["url"]), esc(b["source"]["name"]), esc(b["value"]), esc(fmt_date(f["lastCheckedAt"]))))
+
+
+PIND_FAQS = [
+    ("Where is pind daan done in Nashik?",
+     "Not yet verified by an official source: tradition places it at Ramkund on the Godavari in Nashik, with Narayan Nagbali and Tripindi Shraddha at Trimbakeshwar. Whether designated spaces or rules will apply during the Kumbh has not been announced. Confirm the place and the priest locally before you travel."),
+    ("How much does pind daan cost in Nashik?",
+     "Not yet verified: we found no sourced fee. The cost depends on the ritual and its length, the materials, and the priest, and Trimbakeshwar rituals are separate. Agree the total and what it covers before the ritual begins, and confirm with the priest. Do not agree to additions mid-ritual."),
+    ("When is Pitru Paksha 2027?",
+     "Sources differ slightly: Drik Panchang and others list Pitru Paksha as 15 to 29 September 2027, ending on Sarva Pitru Amavasya, 29 September. One listing gives 30 September for that day. Tithis can vary by location, so confirm the exact day with your priest&rsquo;s Nashik panchang."),
+]
+
+
+def apply_pinddaan(html):
+    html = _put(html, "G7-TOP", pinddaan_top(), before=r'<h2 id="why-nashik-is-special-for-pind-daan">')
+    html = _put(html, "G7-DATES", pinddaan_dates(), before=r'<h2 id="most-auspicious-dates-for-pind-daan-during-kumbh-2027">')
+    return _put(html, "G7-FAQ", _faq_block(PIND_FAQS), before=FAQ_ANCHOR)
+
+
 PAGES = {
+    "/blog/pind-daan-nashik-kumbh-mela-2027/": apply_pinddaan,
     "/blog/ramkund-ghat-nashik-guide/": apply_ramkund,
     "/blog/nashik-kumbh-mela-e-pass-registration-2027/": apply_epass,
     "/blog/nashik-kumbh-mela-helicopter-tour-2027/": apply_heli,

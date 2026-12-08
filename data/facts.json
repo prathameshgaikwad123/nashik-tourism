@@ -1670,6 +1670,51 @@
         "/kumbh-mela-2027/",
         "/blog/nashik-kumbh-mela-e-pass-registration-2027/"
       ]
+    },
+    {
+      "id": "pindaan.pitru-paksha.2027",
+      "subject": "Pitru Paksha 2027",
+      "fact": "Sarva Pitru Amavasya (last day of Pitru Paksha), 2027",
+      "value": null,
+      "display": "29 September 2027 in most panchang listings; one lists 30 September. Confirm with your priest's panchang",
+      "status": "disputed",
+      "source": {
+        "sourceId": "drikpanchang",
+        "name": "Drik Panchang: Pitru Paksha Shraddha dates 2027 (search result; page not fetchable from our tools)",
+        "url": "https://www.drikpanchang.com/shraddha/pitru-paksha-shraddha-dates.html?year=2027"
+      },
+      "leads": [],
+      "alternatives": [
+        {
+          "value": "29 September 2027 (Wednesday); Pitru Paksha 15 to 29 September 2027",
+          "scope": "Drik Panchang and Astromitra listings (New Delhi); Panchangbodh also starts on 15 September",
+          "source": {
+            "sourceId": "drikpanchang",
+            "name": "Drik Panchang",
+            "url": "https://www.drikpanchang.com/shraddha/pitru-paksha-shraddha-dates.html?year=2027"
+          }
+        },
+        {
+          "value": "30 September 2027 (Thursday); Pitru Paksha starting 16 September 2027",
+          "scope": "Ishvaram listing",
+          "source": {
+            "sourceId": "ishvaram",
+            "name": "Ishvaram: Mahalaya Amavasya",
+            "url": "https://ishvaram.com/calendar/festival/mahalaya_amavasya/"
+          }
+        }
+      ],
+      "verifyWith": [
+        "drikpanchang"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-08",
+      "topic": "kumbh",
+      "notes": "Found by web search on 8 Dec 2026; drikpanchang.com blocks automated fetches so an editor should open it and, for Nashik, check the tithi against a Nashik-based panchang. The one-day difference is likely the tithi calculation or the location used. Tithi dates can differ by location.",
+      "appliesTo": [
+        "/blog/pind-daan-nashik-kumbh-mela-2027/"
+      ]
     }
   ]
 }

@@ -509,6 +509,34 @@
       "monitor": {
         "type": "html"
       }
+    },
+    {
+      "id": "drikpanchang",
+      "name": "Drik Panchang (panchang calendar)",
+      "url": "https://www.drikpanchang.com/shraddha/pitru-paksha-shraddha-dates.html?year=2027",
+      "category": "attractions",
+      "reliability": "data_provider",
+      "checkFrequency": "monthly",
+      "active": true,
+      "urlStatus": "located",
+      "scope": "Panchang dates for Pitru Paksha and Sarva Pitru Amavasya. Blocks automated fetches; an editor reads it by hand.",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "ishvaram",
+      "name": "Ishvaram (panchang calendar)",
+      "url": "https://ishvaram.com/calendar/festival/mahalaya_amavasya/",
+      "category": "attractions",
+      "reliability": "data_provider",
+      "checkFrequency": "monthly",
+      "active": true,
+      "urlStatus": "located",
+      "scope": "A second panchang listing, used to show where listings differ.",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }
