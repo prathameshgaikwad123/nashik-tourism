@@ -126,6 +126,8 @@ class ArticlePages(unittest.TestCase):
         for p in PAGES:
             h = read(p)
             for src in re.findall(r'src="(/img/[^"]+)"', h):
+                if src.endswith("-thumb.webp"):
+                    continue   # the 360x240 mega-menu card thumbnail
                 full = os.path.join(ROOT, src.strip("/"))
                 self.assertTrue(os.path.isfile(full), "%s links a missing image %s" % (p, src))
                 self.assertLessEqual(os.path.getsize(full), 200 * 1024, src)

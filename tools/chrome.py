@@ -150,7 +150,7 @@ _CLD = "https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g
 MEGA_CARDS = [
     ("/discover-nashik/trimbakeshwar/", "Trimbakeshwar Temple", _CLD + "v1775379429/steptodown.com223977_zhfdrg.jpg"),
     ("/discover-nashik/panchavati/", "Panchavati &amp; Ramkund", _CLD + "v1775367941/steptodown.com803697_wj0xe2.jpg"),
-    ("/discover-nashik/sula-vineyards/", "Sula Vineyards", "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=360&amp;h=240&amp;q=70&amp;auto=format&amp;fit=crop"),
+    ("/discover-nashik/sula-vineyards/", "Sula Vineyards", "/img/hero/sula-vineyards-thumb.webp"),
     ("/discover-nashik/pandavleni-caves/", "Pandavleni Caves", _CLD + "v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg"),
 ]
 MEGA_MORE = [

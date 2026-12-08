@@ -106,7 +106,9 @@ SPEC = {
     "lede": "What to see in and around Trimbakeshwar, in a sensible order, with half-day and full-day plans and honest notes on what is not yet verified.",
     "desc": "Things to do in Trimbakeshwar: the temple, Kushavarta Kund, Brahmagiri and Gangadwar, Anjaneri, Neel Parvat, food, and half-day and full-day plans.",
     "quick": "The main things to do in Trimbakeshwar are the Jyotirlinga temple, Kushavarta Kund beside it, and the Brahmagiri hill with Gangadwar, the reported source of the Godavari. Anjaneri Hill lies on the road from Nashik. Most opening hours are not announced, so we give a half-day and a full-day order of stops.",
-    "hero": None, "body": body, "extra_ld": [place_ld],
+    "hero": ("/img/hero/things-to-do-trimbakeshwar-hero.webp",
+             "Illustration of Trimbakeshwar at sunset: a dark stone temple with saffron flags beside a stepped water tank, whitewashed lanes with bougainvillea, and Brahmagiri hill with a waterfall behind.",
+             "Illustration: AI-generated artwork, not a photograph of the place."), "body": body, "extra_ld": [place_ld],
     "faq": [
         ("What are the things to do in Trimbakeshwar?", "Visit the Jyotirlinga temple and Kushavarta Kund, then, in dry weather, climb towards Gangadwar on Brahmagiri. Anjaneri Hill is on the road from Nashik. We have no verified hours for most of these, so ask locally. See the half-day and full-day plans above."),
         ("What are the places to visit in Trimbakeshwar?", "The temple, Kushavarta Kund, Gangadwar and the Brahmagiri hill, Anjaneri Hill and, per travel guides, Neel Parvat. The first three are covered by the Authority's portal; Neel Parvat is Not yet verified. Our guide sets out each place with its source and status."),

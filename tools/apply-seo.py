@@ -37,7 +37,14 @@ AFFILIATE = re.compile(r"(makemytrip|goibibo|oyo(rooms)?|redbus|yatra|cleartrip|
 SKIP = {"nav-template.html", "404.html"}
 
 
+HERO_OG_ALT = {
+    "igatpuri-vs-bhandardara": "Illustration of Igatpuri waterfalls above a winding road and the lake and dam at Bhandardara, in the monsoon",
+}
+
+
 def og_image_for(slug, posts):
+    if os.path.isfile(os.path.join(ROOT, "img", "hero", slug + "-og.webp")):
+        return "%s/img/hero/%s-og.webp" % (SITE, slug)    # an own illustration, 1200x630
     p = posts.get(slug)
     if p and p.get("image", "").startswith(SITE + "/img/"):
         return p["image"]                      # a self-hosted image (the sponsored partner post)
@@ -76,7 +83,7 @@ def fix_head(html, path, posts):
         return html
     slug = path.strip("/").split("/")[-1]
     image = og_image_for(slug, posts) or "https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,w_1200,h_630/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg"
-    alt = "Nashik, Maharashtra" if slug not in posts else render.esc(re.sub(r"\s*\|.*$", "", unescape(t.group(1))).strip())
+    alt = HERO_OG_ALT.get(slug) or "Nashik, Maharashtra" if slug not in posts else render.esc(re.sub(r"\s*\|.*$", "", unescape(t.group(1))).strip())
     kind = "article" if path.startswith("/blog/") and path != "/blog/" else "website"
     # drop every existing og:/twitter: tag and the previous block, then insert one complete block
     html = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n?\s*", "", html, flags=re.S)
