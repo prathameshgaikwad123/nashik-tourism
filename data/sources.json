@@ -458,13 +458,13 @@
     {
       "id": "sula",
       "name": "Sula Vineyards (official site)",
-      "url": "https://www.sulawines.com/",
+      "url": "https://sulavineyards.com/",
       "category": "attractions",
       "reliability": "business_official",
       "checkFrequency": "monthly",
       "active": true,
-      "urlStatus": "unchecked",
-      "scope": "Tour, tasting and visiting information published by the estate",
+      "urlStatus": "ok",
+      "scope": "Tour, tasting, timings and fee information published by the estate (FAQ page: https://sulavineyards.com/faq.php)",
       "monitor": {
         "type": "html"
       }

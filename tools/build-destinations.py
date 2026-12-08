@@ -63,8 +63,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gui
 from guides import places as PLACES_PAGE  # noqa: E402  (the "Places to visit in Nashik" section)
 
 from dest_extra import trimbakeshwar as _TRIMBAK  # noqa: E402  (PR E4: the main temple guide's extra sections)
+from dest_extra import sula_vineyards as _SULA  # noqa: E402  (PR G1)
 
-EXTRAS = {"trimbakeshwar": _TRIMBAK}      # slug -> module with after_history(), reach(), stay(), kumbh_changes(), NAV, FAQS, TITLE, DESCRIPTION
+EXTRAS = {"trimbakeshwar": _TRIMBAK, "sula-vineyards": _SULA}      # slug -> module with after_history(), reach(), stay(), kumbh_changes(), NAV, FAQS, TITLE, DESCRIPTION
 
 DESTINATIONS = _load_destinations()
 # Category assignments and the contextual next step are fields of the record.
@@ -403,7 +404,7 @@ def build(dest):
         <span aria-current="page">%(name)s</span>
       </nav>
       <p class="dest-kicker">%(kicker)s</p>
-      <h1>%(name)s</h1>
+      <h1>%(h1)s</h1>
       <p class="lede">%(lede)s</p>
     </div>
   </section>
@@ -427,6 +428,7 @@ def build(dest):
     <article class="dest-body">
 
 %(byline)s
+%(x_top)s
 %(facts)s
 
       <section id="why-visit">
@@ -552,6 +554,8 @@ def build(dest):
         "reach_extra": reach_extra_html(dest),
         "x_history": x.after_history() if x else "", "x_reach": x.reach() if x else "", "x_stay": x.stay() if x else "",
         "x_kumbh": x.kumbh_changes() if x else "",
+        "x_top": x.top() if x and hasattr(x, "top") else "",
+        "h1": getattr(x, "H1", None) or dest["name"],
         "byline": aeo.byline(modified, None, x.PUBLISHED) if x else "",
         "article_ld": ("\n      " + json.dumps(x.article_ld("/discover-nashik/%s/" % slug, modified), ensure_ascii=False, indent=2).replace("\n", "\n      ") + ",") if x else "",
         "nav_x1": "".join('      <li><a href="#%s">%s</a></li>\n' % n for n in x.NAV[:4]) if x else "",

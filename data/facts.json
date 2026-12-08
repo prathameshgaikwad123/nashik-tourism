@@ -589,14 +589,13 @@
       "id": "dest.sula.hours",
       "subject": "Sula Vineyards",
       "fact": "Estate opening hours",
-      "value": "Mon–Sun, 11 AM – 10 PM",
-      "display": "Mon–Sun, 11 AM – 10 PM",
-      "status": "not_verified",
+      "value": "Vineyard daily 10:30 am to 10:30 pm",
+      "display": "Reported (Sula's FAQ): vineyard open daily 10:30 am to 10:30 pm; restaurants 12:30 pm to 11:30 pm on weekdays and 12 pm to 12 am on weekends",
+      "status": "reported",
       "source": {
-        "sourceId": "editorial",
-        "name": "NashikTourism.com earlier guide copy (no source cited)",
-        "url": null,
-        "path": "/discover-nashik/sula-vineyards/"
+        "sourceId": "sula",
+        "name": "Sula Vineyards official FAQ page (read 8 Dec 2026; the page is undated)",
+        "url": "https://sulavineyards.com/faq.php"
       },
       "leads": [],
       "alternatives": [],
@@ -605,23 +604,22 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-12-08",
       "topic": "timings",
-      "notes": "Carried over from this site's earlier guide copy, which gave no source. Shown with a 'not yet verified' label until an editor confirms it against the official source.",
+      "notes": "Read from Sula's own FAQ page on 8 Dec 2026. The page carries no date and still lists a 2025 SulaFest, so it may be out of date. Replaces earlier unsourced copy (11 AM to 10 PM).",
       "appliesTo": []
     },
     {
       "id": "dest.sula.entry",
       "subject": "Sula Vineyards",
       "fact": "Entry fee and tasting prices",
-      "value": "No entry fee; tastings from ₹300",
-      "display": "No entry fee; tastings from ₹300",
-      "status": "not_verified",
+      "value": "Entry coupon Rs 600 weekdays, Rs 1,000 weekends and prime days",
+      "display": "Reported (Sula's FAQ): entry coupon Rs 600 on weekdays and Rs 1,000 on weekends and prime days, redeemable at the estate's outlets the same day; tours and tastings are priced separately",
+      "status": "reported",
       "source": {
-        "sourceId": "editorial",
-        "name": "NashikTourism.com earlier guide copy (no source cited)",
-        "url": null,
-        "path": "/discover-nashik/sula-vineyards/"
+        "sourceId": "sula",
+        "name": "Sula Vineyards official FAQ page (read 8 Dec 2026; the page is undated)",
+        "url": "https://sulavineyards.com/faq.php"
       },
       "leads": [],
       "alternatives": [],
@@ -630,9 +628,9 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-12-08",
       "topic": "fees",
-      "notes": "Carried over from this site's earlier guide copy, which gave no source. Shown with a 'not yet verified' label until an editor confirms it against the official source.",
+      "notes": "Read from Sula's own FAQ page on 8 Dec 2026 (undated page). Replaces earlier unsourced copy ('no entry fee; tastings from Rs 300'), which the FAQ does not support.",
       "appliesTo": []
     },
     {
@@ -1564,6 +1562,58 @@
       "notes": "Gangapur Road is a long road, so a single figure needs a named start point. No figure is derived by arithmetic. Added to VERIFY.md.",
       "appliesTo": [
         "/blog/where-to-stay-nashik-kumbh-mela/"
+      ]
+    },
+    {
+      "id": "dest.sula.tour-prices",
+      "subject": "Sula Vineyards",
+      "fact": "Winery tour and tasting prices",
+      "value": "Tour Rs 200 weekdays / Rs 300 weekends; tasting Rs 600 / Rs 800; personalised Rs 1,500 per person",
+      "display": "Reported (Sula's FAQ): winery tour Rs 200 weekdays and Rs 300 weekends and long weekends; tour plus a tasting of six flagship wines Rs 600 weekdays and Rs 800 weekends and long weekends; personalised tasting with a cheese platter Rs 1,500 per person for a group of at least four, subject to availability",
+      "status": "reported",
+      "source": {
+        "sourceId": "sula",
+        "name": "Sula Vineyards official FAQ page (read 8 Dec 2026; the page is undated)",
+        "url": "https://sulavineyards.com/faq.php"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "sula"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-08",
+      "topic": "fees",
+      "notes": "Read from Sula's own FAQ page on 8 Dec 2026 (undated page). Confirm on the day.",
+      "appliesTo": [
+        "/discover-nashik/sula-vineyards/"
+      ]
+    },
+    {
+      "id": "dest.sula.sessions",
+      "subject": "Sula Vineyards",
+      "fact": "Tour and tasting session times",
+      "value": "Hourly, first come first served",
+      "display": "Reported (Sula's FAQ): tour and tasting sessions run every hour, first come first served, from 11:30 am on weekdays and 10:30 am on weekends up to 7 pm; registration opens at 11 am on weekdays and 10 am on weekends",
+      "status": "reported",
+      "source": {
+        "sourceId": "sula",
+        "name": "Sula Vineyards official FAQ page (read 8 Dec 2026; the page is undated)",
+        "url": "https://sulavineyards.com/faq.php"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "sula"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-08",
+      "topic": "timings",
+      "notes": "Read from Sula's own FAQ page on 8 Dec 2026 (undated page). Confirm on the day.",
+      "appliesTo": [
+        "/discover-nashik/sula-vineyards/"
       ]
     }
   ]
