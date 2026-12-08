@@ -480,6 +480,12 @@
       "path": "/discover-nashik/sula-vineyards/",
       "type": "updated",
       "summary": "Rebuilt around visitor questions: answer box, key facts table, timings, entry fee, tour and tasting prices (Reported from Sula's FAQ), kids and age, best time, how to reach, other wineries, stay, eight FAQs."
+    },
+    {
+      "date": "2026-12-08",
+      "path": "/blog/ramkund-ghat-nashik-guide/",
+      "type": "updated",
+      "summary": "Title and H1 now lead with Goda Aarti time; new Goda Aarti timings section and key facts table (Reported, with sources); location, hotels near Ramkund, history and location FAQs; Kumbh dates read from facts."
     }
   ]
 }
