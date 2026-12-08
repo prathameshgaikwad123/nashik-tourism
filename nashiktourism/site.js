@@ -765,4 +765,46 @@
       });
     });
   })();
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     FOOTER — on phones, each link group folds into a tap-to-open row so the
+     footer is a few lines tall instead of a long scroll. The links stay in the
+     HTML; without JavaScript, or on wider screens, every group is shown.
+     ───────────────────────────────────────────────────────────────────────── */
+  (function footerGroups() {
+    var cols = $$('footer .footer-col');
+    if (!cols.length || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 640px)');
+    function apply() {
+      cols.forEach(function (col, i) {
+        var h = $('h3', col), ul = $('ul', col);
+        if (!h || !ul) return;
+        var btn = $('button.footer-toggle', h);
+        if (mq.matches) {
+          if (!btn) {
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'footer-toggle';
+            btn.textContent = h.textContent;
+            ul.id = ul.id || 'footer-links-' + i;
+            btn.setAttribute('aria-controls', ul.id);
+            btn.addEventListener('click', function () {
+              var open = btn.getAttribute('aria-expanded') === 'true';
+              btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+              ul.hidden = open;
+            });
+            h.textContent = '';
+            h.appendChild(btn);
+          }
+          btn.setAttribute('aria-expanded', 'false');
+          ul.hidden = true;
+        } else if (btn) {
+          h.textContent = btn.textContent;
+          ul.hidden = false;
+        }
+      });
+    }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+  })();
 })();
