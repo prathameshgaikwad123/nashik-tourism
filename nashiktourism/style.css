@@ -587,8 +587,32 @@ footer { background: var(--dark); padding: var(--s-16) var(--gutter) var(--s-8);
   .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
-  .footer-brand p { max-width: none; }
+  footer { padding: var(--s-8) var(--gutter) var(--s-6); }
+  .footer-top { gap: var(--s-5); margin-bottom: var(--s-4); padding-bottom: var(--s-4); }
+  /* brand: logo beside the name and one short line, follow row underneath */
+  .footer-brand { display: grid; grid-template-columns: 64px 1fr; column-gap: var(--s-3); align-items: center; }
+  .footer-brand img { height: 64px; width: 64px; margin: 0; grid-row: 1 / span 2; }
+  .footer-brand-name { margin: 0; align-self: end; }
+  .footer-brand p { max-width: none; font-size: 0.82rem; line-height: 1.45; }
+  .footer-brand .footer-brand-name + p { align-self: start; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .footer-brand .footer-follow, .footer-brand .footer-social, .footer-brand .footer-wa { grid-column: 1 / -1; }
+  .footer-follow { margin-top: var(--s-4); }
+  .footer-social a, .hh-social a { width: 40px; height: 40px; }
+  /* link groups: one tap-to-open row each */
+  .footer-cols { grid-template-columns: 1fr; gap: 0; }
+  .footer-col { border-top: 1px solid rgba(255,255,255,0.1); }
+  .footer-col h3 { margin: 0; }
+  .footer-toggle {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0;
+    background: none; border: 0; cursor: pointer; text-align: left;
+    font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
+  }
+  .footer-toggle::after { content: "+"; font-size: 1.3rem; font-weight: 400; line-height: 1; color: #fff; }
+  .footer-toggle[aria-expanded="true"]::after { content: "\2212"; }
+  .footer-col ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-4); padding-bottom: var(--s-3); }
+  .footer-col ul[hidden] { display: none; }
+  .footer-col a { min-height: 40px; }
+  .footer-bottom { flex-direction: column; font-size: 0.75rem; line-height: 1.5; gap: var(--s-1, 0.25rem); }
 }
 
 /* ── GLOBAL UTILITIES ── */
