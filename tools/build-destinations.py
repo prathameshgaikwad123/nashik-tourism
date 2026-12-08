@@ -64,8 +64,9 @@ from guides import places as PLACES_PAGE  # noqa: E402  (the "Places to visit in
 
 from dest_extra import trimbakeshwar as _TRIMBAK  # noqa: E402  (PR E4: the main temple guide's extra sections)
 from dest_extra import sula_vineyards as _SULA  # noqa: E402  (PR G1)
+from dest_extra import panchavati as _PANCH  # noqa: E402  (PR G3)
 
-EXTRAS = {"trimbakeshwar": _TRIMBAK, "sula-vineyards": _SULA}      # slug -> module with after_history(), reach(), stay(), kumbh_changes(), NAV, FAQS, TITLE, DESCRIPTION
+EXTRAS = {"trimbakeshwar": _TRIMBAK, "sula-vineyards": _SULA, "panchavati": _PANCH}      # slug -> module with after_history(), reach(), stay(), kumbh_changes(), NAV, FAQS, TITLE, DESCRIPTION
 
 DESTINATIONS = _load_destinations()
 # Category assignments and the contextual next step are fields of the record.

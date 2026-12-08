@@ -1495,3 +1495,11 @@ html.strip-off .kumbh-strip { display: none; }
 .answer-box .st { margin-left: 0.35rem; vertical-align: baseline; }
 .x-top { margin: 0 0 var(--s-6); }
 .x-top .key-facts td, .x-top .key-facts th { font-size: 0.9rem; }
+
+.place-steps { list-style: none; margin: var(--s-4) 0; padding: 0; display: grid; gap: var(--s-4); }
+.place-step { border: 1px solid var(--border); border-left: 4px solid var(--saffron-deep); border-radius: 0 var(--r-lg) var(--r-lg) 0; background: var(--white); padding: var(--s-3) var(--s-4); }
+.place-step h3 { margin: 0 0 var(--s-1); font-size: 1.05rem; }
+.place-step p { margin: 0 0 var(--s-2); }
+.place-map { margin: var(--s-4) 0; }
+.place-map svg { width: 100%; height: auto; display: block; }
+.place-map figcaption { font-size: 0.85rem; color: var(--stone-ink); margin-top: var(--s-1); }
