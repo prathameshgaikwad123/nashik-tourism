@@ -126,7 +126,70 @@ def refresh_toc(html):
     return html[:nav.start(2)] + "\n" + "\n".join(items) + "\n          " + html[nav.end(2):]
 
 
-PAGES = {"/blog/ramkund-ghat-nashik-guide/": apply_ramkund}
+# ── G6: Kumbh quick answers on the e-pass and helicopter pages ────────────────
+def _qa_box(rows):
+    items = "".join("<li>%s <strong>%s</strong> %s</li>" % (render.fact_badge(_f(fid)["status"], _f(fid).get("verifiedAt")), lead, rest) for fid, lead, rest in rows)
+    stamp = max(_f(fid).get("lastCheckedAt") or "" for fid, _, _ in rows)
+    return '<ul class="answer-list">%s</ul>\n<p class="qa-checked">Last checked %s.</p>' % (items, esc(fmt_date(stamp)))
+
+
+def epass_qa():
+    return ('<h2 id="kumbh-registration-and-volunteer-registration">Kumbh Mela Registration and Volunteer Registration: What Has Been Announced?</h2>\n'
+            '<p><strong>No registration or pass for general visitors has been announced, and volunteer registration is only reported in the press.</strong> Here is each question with its status.</p>\n'
+            + _qa_box([
+                ("kumbh.pass.general", "General visitors:", "no e-pass or registration requirement announced in sources we could locate."),
+                ("kumbh.registration.volunteer", "Volunteers:", "registration for student volunteers (&ldquo;Kumbhdoot&rdquo;) is reported in the press. We found no public sign-up page and the official portal lists none."),
+                ("kumbh.portal.status", "Official portal:", "the website is reported live; a mobile app was reported as approved, and its launch is not confirmed."),
+            ])
+            + '\n<p>If you want to volunteer, ask the Authority directly through the channels on <a href="/sources/">our sources page</a> before sharing personal details. See also the <a href="/kumbh-mela-2027/#quick-answers">Kumbh quick answers</a>.</p>')
+
+
+EPASS_FAQS = [
+    ("Where can I register for Nashik Kumbh Mela 2027?",
+     "Not yet verified: no registration for general visitors has been announced, so there is nothing to register for and no official page to do it on. Registration is reported only for religious organisations and student volunteers. Check the Authority&rsquo;s own channels on <a href=\"/sources/\">our sources page</a> before you travel."),
+    ("How do I register as a volunteer for Nashik Kumbh Mela 2027?",
+     "Reported, not confirmed: the press describes registration for student volunteers called &ldquo;Kumbhdoot&rdquo;, but we found no public sign-up page, and the official portal lists none. Ask the Authority through the channels on <a href=\"/sources/\">our sources page</a> before sharing any personal details."),
+]
+
+
+def heli_qa():
+    return ('<h2 id="can-you-book-a-helicopter-for-nashik-kumbh-mela-2027">Can You Book a Helicopter for Nashik Kumbh Mela 2027?</h2>\n'
+            '<p><strong>Not yet: a helicopter service is reported as under planning, and there is nothing to book.</strong></p>\n'
+            + _qa_box([
+                ("kumbh.helicopter.plan", "Status:", "reported as under planning in press coverage of tourism-department plans."),
+                ("kumbh.helicopter.plan", "Operator, routes, prices, booking system:", "none located in any source."),
+            ])
+            + '\n<p>Be wary of anyone selling seats now. If a service is announced, confirm it through <a href="/sources/">our sources page</a> before paying. For the Mela itself see the <a href="/kumbh-mela-2027/#quick-answers">Kumbh quick answers</a>.</p>')
+
+
+HELI_FAQS = [
+    ("How much will a helicopter ride for Nashik Kumbh Mela 2027 cost?",
+     "Not yet verified: no price has been announced. The helicopter service is only reported as under planning, and we found no operator, route or fare. Be wary of any figure quoted now, since none has a source. We will add a price here only if the Authority or an operator publishes one."),
+    ("When will helicopter booking open for Nashik Kumbh Mela 2027?",
+     "Not yet verified: no booking date has been announced. A helicopter service is reported as under planning, but no operator or booking system has been located. Confirm any future announcement through the Authority&rsquo;s own channels on <a href=\"/sources/\">our sources page</a> before you pay anyone."),
+]
+FAQ_ANCHOR = r'<p style="font-size:\.82rem;color:var\(--muted\);border-top'
+
+
+def _faq_block(pairs):
+    return "\n".join("    <h3>%s</h3>\n    <p>%s</p>" % (q, a) for q, a in pairs)
+
+
+def apply_epass(html):
+    html = _put(html, "G6-QA", epass_qa(), before=r'<h2 id="frequently-asked-questions">')
+    return _put(html, "G6-FAQ", _faq_block(EPASS_FAQS), before=FAQ_ANCHOR)
+
+
+def apply_heli(html):
+    html = _put(html, "G6-QA", heli_qa(), before=r'<h2 id="expected-routes-and-timings">')
+    return _put(html, "G6-FAQ", _faq_block(HELI_FAQS), before=FAQ_ANCHOR)
+
+
+PAGES = {
+    "/blog/ramkund-ghat-nashik-guide/": apply_ramkund,
+    "/blog/nashik-kumbh-mela-e-pass-registration-2027/": apply_epass,
+    "/blog/nashik-kumbh-mela-helicopter-tour-2027/": apply_heli,
+}
 
 
 def main():

@@ -1503,3 +1503,10 @@ html.strip-off .kumbh-strip { display: none; }
 .place-map { margin: var(--s-4) 0; }
 .place-map svg { width: 100%; height: auto; display: block; }
 .place-map figcaption { font-size: 0.85rem; color: var(--stone-ink); margin-top: var(--s-1); }
+
+/* G6: Kumbh quick answers */
+.qa-list { display: grid; gap: var(--s-3, .75rem); }
+.qa-row { padding: .75rem 1rem; border: 1px solid var(--line, #e3dccf); border-radius: 10px; background: var(--surface, #fff); }
+.qa-row h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.qa-row p { margin: 0; }
+.qa-checked { font-size: .8rem; color: var(--muted, #6b6258); white-space: nowrap; }
