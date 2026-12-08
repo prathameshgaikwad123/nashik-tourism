@@ -494,6 +494,21 @@
         "ntka",
         "nashik-district"
       ]
+    },
+    "/blog/igatpuri-vs-bhandardara/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-08",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-08",
+      "sources": [
+        "maharashtra-tourism",
+        "nashik-district"
+      ]
     }
   }
 }

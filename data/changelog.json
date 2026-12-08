@@ -498,6 +498,24 @@
       "path": "/discover-nashik/things-to-do-in-trimbakeshwar/",
       "type": "new",
       "summary": "New page: things to do in Trimbakeshwar (temple, Kushavarta, Brahmagiri and Gangadwar, Anjaneri, Neel Parvat, food, half-day and full-day plans)."
+    },
+    {
+      "date": "2026-12-08",
+      "path": "/discover-nashik/igatpuri/",
+      "type": "updated",
+      "summary": "Rebuilt with a monsoon focus: answer box, key facts, waterfalls, places to visit, best time, monsoon safety, reach from Nashik, Mumbai and Pune (Reported from Maharashtra Tourism and the district site), Igatpuri to Bhandardara distance, seven FAQs."
+    },
+    {
+      "date": "2026-12-08",
+      "path": "/discover-nashik/bhandardara/",
+      "type": "updated",
+      "summary": "Title and H1 lead with the dam, Randha Falls and best time; new best time, things to do and distance sections using Maharashtra Tourism figures; weather FAQ; link to the new comparison page."
+    },
+    {
+      "date": "2026-12-08",
+      "path": "/blog/igatpuri-vs-bhandardara/",
+      "type": "updated",
+      "summary": "New page: Igatpuri vs Bhandardara side by side (distance from Nashik, Mumbai and Pune with sources, season, sights, stay, crowds) and a choose-if verdict."
     }
   ]
 }
