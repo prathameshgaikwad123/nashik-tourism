@@ -27,6 +27,7 @@ PAGES = {
     "/blog/ramkund-ghat-nashik-guide/": ARTICLE_ANCHOR,
     "/discover-nashik/trimbakeshwar/": DEST_ANCHOR,
     "/discover-nashik/panchavati/": DEST_ANCHOR,
+    "/discover-nashik/sula-vineyards/": DEST_ANCHOR,
 }
 
 

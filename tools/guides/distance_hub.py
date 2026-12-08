@@ -82,7 +82,7 @@ def build():
       <li><strong>Brahmagiri Mountain</strong>, traditionally associated with the source of the Godavari</li>
       <li><strong>Trimbak town</strong>, at the end of the route, a pilgrim town</li>
     </ul>
-    <p>We have not verified distances to these places; check a maps app.</p>
+    <p>We have not verified distances to these places; check a maps app. For what to do once you arrive, see <a href="/discover-nashik/things-to-do-in-trimbakeshwar/">things to do in Trimbakeshwar</a>.</p>
 
     <h2 id="during-kumbh-mela-2027-what-changes">How will Kumbh Mela 2027 affect the journey?</h2>
     <p>Nashik Kumbh Mela 2027 is reported to be held at two sites, Ramkund in Nashik city and Kushavarta Kund in Trimbakeshwar. Arrangements for the route during the Mela have not been announced in any source we could locate. Keep in mind:</p>

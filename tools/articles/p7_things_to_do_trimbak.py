@@ -1,0 +1,128 @@
+"""PR G4: /discover-nashik/things-to-do-in-trimbakeshwar/ (new page). The temple and Kushavarta have their own guides and are summarised, not repeated.
+
+SOURCING RULE (standing): nothing is Verified except what data/facts.json and data/distances.json already mark so. Gangadwar, Brahmagiri and Kushavarta are read from the
+Authority's portal (Reported). Anjaneri follows the sources already cited on the Nashik places list. Neel Parvat and local food come from travel sites and are
+Not yet verified. No opening hours, trek times, step counts or prices are given where no source supports them; the plans below are orders of stops, not clock times.
+"""
+from nt import aeo
+from nt.render import esc
+from . import kit
+from .kit import chip
+
+PATH = "/discover-nashik/things-to-do-in-trimbakeshwar/"
+CHECKED = "2026-12-08"
+REP = aeo.claim("reported", short=True)
+NV = aeo.claim("not_verified", short=True)
+PARIKRAMA = kit.NTKMA_PARIKRAMA
+ANJ_IR = ("Incredible India: Anjaneri Hills", "https://www.incredibleindia.gov.in/en/maharashtra/nashik/anjaneri-hills")
+ANJ_WIKI = ("Wikipedia: Anjaneri", "https://en.wikipedia.org/wiki/Anjaneri")
+BS = ("Search summary of trek and food guides (read 8 Dec 2026; pages not opened in full)", None)
+
+
+def _kf():
+    d = kit.dist("cbs")
+    rows = [
+        ("Distance from Nashik CBS", esc(d["km"]) + "; " + esc(d["time"].lower()), d["status"], ("Google Maps, measured by us", d["sources"][0]["url"]), d["measuredOn"]),
+        ("Trimbakeshwar temple timings", "Not verified; see the temple guide", "not_verified", ("No source found", None), None),
+        ("Kushavarta Kund hours", "Not yet announced", kit.F("kumbh.kushavarta.timings")["status"], ("NTKMA portal", kit.PORTAL), CHECKED),
+        ("Gangadwar and Brahmagiri", "On the Brahmagiri plateau; source of the Godavari per the Authority", "reported", ("NTKMA: Parikrama and Pilgrimage Routes", kit.PORTAL + "parikrama-and-pilgrimage-routes"), CHECKED),
+        ("Third Amrut Snan at Kushavarta", kit.snan_date("kumbh.snan.3.trimbak"), kit.F("kumbh.snan.3.trimbak")["status"], ("NTKMA calendar", kit.PORTAL + "amrut-snan-calendar-2027"), kit.F("kumbh.snan.3.trimbak").get("verifiedAt")),
+    ]
+    from dest_extra import common
+    return common.facts_table(rows, "Trimbakeshwar at a glance")
+
+
+def body(fig):
+    d = kit.dist("cbs")
+    return """
+    %(fig)s
+    <h2 id="things-to-do-in-trimbakeshwar">Things to do in Trimbakeshwar</h2>
+    <p>Trimbakeshwar is a pilgrim town, %(km)s from the Nashik CBS by road %(dchip)s. Most visits are built around the Jyotirlinga temple, Kushavarta Kund beside it and the Brahmagiri hill behind it, with Anjaneri Hill on the road from Nashik. Opening hours for most of these are not announced or verified, so the plans below give an order, not clock times.</p>
+    %(kf)s
+
+    <h2 id="trimbakeshwar-temple">Trimbakeshwar temple</h2>
+    <p>The Jyotirlinga temple is the main reason people come. We keep its darshan, dress rules, pujas and queue advice in one place, so read the <a href="/discover-nashik/trimbakeshwar/">Trimbakeshwar temple guide</a> rather than a summary here. We have no verified darshan timings %(nv)s.</p>
+
+    <h2 id="kushavarta-kund">Kushavarta Kund</h2>
+    <p>A short distance from the temple is Kushavarta Tirth, which the Authority&rsquo;s portal calls the visible source of the Godavari, a square tank with stone ghats and a mandapa %(c_k)s. The Shaiva akhadas bathe here during the Kumbh. Visiting hours are %(c_t)s. See the <a href="/discover-nashik/kushavarta-kund/">Kushavarta Kund guide</a> for rules and what changes on snan days.</p>
+
+    <h2 id="brahmagiri-and-gangadwar">Brahmagiri and Gangadwar</h2>
+    <p>The Authority says that on the Brahmagiri plateau there is a place called Gangadwar, where a stream emerges from a cleft in the hill and is believed to reach Kushavarta in Trimbakeshwar. At the summit it describes the Brahmagiri temple and the original source of the Godavari, with three old udumbar (cluster fig) trees and water flowing from a gomukh %(rep)s. On every Monday of Shravan, thousands walk the Brahmagiri circuit, which the Authority describes as several kilometres long, hilly and slippery in the monsoon.</p>
+    <ul>
+      <li><strong>Safety:</strong> the Authority advises against climbing Brahmagiri at night, in the rain or alone (see our <a href="/discover-nashik/kushavarta-kund/#nearby">Kushavarta guide</a> for its wording).</li>
+      <li><strong>How long it takes:</strong> trek listings give different durations and difficulty, and we have no verified figure %(nv)s. Ask locally and start early on a dry day.</li>
+      <li><strong>Steps and facilities:</strong> we publish no step count or fee. Our Kushavarta guide reports the Authority&rsquo;s figure for the climb to Gangadwar.</li>
+    </ul>
+
+    <h2 id="anjaneri-hill">Anjaneri Hill</h2>
+    <p>Anjaneri is a hill fort on the Nashik&ndash;Trimbakeshwar road that tradition links to Hanuman&rsquo;s birth, with a hilltop temple and caves on the trek %(rep)s. It is a physical climb; check conditions, go in good weather, and expect monkeys on the trail, so keep food covered. Trek durations in listings differ, so we give none. Sources: <a href="%(ir)s" rel="noopener noreferrer" target="_blank">Incredible India</a>; <a href="%(wiki)s" rel="noopener noreferrer" target="_blank">Wikipedia</a>.</p>
+
+    <h2 id="neel-parvat">Neel Parvat</h2>
+    <p>Neel Parvat is a hill near Trimbakeshwar that travel guides describe as a quiet spot with views, and some link it with a temple on the route. We found no official source, trail length or timings, so everything about it is <strong>Not yet verified</strong> %(nv)s. Ask locally before you go.</p>
+
+    <h2 id="local-food-in-trimbakeshwar">Local food in Trimbakeshwar</h2>
+    <p>Travel guides mention simple local dishes at modest food joints: misal pav, puran poli and bhakri with zunka %(nv)s. We name no restaurant, price or opening hour. Pilgrim towns are commonly vegetarian by custom; ask locally if it matters to you.</p>
+
+    <h2 id="trimbakeshwar-half-day-plan">Trimbakeshwar half-day plan</h2>
+    <ol>
+      <li>Reach Trimbakeshwar early by bus, shared jeep or cab (see how to reach below).</li>
+      <li>Temple darshan. Build in time for a queue, which is longer on festival days.</li>
+      <li>Kushavarta Kund, a short distance away.</li>
+      <li>A simple meal, then start back to Nashik before dark; do not assume a late bus.</li>
+    </ol>
+
+    <h2 id="trimbakeshwar-full-day-plan">Trimbakeshwar full-day plan</h2>
+    <ol>
+      <li>Start early. Temple darshan and Kushavarta Kund first.</li>
+      <li>If the weather is dry and you are fit, go on to Gangadwar on Brahmagiri with a companion, and be back before dusk. Skip it in rain.</li>
+      <li>Return towards Nashik and stop at Anjaneri Hill only if you have the energy and daylight for the climb; otherwise save it for another day.</li>
+      <li>Back in Nashik, finish at <a href="/discover-nashik/panchavati/">Panchavati and Ramkund</a>, or at <a href="/discover-nashik/sula-vineyards/">Sula Vineyards</a> for a different evening.</li>
+    </ol>
+    <p>This is an order of stops, not a timetable: we have no verified hours or travel times for the hills, so allow generous time.</p>
+
+    <h2 id="how-to-reach-trimbakeshwar">How to reach Trimbakeshwar</h2>
+    <ul>
+      <li><a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance and routes</a>: bus, jeep, cab and self-drive.</li>
+      <li><a href="/transport/nashik-road-station-to-trimbakeshwar/">Nashik Road station to Trimbakeshwar</a> and <a href="/transport/nashik-airport-to-trimbakeshwar/">Nashik airport to Trimbakeshwar</a>.</li>
+      <li><a href="/transport/trimbakeshwar-to-panchavati-ramkund/">Trimbakeshwar to Panchavati and Ramkund</a>.</li>
+    </ul>
+    <p>Visiting during the Kumbh? Third Amrut Snan at Kushavarta is %(d4)s %(c_d4)s. Roads and parking are not yet announced; see the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> and <a href="/blog/hotels-near-trimbakeshwar/">hotels near Trimbakeshwar</a>.</p>
+    """ % {"fig": fig, "km": esc(d["km"].lower()), "dchip": aeo.claim(d["status"], date=d["measuredOn"], short=True), "kf": _kf(), "nv": NV, "rep": REP,
+           "c_k": chip("kumbh.kushavarta.description"), "c_t": chip("kumbh.kushavarta.timings") + " (not yet announced)",
+           "ir": ANJ_IR[1], "wiki": ANJ_WIKI[1], "d4": kit.snan_date("kumbh.snan.3.trimbak"), "c_d4": chip("kumbh.snan.3.trimbak")}
+
+
+def place_ld():
+    return {"@type": "TouristAttraction", "@id": kit.SITE + PATH + "#place", "name": "Trimbakeshwar, Nashik district",
+            "description": "A pilgrim town with the Trimbakeshwar Jyotirlinga temple, Kushavarta Kund and the Brahmagiri hill, near the source of the Godavari.",
+            "touristType": "Pilgrims", "address": {"@type": "PostalAddress", "addressLocality": "Trimbakeshwar", "addressRegion": "Maharashtra", "addressCountry": "IN"},
+            "url": kit.SITE + PATH}
+
+
+SPEC = {
+    "path": PATH, "parent": ("Discover Nashik", "/discover-nashik/"), "label": "Trimbakeshwar", "published": CHECKED,
+    "title": "Things to Do in Trimbakeshwar: Temple, Brahmagiri & More",
+    "h1": "Things to Do in Trimbakeshwar: Temple, Kushavarta, Brahmagiri and Anjaneri",
+    "lede": "What to see in and around Trimbakeshwar, in a sensible order, with half-day and full-day plans and honest notes on what is not yet verified.",
+    "desc": "Things to do in Trimbakeshwar: the temple, Kushavarta Kund, Brahmagiri and Gangadwar, Anjaneri, Neel Parvat, food, and half-day and full-day plans.",
+    "quick": "The main things to do in Trimbakeshwar are the Jyotirlinga temple, Kushavarta Kund beside it, and the Brahmagiri hill with Gangadwar, the reported source of the Godavari. Anjaneri Hill lies on the road from Nashik. Most opening hours are not announced, so we give a half-day and a full-day order of stops.",
+    "hero": None, "body": body, "extra_ld": [place_ld],
+    "faq": [
+        ("What are the things to do in Trimbakeshwar?", "Visit the Jyotirlinga temple and Kushavarta Kund, then, in dry weather, climb towards Gangadwar on Brahmagiri. Anjaneri Hill is on the road from Nashik. We have no verified hours for most of these, so ask locally. See the half-day and full-day plans above."),
+        ("What are the places to visit in Trimbakeshwar?", "The temple, Kushavarta Kund, Gangadwar and the Brahmagiri hill, Anjaneri Hill and, per travel guides, Neel Parvat. The first three are covered by the Authority's portal; Neel Parvat is Not yet verified. Our guide sets out each place with its source and status."),
+        ("Which temples are in Trimbakeshwar?", "The main one is the Trimbakeshwar Jyotirlinga temple. The Authority also describes the Brahmagiri temple at the source of the Godavari, and Kushavarta has its own tank and mandapa. For rules, pujas and queue advice, see our Trimbakeshwar temple guide."),
+        ("What is Kushavarta Kund?", "Kushavarta Kund, officially Kushavarta Tirth, is a square stone tank with ghats and a mandapa a short distance from the temple. The Authority calls it the visible source of the Godavari. Visiting hours are not yet announced. See our Kushavarta Kund guide for rules and snan-day changes."),
+        ("What is Gangadwar and how do I reach it?", "Gangadwar is a place on the Brahmagiri plateau where a stream emerges from a cleft in the hill, per the Authority. It is reached by a climb. The Authority advises against climbing at night, in rain or alone. We have no verified duration, so ask locally and start early."),
+        ("How many hours do I need for Trimbakeshwar from Nashik?", "A half day covers the temple and Kushavarta Kund; a full day can add Gangadwar or Anjaneri in dry weather. We have no verified travel or trek times, so allow generous time and avoid late-evening plans. See the distance guide for routes."),
+    ],
+    "sources": [
+        ("Gangadwar, Brahmagiri source, the Brahmagiri pheri, Kushavarta Tirth", [kit.NTKMA_PARIKRAMA]),
+        ("Third Amrut Snan at Kushavarta Tirth", [kit.NTKMA_SNAN]),
+        ("Anjaneri Hill", [ANJ_IR, ANJ_WIKI]),
+        ("Nashik CBS to Trimbakeshwar distance (our measurement, 22 November 2026)", [("Google Maps: Nashik CBS to Trimbakeshwar Jyotirling Mandir", kit.dist("cbs")["sources"][0]["url"])]),
+    ],
+    "related": [("/discover-nashik/trimbakeshwar/", "Trimbakeshwar Temple guide"), ("/discover-nashik/kushavarta-kund/", "Kushavarta Kund"),
+                ("/blog/trimbakeshwar-to-nashik-distance-route/", "Nashik to Trimbakeshwar"), ("/blog/hotels-near-trimbakeshwar/", "Hotels near Trimbakeshwar"),
+                ("/discover-nashik/panchavati/", "Panchavati and Ramkund")],
+    "dates_card": True,
+}

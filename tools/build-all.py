@@ -41,6 +41,7 @@ STEPS = [
     ("build-hindi.py", "the five Hindi pages under /hi/ (noindex until proofread)"),
     ("build-nashik-now.py", "/nashik-now/"),
     ("build-home.py", "the homepage"),
+    ("apply-g-sections.py", "PR G: facts-driven sections (Goda Aarti answers and key facts on the Ramkund guide; Pind daan, Kumbh quick answers)"),
     ("build-article-nav.py", "in-article contents and reading progress"),
     ("apply-aeo.py", "quick answer, byline, Article/FAQ/Breadcrumb JSON-LD on hand-written guides"),
     ("apply-verification.py", "status notice + verification block on every guide"),

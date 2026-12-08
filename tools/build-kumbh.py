@@ -17,6 +17,7 @@ The removed claims are recorded in data/changelog.json and surface in the
 corrections log on /editorial-policy/.
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -99,9 +100,35 @@ def WA_ROW():
     return '<p class="link-row">%s</p>' % aeo.whatsapp_cta() if url else ""
 
 
+def _lab(fid):
+    f = render.facts_index()[fid]
+    return render.FACT_BADGES[f["status"]][1].split(",")[0]
+
+
+def quick_faqs():
+    """G6: quick-answer FAQ entries. Dates come from facts.json; each answer opens with its status label."""
+    F = render.facts_index()
+    strip = lambda x: re.sub(r"\s*\(.*?\)", "", F[x]["display"])  # noqa: E731
+    return [
+        ("Which river is the Nashik Kumbh Mela held on?",
+         "%s: the Nashik&ndash;Trimbakeshwar Simhastha is held on the banks of the Godavari, according to the Authority&rsquo;s official FAQ. The two bathing sites are Ramtirth (Ramkund) in Nashik and Kushavarta Tirth at Trimbakeshwar, where the Godavari is traditionally said to rise." % _lab("kumbh.river")),
+        ("Where is the Nashik Kumbh Mela held?",
+         "%s: at two sites on the Godavari, Ramtirth (Ramkund) in Nashik and Kushavarta Tirth in Trimbakeshwar. The Authority&rsquo;s FAQ puts them about 28 km apart. Our own Google Maps reading is 30&ndash;31 km by road; the two figures count different things, so we show both." % _lab("kumbh.sites.two")),
+        ("How long does the Nashik Kumbh Mela 2027 last?",
+         "%s: the Mela runs from the flag-hoisting on %s to the flag-lowering on %s. The official major Mela period is %s. The three main Amrut Snan dates fall inside that window; see the dates section for each one." % (
+             _lab("kumbh.mela.opening"), strip("kumbh.mela.opening"), strip("kumbh.mela.closing"), strip("kumbh.major-period"))),
+        ("How many people are expected at the Nashik Kumbh Mela 2027?",
+         "%s: no single official estimate has been confirmed. Published figures differ by scale: over 3 crore in a Ministry of Railways planning figure for stations, and 4&ndash;5 crore in press coverage of tourism planning. Treat both as planning projections, not counts, and do not rely on either for your own planning." % _lab("kumbh.attendance.estimate")),
+        ("How do I register as a volunteer for the Nashik Kumbh Mela?",
+         "%s: registration for student volunteers (&ldquo;Kumbhdoot&rdquo;) has been reported in the press, but we found no public sign-up page, and the official portal lists none. Ask the Authority through the channels on <a href=\"/sources/\">our sources page</a> before sharing any personal details with a third party." % _lab("kumbh.registration.volunteer")),
+        ("Can I book a helicopter for the Nashik Kumbh Mela 2027?",
+         "%s: a pilgrim helicopter service has been reported as under planning, but we found no operator, routes, prices or booking system, so there is nothing to book yet, and anyone selling seats now should be treated with caution. See our <a href=\"/blog/nashik-kumbh-mela-helicopter-tour-2027/\">helicopter guide</a> for what has been reported." % _lab("kumbh.helicopter.plan")),
+    ]
+
+
 def faq_pairs():
     """The FAQ with its one status sentence supplied by nt/statuslang.py (read from facts.json at build time)."""
-    return [(q, a.replace("@@DATES_STATUS@@", statuslang.faq_dates_sentence())) for q, a in FAQS_RAW]
+    return [(q, a.replace("@@DATES_STATUS@@", statuslang.faq_dates_sentence())) for q, a in FAQS_RAW] + quick_faqs()
 
 
 def fact_row(label, fid, facts, note=None):
@@ -143,7 +170,7 @@ def hub():
     roads_live = content.live_updates(categories=["Roads", "Transport", "Railways"], limit=3)
     stamp = max([f.get("lastCheckedAt") or "" for f in facts.values() if f["id"].startswith("kumbh.")] + [""]) or None
     nav = "".join('<li><a href="#%s">%s</a></li>' % (i, l) for i, l in [
-        ("at-a-glance", "At a glance"), ("dates", "Dates"), ("locations", "Locations"), ("getting-here", "Getting here"),
+        ("at-a-glance", "At a glance"), ("quick-answers", "Quick answers"), ("dates", "Dates"), ("locations", "Locations"), ("getting-here", "Getting here"),
         ("passes", "Passes"), ("parking-roads", "Parking &amp; roads"), ("stay", "Stay"), ("safety", "Safety"), ("tips", "Tips"),
         ("accessibility", "Access"), ("guides", "Guides"), ("what-to-pack", "Packing"), ("figures", "Figures"), ("faqs", "FAQs")])
 
@@ -299,6 +326,27 @@ def hub():
            "Ask your doctor or pharmacist what is suitable for you."),
         pk("Ghat day bag", ["One change of clothes in a waterproof bag, and a plastic bag for wet clothes", "ID in a waterproof pouch, a small amount of cash, phone and power bank", "Water bottle, ORS sachets and a few biscuits, a small towel, rubber chappals", "Leave at the hotel: laptop, camera, valuables, jewellery, excess cash and a heavy backpack"])])}
 
+    def qa(q, fid, text):
+        f = f_(fid)
+        return '<div class="qa-row"><h3>%s</h3><p>%s %s <span class="qa-checked">Checked %s</span></p></div>' % (
+            q, render.fact_badge(f["status"], f.get("verifiedAt")), text, render.fmt_date(f.get("lastCheckedAt"), short=True))
+
+    sd = lambda x: render.esc(re.sub(r"\s*\(.*?\)", "", f_(x)["display"]))  # noqa: E731
+    att = f_("kumbh.attendance.estimate")["alternatives"]
+    quick = """<section class="sec k-sec" id="quick-answers" aria-labelledby="h-quick"><div class="inner">
+  <h2 id="h-quick">Nashik Kumbh Mela 2027: quick answers</h2>
+  <p class="sec-sub">Short answers, each with its status. Sources are on the linked pages.</p>
+  <div class="qa-list">%s</div>
+</div></section>""" % "".join([
+        qa("When does the Kumbh Mela start and end?", "kumbh.mela.opening", "Flag-hoisting (Dhwajarohan) on %s; flag-lowering (Dhwajavatarana) on %s. The official major Mela period is %s. <a href=\"#dates\">All dates</a>." % (sd("kumbh.mela.opening"), sd("kumbh.mela.closing"), sd("kumbh.major-period"))),
+        qa("Which river is it held on?", "kumbh.river", "The Godavari, according to the Authority&rsquo;s FAQ."),
+        qa("Where is it held?", "kumbh.sites.two", "Two sites: Ramtirth (Ramkund) in Nashik and Kushavarta Tirth in Trimbakeshwar, about 28 km apart per the Authority&rsquo;s FAQ. <a href=\"#locations\">Locations</a>."),
+        qa("How many people are expected?", "kumbh.attendance.estimate", "No single official estimate is confirmed. Published figures: %s. Planning projections, not counts. <a href=\"#figures\">Figures</a>." % "; ".join("%s (%s)" % (render.esc(a["value"]), render.esc(re.sub(r"\s*\(.*?\)", "", a["source"]["name"]))) for a in att)),
+        qa("Do I need to register or have a pass?", "kumbh.pass.general", "No general-visitor pass or registration has been announced in sources we could locate. <a href=\"#passes\">Passes and registration</a>."),
+        qa("How do I register as a volunteer?", "kumbh.registration.volunteer", "Registration for student volunteers (&ldquo;Kumbhdoot&rdquo;) is reported in the press; we found no public sign-up page and the official portal lists none."),
+        qa("Can I book a helicopter?", "kumbh.helicopter.plan", "A service is reported as under planning; no operator, routes, prices or booking system located. <a href=\"/blog/nashik-kumbh-mela-helicopter-tour-2027/\">Helicopter guide</a>."),
+    ])
+
     faq_items = "".join('<details class="faq-item"><summary>%s</summary><div class="faq-answer"><p>%s</p></div></details>' % (render.esc(q), a) for q, a in faq_pairs())
     faqs = """<section class="sec sec-alt k-sec" id="faqs" aria-labelledby="h-faq"><div class="inner">
   <h2 id="h-faq">Frequently asked questions</h2>
@@ -317,7 +365,7 @@ def hub():
 </div></section>""" % updates_block
 
     body = (head + live_band(prof) + '\n<nav class="sec-nav" aria-label="On this page" data-section-nav><ul>%s</ul></nav>\n' % nav
-            + glance + latest + dates + locations + getting + passes + parking + stay + safety + tips + access + guides + pack + figures + faqs + signup
+            + glance + latest + quick + dates + locations + getting + passes + parking + stay + safety + tips + access + guides + pack + figures + faqs + signup
             + '<section class="sec"><div class="inner">%s</div></section>\n' % verify + phase_json())
 
     faq_ld = {"@type": "FAQPage", "mainEntity": [

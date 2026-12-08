@@ -123,7 +123,8 @@ def square_meta(img_path, alt):
 
 CRUMB = {"/blog/dharamshalas-ashrams-nashik-kumbh-2027/": "Dharamshalas and ashrams for Kumbh 2027", "/blog/hotels-near-trimbakeshwar/": "Hotels near Trimbakeshwar",
          "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/": "Ramkund or Trimbakeshwar snan", "/discover-nashik/kushavarta-kund/": "Kushavarta Kund",
-         "/kumbh-mela-2027/elderly-children-wheelchair-guide/": "Elderly, children and wheelchair guide"}
+         "/kumbh-mela-2027/elderly-children-wheelchair-guide/": "Elderly, children and wheelchair guide",
+         "/discover-nashik/things-to-do-in-trimbakeshwar/": "Things to do in Trimbakeshwar"}
 MISSING = []
 
 
@@ -139,6 +140,6 @@ def build(spec):
     body += aeo.source_list(spec["sources"])
     articlekit.build(spec["path"], title=spec["title"], h1=spec["h1"], lede=spec["lede"], description=spec["desc"],
                      crumbs=articlekit.crumbs_for(CRUMB[spec["path"]], spec["parent"]), body=body, side=side, faq=spec["faq"],
-                     quick=spec["quick"], published=TODAY, topic_label=spec["label"], image=og, about=spec.get("about"),
+                     quick=spec["quick"], published=spec.get("published", TODAY), topic_label=spec["label"], image=og, about=spec.get("about"),
                      css=spec.get("css", ""), extra_ld=[f() for f in spec.get("extra_ld", [])], og_size=(1600, 900) if og else (1200, 630), og_alt=spec["hero"][1] if og else None,
                      extra_head=square_meta(spec["hero"][0], spec["hero"][1]) if og else "")

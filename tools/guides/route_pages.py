@@ -42,6 +42,9 @@ def side_facts(row, extra):
 
 
 def page(spec):
+    things = ("/discover-nashik/things-to-do-in-trimbakeshwar/", "Things to do in Trimbakeshwar")
+    if things not in spec["next"]:
+        spec = dict(spec, next=list(spec["next"]) + [things])
     row = common.row(spec["row"])
     body = """
     %(intro)s

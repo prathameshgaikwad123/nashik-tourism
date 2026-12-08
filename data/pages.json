@@ -48,7 +48,7 @@
         "ntka"
       ],
       "showDates": false,
-      "quickAnswer": "Ramkund is a sacred bathing ghat on the Godavari in Nashik's Panchavati area, traditionally believed to be where Lord Rama bathed during his exile. It is reported to be a main Kumbh Mela 2027 bathing site. Opening hours, aarti times and Kumbh-day arrangements have not been verified; confirm locally."
+      "quickAnswer": "The evening Goda Aarti at Ramkund is most often listed at about 7:00 to 8:00 PM, around sunset, but it shifts with the season and no temple trust or municipal source confirms it, so we mark it Reported, not verified. Ramkund is the Godavari bathing ghat in Panchavati, Nashik, and a main Amrut Snan site in 2027."
     },
     "/blog/trimbakeshwar-to-nashik-distance-route/": {
       "template": "article",
@@ -265,7 +265,7 @@
         "pib"
       ],
       "showDates": true,
-      "quickAnswer": "Pind Daan is a Hindu ritual offering pindas, sesame and water to departed ancestors, and Nashik on the Godavari is traditionally regarded as significant for it, notably at Ramkund in Panchavati. Fees are not listed here; agree any fee with your priest beforehand and confirm ritual details with them."
+      "quickAnswer": "Pind daan in Nashik is traditionally done at Ramkund on the Godavari, with Narayan Nagbali and Tripindi Shraddha at Trimbakeshwar. We found no sourced fee list, so agree the amount with the priest first. Pitru Paksha 2027 is reported as 15 to 29 September, but panchang listings differ by a day."
     },
     "/blog/nashik-kumbh-mela-e-pass-registration-2027/": {
       "template": "article",
@@ -477,6 +477,37 @@
         "ntka-portal",
         "ntka",
         "india-112"
+      ]
+    },
+    "/discover-nashik/things-to-do-in-trimbakeshwar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-08",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-08",
+      "sources": [
+        "ntka-portal",
+        "ntka",
+        "nashik-district"
+      ]
+    },
+    "/blog/igatpuri-vs-bhandardara/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-08",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-08",
+      "sources": [
+        "maharashtra-tourism",
+        "nashik-district"
       ]
     }
   }

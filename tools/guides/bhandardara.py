@@ -8,9 +8,9 @@ from nt.render import ext_link
 from . import common
 
 PATH = "/discover-nashik/bhandardara/"
-TITLE = "Bhandardara: Arthur Lake, Randha Falls, Fireflies and How to Reach"
-H1 = "Bhandardara: Arthur Lake, Randha Falls, Umbrella Falls, Fireflies and How to Reach"
-DESC = "Bhandardara guide: Arthur Lake, Randha and Umbrella Falls, firefly season, Igatpuri vs Bhandardara, how to reach from Nashik, Mumbai and Pune, monsoon safety."
+TITLE = "Bhandardara Dam & Randha Falls: Best Time and How to Reach"
+H1 = "Bhandardara: Arthur Lake, Randha Falls, Best Time and How to Reach"
+DESC = "Bhandardara guide: best time, weather, Arthur Lake, Randha Falls, things to do, distance from Nashik, Mumbai and Pune, fireflies and monsoon safety."
 
 MT = ("Maharashtra Tourism: Bhandardara Dam", "https://maharashtratourism.gov.in/nature/bhandardara-dam/")
 TRAWELL = ("Trawell: About Bhandardara", "https://www.trawell.in/maharashtra/bhandardara")
@@ -58,6 +58,21 @@ def build():
     <!-- VERIFY: every Bhandardara figure is 'reported' from Maharashtra Tourism and travel guides (distances, Randha Falls 10 km, Kalsubai 12 km, nearest station Igatpuri 35-45 km, fireflies May-June). District (Akole taluka, Ahilyanagar) confirmed by the site owner. See VERIFY.md -->
     <p>Bhandardara is in the Western Ghats, in <strong>Akole taluka of Ahilyanagar (formerly Ahmednagar) district</strong>, Maharashtra. It lies close to the Nashik district boundary, not inside Nashik district, and is a common weekend trip from Mumbai, Pune and Nashik. It is often combined with <a href="/discover-nashik/igatpuri/">Igatpuri</a>, which is in Nashik district. Every figure below shows its status: <strong>Reported</strong> means published by the sources named, not yet confirmed by our editor.</p>
     %(facts)s
+
+    <h2 id="bhandardara-best-time-to-visit">Bhandardara best time to visit</h2>
+    <p>Maharashtra Tourism says the best time to visit Bhandardara Dam is the monsoon and post-monsoon months, <strong>June to February</strong>, when the waterfalls are at their peak, the lake is full and the surroundings are green %(c)s. Within that window, the monsoon is for the falls and the mist but brings slippery roads and trails; the cooler months from October to February are generally easier for sightseeing and walking; and the firefly display is reported by travel guides for about May to June, before the main rains. We have no verified temperature or rainfall figures, so we print no weather numbers; see the <a href="#bhandardara-weather-and-monsoon-safety">weather and monsoon safety section</a>.</p>
+
+    <h2 id="things-to-do-in-bhandardara">Things to do in Bhandardara</h2>
+    <ul>
+      <li>See <a href="#arthur-lake">Arthur Lake and Wilson Dam</a>, and in the monsoon the <a href="#umbrella-falls">Umbrella Falls</a> when the dam overflows.</li>
+      <li>Visit <a href="#randha-falls">Randha Falls</a>, about 10 km from the dam, where Maharashtra Tourism says the Pravara plunges about 170 feet into a gorge %(c)s.</li>
+      <li>Consider the <a href="#kalsubai">Kalsubai trek</a> only with local guidance and good weather.</li>
+      <li>Look for the <a href="#fireflies-season">fireflies</a> in the pre-monsoon weeks, and stay on marked paths and away from the insects&rsquo; habitat.</li>
+      <li>Combine it with <a href="/discover-nashik/igatpuri/">Igatpuri</a>; see the <a href="/blog/igatpuri-vs-bhandardara/">Igatpuri vs Bhandardara comparison</a>.</li>
+    </ul>
+
+    <h2 id="bhandardara-distance-from-nashik">Bhandardara distance from Nashik, Mumbai and Pune</h2>
+    <p>By road, Bhandardara is about <strong>70&ndash;73 km from Nashik</strong> (Trawell) %(c)s. Maharashtra Tourism gives <strong>156 km from Pune and 177 km from Mumbai</strong> by road and puts Igatpuri station, the nearest, at 44 km %(c)s. Other sources give wider ranges, so use a maps app for the live route. These are published figures, not our own measurements. The <a href="#how-to-reach-bhandardara">how to reach section</a> has the options.</p>
 
     <h2 id="what-is-bhandardara">What is Bhandardara known for?</h2>
     <h3 id="arthur-lake">Arthur Lake and Wilson Dam</h3>
@@ -131,9 +146,11 @@ def build():
         ("Which district is Bhandardara in?",
          "Akole taluka, Ahilyanagar (formerly Ahmednagar) district, Maharashtra. It is close to the Nashik district boundary but is not in Nashik district; Igatpuri is."),
         ("Is Igatpuri or Bhandardara better for a weekend trip?",
-         "Igatpuri is closer to the Mumbai&ndash;Nashik road and rail line; Bhandardara is further in but has the lake and waterfalls. See the comparison table above."),
+         "Igatpuri is closer to the Mumbai&ndash;Nashik road and rail line; Bhandardara is further in but has the lake and waterfalls. See the comparison table above and our full <a href=\"/blog/igatpuri-vs-bhandardara/\">Igatpuri vs Bhandardara guide</a>."),
         ("When is the fireflies season at Bhandardara?",
          "Reported as roughly May to June, ending as the monsoon settles in. There is no official calendar we could find."),
+        ("What is the weather like in Bhandardara?",
+         "We publish no temperature or rainfall figures because none is verified; use the India Meteorological Department. Maharashtra Tourism calls June to February the best period, with the falls at their peak in the monsoon. Monsoon brings slippery roads and trails, so check conditions before you go."),
         ("Is Bhandardara safe in the monsoon?",
          "The scenery peaks in the monsoon, but wet roads, slippery rock and fast water are real risks. Keep away from edges and fast water and follow local notices. This is general advice, not an official notice."),
     ]
