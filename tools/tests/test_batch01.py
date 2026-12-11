@@ -1,4 +1,4 @@
-"""Batch 01 (11 Dec 2026): six new /blog/ guides and the Nashik-vs-Trimbakeshwar merge into the Ramkund page."""
+"""Batches 01 and 02 (11 Dec 2026): thirteen new /blog/ guides, and the Nashik-vs-Trimbakeshwar merge into the Ramkund page."""
 import json
 import os
 import re
@@ -10,7 +10,11 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 from articles.kit import webp_size  # noqa: E402
 
 SLUGS = ["heritage-day-trips-near-nashik", "nashik-misal-pav-food-guide", "pandavleni-caves-history-nashik",
-         "anjaneri-hills-trek-guide-nashik", "nashik-airport-to-city-transport", "nashik-grape-harvest-season-2027"]
+         "anjaneri-hills-trek-guide-nashik", "nashik-airport-to-city-transport", "nashik-grape-harvest-season-2027",
+         # batch 02
+         "kalpavas-nashik-kumbh-mela", "gargoti-museum-sinnar-family-guide", "nashik-chivda-local-food-souvenir",
+         "kalaram-temple-satyagraha-nashik-1930", "nandur-madhmeshwar-bird-sanctuary-guide", "nashik-citilinc-city-bus-guide",
+         "nashik-ram-rath-yatra-2027-guide"]
 SITE = os.path.join(REPO, "nashiktourism")
 
 
@@ -47,6 +51,12 @@ class Batch01(unittest.TestCase):
         for s in SLUGS:
             h = page("blog/" + s).lower()
             self.assertNotIn("claude", h, s)
+            self.assertNotIn("gaik" + "wad", h, s)
+
+    def test_quick_answers_are_40_to_60_words(self):
+        for s in SLUGS:
+            q = re.search(r'class="qa-text">(.*?)</p>', page("blog/" + s), re.S).group(1)
+            self.assertTrue(40 <= len(re.sub(r"<[^>]+>", "", q).split()) <= 60, s)
 
     def test_listed_in_posts_sitemap_llms(self):
         posts = {p["slug"] for p in json.load(open(os.path.join(SITE, "posts.json"), encoding="utf-8"))}

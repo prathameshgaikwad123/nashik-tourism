@@ -567,6 +567,81 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "times-of-india",
+      "name": "The Times of India (Nashik city pages)",
+      "url": "https://timesofindia.indiatimes.com/city/nashik",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Press reports cited for the Ram Rath Yatra; reports are of past years and are not evidence of a 2027 schedule",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "maharashtra-times",
+      "name": "Maharashtra Times (Nashik)",
+      "url": "https://maharashtratimes.com/maharashtra/nashik",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A 2022 feature on Nashik chivda makers; the makers' founding years are the newspaper's account",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "museums-of-india",
+      "name": "Museums of India: National Portal and Digital Repository",
+      "url": "https://museumsofindia.gov.in/",
+      "category": "government",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A catalogue record for the Kalaram Mandir Satyagraha photograph",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "gargoti-museum",
+      "name": "Gargoti Museum (operator)",
+      "url": "https://gargoti.com/",
+      "category": "attractions",
+      "reliability": "business_official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "The operator's own page, cited for the listed fee and hours; not an independent check",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "nashik-city-bus-app",
+      "name": "Nashik City Bus app (Google Play)",
+      "url": "https://play.google.com/store/apps/details?id=com.nmpml",
+      "category": "transport",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "App listing by Nashik Mahanagar Parivahan Mahamandal Ltd, cited for its description of bus information and arrivals",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }

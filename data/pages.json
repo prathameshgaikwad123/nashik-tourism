@@ -602,6 +602,112 @@
         "nashik-district",
         "utsav-gov"
       ]
+    },
+    "/blog/kalpavas-nashik-kumbh-mela/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "kumbh",
+      "published": "2026-12-11",
+      "sources": [
+        "ntka-portal"
+      ]
+    },
+    "/blog/gargoti-museum-sinnar-family-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "gargoti-museum",
+        "nashik-district",
+        "incredible-india"
+      ]
+    },
+    "/blog/nashik-chivda-local-food-souvenir/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "maharashtra-times"
+      ]
+    },
+    "/blog/kalaram-temple-satyagraha-nashik-1930/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "museums-of-india",
+        "nashik-district"
+      ]
+    },
+    "/blog/nandur-madhmeshwar-bird-sanctuary-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "maharashtra-tourism",
+        "pib",
+        "incredible-india"
+      ]
+    },
+    "/blog/nashik-citilinc-city-bus-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-city-bus-app",
+        "freepressjournal",
+        "nashik-district"
+      ]
+    },
+    "/blog/nashik-ram-rath-yatra-2027-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "times-of-india",
+        "nashik-district"
+      ]
     }
   }
 }

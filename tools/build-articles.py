@@ -2,7 +2,7 @@
 """
 Kumbh 2027 articles batch (PR E): five new pages and an area-by-area table on the existing where-to-stay guide.
 
-Editorial batch 01 (p8 to p13) adds six evergreen guides under /blog/.
+Editorial batch 01 (p8 to p13) adds six evergreen guides under /blog/; batch 02 (p14 to p20) adds seven more.
 
     /blog/dharamshalas-ashrams-nashik-kumbh-2027/
     /blog/hotels-near-trimbakeshwar/
@@ -19,11 +19,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from articles import (kit, p1_dharamshalas, p2_hotels_trimbak, p3_where_to_stay, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly, p7_things_to_do_trimbak,  # noqa: E402
-                      p8_heritage, p9_misal, p10_pandavleni_history, p11_anjaneri, p12_airport_to_city, p13_grape_harvest)
+                      p8_heritage, p9_misal, p10_pandavleni_history, p11_anjaneri, p12_airport_to_city, p13_grape_harvest,
+                      p14_kalpavas, p15_gargoti, p16_chivda, p17_kalaram, p18_nandur, p19_citilinc, p20_ram_rath)
 
 PAGES = [p1_dharamshalas, p2_hotels_trimbak, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly, p7_things_to_do_trimbak,
          # editorial batch 01 (11 Dec 2026): heritage day trips, misal, Pandavleni history, Anjaneri, airport to city, grape harvest
-         p8_heritage, p9_misal, p10_pandavleni_history, p11_anjaneri, p12_airport_to_city, p13_grape_harvest]
+         p8_heritage, p9_misal, p10_pandavleni_history, p11_anjaneri, p12_airport_to_city, p13_grape_harvest,
+         p14_kalpavas, p15_gargoti, p16_chivda, p17_kalaram, p18_nandur, p19_citilinc, p20_ram_rath]
 
 
 def main():

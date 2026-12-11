@@ -588,6 +588,48 @@
       "path": "/transport/",
       "type": "corrected",
       "summary": "Airport distance: the unsourced 'about 25 km' was replaced with two sourced figures that differ (district about 24 km, Wikipedia about 20 km), marked Sources differ."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/kalpavas-nashik-kumbh-mela/",
+      "type": "published",
+      "summary": "Guide published: what the Authority says kalpavas is and its link to Prayagraj; no 2027 booking system or duration is stated."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/gargoti-museum-sinnar-family-guide/",
+      "type": "published",
+      "summary": "Guide published: the operator's listed fee and hours, with the other tourism listing's different hours shown as Sources differ."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-chivda-local-food-souvenir/",
+      "type": "published",
+      "summary": "Guide published: Nashik chivda and the makers one Maharashtra Times feature names; founding years are the newspaper's account and no maker is ranked."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/kalaram-temple-satyagraha-nashik-1930/",
+      "type": "published",
+      "summary": "Guide published: the 1930 temple-entry satyagraha as described in a Museums of India record, with limits on what the sources settle."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nandur-madhmeshwar-bird-sanctuary-guide/",
+      "type": "published",
+      "summary": "Guide published: Ramsar bird sanctuary in Niphad taluka; the sources' differing founding year and area are shown together."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-citilinc-city-bus-guide/",
+      "type": "published",
+      "summary": "Guide published: city bus app and reported digital ticketing; no route, fare or timetable is stated because the portal could not be read."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-ram-rath-yatra-2027-guide/",
+      "type": "published",
+      "summary": "Guide published: the Shri Ram Rath and Garud Rath processions from press reports; no 2027 date, time or route is stated."
     }
   ]
 }
