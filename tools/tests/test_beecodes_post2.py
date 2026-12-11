@@ -51,6 +51,12 @@ class Post2(unittest.TestCase):
         self.assertIn("Sponsored post &middot; Published", m)
         self.assertIn("Illustration supplied by the sponsor.", m)
 
+    def test_hero_image_is_the_page_head_backdrop_and_in_body_with_caption(self):
+        h = page()
+        head = h[h.index('<section class="page-head">'):h.index("</section>")]
+        self.assertIn('class="ph-bg" src="/img/blog/kaal-sarp-dosh-trimbakeshwar-hero.webp"', head)
+        self.assertIn('<figcaption>Illustration supplied by the sponsor.</figcaption>', h)
+
     def test_exactly_two_external_links_all_sponsored_nofollow(self):
         h = page()
         main = h[h.index("<main"):h.index("</main>")]
