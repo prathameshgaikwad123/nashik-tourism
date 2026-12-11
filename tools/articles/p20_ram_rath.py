@@ -41,8 +41,8 @@ SPEC = {
     "desc": "Nashik Ram Rath Yatra 2027: the Shri Ram Rath and Garud Rath processions from Kalaram Mandir, past-year reports and what is not yet announced.",
     "quick": "Nashik's Ram Rath Yatra is the annual procession of the Shri Ram Rath and Garud Rath chariots from Kalaram Temple, held with the Ram Navami celebrations. As of 11 December 2026 no 2027 date, time or route has been announced in sources we found. Check temple and police notices, not an earlier year's plan.",
     "hero": ("/img/blog/nashik-ram-rath-yatra-2027-guide-hero.webp",
-             "Illustration of a decorated wooden festival chariot with a pavilion-style roof and a saffron flag, on a street among old buildings, with a crowd of devotees around it.",
-             "Illustration: a conceptual drawing, not a photograph of the chariots or of any year's procession."),
+             "AI-generated image of an ornate flower-garlanded wooden chariot carrying deity figures, pulled by devotees along an old street.",
+             "Illustration: AI-generated image, not a photograph of the chariots or of any year's procession."),
     "body": body,
     "faq": [
         ("What is the Nashik Ram Rath Yatra?", "It is the annual procession of the Shri Ram Rath and Garud Rath chariots from Kalaram Temple, held with the Ram Navami celebrations, according to the Times of India."),

@@ -2,7 +2,7 @@
 """
 Kumbh 2027 articles batch (PR E): five new pages and an area-by-area table on the existing where-to-stay guide.
 
-Editorial batch 01 (p8 to p13) adds six evergreen guides under /blog/; batch 02 (p14 to p20) adds seven more; batch 03 (p21 to p27) adds seven more.
+Editorial batch 01 (p8 to p13) adds six evergreen guides under /blog/; batch 02 (p14 to p20) adds seven more; batch 03 (p21 to p27) adds seven more; batch 04 (p28 to p34) adds seven more.
 
     /blog/dharamshalas-ashrams-nashik-kumbh-2027/
     /blog/hotels-near-trimbakeshwar/
@@ -21,13 +21,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from articles import (kit, p1_dharamshalas, p2_hotels_trimbak, p3_where_to_stay, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly, p7_things_to_do_trimbak,  # noqa: E402
                       p8_heritage, p9_misal, p10_pandavleni_history, p11_anjaneri, p12_airport_to_city, p13_grape_harvest,
                       p14_kalpavas, p15_gargoti, p16_chivda, p17_kalaram, p18_nandur, p19_citilinc, p20_ram_rath,
-                      p21_nagar_pradakshina, p22_yeola_paithani, p23_lasalgaon, p24_deolali, p25_salher, p26_train, p27_theatre)
+                      p21_nagar_pradakshina, p22_yeola_paithani, p23_lasalgaon, p24_deolali, p25_salher, p26_train, p27_theatre,
+                      p28_genealogy, p29_saptashrungi, p30_khandeshi, p31_phalke, p32_ramshej, p33_pune_bus, p34_marathi_day)
 
 PAGES = [p1_dharamshalas, p2_hotels_trimbak, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly, p7_things_to_do_trimbak,
          # editorial batch 01 (11 Dec 2026): heritage day trips, misal, Pandavleni history, Anjaneri, airport to city, grape harvest
          p8_heritage, p9_misal, p10_pandavleni_history, p11_anjaneri, p12_airport_to_city, p13_grape_harvest,
          p14_kalpavas, p15_gargoti, p16_chivda, p17_kalaram, p18_nandur, p19_citilinc, p20_ram_rath,
-         p21_nagar_pradakshina, p22_yeola_paithani, p23_lasalgaon, p24_deolali, p25_salher, p26_train, p27_theatre]
+         p21_nagar_pradakshina, p22_yeola_paithani, p23_lasalgaon, p24_deolali, p25_salher, p26_train, p27_theatre,
+         p28_genealogy, p29_saptashrungi, p30_khandeshi, p31_phalke, p32_ramshej, p33_pune_bus, p34_marathi_day]
 
 
 def main():

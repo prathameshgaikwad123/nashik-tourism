@@ -777,6 +777,141 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "sgfrl",
+      "name": "SGFRL (Saptashrungi funicular operator)",
+      "url": "https://sgfrl.com/",
+      "category": "attractions",
+      "reliability": "business_official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "The operator's own site, cited for ride booking, the round-trip note and its description of the route; not an independent check",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "saptashrung-trust",
+      "name": "Shree Saptashrung Nivasini Devi Trust",
+      "url": "https://ssndtonline.org/",
+      "category": "attractions",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "The temple trust's own site, cited for the darshan pass registration link and temple information",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "local-samosa",
+      "name": "Local Samosa (Nashik food trail)",
+      "url": "https://www.localsamosa.com/food-and-drinks/nashik-food-trail-9359400",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A third-party food listing cited for one Khandeshi restaurant; not tested or ranked",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "loksatta",
+      "name": "Loksatta (Nashik)",
+      "url": "https://www.loksatta.com/nashik/",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Marathi news report on a Ramshej fort conservation drive (December 2024)",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A secondary source cited only where it is named on the page: Phalke's birthplace and the siege of Ramsej; shown beside other sources, never alone as confirmation",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "lok-bhavan",
+      "name": "Maharashtra Lok Bhavan",
+      "url": "https://lokbhavan.maharashtra.gov.in/",
+      "category": "government",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "The Governor's office report on the 2025 Marathi Bhasha Gaurav Din programme",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "kusumagraj-pratishthan",
+      "name": "Kusumagraj Pratishthan, Nashik",
+      "url": "https://kusumagraj.org/",
+      "category": "attractions",
+      "reliability": "business_official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "The institution's own website, cited for its library and cultural activities; figures on it are undated",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "zp-nashik",
+      "name": "Nashik Zilla Parishad",
+      "url": "https://zpnashik.maharashtra.gov.in/",
+      "category": "government",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for the Dindori page's description of Ramshej fort",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "msrtc-route-guide",
+      "name": "Independent MSRTC route guide (not an MSRTC site)",
+      "url": "https://msrtc.shivrajsinh.in/routes/pune-to-nashik-bus-time-table",
+      "category": "transport",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Third-party planning estimate of the Pune to Nashik distance and duration only; no fares or timings are quoted",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }

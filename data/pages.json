@@ -817,6 +817,119 @@
         "pudhari",
         "myrangabhoomi"
       ]
+    },
+    "/blog/trimbakeshwar-genealogy-family-records/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-district",
+        "times-of-india"
+      ]
+    },
+    "/blog/saptashrungi-funicular-trolley-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "maharashtra-tourism",
+        "sgfrl",
+        "saptashrung-trust",
+        "nashik-district"
+      ]
+    },
+    "/blog/khandeshi-food-nashik-kala-masala/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "incredible-india",
+        "local-samosa"
+      ]
+    },
+    "/blog/dadasaheb-phalke-nashik-cinema-history/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-district",
+        "pib",
+        "wikipedia",
+        "times-of-india"
+      ]
+    },
+    "/blog/ramshej-fort-nashik-trek-history/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "zp-nashik",
+        "maharashtra-tourism",
+        "loksatta",
+        "wikipedia",
+        "ntka-portal"
+      ]
+    },
+    "/blog/pune-to-nashik-bus-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-11",
+      "sources": [
+        "msrtc",
+        "msrtc-route-guide"
+      ]
+    },
+    "/blog/marathi-bhasha-gaurav-din-nashik-kusumagraj/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "lok-bhavan",
+        "nashik-district",
+        "kusumagraj-pratishthan"
+      ]
     }
   }
 }

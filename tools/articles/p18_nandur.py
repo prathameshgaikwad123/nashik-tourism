@@ -39,8 +39,8 @@ SPEC = {
     "desc": "Nandur Madhmeshwar bird sanctuary in Nashik district: Ramsar status, October to March season, birds the sources name and a beginner's visit plan.",
     "quick": "Nandur Madhmeshwar is a bird sanctuary in Niphad taluka of Nashik district and, per the PIB, Maharashtra's first Ramsar site. Maharashtra Tourism and Incredible India give October to March as the best period. Sources differ on its founding year and area, and we have not verified fees, hours or watchtower access.",
     "hero": ("/img/blog/nandur-madhmeshwar-bird-sanctuary-guide-hero.webp",
-             "Illustration of white wading birds in shallow water among reeds, with green islands, low hills, a pale sun and distant birds in a soft evening sky.",
-             "Illustration: a conceptual drawing of a wetland, not a photograph of the sanctuary and not an identification of any species."),
+             "AI-generated image of a birdwatcher with a camera and cap watching white wading birds in a reedy wetland at sunset, with low hills behind.",
+             "Illustration: AI-generated image of a wetland, not a photograph of the sanctuary and not an identification of any species."),
     "body": body,
     "faq": [
         ("Is Nandur Madhmeshwar a Ramsar site?", "Yes. The Press Information Bureau lists it among India's Ramsar sites and calls it Maharashtra's first. We could not open the Ramsar Sites Information Service record itself."),

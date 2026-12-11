@@ -18,7 +18,11 @@ SLUGS = ["heritage-day-trips-near-nashik", "nashik-misal-pav-food-guide", "panda
          # batch 03
          "nashik-kumbh-nagar-pradakshina-2027", "yeola-paithani-weaving-nashik-guide", "lasalgaon-onion-market-nashik",
          "deolali-doolally-history-nashik", "salher-fort-unesco-nashik-guide", "mumbai-to-nashik-train-guide",
-         "marathi-theatre-nashik-kalidas-kalamandir"]
+         "marathi-theatre-nashik-kalidas-kalamandir",
+         # batch 04
+         "trimbakeshwar-genealogy-family-records", "saptashrungi-funicular-trolley-guide", "khandeshi-food-nashik-kala-masala",
+         "dadasaheb-phalke-nashik-cinema-history", "ramshej-fort-nashik-trek-history", "pune-to-nashik-bus-guide",
+         "marathi-bhasha-gaurav-din-nashik-kusumagraj"]
 # The Nagar Pradakshina page re-uses the site's existing dated "Verified" Kumbh facts (the Pradakshina and Amrut Snan dates, verified 22 Nov 2026) through
 # the fact chips; nothing new on any page may be marked verified.
 VERIFIED_FACT_PAGES = {"nashik-kumbh-nagar-pradakshina-2027"}
