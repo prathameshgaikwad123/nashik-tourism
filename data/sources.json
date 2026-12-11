@@ -642,6 +642,141 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "gi-registry",
+      "name": "Geographical Indications Registry (India)",
+      "url": "https://search.ipindia.gov.in/GIRPublicSearch/",
+      "category": "government",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Registry entries for Lasalgaon Onion and Paithani Saree & Fabrics; authorised-user names are deliberately not reproduced",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "apeda",
+      "name": "APEDA: Maharashtra geographical indications",
+      "url": "https://apeda.gov.in/Maharashtra",
+      "category": "government",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for the registered proprietor of the Lasalgaon Onion GI",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "oxford-learners-dictionary",
+      "name": "Oxford Advanced Learner's Dictionary",
+      "url": "https://www.oxfordlearnersdictionaries.com/",
+      "category": "attractions",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for the meaning and word origin of 'doolally'",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "national-army-museum",
+      "name": "National Army Museum (UK) collection",
+      "url": "https://collection.nam.ac.uk/",
+      "category": "attractions",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Collection records describing the Deolali transit camp",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "ixigo",
+      "name": "ixigo: Mumbai to Nashik trains",
+      "url": "https://www.ixigo.com/by-train-rail/mumbai-to-nashik-by-train",
+      "category": "transport",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Third-party timetable listing used for example trains and times only; confirm with the railway",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "confirmtkt",
+      "name": "ConfirmTkt: Mumbai to Nashik trains",
+      "url": "https://www.confirmtkt.com/hi/trains/mumbai-to-nashik-train-tickets",
+      "category": "transport",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Third-party listing used for an approximate distance and typical journey time only",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "handloom-tales",
+      "name": "Handloom Tales (operator)",
+      "url": "https://handloomtales.com/pages/servies",
+      "category": "tourism",
+      "reliability": "business_official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "An operator's own page, cited only as an example of an advertised artisan visit; not tested or endorsed",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "pudhari",
+      "name": "Pudhari (Nashik news)",
+      "url": "https://pudhari.news/",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Marathi news report on the Kalidas Kalamandir online reservation suspension",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "myrangabhoomi",
+      "name": "Myrangabhoomi (ticketing listing)",
+      "url": "https://myrangabhoomi.com/marathi-natak-in-nashik/",
+      "category": "events",
+      "reliability": "business_official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Commercial listing of Marathi theatre venues and shows in Nashik; not an independent check",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }

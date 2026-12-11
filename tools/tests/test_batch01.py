@@ -14,7 +14,14 @@ SLUGS = ["heritage-day-trips-near-nashik", "nashik-misal-pav-food-guide", "panda
          # batch 02
          "kalpavas-nashik-kumbh-mela", "gargoti-museum-sinnar-family-guide", "nashik-chivda-local-food-souvenir",
          "kalaram-temple-satyagraha-nashik-1930", "nandur-madhmeshwar-bird-sanctuary-guide", "nashik-citilinc-city-bus-guide",
-         "nashik-ram-rath-yatra-2027-guide"]
+         "nashik-ram-rath-yatra-2027-guide",
+         # batch 03
+         "nashik-kumbh-nagar-pradakshina-2027", "yeola-paithani-weaving-nashik-guide", "lasalgaon-onion-market-nashik",
+         "deolali-doolally-history-nashik", "salher-fort-unesco-nashik-guide", "mumbai-to-nashik-train-guide",
+         "marathi-theatre-nashik-kalidas-kalamandir"]
+# The Nagar Pradakshina page re-uses the site's existing dated "Verified" Kumbh facts (the Pradakshina and Amrut Snan dates, verified 22 Nov 2026) through
+# the fact chips; nothing new on any page may be marked verified.
+VERIFIED_FACT_PAGES = {"nashik-kumbh-nagar-pradakshina-2027"}
 SITE = os.path.join(REPO, "nashiktourism")
 
 
@@ -45,7 +52,10 @@ class Batch01(unittest.TestCase):
             main = h[h.index("<main"):h.index("</main>")]
             # the standard status notice repeats the Authority's dated Kumbh dates, verified on 22 Nov 2026; that is not new content
             main = re.sub(r"<!-- BEGIN:NT-STATUS.*?<!-- END:NT-STATUS -->", "", main, flags=re.S)
-            self.assertNotIn("st-verified", main, s)
+            if s in VERIFIED_FACT_PAGES:
+                self.assertEqual(main.count("st-verified"), 5, s)  # only the dated chips of the existing Kumbh date facts
+            else:
+                self.assertNotIn("st-verified", main, s)
 
     def test_no_personal_names_or_models(self):
         for s in SLUGS:

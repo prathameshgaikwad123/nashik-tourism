@@ -708,6 +708,115 @@
         "times-of-india",
         "nashik-district"
       ]
+    },
+    "/blog/nashik-kumbh-nagar-pradakshina-2027/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "kumbh",
+      "published": "2026-12-11",
+      "sources": [
+        "ntka-portal"
+      ]
+    },
+    "/blog/yeola-paithani-weaving-nashik-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-district",
+        "gi-registry",
+        "handloom-tales"
+      ]
+    },
+    "/blog/lasalgaon-onion-market-nashik/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "gi-registry",
+        "apeda",
+        "times-of-india"
+      ]
+    },
+    "/blog/deolali-doolally-history-nashik/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "oxford-learners-dictionary",
+        "national-army-museum",
+        "ntka-portal"
+      ]
+    },
+    "/blog/salher-fort-unesco-nashik-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "pib",
+        "ntka-portal"
+      ]
+    },
+    "/blog/mumbai-to-nashik-train-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-11",
+      "sources": [
+        "ixigo",
+        "confirmtkt",
+        "nashik-district",
+        "ntka-portal"
+      ]
+    },
+    "/blog/marathi-theatre-nashik-kalidas-kalamandir/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "pudhari",
+        "myrangabhoomi"
+      ]
     }
   }
 }

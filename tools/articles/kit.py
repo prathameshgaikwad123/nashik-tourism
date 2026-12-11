@@ -133,7 +133,8 @@ CRUMB = {"/blog/dharamshalas-ashrams-nashik-kumbh-2027/": "Dharamshalas and ashr
          "/blog/nashik-airport-to-city-transport/": "Nashik airport to city centre", "/blog/nashik-grape-harvest-season-2027/": "Nashik grape harvest season 2027", "/blog/kalpavas-nashik-kumbh-mela/": "What is kalpavas?", "/blog/gargoti-museum-sinnar-family-guide/": "Gargoti Museum, Sinnar",
          "/blog/nashik-chivda-local-food-souvenir/": "Nashik chivda", "/blog/kalaram-temple-satyagraha-nashik-1930/": "Kalaram Temple Satyagraha",
          "/blog/nandur-madhmeshwar-bird-sanctuary-guide/": "Nandur Madhmeshwar bird sanctuary", "/blog/nashik-citilinc-city-bus-guide/": "Nashik city bus guide",
-         "/blog/nashik-ram-rath-yatra-2027-guide/": "Ram Rath Yatra 2027"}
+         "/blog/nashik-ram-rath-yatra-2027-guide/": "Ram Rath Yatra 2027",
+         "/blog/nashik-kumbh-nagar-pradakshina-2027/": "Nagar Pradakshina 2027", "/blog/yeola-paithani-weaving-nashik-guide/": "Yeola Paithani guide", "/blog/lasalgaon-onion-market-nashik/": "Lasalgaon onion market", "/blog/deolali-doolally-history-nashik/": "Deolali and doolally", "/blog/salher-fort-unesco-nashik-guide/": "Salher Fort", "/blog/mumbai-to-nashik-train-guide/": "Mumbai to Nashik by train", "/blog/marathi-theatre-nashik-kalidas-kalamandir/": "Marathi theatre in Nashik"}
 MISSING = []
 
 
