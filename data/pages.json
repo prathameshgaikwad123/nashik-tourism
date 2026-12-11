@@ -1036,6 +1036,113 @@
       "sources": [
         "mtdc-heritage-villages"
       ]
+    },
+    "/blog/nashik-kumbh-dhwajarohan-dhwajavatarana/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "kumbh",
+      "published": "2026-12-11",
+      "sources": [
+        "ntka-portal"
+      ]
+    },
+    "/blog/coin-museum-anjaneri-money-history/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "incredible-india",
+        "nashik-district"
+      ]
+    },
+    "/blog/nashik-upvas-food-sabudana-bhagar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "tasteyatra"
+      ]
+    },
+    "/blog/chandwad-rang-mahal-ahilyabai-holkar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "india-cine-hub",
+        "nashik-district",
+        "pudhari"
+      ]
+    },
+    "/blog/someshwar-dudhsagar-waterfall-nashik/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-district",
+        "times-of-india"
+      ]
+    },
+    "/blog/nashik-to-shirdi-bus-travel-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-11",
+      "sources": [
+        "sai-sansthan",
+        "msrtc",
+        "msrtc-route-guide",
+        "times-of-india"
+      ]
+    },
+    "/blog/nashik-dev-deepawali-tripurari-purnima/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "navbharat",
+        "temple-city-nashik",
+        "nashik-district"
+      ]
     }
   }
 }
