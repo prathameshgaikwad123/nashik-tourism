@@ -63,7 +63,7 @@ TYPES = [
 ]
 
 BODY = """
-    <figure class="spons-fig"><img class="spons-hero" src="%(img)s" alt="%(alt)s" width="1600" height="900" fetchpriority="high" />
+    <figure class="spons-fig"><img class="spons-hero" src="%(img)s" alt="%(alt)s" width="1600" height="900" loading="lazy" />
       <figcaption>Illustration supplied by the sponsor.</figcaption></figure>
     <div class="spons-box" data-sponsored-disclosure><p><strong>Sponsored post.</strong> This is a sponsored post written by a partner. NashikTourism.com has not verified the services or claims of the sites it links to. For our own sourced guide, see <a href="/discover-nashik/trimbakeshwar/">Trimbakeshwar Temple, Nashik &ndash; Visitor Guide</a>.</p></div>
 
@@ -136,6 +136,7 @@ def build():
     byline = ('<p class="byline" data-byline>Sponsored post &middot; Published <time datetime="%s">%s</time> '
               '&middot; Not verified by NashikTourism.com</p>' % (published, pretty))
     head = pagekit.page_head(H1, None, crumbs=crumbs[:-1] + [("Kaal Sarp Dosh guide", None)], eyebrow=None, extra=byline)
+    head = head.replace('<section class="page-head">', '<section class="page-head">\n  <img class="ph-bg" src="%s" alt="" width="1600" height="900" fetchpriority="high" />' % IMG, 1)   # backdrop, as on post #1
     head = head.replace("<h1", '<div class="spons-top"><span class="sponsored-label" data-sponsored>Sponsored</span></div>\n<h1', 1)   # badge above the H1
     art = '<div class="article-wrap">\n  <article class="article-body" data-reading-body>%s  </article>\n</div>' % (
         BODY % {"img": IMG, "alt": esc(ALT), "puja": LINK_PUJA, "booking": LINK_BOOKING, "rel": REL, "types": _types_html()})
