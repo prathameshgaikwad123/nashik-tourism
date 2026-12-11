@@ -930,6 +930,112 @@
         "nashik-district",
         "kusumagraj-pratishthan"
       ]
+    },
+    "/blog/mangi-tungi-jain-pilgrimage-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-district",
+        "pib"
+      ]
+    },
+    "/blog/dhamma-giri-igatpuri-vipassana-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "vipassana-giri",
+        "dhamma-org",
+        "nashik-district"
+      ]
+    },
+    "/blog/old-nashik-sweets-jalebi-khurchan-wadi/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "incredible-india"
+      ]
+    },
+    "/blog/naroshankar-bell-nashik-portuguese-history/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "deccan-herald",
+        "devalayam"
+      ]
+    },
+    "/blog/mamdapur-conservation-reserve-blackbuck-nashik/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "environment-statistics-mh",
+        "sakal",
+        "mahaforest"
+      ]
+    },
+    "/blog/kasara-to-nashik-bus-shared-taxi-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-11",
+      "sources": [
+        "wikipedia",
+        "wikivoyage",
+        "msrtc"
+      ]
+    },
+    "/blog/bohada-mask-festival-surgana-nashik/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "mtdc-heritage-villages"
+      ]
     }
   }
 }

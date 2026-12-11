@@ -912,6 +912,141 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "vipassana-giri",
+      "name": "Vipassana International Academy, Dhamma Giri (Igatpuri)",
+      "url": "https://giri.vridhamma.org/",
+      "category": "attractions",
+      "reliability": "business_official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "The academy's own site, cited for its entry notice, visiting hours, teaching tradition, donation basis and distances",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "dhamma-org",
+      "name": "Dhamma.org (course schedules)",
+      "url": "https://www.dhamma.org/en/schedules/schgiri/",
+      "category": "attractions",
+      "reliability": "business_official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for the Dhamma Giri course schedule and how to apply",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "deccan-herald",
+      "name": "Deccan Herald",
+      "url": "https://www.deccanherald.com/",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A 2016 feature on church bells in Maharashtra temples, cited for the Naroshankar bell",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "devalayam",
+      "name": "Devalayam (temple directory)",
+      "url": "https://www.devalayam.org/temple/naroshankar-nashik/",
+      "category": "attractions",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A secondary temple directory cited only for attributed dates and the bell's reported Vasai origin, never as confirmation",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "environment-statistics-mh",
+      "name": "Environment Statistics of Maharashtra (Directorate of Economics and Statistics)",
+      "url": "https://mahaces.maharashtra.gov.in/files/publication/Environment_Statistics_Maharashtra.pdf",
+      "category": "government",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Statement 1.10 (printed page 32): area and notification date of Mamdapur and Anjaneri conservation reserves",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "sakal",
+      "name": "Sakal (Nashik)",
+      "url": "https://www.esakal.com/uttar-maharashtra/nashik",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Marathi news report on deer and blackbuck near Rajapur-Mamdapur, Yeola (August 2026); a press estimate, not an official count",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "mahaforest",
+      "name": "Maharashtra Forest Department",
+      "url": "https://mahaforest.gov.in/",
+      "category": "government",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited as the place to ask about current access to protected areas",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "wikivoyage",
+      "name": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Nashik",
+      "category": "transport",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A secondary travel guide cited only for the Kasara road connection, never alone as confirmation; old fares omitted",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "mtdc-heritage-villages",
+      "name": "MTDC Heritage Villages (Maharashtra Tourism Development Corporation)",
+      "url": "https://heritagevillagesmtdc.com/",
+      "category": "tourism",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for the Bohada mask tradition, the Nashik Living Heritage Festival 2026 and the Bohada Information Centre",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }
