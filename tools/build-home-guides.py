@@ -34,6 +34,10 @@ CAT_CLASS = {
     "Nashik Guides": "cat-nashik",
     "Travel Guide": "cat-travel",
     "International Travel": "cat-nashik",
+    "Food & Culture": "cat-hotels",
+    "History & Heritage": "cat-nashik",
+    "Nature & Adventure": "cat-hotels",
+    "Seasons & Events": "cat-planning",
 }
 
 MONTHS = ["January", "February", "March", "April", "May", "June",

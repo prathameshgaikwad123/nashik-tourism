@@ -127,7 +127,13 @@ def square_meta(img_path, alt):
 CRUMB = {"/blog/dharamshalas-ashrams-nashik-kumbh-2027/": "Dharamshalas and ashrams for Kumbh 2027", "/blog/hotels-near-trimbakeshwar/": "Hotels near Trimbakeshwar",
          "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/": "Ramkund or Trimbakeshwar snan", "/discover-nashik/kushavarta-kund/": "Kushavarta Kund",
          "/kumbh-mela-2027/elderly-children-wheelchair-guide/": "Elderly, children and wheelchair guide",
-         "/discover-nashik/things-to-do-in-trimbakeshwar/": "Things to do in Trimbakeshwar"}
+         "/discover-nashik/things-to-do-in-trimbakeshwar/": "Things to do in Trimbakeshwar",
+         "/blog/heritage-day-trips-near-nashik/": "Heritage day trips near Nashik", "/blog/nashik-misal-pav-food-guide/": "Nashik misal pav guide",
+         "/blog/pandavleni-caves-history-nashik/": "Pandavleni Caves history", "/blog/anjaneri-hills-trek-guide-nashik/": "Anjaneri Hills guide",
+         "/blog/nashik-airport-to-city-transport/": "Nashik airport to city centre", "/blog/nashik-grape-harvest-season-2027/": "Nashik grape harvest season 2027", "/blog/kalpavas-nashik-kumbh-mela/": "What is kalpavas?", "/blog/gargoti-museum-sinnar-family-guide/": "Gargoti Museum, Sinnar",
+         "/blog/nashik-chivda-local-food-souvenir/": "Nashik chivda", "/blog/kalaram-temple-satyagraha-nashik-1930/": "Kalaram Temple Satyagraha",
+         "/blog/nandur-madhmeshwar-bird-sanctuary-guide/": "Nandur Madhmeshwar bird sanctuary", "/blog/nashik-citilinc-city-bus-guide/": "Nashik city bus guide",
+         "/blog/nashik-ram-rath-yatra-2027-guide/": "Ram Rath Yatra 2027"}
 MISSING = []
 
 

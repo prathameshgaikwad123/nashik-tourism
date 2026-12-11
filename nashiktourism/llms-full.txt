@@ -948,6 +948,8 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 
 ## What to see and read next
 
+- Nashik airport to the city centre
+
 - Nashik to Trimbakeshwar distance: the full table
 
 - Nashik Road station to Trimbakeshwar
@@ -1050,13 +1052,13 @@ Change history
 
 ### Related
 
+- Nashik airport to the city centre
+
 - Nashik to Trimbakeshwar distance: the full table
 
 - Nashik Road station to Trimbakeshwar
 
 - Transport hub
-
-- Kumbh Mela 2027 hub
 
 
 ------------------------------------------------------------------------
@@ -5628,6 +5630,8 @@ Updates that are only true for a while carry an expiry date. When it passes, the
 ## Corrections
 
 When we find a mistake, we correct it, say so, and keep a record. If you find one, please tell us and, if you can, point us to the official source. Corrections we have made:
+
+- 11 December 2026Airport distance: the unsourced 'about 25 km' was replaced with two sourced figures that differ (district about 24 km, Wikipedia about 20 km), marked Sources differ. — Transport hub
 
 - 4 October 2026Removed an unsourced government infrastructure figure; each reported development figure is now listed with what it counts and its source. — Kumbh Mela 2027 guide
 

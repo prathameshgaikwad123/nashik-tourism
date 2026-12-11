@@ -540,6 +540,96 @@
       "path": "/kumbh-mela-2027/",
       "type": "updated",
       "summary": "Quick answers added with status labels (8 Dec 2026 content sprint)."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/heritage-day-trips-near-nashik/",
+      "type": "published",
+      "summary": "Guide published: four heritage day trips with the district's listed distances; sources that disagree on Gondeshwar's style are shown side by side."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-misal-pav-food-guide/",
+      "type": "published",
+      "summary": "Guide published: the parts of a Nashik misal, the origin claim and three eateries named by the Incredible India food guide, all marked Reported."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/pandavleni-caves-history-nashik/",
+      "type": "published",
+      "summary": "Guide published: who built Pandavleni, three published dating ranges shown together, and the donors named for Caves 3, 10 and 18."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/anjaneri-hills-trek-guide-nashik/",
+      "type": "published",
+      "summary": "Guide published: Anjaneri Hills distance, trek listing, Hanuman tradition and the July 2026 forest-department curbs, with no claim that the hill is open or closed."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-airport-to-city-transport/",
+      "type": "published",
+      "summary": "Guide published: Ozar (Ojhar) Airport to the city; the distance is marked Sources differ and no fare, bus or flight is stated."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-grape-harvest-season-2027/",
+      "type": "published",
+      "summary": "Guide published: harvest season from the district industries centre and a Ministry of Tourism listing; no 2027 festival date is stated."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/",
+      "type": "updated",
+      "summary": "Added a section for visitors choosing between Nashik and Trimbakeshwar, the 15 June 2027 start of the major Mela period (Reported), and four more questions."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/transport/",
+      "type": "corrected",
+      "summary": "Airport distance: the unsourced 'about 25 km' was replaced with two sourced figures that differ (district about 24 km, Wikipedia about 20 km), marked Sources differ."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/kalpavas-nashik-kumbh-mela/",
+      "type": "published",
+      "summary": "Guide published: what the Authority says kalpavas is and its link to Prayagraj; no 2027 booking system or duration is stated."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/gargoti-museum-sinnar-family-guide/",
+      "type": "published",
+      "summary": "Guide published: the operator's listed fee and hours, with the other tourism listing's different hours shown as Sources differ."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-chivda-local-food-souvenir/",
+      "type": "published",
+      "summary": "Guide published: Nashik chivda and the makers one Maharashtra Times feature names; founding years are the newspaper's account and no maker is ranked."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/kalaram-temple-satyagraha-nashik-1930/",
+      "type": "published",
+      "summary": "Guide published: the 1930 temple-entry satyagraha as described in a Museums of India record, with limits on what the sources settle."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nandur-madhmeshwar-bird-sanctuary-guide/",
+      "type": "published",
+      "summary": "Guide published: Ramsar bird sanctuary in Niphad taluka; the sources' differing founding year and area are shown together."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-citilinc-city-bus-guide/",
+      "type": "published",
+      "summary": "Guide published: city bus app and reported digital ticketing; no route, fare or timetable is stated because the portal could not be read."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-ram-rath-yatra-2027-guide/",
+      "type": "published",
+      "summary": "Guide published: the Shri Ram Rath and Garud Rath processions from press reports; no 2027 date, time or route is stated."
     }
   ]
 }

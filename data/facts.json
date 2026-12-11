@@ -908,27 +908,46 @@
       "id": "transport.ozar.distance",
       "subject": "Nashik (Ozar) Airport",
       "fact": "Distance from Nashik city",
-      "value": "About 25 km",
-      "display": "About 25 km",
-      "status": "not_verified",
+      "value": "About 24 km (district) or about 20 km (Wikipedia)",
+      "display": "About 20–24 km, depending on the source",
+      "status": "disputed",
       "source": {
-        "sourceId": "editorial",
-        "name": "NashikTourism.com earlier guide copy (no source cited)",
-        "url": null,
-        "path": "/blog/how-to-reach-nashik-for-kumbh-mela/"
+        "sourceId": "nashik-district-how-to-reach",
+        "name": "Nashik District — How to reach (tourism)",
+        "url": "https://nashik.gov.in/en/tourism/how-to-reach/"
       },
       "leads": [],
-      "alternatives": [],
+      "alternatives": [
+        {
+          "value": "about 24 km from the centre of the city",
+          "scope": "Nashik district administration, tourism page 'How to reach' (read 11 Dec 2026)",
+          "source": {
+            "sourceId": "nashik-district-how-to-reach",
+            "name": "Nashik District — How to reach (tourism)",
+            "url": "https://nashik.gov.in/en/tourism/how-to-reach/"
+          }
+        },
+        {
+          "value": "about 20 km northeast of the city centre",
+          "scope": "Wikipedia, 'Ozar Airport' (read 11 Dec 2026)",
+          "source": {
+            "name": "Wikipedia: Ozar Airport",
+            "url": "https://en.wikipedia.org/wiki/Ozar_Airport"
+          }
+        }
+      ],
       "verifyWith": [
         "aai",
         "nashik-district"
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-12-11",
       "topic": "transport",
-      "notes": "Carried over from this site's earlier guide copy, which gave no source. Shown with a 'not yet verified' label until an editor confirms it against the official source.",
-      "appliesTo": []
+      "notes": "Replaces the earlier unsourced 'About 25 km'. Two sources read on 11 Dec 2026 disagree; not reconciled and not verified by an editor. Road distance depends on the destination in the city.",
+      "appliesTo": [
+        "/blog/nashik-airport-to-city-transport/"
+      ]
     },
     {
       "id": "transport.bus.stands",
