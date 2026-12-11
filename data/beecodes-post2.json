@@ -1,0 +1,8 @@
+{
+  "_about": "BEECODES sponsored post #2 (Kaal Sarp Dosh at Trimbakeshwar). 'preview' = a private, noindex page at /preview/bc-<previewId>/ for the sponsor to review. Going live happens only when the editor says 'BEECODES paid post 2': set mode to 'live', then rebuild. The live page is served at finalPath, indexable, in the sitemap and listed in the blog index marked Sponsored; the old preview folder is deleted on every live build.",
+  "mode": "preview",
+  "previewId": "b13c960b2fd4",
+  "finalPath": "/blog/kaal-sarp-dosh-types-remedies-puja-trimbakeshwar/",
+  "published": "2026-12-11",
+  "paidConfirmedOn": null
+}

@@ -103,11 +103,15 @@ def data_lastmods():
 
 def _sponsored_pages():
     """Paid partner pages that are not in posts.json: their own dateModified is the lastmod."""
-    try:
-        cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "beecodes-post1.json"), encoding="utf-8"))
-    except OSError:
-        return set()
-    return {cfg["finalPath"]} if cfg.get("mode") == "live" else set()
+    out = set()
+    for n in ("beecodes-post1.json", "beecodes-post2.json"):
+        try:
+            cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", n), encoding="utf-8"))
+        except OSError:
+            continue
+        if cfg.get("mode") == "live":
+            out.add(cfg["finalPath"])
+    return out
 
 
 SPONSORED_PAGES = _sponsored_pages()

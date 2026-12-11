@@ -180,14 +180,12 @@ def card(post, cat_cls, featured=False):
         iso, pretty, read, P.short_title(post), P.trim(post["excerpt"]))
 
 
-def sponsored_card():
-    """The paid BEECODES post, listed ONLY here, as one card in the Kumbh Mela group, marked Sponsored (it is not in posts.json, so the homepage, search
-    index and every editorial listing leave it out). Present only once the editor has confirmed payment (mode 'live')."""
+def _sponsored_card(module_file, cfg_file):
     import importlib.util
-    spec = importlib.util.spec_from_file_location("bc1", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-beecodes-preview.py"))
+    spec = importlib.util.spec_from_file_location("bcx", os.path.join(os.path.dirname(os.path.abspath(__file__)), module_file))
     bc = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bc)
-    cfg = json.load(open(os.path.join(P.ROOT, "..", "data", "beecodes-post1.json"), encoding="utf-8"))
+    cfg = json.load(open(os.path.join(P.ROOT, "..", "data", cfg_file), encoding="utf-8"))
     if cfg.get("mode") != "live":
         return ""
     return """        <a class="gcard gcard-spons" href="%s" data-tags="kumbh-mela sponsored" data-search="%s">
@@ -196,6 +194,13 @@ def sponsored_card():
           </div>
           <div class="gcard-body"><h3>%s</h3></div>
         </a>""" % (cfg["finalPath"], P.esc((bc.TITLE + " " + bc.DESC + " sponsored").lower()), bc.OG, P.esc(bc.TITLE))
+
+
+def sponsored_cards():
+    """The paid BEECODES posts, listed ONLY here, as cards in the Kumbh Mela group, each marked Sponsored (they are not in posts.json, so the homepage,
+    search index and every editorial listing leave them out). A card is present only once the editor has confirmed payment (mode 'live')."""
+    cards = [_sponsored_card("build-beecodes-preview.py", "beecodes-post1.json"), _sponsored_card("build-beecodes-post2.py", "beecodes-post2.json")]
+    return [c for c in cards if c]
 
 
 def build():
@@ -225,8 +230,9 @@ def build():
             continue
         cls, anchor, heading, standfirst = P.CATEGORIES[cat]
         card_list = [card(p, cls) for p in items]
-        if cat == "Kumbh Mela" and sponsored_card():
-            card_list.insert(min(4, len(card_list)), sponsored_card())      # 5th card: start of the second row
+        if cat == "Kumbh Mela":
+            for k, sc in enumerate(sponsored_cards()):
+                card_list.insert(min(4 + k, len(card_list)), sc)             # 5th card (and 6th): start of the second row
         cards = "\n".join(card_list)
         groups.append("""      <section class="guide-group" id="%s" aria-labelledby="h-%s">
         <h2 id="h-%s">%s</h2>
