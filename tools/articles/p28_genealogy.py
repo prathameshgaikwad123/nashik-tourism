@@ -40,8 +40,8 @@ SPEC = {
     "desc": "Trimbakeshwar genealogy registers (namavali): what a 2015 report and the district page say, what to bring and what is unconfirmed.",
     "quick": "Some priest families at Nashik and Trimbakeshwar keep hereditary genealogy registers, called namavali or chopdi. A 2015 Times of India report quotes a priest saying visitors need only give a native village and surname. There is no central office, so ask a keeper directly before travelling, and treat any match as evidence to interpret.",
     "hero": ("/img/blog/trimbakeshwar-genealogy-family-records-hero.webp",
-             "Flat illustration of an open ledger with handwritten lines on a wooden desk, with a pen and a small lit oil lamp.",
-             "Illustration: a conceptual drawing, not a photograph of any real register or priest's home."),
+             "AI-generated image of a priest in a white dhoti writing in a large old ledger among stacks of bound red registers, with a stone temple behind.",
+             "Illustration: AI-generated image, not a photograph of a real priest, register or temple."),
     "body": body,
     "faq": [
         ("Are there genealogy registers at Trimbakeshwar?", "The Nashik district page says Hindu genealogy registers are kept at Trimbakeshwar, and a 2015 Times of India report describes priest families who keep them."),

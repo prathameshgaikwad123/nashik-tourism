@@ -49,8 +49,8 @@ SPEC = {
     "desc": "Nashik Citilinc city bus guide: the Nashik City Bus app, UPI and card tickets reported in June 2026, and what routes and fares we could not verify.",
     "quick": "Citilinc is Nashik's city bus service. The Nashik City Bus app on Google Play lists bus information and real-time arrivals, and the Free Press Journal reported UPI and card ticketing in June 2026. We could not read the Citilinc portal, and state no route, fare or timetable; confirm them with the operator or staff.",
     "hero": ("/img/blog/nashik-citilinc-city-bus-guide-hero.webp",
-             "Illustration of a green and cream city bus at a roadside stop with a waiting passenger, trees, low buildings and hills under a pale sun.",
-             "Illustration: a conceptual drawing of a city bus, not an exact Citilinc vehicle or a real stop."),
+             "AI-generated image of a green and white city bus at a covered roadside stop with passengers boarding, trees, a small temple and a hill behind.",
+             "Illustration: AI-generated image of a city bus, not an exact Citilinc vehicle or a real stop."),
     "body": body,
     "faq": [
         ("What is Citilinc in Nashik?", "Citilinc is Nashik's city bus service. The Nashik City Bus app on Google Play is published by Nashik Mahanagar Parivahan Mahamandal Ltd."),

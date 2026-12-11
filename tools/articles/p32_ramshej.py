@@ -45,8 +45,8 @@ SPEC = {
     "desc": "Ramshej Fort near Nashik: its Maratha-Mughal siege history, where the sources differ, an hour's climb per state tourism and safe-visit tips.",
     "quick": "Ramshej (Ramsej) is a small hill fort in Nashik district, about 10 km from Dindori per the Zilla Parishad, known for a long Maratha-Mughal siege from 1682. Maharashtra Tourism says the ascent takes nearly an hour. Sources differ on how the siege ended, and we found no sourced fee or restrictions.",
     "hero": ("/img/blog/ramshej-fort-nashik-trek-history-hero.webp",
-             "Flat illustration of a hill fort with a battlemented wall, an arched gateway and an orange flag, with a path climbing the green slope.",
-             "Illustration: a conceptual drawing, not a photograph of Ramshej and not an accurate depiction of its structures."),
+             "AI-generated image of a green hilltop with fort walls on the summit, a rocky path climbing the slope and a lake and hills in the distance.",
+             "Illustration: AI-generated image, not a photograph of Ramshej and not an accurate depiction of its structures."),
     "body": body,
     "faq": [
         ("Where is Ramshej Fort?", "In Nashik district, about 10 km from Dindori according to the Zilla Parishad, and along the Peth road north of Nashik according to Loksatta."),

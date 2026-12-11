@@ -45,8 +45,8 @@ SPEC = {
     "desc": "Saptashrungi Gad funicular trolley: what the operator, state tourism and the district say, where to book, how far it is and what to confirm.",
     "quick": "Saptashrungi Gad in Kalwan taluka has a funicular trolley as an alternative to a climb of over 500 steps, according to Maharashtra Tourism. The operator, SGFRL, offers online round-trip ride tickets. We read no fares or timings, so confirm those, and ask about access if anyone cannot manage steps. A ride ticket is not a darshan pass.",
     "hero": ("/img/blog/saptashrungi-funicular-trolley-guide-hero.webp",
-             "Flat illustration of a small trolley on an inclined track climbing a hillside towards a small shrine with a flag, with hills behind.",
-             "Illustration: a conceptual drawing, not a photograph or an accurate depiction of the real funicular or shrine."),
+             "AI-generated image of a red and grey funicular car on a steep track beside a covered stairway up a green cliff to a hilltop shrine.",
+             "Illustration: AI-generated image, not a photograph and not an accurate depiction of the real funicular or shrine."),
     "body": body,
     "faq": [
         ("Is the Saptashrungi ropeway a cable car?", "The operator calls it a funicular ropeway, a rail-guided car on a steep slope. Maharashtra Tourism calls it a funicular trolley."),

@@ -38,8 +38,8 @@ SPEC = {
     "desc": "Marathi Bhasha Gaurav Din on 27 February 2027: the Kusumagraj link, his Nashik connection and what visitors should confirm. No 2027 programme is announced.",
     "quick": "Marathi Bhasha Gaurav Din is marked on 27 February, the birth anniversary of the poet V. V. Shirwadkar, known as Kusumagraj, born in 1912. In 2027 it falls on a Saturday. Nashik's Kusumagraj Pratishthan runs a library and cultural activities, but we found no confirmed Nashik programme for 2027.",
     "hero": ("/img/blog/marathi-bhasha-gaurav-din-nashik-kusumagraj-hero.webp",
-             "Flat illustration of a stack of books and an open book beside a reading lamp on a table.",
-             "Illustration: a conceptual drawing, not a photograph or a depiction of any real library or event."),
+             "AI-generated image of a literary gathering with a garlanded portrait, a speaker at a lectern, an audience, books and a lamp, with a river ghat and temples behind.",
+             "Illustration: AI-generated image, not a photograph and not a depiction of any real person, portrait, venue or event."),
     "body": body,
     "faq": [
         ("When is Marathi Bhasha Gaurav Din in 2027?", "27 February 2027, a Saturday. That is the annual observance date, not proof of a specific Nashik event."),

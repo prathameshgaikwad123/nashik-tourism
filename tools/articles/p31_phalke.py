@@ -43,8 +43,8 @@ SPEC = {
     "desc": "Dadasaheb Phalke and Nashik: Raja Harishchandra (1913), the memorial on Mumbai Road, a birthplace the sources dispute and redevelopment news.",
     "quick": "Dadasaheb Phalke (30 April 1870 to 16 February 1944) is called the Father of Indian cinema, and his 1913 Raja Harishchandra is now known as India's first full-length feature, per the district page. Sources differ on whether he was born in Nashik or Trimbak. The Nashik memorial is being redeveloped, so confirm access first.",
     "hero": ("/img/blog/dadasaheb-phalke-nashik-cinema-history-hero.webp",
-             "Flat illustration of a vintage film camera on a wooden tripod with film reels around it, in warm studio light.",
-             "Illustration: a conceptual drawing, not a photograph and not a depiction of Phalke's actual equipment."),
+             "AI-generated image of a film crew in early-20th-century dress with a vintage hand-cranked camera, filming a staged mythological scene on a studio set.",
+             "Illustration: AI-generated image, not a photograph and not a depiction of Phalke, his crew or any real film set."),
     "body": body,
     "faq": [
         ("Was Raja Harishchandra released in 1913?", "The district page gives 1913 for the film and calls it now known as India's first full-length feature. PIB calls it India's first feature film."),

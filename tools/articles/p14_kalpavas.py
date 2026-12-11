@@ -42,8 +42,8 @@ SPEC = {
     "desc": "Kalpavas at the Nashik Kumbh Mela: what the Authority says the vow involves, kalpavas versus Sadhugram, and what is not known about 2027 stays.",
     "quick": "Kalpavas is a vow to live simply beside the river for the period of the Mela. The Authority describes one meal a day, set baths, japa, meditation and charity, and says some devotees and sadhus keep it on the Godavari in Nashik. It is not required of visitors, and no 2027 booking system has been found.",
     "hero": ("/img/blog/kalpavas-nashik-kumbh-mela-hero.webp",
-             "Illustration of a pilgrim seated in meditation on a mat beside a calm river at dawn, with a small tent on the bank and hills in the distance.",
-             "Illustration: a conceptual drawing, not a photograph of a real person or place."),
+             "AI-generated image of devotees in simple robes seated at a riverside camp with tents and saffron flags at sunset, with temples across the water.",
+             "Illustration: AI-generated image, not a photograph of a real person, camp or place."),
     "body": body,
     "faq": [
         ("Is kalpavas compulsory at the Nashik Kumbh?", "No. The Authority describes it as a vow some devotees take, not a requirement for visitors. Most pilgrims come for darshan or a ritual bath and do not undertake it."),

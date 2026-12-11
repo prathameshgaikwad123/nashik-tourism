@@ -49,8 +49,8 @@ SPEC = {
     "desc": "Pune to Nashik by bus: how to book MSRTC tickets, the Shivajinagar stand listing, an independent 4.5 to 5 hour estimate and what to confirm.",
     "quick": "MSRTC runs buses between Pune and Nashik, and its stand directory lists a Shivajinagar to Nashik bus stand in Pune. An independent route guide estimates about 210 km and 4.5 to 5 hours. We quote no fare or timetable, so confirm the boarding address, drop-off stop and price on the MSRTC booking portal.",
     "hero": ("/img/blog/pune-to-nashik-bus-guide-hero.webp",
-             "Flat illustration of a red intercity bus on a curving road with green hills and a pale sun behind.",
-             "Illustration: a conceptual drawing, not a photograph of any MSRTC bus or route."),
+             "AI-generated image of a white and blue intercity bus on a highway through green hills with low cloud.",
+             "Illustration: AI-generated image, not a photograph of any MSRTC bus or route."),
     "body": body,
     "faq": [
         ("Is there a direct Pune to Nashik bus?", "Intercity buses connect the two cities. Confirm a direct journey and its timings for your date before paying."),

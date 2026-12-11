@@ -37,8 +37,8 @@ SPEC = {
     "desc": "Khandeshi food in Nashik: kaala masala, mutton bhakri and other dishes as described by Incredible India, plus tips for first-time visitors.",
     "quick": "Khandesh, the region just north of Nashik, has a cuisine built around kaala (black) masala, a potent spice mix. Incredible India highlights mutton bhakri, a thin mutton curry eaten with bajra bhakri, at a Nashik restaurant, Divtya Budhlya. We have not eaten there, so confirm its address, menu and hours before travelling.",
     "hero": ("/img/blog/khandeshi-food-nashik-kala-masala-hero.webp",
-             "Flat illustration of a steel plate with a round millet flatbread, a bowl of dark spiced curry and a small side dish on a wooden table.",
-             "Illustration: a conceptual drawing, not a photograph of any dish or restaurant."),
+             "AI-generated image of a brass thali with a bowl of dark mutton curry, millet flatbread, onion slices, lemon, green chilli and small side bowls.",
+             "Illustration: AI-generated image, not a photograph of any dish or restaurant."),
     "body": body,
     "faq": [
         ("What is kaala masala?", "A dark, potent spice mixture associated with Khandesh. Incredible India says much of its potency comes from red chillies, cloves and cinnamon. Recipes vary by cook."),
