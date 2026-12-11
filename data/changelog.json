@@ -540,6 +540,54 @@
       "path": "/kumbh-mela-2027/",
       "type": "updated",
       "summary": "Quick answers added with status labels (8 Dec 2026 content sprint)."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/heritage-day-trips-near-nashik/",
+      "type": "published",
+      "summary": "Guide published: four heritage day trips with the district's listed distances; sources that disagree on Gondeshwar's style are shown side by side."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-misal-pav-food-guide/",
+      "type": "published",
+      "summary": "Guide published: the parts of a Nashik misal, the origin claim and three eateries named by the Incredible India food guide, all marked Reported."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/pandavleni-caves-history-nashik/",
+      "type": "published",
+      "summary": "Guide published: who built Pandavleni, three published dating ranges shown together, and the donors named for Caves 3, 10 and 18."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/anjaneri-hills-trek-guide-nashik/",
+      "type": "published",
+      "summary": "Guide published: Anjaneri Hills distance, trek listing, Hanuman tradition and the July 2026 forest-department curbs, with no claim that the hill is open or closed."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-airport-to-city-transport/",
+      "type": "published",
+      "summary": "Guide published: Ozar (Ojhar) Airport to the city; the distance is marked Sources differ and no fare, bus or flight is stated."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/blog/nashik-grape-harvest-season-2027/",
+      "type": "published",
+      "summary": "Guide published: harvest season from the district industries centre and a Ministry of Tourism listing; no 2027 festival date is stated."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/",
+      "type": "updated",
+      "summary": "Added a section for visitors choosing between Nashik and Trimbakeshwar, the 15 June 2027 start of the major Mela period (Reported), and four more questions."
+    },
+    {
+      "date": "2026-12-11",
+      "path": "/transport/",
+      "type": "corrected",
+      "summary": "Airport distance: the unsourced 'about 25 km' was replaced with two sourced figures that differ (district about 24 km, Wikipedia about 20 km), marked Sources differ."
     }
   ]
 }

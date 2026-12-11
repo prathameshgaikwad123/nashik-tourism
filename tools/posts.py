@@ -37,11 +37,19 @@ CATEGORIES = {
                "Areas, options and what to book early."),
     "International Travel": ("cat-intl", "international-travel", "Visiting from Abroad",
                              "Guidance for travellers arriving from outside India."),
+    "Food & Culture": ("cat-hotels", "food-culture", "Food &amp; Culture",
+                       "What to eat in Nashik and the stories behind it."),
+    "History & Heritage": ("cat-nashik", "history-heritage", "History &amp; Heritage",
+                           "The people, inscriptions and monuments behind Nashik's past."),
+    "Nature & Adventure": ("cat-hotels", "nature-adventure", "Nature &amp; Adventure",
+                           "Hills, treks and wildlife, with honest notes on access and safety."),
+    "Seasons & Events": ("cat-planning", "seasons-events", "Seasons &amp; Events",
+                         "What is in season around Nashik, and which events are and are not confirmed."),
 }
 
 # Display order for the category sections: the biggest, most-linked pillars first.
-CATEGORY_ORDER = ["Kumbh Mela", "Nashik Guides", "Travel Guide", "Planning",
-                  "Travel Tips", "Hotels", "International Travel"]
+CATEGORY_ORDER = ["Kumbh Mela", "Nashik Guides", "Travel Guide", "History & Heritage", "Food & Culture",
+                  "Nature & Adventure", "Seasons & Events", "Planning", "Travel Tips", "Hotels", "International Travel"]
 
 
 def esc(text):

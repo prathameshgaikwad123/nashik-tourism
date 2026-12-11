@@ -45,6 +45,8 @@ HERO_OG_ALT = {
 def og_image_for(slug, posts):
     if os.path.isfile(os.path.join(ROOT, "img", "hero", slug + "-og.webp")):
         return "%s/img/hero/%s-og.webp" % (SITE, slug)    # an own illustration, 1200x630
+    if os.path.isfile(os.path.join(ROOT, "img", "blog", slug + "-og.webp")):
+        return "%s/img/blog/%s-og.webp" % (SITE, slug)    # a blog illustration, 1200x630
     p = posts.get(slug)
     if p and p.get("image", "").startswith(SITE + "/img/"):
         return p["image"]                      # a self-hosted image (the sponsored partner post)

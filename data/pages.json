@@ -436,7 +436,7 @@
       "template": "article",
       "generated": true,
       "notice": "claims",
-      "lastReviewed": "2026-12-01",
+      "lastReviewed": "2026-12-11",
       "lastVerified": null,
       "verificationStatus": "not_verified",
       "showDates": true,
@@ -508,6 +508,99 @@
       "sources": [
         "maharashtra-tourism",
         "nashik-district"
+      ]
+    },
+    "/blog/heritage-day-trips-near-nashik/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-district",
+        "ntka-portal",
+        "maharashtra-tourism"
+      ]
+    },
+    "/blog/nashik-misal-pav-food-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "incredible-india"
+      ]
+    },
+    "/blog/pandavleni-caves-history-nashik/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-district",
+        "ntka-portal",
+        "maharashtra-tourism"
+      ]
+    },
+    "/blog/anjaneri-hills-trek-guide-nashik/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-11",
+      "sources": [
+        "incredible-india",
+        "maharashtra-tourism",
+        "freepressjournal"
+      ]
+    },
+    "/blog/nashik-airport-to-city-transport/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-district-how-to-reach",
+        "aai-vaoz",
+        "ntka-portal"
+      ]
+    },
+    "/blog/nashik-grape-harvest-season-2027/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-11",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-11",
+      "sources": [
+        "nashik-district",
+        "utsav-gov"
       ]
     }
   }

@@ -127,7 +127,10 @@ def square_meta(img_path, alt):
 CRUMB = {"/blog/dharamshalas-ashrams-nashik-kumbh-2027/": "Dharamshalas and ashrams for Kumbh 2027", "/blog/hotels-near-trimbakeshwar/": "Hotels near Trimbakeshwar",
          "/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/": "Ramkund or Trimbakeshwar snan", "/discover-nashik/kushavarta-kund/": "Kushavarta Kund",
          "/kumbh-mela-2027/elderly-children-wheelchair-guide/": "Elderly, children and wheelchair guide",
-         "/discover-nashik/things-to-do-in-trimbakeshwar/": "Things to do in Trimbakeshwar"}
+         "/discover-nashik/things-to-do-in-trimbakeshwar/": "Things to do in Trimbakeshwar",
+         "/blog/heritage-day-trips-near-nashik/": "Heritage day trips near Nashik", "/blog/nashik-misal-pav-food-guide/": "Nashik misal pav guide",
+         "/blog/pandavleni-caves-history-nashik/": "Pandavleni Caves history", "/blog/anjaneri-hills-trek-guide-nashik/": "Anjaneri Hills guide",
+         "/blog/nashik-airport-to-city-transport/": "Nashik airport to city centre", "/blog/nashik-grape-harvest-season-2027/": "Nashik grape harvest season 2027"}
 MISSING = []
 
 

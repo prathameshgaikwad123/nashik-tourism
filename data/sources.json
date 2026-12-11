@@ -537,6 +537,36 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "incredible-india",
+      "name": "Incredible India (Ministry of Tourism)",
+      "url": "https://www.incredibleindia.gov.in/",
+      "category": "tourism",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "National tourism pages cited for the Nashik food guide and the Anjaneri Hills page; undated pages, so figures are Reported, not Verified",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "utsav-gov",
+      "name": "Ministry of Tourism: Utsav (festival and event listings)",
+      "url": "https://utsav.gov.in/",
+      "category": "events",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Festival listings cited for the Nashik Grape Harvest Festival; the listing is undated and is not evidence of a 2027 edition",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }
