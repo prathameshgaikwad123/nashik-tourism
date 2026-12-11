@@ -1047,6 +1047,81 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "navbharat",
+      "name": "Navbharat Times (Nashik)",
+      "url": "https://navbharatlive.com/maharashtra/nashik/",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Hindi news report on the 24 November 2026 Tripurari Purnima lamp-lighting at the Godavari ghats and temples; lamp numbers are the paper's description, not a count",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "temple-city-nashik",
+      "name": "Temple City Nashik",
+      "url": "https://templecitynashik.com/kartik-purnima/",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A local secondary festival page cited for the Kartik Purnima legend and the 2026 date; never alone as confirmation",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "tasteyatra",
+      "name": "TasteYatra",
+      "url": "https://www.tasteyatra.com/india/nashik/sabudana-khichdi-vada-fasting-food",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A secondary travel and food source cited for Panchavati fasting dishes; no outlet is ranked or endorsed",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "india-cine-hub",
+      "name": "India Cine Hub (Government of India film-locations directory)",
+      "url": "https://www.indiacinehub.gov.in/location/rang-mahal-chandwada",
+      "category": "government",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for the builder, century, stepwells and restoration description of the Rang Mahal at Chandwad",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "sai-sansthan",
+      "name": "Shri Saibaba Sansthan Trust, Shirdi",
+      "url": "https://sai.org.in/en/node/69",
+      "category": "attractions",
+      "reliability": "business_official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "The temple trust's own how-to-reach page, cited for the state bus connection from Nashik",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }
