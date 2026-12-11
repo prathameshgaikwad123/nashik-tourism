@@ -229,6 +229,10 @@ def main():
     if sp.get("mode") == "live":               # the paid post is not in posts.json; give apply-seo its own image, title and date
         posts[sp["finalPath"].strip("/").split("/")[-1]] = {"title": "Trimbakeshwar Pilgrimage Guide: Kaal Sarp & Pitra Dosh Puja", "date": "2026-12-07",
                                                            "image": SITE + "/img/blog/trimbakeshwar-pilgrimage-guide-og.webp"}
+    sp2 = json.load(open(os.path.join(ROOT, "..", "data", "beecodes-post2.json"), encoding="utf-8"))
+    if sp2.get("mode") == "live":
+        posts[sp2["finalPath"].strip("/").split("/")[-1]] = {"title": "Kaal Sarp Dosh: Types, Remedies & Puja at Trimbakeshwar", "date": sp2["published"],
+                                                            "image": SITE + "/img/blog/kaal-sarp-dosh-trimbakeshwar-og.webp"}
     newest = {}
     for e in store.load("changelog")["entries"]:
         p = e["path"].split("#")[0]

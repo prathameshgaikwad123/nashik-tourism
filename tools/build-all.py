@@ -26,6 +26,7 @@ STEPS = [
     ("build-about-pages.py", "author page and /advertise/"),
     ("build-blog.py", "the static guide index"),
     ("build-beecodes-preview.py", "BEECODES sponsored post #1 (live after payment; removes the old preview URL)"),
+    ("build-beecodes-post2.py", "BEECODES sponsored post #2 (private preview until the editor confirms payment)"),
     ("build-disclaimer.py", "the disclaimer page"),
     ("build-updates.py", "/updates/, the archive and the feeds"),
     ("build-events.py", "/events/"),
