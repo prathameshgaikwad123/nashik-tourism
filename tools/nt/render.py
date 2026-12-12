@@ -87,7 +87,7 @@ def unconfirmed(link=True):
 # ── Badges ───────────────────────────────────────────────────────────────────
 FACT_BADGES = {
     "verified":     ("✓", "Verified"),
-    "reported":     ("◐", "Reported, not yet confirmed"),
+    "reported":     ("◐", "Reported by sources"),
     "not_verified": ("", "Check before you go"),   # plain amber text, no pill and no glyph (12 Dec 2026): the status stays "not_verified" in data
     "disputed":     ("⚠", "Sources differ"),
 }

@@ -180,7 +180,7 @@ class Components(unittest.TestCase):
     def test_claim_chip_only_says_verified_for_verified(self):
         self.assertIn("Verified 22 Nov 2026", aeo.claim("verified", "NTKA", "https://x.example/", "2026-11-22"))
         self.assertNotIn("Verified", aeo.claim("reported", date="2026-11-22"))
-        self.assertIn("Reported, not confirmed", aeo.claim("reported"))
+        self.assertIn("Reported by sources", aeo.claim("reported"))
 
     def test_json_ld_nodes(self):
         art = aeo.article_ld("/x/", "H", "D", "2026-04-01", "2026-05-01")

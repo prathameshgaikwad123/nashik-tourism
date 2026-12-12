@@ -148,7 +148,7 @@ EPASS_FAQS = [
     ("Where can I register for Nashik Kumbh Mela 2027?",
      "Not announced: no registration for general visitors has been announced, so there is nothing to register for and no official page to do it on. Registration is reported only for religious organisations and student volunteers. Check the Authority&rsquo;s own channels on <a href=\"/sources/\">our sources page</a> before you travel."),
     ("How do I register as a volunteer for Nashik Kumbh Mela 2027?",
-     "Reported, not confirmed: the press describes registration for student volunteers called &ldquo;Kumbhdoot&rdquo;, but we found no public sign-up page, and the official portal lists none. Ask the Authority through the channels on <a href=\"/sources/\">our sources page</a> before sharing any personal details."),
+     "Reported by sources: the press describes registration for student volunteers called &ldquo;Kumbhdoot&rdquo;, but we found no public sign-up page, and the official portal lists none. Ask the Authority through the channels on <a href=\"/sources/\">our sources page</a> before sharing any personal details."),
 ]
 
 

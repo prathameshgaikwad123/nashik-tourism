@@ -123,7 +123,7 @@ def word_count(html_text):
     return len(plain(html_text).split())
 
 
-STATUS_WORD = {"verified": "Verified", "reported": "Reported, not confirmed",
+STATUS_WORD = {"verified": "Verified", "reported": "Reported by sources",
                "disputed": "Sources differ", "not_verified": "Check before you go"}
 
 

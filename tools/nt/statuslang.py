@@ -18,7 +18,7 @@ def facts(ids):
 
 
 def label(status, verified_at=None):
-    """'Verified 22 Nov 2026' / 'Reported, not yet confirmed' / ... (the one vocabulary, render.FACT_BADGES)."""
+    """'Verified 22 Nov 2026' / 'Reported by sources' / ... (the one vocabulary, render.FACT_BADGES)."""
     text = FACT_BADGES[status][1]
     return "%s %s" % (text, fmt_date(verified_at, short=True)) if status == "verified" and verified_at else text
 

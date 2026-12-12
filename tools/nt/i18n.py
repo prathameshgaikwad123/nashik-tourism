@@ -101,7 +101,7 @@ def mr_date(iso, weekday=False):
 # a Marathi page may never carry a stronger label than its English twin.
 STATUS_MR = {
     "verified": "पडताळले",
-    "reported": "वृत्तांनुसार, अद्याप पुष्टी नाही",
+    "reported": "स्रोतांनुसार",
     "disputed": "स्रोतांत मतभेद",
     "not_verified": "जाण्यापूर्वी तपासा",
 }
@@ -121,7 +121,7 @@ def hi_date(iso, weekday=False):
 
 STATUS_HI = {
     "verified": "सत्यापित",
-    "reported": "रिपोर्टों के अनुसार, अभी पुष्टि नहीं",
+    "reported": "स्रोतों के अनुसार",
     "disputed": "स्रोतों में मतभेद",
     "not_verified": "जाने से पहले जाँच लें",
 }
