@@ -38,7 +38,24 @@
       ],
       "verifiedBy": "NashikTourism.com Editorial Team",
       "verifiedAt": "2026-11-22",
-      "measuredOn": "2026-11-22"
+      "measuredOn": "2026-11-22",
+      "otherFigures": [
+        {
+          "km": "about 28 km (official FAQ, Nashik to Trimbakeshwar)",
+          "name": "Kumbh Mela Authority FAQ",
+          "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
+        },
+        {
+          "km": "28.3 km (MSRTC fare list for the Mahashivratri extra buses)",
+          "name": "Lokmat Times, 24 Feb 2025",
+          "url": "https://www.lokmattimes.com/nashik/maha-shivratri-2025-additional-buses-arranged-for-mahashivratri-yatra-in-nashik-a519/amp"
+        },
+        {
+          "km": "about 30 km (from the city)",
+          "name": "Nashik District tourism site",
+          "url": "https://nashik.gov.in/tourist-place/trimbakeshwar/"
+        }
+      ]
     },
     {
       "id": "station",
@@ -140,23 +157,36 @@
     {
       "id": "igatpuri",
       "origin": "Igatpuri",
-      "km": "Not yet confirmed",
-      "status": "not_verified",
-      "time": "Not yet confirmed",
-      "timeStatus": "not_verified",
+      "km": "About 50–57 km (sources differ)",
+      "status": "disputed",
+      "time": "About 1 hr 10 min (one cab operator's listing)",
+      "timeStatus": "reported",
       "cheapest": "Not yet confirmed",
-      "notes": "No published road figure found, and none is derived by adding or subtracting other figures. Check a maps app.",
-      "sources": []
+      "notes": "Published road figures differ: about 50 km (HexaHome, OpenStreetMap route) and about 57 km (Savaari and a distance calculator). Neither is a Google Maps measurement by our editor, and no figure here is calculated by us. Do not confuse the 26 km straight-line figure some calculators show with the road distance.",
+      "sources": [
+        {
+          "name": "HexaHome: Trimbakeshwar nearest railway station (OpenStreetMap driving route, 2 Dec 2026)",
+          "url": "https://www.hexahome.in/blog/guides/trimbakeshwar-nearest-railway-station/"
+        },
+        {
+          "name": "Savaari: Mumbai to Igatpuri (table: Igatpuri to Trimbak 57.1 km, 1 hr 11 min)",
+          "url": "https://www.savaari.com/blog/mumbai/mumbai-to-igatpuri/"
+        },
+        {
+          "name": "distancebetween2.com: Igatpuri to Trimbakeshwar (57 km driving; 26 km straight line)",
+          "url": "https://distancebetween2.com/igatpuri/trimbakeshwar"
+        }
+      ]
     },
     {
       "id": "mumbai",
       "origin": "Mumbai",
       "km": "About 166–193 km (sources differ)",
       "status": "disputed",
-      "time": "Not yet confirmed",
-      "timeStatus": "not_verified",
+      "time": "About 4.5–6 hours by road (one cab operator's estimate)",
+      "timeStatus": "reported",
       "cheapest": "Not yet confirmed",
-      "notes": "See the guide to reaching Nashik for the Mumbai leg.",
+      "notes": "By road via Thane, Kasara, Igatpuri and Nashik. A cab operator (Chiku Cab, 28 Jan 2026) gives about 180–190 km depending on the pickup point and 4.5–5 hours early in the morning, up to 5–6 hours in traffic. Not a Google Maps measurement by our editor.",
       "sources": [
         {
           "name": "Rome2Rio: Mumbai to Trimbak (166 km by road)",
@@ -165,6 +195,14 @@
         {
           "name": "Ghumakkar: Trimbakeshwar Jyotirling yatra (193 km)",
           "url": "https://www.ghumakkar.com/?p=94917"
+        },
+        {
+          "name": "Chiku Cab: Mumbai to Trimbakeshwar same-day trip plan (28 Jan 2026)",
+          "url": "https://chikucab.com/blogs/?p=12848"
+        },
+        {
+          "name": "Maharashtra Planet: How to reach Trimbakeshwar (Mumbai 166 km via Thane–Kasara–Igatpuri)",
+          "url": "https://maharashtraplanet.com/?p=2959"
         }
       ]
     },
@@ -176,7 +214,7 @@
       "time": "Not yet confirmed",
       "timeStatus": "not_verified",
       "cheapest": "Not yet confirmed",
-      "notes": "Estimates run from about 209 km to about 240 km depending on the route counted.",
+      "notes": "Estimates run from about 209 km to about 240 km depending on the route counted. No travel time published by a source we opened, so none is given. See the Pune to Trimbakeshwar guide.",
       "sources": [
         {
           "name": "Rome2Rio: Pune to Trimbakeshwar (about 231 km by road)",

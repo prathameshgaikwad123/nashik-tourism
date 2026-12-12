@@ -133,8 +133,12 @@
 /search /search/ 301
 /sources /sources/ 301
 /transport /transport/ 301
+/transport/igatpuri-to-trimbakeshwar /transport/igatpuri-to-trimbakeshwar/ 301
+/transport/mumbai-to-trimbakeshwar /transport/mumbai-to-trimbakeshwar/ 301
 /transport/nashik-airport-to-trimbakeshwar /transport/nashik-airport-to-trimbakeshwar/ 301
+/transport/nashik-cbs-to-trimbakeshwar /transport/nashik-cbs-to-trimbakeshwar/ 301
 /transport/nashik-road-station-to-trimbakeshwar /transport/nashik-road-station-to-trimbakeshwar/ 301
+/transport/pune-to-trimbakeshwar /transport/pune-to-trimbakeshwar/ 301
 /transport/shirdi-to-trimbakeshwar /transport/shirdi-to-trimbakeshwar/ 301
 /transport/trimbakeshwar-to-panchavati-ramkund /transport/trimbakeshwar-to-panchavati-ramkund/ 301
 /transport/trimbakeshwar-to-sula-vineyards /transport/trimbakeshwar-to-sula-vineyards/ 301
@@ -248,8 +252,12 @@
 /search.html /search/ 301
 /sources.html /sources/ 301
 /transport.html /transport/ 301
+/transport/igatpuri-to-trimbakeshwar.html /transport/igatpuri-to-trimbakeshwar/ 301
+/transport/mumbai-to-trimbakeshwar.html /transport/mumbai-to-trimbakeshwar/ 301
 /transport/nashik-airport-to-trimbakeshwar.html /transport/nashik-airport-to-trimbakeshwar/ 301
+/transport/nashik-cbs-to-trimbakeshwar.html /transport/nashik-cbs-to-trimbakeshwar/ 301
 /transport/nashik-road-station-to-trimbakeshwar.html /transport/nashik-road-station-to-trimbakeshwar/ 301
+/transport/pune-to-trimbakeshwar.html /transport/pune-to-trimbakeshwar/ 301
 /transport/shirdi-to-trimbakeshwar.html /transport/shirdi-to-trimbakeshwar/ 301
 /transport/trimbakeshwar-to-panchavati-ramkund.html /transport/trimbakeshwar-to-panchavati-ramkund/ 301
 /transport/trimbakeshwar-to-sula-vineyards.html /transport/trimbakeshwar-to-sula-vineyards/ 301

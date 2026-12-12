@@ -1143,6 +1143,70 @@
         "temple-city-nashik",
         "nashik-district"
       ]
+    },
+    "/transport/mumbai-to-trimbakeshwar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-12",
+      "sources": [
+        "nashik-district",
+        "msrtc",
+        "ntka"
+      ]
+    },
+    "/transport/pune-to-trimbakeshwar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-12",
+      "sources": [
+        "nashik-district",
+        "msrtc",
+        "ntka"
+      ]
+    },
+    "/transport/nashik-cbs-to-trimbakeshwar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-12",
+      "sources": [
+        "nashik-district",
+        "msrtc",
+        "ntka"
+      ]
+    },
+    "/transport/igatpuri-to-trimbakeshwar/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-12",
+      "sources": [
+        "nashik-district",
+        "msrtc",
+        "ntka"
+      ]
     }
   }
 }

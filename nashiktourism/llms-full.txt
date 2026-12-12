@@ -53,7 +53,7 @@ The distance depends on where in Nashik you start. Nashik Road railway station i
 Road distance to Trimbakeshwar from each starting point
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
 
-| Nashik CBS (Central Bus Stand) / Old CBS | About 29–30 km ✓Verified 22 Nov 2026 | Roughly 55–60 min (late-morning traffic) ✓Verified 22 Nov 2026 | MSRTC bus from the CBS (reported; confirm the platform and timings with MSRTC) | The usual reference point for "Nashik to Trimbakeshwar". Google Maps showed routes of 29.3, 29.4 and 29.6 km, fastest 56 min. We have no separate figure for Old CBS; use this one as a guide. Sources: Google Maps: CBS to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026; Nashik District tourism site: Trimbakeshwar page (about 30 km from the city)
+| Nashik CBS (Central Bus Stand) / Old CBS | About 29–30 km ✓Verified 22 Nov 2026 | Roughly 55–60 min (late-morning traffic) ✓Verified 22 Nov 2026 | MSRTC bus from the CBS (reported; confirm the platform and timings with MSRTC) | The usual reference point for "Nashik to Trimbakeshwar". Google Maps showed routes of 29.3, 29.4 and 29.6 km, fastest 56 min. We have no separate figure for Old CBS; use this one as a guide. Full guide for this route Sources: Google Maps: CBS to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026; Nashik District tourism site: Trimbakeshwar page (about 30 km from the city)
 
 | Nashik Road railway station | About 37–39 km ✓Verified 22 Nov 2026 | Roughly 1 hr 15 min ✓Verified 22 Nov 2026 | Bus or auto to the CBS, then an MSRTC bus to Trimbakeshwar (reported); or a taxi direct | Google Maps showed routes of 37.3, 38.0 and 38.8 km, taking 1 hr 15 min to 1 hr 21 min. Nashik Road is further than the city centre. See the dedicated station guide. Full guide for this route Sources: Google Maps: Nashik Road railway station to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026
 
@@ -67,17 +67,17 @@ Road distance to Trimbakeshwar from each starting point
 
 | Nashik (Ozar) airport | About 40–55 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed; a pre-booked taxi is the usual choice | Most listings say about 40 km; one says about 55 km. Confirm which flights are operating before you plan around this airport. Full guide for this route Sources: Ixigo: Trimbak (airport about 40 km); Maharashtra Planet: How to reach Trimbakeshwar (about 40 km); EaseIndiaTrip: How to reach Trimbakeshwar (about 55 km)
 
-| Igatpuri | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published road figure found, and none is derived by adding or subtracting other figures. Check a maps app.
+| Igatpuri | About 50–57 km (sources differ) ⚠Sources differ | About 1 hr 10 min (one cab operator's listing) ◐Reported, not confirmed | Not yet confirmed | Published road figures differ: about 50 km (HexaHome, OpenStreetMap route) and about 57 km (Savaari and a distance calculator). Neither is a Google Maps measurement by our editor, and no figure here is calculated by us. Do not confuse the 26 km straight-line figure some calculators show with the road distance. Full guide for this route Sources: HexaHome: Trimbakeshwar nearest railway station (OpenStreetMap driving route, 2 Dec 2026); Savaari: Mumbai to Igatpuri (table: Igatpuri to Trimbak 57.1 km, 1 hr 11 min); distancebetween2.com: Igatpuri to Trimbakeshwar (57 km driving; 26 km straight line)
 
-| Mumbai | About 166–193 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed | See the guide to reaching Nashik for the Mumbai leg. Sources: Rome2Rio: Mumbai to Trimbak (166 km by road); Ghumakkar: Trimbakeshwar Jyotirling yatra (193 km)
+| Mumbai | About 166–193 km (sources differ) ⚠Sources differ | About 4.5–6 hours by road (one cab operator's estimate) ◐Reported, not confirmed | Not yet confirmed | By road via Thane, Kasara, Igatpuri and Nashik. A cab operator (Chiku Cab, 28 Jan 2026) gives about 180–190 km depending on the pickup point and 4.5–5 hours early in the morning, up to 5–6 hours in traffic. Not a Google Maps measurement by our editor. Full guide for this route Sources: Rome2Rio: Mumbai to Trimbak (166 km by road); Ghumakkar: Trimbakeshwar Jyotirling yatra (193 km); Chiku Cab: Mumbai to Trimbakeshwar same-day trip plan (28 Jan 2026); Maharashtra Planet: How to reach Trimbakeshwar (Mumbai 166 km via Thane–Kasara–Igatpuri)
 
-| Pune | About 209–240 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed | Estimates run from about 209 km to about 240 km depending on the route counted. Sources: Rome2Rio: Pune to Trimbakeshwar (about 231 km by road); Maharashtra Planet: How to reach Trimbakeshwar (about 209 km); Ghumakkar: Trimbakeshwar Jyotirling yatra (240 km)
+| Pune | About 209–240 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed | Estimates run from about 209 km to about 240 km depending on the route counted. No travel time published by a source we opened, so none is given. See the Pune to Trimbakeshwar guide. Full guide for this route Sources: Rome2Rio: Pune to Trimbakeshwar (about 231 km by road); Maharashtra Planet: How to reach Trimbakeshwar (about 209 km); Ghumakkar: Trimbakeshwar Jyotirling yatra (240 km)
 
 | Shirdi | About 100–110 km ◐Reported, not confirmed | About 2.5–3 hours in normal traffic; 3–3.5 hours on weekends or festival days ◐Reported, not confirmed | Not yet confirmed | By road via Sinnar and Nashik, as reported by a cab operator (editor's choice of source, 7 Dec 2026). It is not a Google Maps measurement by our editor. Other published figures are listed on the Shirdi guide. Full guide for this route Sources: Samruddhi Cabs: Shirdi to Trimbakeshwar distance, route and travel time (dated 4 Oct 2026; accessed 7 Dec 2026)
 
 How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
-For five starting points we have a full guide: Nashik Road railway station to Trimbakeshwar, Trimbakeshwar to Panchavati and Ramkund, Shirdi to Trimbakeshwar, Nashik airport to Trimbakeshwar and Trimbakeshwar to Sula Vineyards.
+For nine starting points we have a full guide: Mumbai to Trimbakeshwar, Pune to Trimbakeshwar, Nashik CBS to Trimbakeshwar, Igatpuri to Trimbakeshwar, Nashik Road railway station to Trimbakeshwar, Trimbakeshwar to Panchavati and Ramkund, Shirdi to Trimbakeshwar, Nashik airport to Trimbakeshwar and Trimbakeshwar to Sula Vineyards.
 
 ## Is Nashik to Trimbakeshwar the same distance as Trimbakeshwar to Nashik?
 
@@ -377,7 +377,7 @@ Most visitors reach Nashik by train at Nashik Road, the city’s main railway st
 Road distance to Trimbakeshwar: Nashik Road station compared with the CBS
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
 
-| Nashik CBS (Central Bus Stand) / Old CBS | About 29–30 km ✓Verified 22 Nov 2026 | Roughly 55–60 min (late-morning traffic) ✓Verified 22 Nov 2026 | MSRTC bus from the CBS (reported; confirm the platform and timings with MSRTC) | The usual reference point for "Nashik to Trimbakeshwar". Google Maps showed routes of 29.3, 29.4 and 29.6 km, fastest 56 min. We have no separate figure for Old CBS; use this one as a guide. Sources: Google Maps: CBS to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026; Nashik District tourism site: Trimbakeshwar page (about 30 km from the city)
+| Nashik CBS (Central Bus Stand) / Old CBS | About 29–30 km ✓Verified 22 Nov 2026 | Roughly 55–60 min (late-morning traffic) ✓Verified 22 Nov 2026 | MSRTC bus from the CBS (reported; confirm the platform and timings with MSRTC) | The usual reference point for "Nashik to Trimbakeshwar". Google Maps showed routes of 29.3, 29.4 and 29.6 km, fastest 56 min. We have no separate figure for Old CBS; use this one as a guide. Full guide for this route Sources: Google Maps: CBS to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026; Nashik District tourism site: Trimbakeshwar page (about 30 km from the city)
 
 | Nashik Road railway station | About 37–39 km ✓Verified 22 Nov 2026 | Roughly 1 hr 15 min ✓Verified 22 Nov 2026 | Bus or auto to the CBS, then an MSRTC bus to Trimbakeshwar (reported); or a taxi direct | Google Maps showed routes of 37.3, 38.0 and 38.8 km, taking 1 hr 15 min to 1 hr 21 min. Nashik Road is further than the city centre. See the dedicated station guide. Full guide for this route Sources: Google Maps: Nashik Road railway station to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026
 
@@ -558,7 +558,7 @@ Panchavati and Ramkund, on the Godavari in Nashik, and Trimbakeshwar (also writt
 Road distance to Trimbakeshwar from Ramkund, Panchavati and nearby
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
 
-| Nashik CBS (Central Bus Stand) / Old CBS | About 29–30 km ✓Verified 22 Nov 2026 | Roughly 55–60 min (late-morning traffic) ✓Verified 22 Nov 2026 | MSRTC bus from the CBS (reported; confirm the platform and timings with MSRTC) | The usual reference point for "Nashik to Trimbakeshwar". Google Maps showed routes of 29.3, 29.4 and 29.6 km, fastest 56 min. We have no separate figure for Old CBS; use this one as a guide. Sources: Google Maps: CBS to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026; Nashik District tourism site: Trimbakeshwar page (about 30 km from the city)
+| Nashik CBS (Central Bus Stand) / Old CBS | About 29–30 km ✓Verified 22 Nov 2026 | Roughly 55–60 min (late-morning traffic) ✓Verified 22 Nov 2026 | MSRTC bus from the CBS (reported; confirm the platform and timings with MSRTC) | The usual reference point for "Nashik to Trimbakeshwar". Google Maps showed routes of 29.3, 29.4 and 29.6 km, fastest 56 min. We have no separate figure for Old CBS; use this one as a guide. Full guide for this route Sources: Google Maps: CBS to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026; Nashik District tourism site: Trimbakeshwar page (about 30 km from the city)
 
 | Panchavati / Ramkund | About 30–31 km ✓Verified 22 Nov 2026 | Roughly 1 hr ✓Verified 22 Nov 2026 | MSRTC bus from the CBS or Panchavati stand (reported; confirm with MSRTC) | Google Maps showed routes of 30.3, 30.5 and 31.1 km, taking 1 hr to 1 hr 7 min. See the Panchavati and Ramkund guide. Full guide for this route Sources: Google Maps: Ramkund, Panchavati to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026
 
@@ -872,6 +872,830 @@ Change history
 - Transport hub
 
 - Kumbh Mela 2027 hub
+
+
+------------------------------------------------------------------------
+
+# Mumbai to Trimbakeshwar: Distance, Road and Train Options
+URL: https://nashiktourism.com/transport/mumbai-to-trimbakeshwar/
+
+Transport
+
+# Mumbai to Trimbakeshwar: Distance, Road, Train and One-Day Trip Options
+
+The road, the train and the one-day question for pilgrims coming from Mumbai, with every figure labelled by source.
+
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Last verified: Not yet verified against official sources
+
+Quick answer
+
+Mumbai to Trimbakeshwar is about 166 to 193 km by road, depending on the source and the pickup point, usually via Thane, Kasara, Igatpuri and Nashik. One cab operator gives 4.5 to 6 hours. By train, go to Nashik Road or Igatpuri, then continue by bus or cab. These figures are reported, not verified.
+
+How to read the figures on this page
+
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+
+Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
+
+## Going for Kumbh 2027?
+
+The Mela and Amrut Snan dates are marked Verified (checked 22 Nov 2026 against the Authority’s official FAQ). Passes, roads and other arrangements are still being confirmed.
+
+- Kumbh Mela 2027 guide: dates, passes, roads and safety
+
+- Amrut Snan dates for 2027, day by day ✓Verified 22 Nov 2026
+
+- Where to stay for the Nashik Kumbh Mela
+
+- Plan my Kumbh trip: send an enquiry
+
+Most Mumbai pilgrims reach Trimbakeshwar (also written Trimbak or Tryambakeshwar) by car or cab, or by train to Nashik and then a short road leg. This guide covers the whole journey as far as the temple. For the Mumbai to Nashik leg itself, see our Mumbai to Nashik train guide and, if you start on the suburban line, the Kasara to Nashik guide. Nothing here is marked Verified: the figures are published by the named sources and our editor has not measured them.
+
+Trimbakeshwar Temple, the end of the route.
+
+## How far is Trimbakeshwar from Mumbai?
+
+Road distance to Trimbakeshwar from Mumbai: published figures
+| Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
+
+| Mumbai | About 166–193 km (sources differ) ⚠Sources differ | About 4.5–6 hours by road (one cab operator's estimate) ◐Reported, not confirmed | Not yet confirmed | By road via Thane, Kasara, Igatpuri and Nashik. A cab operator (Chiku Cab, 28 Jan 2026) gives about 180–190 km depending on the pickup point and 4.5–5 hours early in the morning, up to 5–6 hours in traffic. Not a Google Maps measurement by our editor. Full guide for this route Sources: Rome2Rio: Mumbai to Trimbak (166 km by road); Ghumakkar: Trimbakeshwar Jyotirling yatra (193 km); Chiku Cab: Mumbai to Trimbakeshwar same-day trip plan (28 Jan 2026); Maharashtra Planet: How to reach Trimbakeshwar (Mumbai 166 km via Thane–Kasara–Igatpuri)
+
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
+
+Published road figures disagree ⚠Sources differ. Rome2Rio: Mumbai to Trimbak says 166 km, Ghumakkar says 193 km, and a cab operator says about 180–190 km depending on the pickup point in Mumbai ◐Reported, not confirmed. Maharashtra Planet describes the route as Thane, Kasara and Igatpuri (Maharashtra Planet), and the cab operator names the same towns plus Nashik. Pick the figure that matches your own starting point in Mumbai, and trust a live map over any figure here.
+
+### Other figures you may see
+
+Sites that quote a time as well as a distance mostly take it from a car-routing engine or a cab operator. The only travel time we found on a page we could open is the cab operator’s Chiku Cab, 28 Jan 2026. Our older Nashik access guide carries a Mumbai figure with no source, which we have not copied here.
+
+## How do you travel from Mumbai to Trimbakeshwar: bus, shared jeep, cab or self-drive?
+
+- Car or cab (door to door): The simplest way to do it in one go, and the way most of the published distances are measured. The usual route named by sources is Mumbai, Thane, Kasara, Igatpuri, Nashik, then Trimbakeshwar. We publish no fare because none is verified; agree the fare, tolls, waiting time and return before you set off. ○Not yet verified
+
+- Train to Nashik Road, then onward: Our Mumbai to Nashik train guide lists what third-party sites show for Mumbai CSMT to Nashik Road. From Nashik Road the last leg is by bus via the CBS or by cab: see Nashik Road station to Trimbakeshwar and Nashik CBS to Trimbakeshwar. ◐Reported, not confirmed
+
+- Train to Igatpuri, then onward: Igatpuri is on the Mumbai–Nashik line before Nashik Road, and HexaHome describes it as an alternative if your train does not stop at Nashik Road. See Igatpuri to Trimbakeshwar for the road leg. Whether it saves time is not verified. ○Not yet verified
+
+- Suburban line to Kasara: If you live on the Central Line, the Kasara guide covers what is known about continuing by road; there is no verified timetable. ○Not yet verified
+
+- Direct bus: We have not verified a direct Mumbai to Trimbakeshwar bus. The sensible plan is to reach Nashik first and change; for the Nashik end, see our MSRTC booking notes (written for Pune, but the booking steps are the same) and check MSRTC for timings. ○Not yet verified
+
+## How long does it really take?
+
+A cab operator’s page (Chiku Cab) estimates 4.5 to 5 hours early in the morning and 5 to 6 hours in traffic, and says a one-day return trip is possible if you leave between 4 and 5 am ◐Reported, not confirmed. We have not timed the journey. A one-day round trip means roughly the same time again for the return, plus the darshan queue, which can be long on Mondays, festival days and holidays. If darshan is your main purpose, an early start and a cab you control give you the best chance; if you want Nashik and Panchavati as well, stay a night. Do not treat the one-day plan as a promise: it is one operator’s view.
+
+## What changes during Kumbh Mela 2027?
+
+The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbakeshwar; see the dates table for the official Amrut Snan dates, including the third snan on Saturday 11 September 2027 (Nashik) and Sunday 12 September 2027 (Trimbakeshwar) ✓Verified.
+
+- Nashik to Trimbakeshwar: Reported (official FAQ): about 28 km, about an hour on an ordinary day, several hours during the Mela with roads closed and diversions ◐Reported, not confirmed
+
+- Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported, not confirmed
+
+- Rail: Planned (long-distance specials and short-distance MEMU services); no timetable or routes located ◐Reported, not confirmed
+
+Expect long delays on the Mumbai–Nashik road on bathing dates; no official road-traffic plan for the Mumbai approach has been located, so travelling on a quieter day is safer. Check live updates before you travel.
+
+## Quick answers in Marathi and Hindi
+
+मुंबई ते त्र्यंबकेश्वर किती कि.मी.? रस्त्याने सुमारे १६६ ते १९३ कि.मी. (स्रोतानुसार वेगळे), सहसा ठाणे, कसारा, इगतपुरी आणि नाशिकमार्गे. एका कॅब ऑपरेटरच्या मते ४.५ ते ६ तास (नोंदवलेले, अद्याप पडताळलेले नाही). निघण्यापूर्वी नकाशा अ‍ॅप तपासा.
+
+मुंबई से त्र्यंबकेश्वर कितने किलोमीटर? सड़क मार्ग से लगभग 166 से 193 किमी (स्रोत के अनुसार अलग), आमतौर पर ठाणे, कसारा, इगतपुरी और नाशिक होकर। एक कैब ऑपरेटर के अनुसार 4.5 से 6 घंटे (रिपोर्ट किया गया, अभी सत्यापित नहीं)। निकलने से पहले मैप ऐप जाँच लें।
+
+## What to see and read next
+
+- Mumbai to Nashik by train
+
+- Kasara to Nashik: bus and shared taxi
+
+- Nashik Road station to Trimbakeshwar
+
+- Igatpuri to Trimbakeshwar
+
+- Nashik to Trimbakeshwar distance: the full table
+
+- How to reach Nashik for Kumbh Mela 2027
+
+- Transport hub
+
+- Trimbakeshwar Temple guide
+
+- Things to do in Trimbakeshwar
+
+## Sources, by claim
+
+- Mumbai to Trimbakeshwar road distance (published figures; none measured by us) Rome2Rio: Mumbai to Trimbak (166 km by road); Ghumakkar: Trimbakeshwar Jyotirling yatra (193 km); Chiku Cab: Mumbai to Trimbakeshwar same-day trip plan (28 Jan 2026); Maharashtra Planet: How to reach Trimbakeshwar (Mumbai 166 km via Thane–Kasara–Igatpuri)
+
+- Train to Nashik Road or Igatpuri HexaHome: Trimbakeshwar nearest railway station (2 Dec 2026)
+
+- MSRTC bus services Maharashtra State Road Transport Corporation (MSRTC)
+
+- Kumbh dates and arrangements Nashik–Trimbakeshwar Kumbh Mela Authority (Office of the Divisional Commissioner, Nashik)
+
+## Frequently asked questions
+
+### How far is Trimbakeshwar from Mumbai?
+
+Published road figures run from about 166 km to about 193 km, depending on the source and where in Mumbai you start (Rome2Rio 166 km, Ghumakkar 193 km, a cab operator 180–190 km). They are reported, not measured by our editor.
+
+### How long does it take to go from Mumbai to Trimbakeshwar by road?
+
+One cab operator estimates 4.5 to 5 hours early in the morning and up to 5 to 6 hours in traffic (reported, not verified). Allow more for tolls, the Kasara ghat and the Nashik city stretch.
+
+### Is there a direct train from Mumbai to Trimbakeshwar?
+
+We have not found one. Trimbakeshwar has no railway station that we could find. Take a train to Nashik Road (or Igatpuri), then continue by bus or cab.
+
+### Which route does the road from Mumbai to Trimbakeshwar take?
+
+Sources describe it as Mumbai, Thane, Kasara, Igatpuri and Nashik, then on to Trimbakeshwar. Check a live map for tolls, road works and any faster option.
+
+### Can I visit Trimbakeshwar from Mumbai in one day?
+
+One cab operator says yes, if you leave very early. It is a long day with a darshan queue in the middle, so we would not plan it for a Monday, a festival day or a Kumbh date.
+
+### Is Mumbai to Trimbakeshwar the same distance as Trimbakeshwar to Mumbai?
+
+Yes. It is the same road, so the kilometres are the same; the time depends on traffic.
+
+### Is there a bus from Mumbai to Trimbakeshwar?
+
+We have not verified a direct bus. Reach Nashik first and change; check MSRTC for timings.
+
+### How will Kumbh Mela 2027 affect this journey?
+
+No official traffic or parking plan for the Mumbai approach has been located. Expect delays on Amrut Snan dates (11 and 12 September 2027 for the third snan) and check live updates before travelling.
+
+## How current is this page?
+
+Information status
+
+○Not yet verified
+
+Published
+
+12 Dec 2026
+
+Last updated
+
+12 Dec 2026
+
+Last verified
+
+Not yet verified against official sources
+
+Last reviewed
+
+12 Dec 2026
+
+Sources to check
+
+- Nashik District Administration Official
+
+- Maharashtra State Road Transport Corporation (MSRTC) Official
+
+- Nashik–Trimbakeshwar Kumbh Mela Authority (Office of the Divisional Commissioner, Nashik) Official
+
+Details can change. Confirm before travelling.
+
+Change history
+
+- 12 Dec 2026 — Guide published: Mumbai to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified.
+
+### Key facts
+
+- Road distanceAbout 166–193 km (sources differ) ⚠Sources differ
+
+- TimeAbout 4.5–6 hours by road (one cab operator's estimate) ◐Reported, not confirmed
+
+- Direct trainNone found
+
+### Related
+
+- Mumbai to Nashik by train
+
+- Kasara to Nashik: bus and shared taxi
+
+- Nashik Road station to Trimbakeshwar
+
+- Igatpuri to Trimbakeshwar
+
+
+------------------------------------------------------------------------
+
+# Pune to Trimbakeshwar: Distance, Route and Bus Options
+URL: https://nashiktourism.com/transport/pune-to-trimbakeshwar/
+
+Transport
+
+# Pune to Trimbakeshwar: Distance, Route, Bus and Cab Options
+
+How far it is, which way the road runs, and how to split the journey, for pilgrims coming from Pune.
+
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Last verified: Not yet verified against official sources
+
+Quick answer
+
+Pune to Trimbakeshwar is about 209 to 240 km by road, depending on the source and the route counted, which a travel blog describes as passing Sangamner and Sinnar before Nashik. We found no verified travel time or direct bus. Most people go to Nashik first, then change. These figures are reported, not verified.
+
+How to read the figures on this page
+
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+
+Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
+
+## Going for Kumbh 2027?
+
+The Mela and Amrut Snan dates are marked Verified (checked 22 Nov 2026 against the Authority’s official FAQ). Passes, roads and other arrangements are still being confirmed.
+
+- Kumbh Mela 2027 guide: dates, passes, roads and safety
+
+- Amrut Snan dates for 2027, day by day ✓Verified 22 Nov 2026
+
+- Where to stay for the Nashik Kumbh Mela
+
+- Plan my Kumbh trip: send an enquiry
+
+Pune sits in the south-west of Maharashtra, and Trimbakeshwar (also written Trimbak or Tryambakeshwar) is beyond Nashik. This guide ends at the temple. For the Pune to Nashik leg, including MSRTC booking, see our Pune to Nashik bus guide; this page does not repeat it. Nothing here is marked Verified: the figures are published by the named sources and our editor has not measured them.
+
+Trimbakeshwar Temple, the end of the route.
+
+## How far is Trimbakeshwar from Pune?
+
+Road distance to Trimbakeshwar from Pune: published figures
+| Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
+
+| Pune | About 209–240 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed | Estimates run from about 209 km to about 240 km depending on the route counted. No travel time published by a source we opened, so none is given. See the Pune to Trimbakeshwar guide. Full guide for this route Sources: Rome2Rio: Pune to Trimbakeshwar (about 231 km by road); Maharashtra Planet: How to reach Trimbakeshwar (about 209 km); Ghumakkar: Trimbakeshwar Jyotirling yatra (240 km)
+
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
+
+Published road figures disagree ⚠Sources differ: about 231 km (Rome2Rio), about 209 km (Maharashtra Planet) and 240 km (Ghumakkar). The spread is partly the route counted and partly where in Pune the trip starts; we have not worked out which. Use these only as a sense of the range, and trust a live map over any figure here.
+
+### Other figures you may see
+
+Our Pune to Nashik bus guide quotes an independent route guide at about 210 km and 4.5 to 5 hours for Pune to Nashik alone; that is a different journey and is not added to anything on this page. The Ghumakkar trip report describes the road between Sangamner and Nashik as passing Sinnar, about 30 km before Nashik, with heavy traffic ◐Reported, not confirmed.
+
+## How do you travel from Pune to Trimbakeshwar: bus, shared jeep, cab or self-drive?
+
+- MSRTC or private bus to Nashik, then a local bus: The common public route. Board a Nashik bus in Pune (our bus guide covers the stands and booking), then change at Nashik for Trimbakeshwar: see Nashik CBS to Trimbakeshwar. We have not verified a direct Pune to Trimbakeshwar bus, and no fares or timings are published here. ○Not yet verified
+
+- Train: Maharashtra Planet says trains run to Nashik from Pune, among other cities, and names Nashik as the nearest station to Trimbakeshwar. We have not verified any Pune to Nashik Road train, timing or fare, so check the railway’s own enquiry channels. From Nashik Road, see Nashik Road station to Trimbakeshwar. ◐Reported, not confirmed
+
+- Cab or taxi: The practical door-to-door choice for a family or group. We publish no fare because none is verified; agree the fare, tolls, waiting time and return before you set off. ○Not yet verified
+
+- Self-drive: The route reported runs via Sangamner and Sinnar to Nashik, then on to Trimbakeshwar; we have not checked it ourselves. Tolls, road works and closures change, so use a live maps app on the day, and do not assume parking close to the temple or the Kushavarta Kund on busy days.
+
+## How long does it really take?
+
+We found no travel time for Pune to Trimbakeshwar on a page we could open, and we do not calculate one by adding legs together. Plan it as two stages: the Pune to Nashik journey (see the bus guide for what is known) and the Nashik to Trimbakeshwar leg, which is about 29–30 km and roughly 55–60 minutes by road from the CBS on our Google Maps check of 22 November 2026 (see the distance guide). Leave room for a meal, a change of vehicle and a darshan queue, and do not plan to come back to Pune the same day unless you have a cab you control.
+
+## What changes during Kumbh Mela 2027?
+
+The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbakeshwar; see the dates table for the official Amrut Snan dates, including the third snan on Saturday 11 September 2027 (Nashik) and Sunday 12 September 2027 (Trimbakeshwar) ✓Verified.
+
+- Nashik to Trimbakeshwar: Reported (official FAQ): about 28 km, about an hour on an ordinary day, several hours during the Mela with roads closed and diversions ◐Reported, not confirmed
+
+- Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported, not confirmed
+
+- Rail: Planned (long-distance specials and short-distance MEMU services); no timetable or routes located ◐Reported, not confirmed
+
+Expect long delays on the Pune–Nashik road on bathing dates; no official road-traffic plan for the Pune approach has been located, so travelling on a quieter day is safer. Check live updates before you travel.
+
+## Quick answers in Marathi and Hindi
+
+पुणे ते त्र्यंबकेश्वर किती कि.मी.? रस्त्याने सुमारे २०९ ते २४० कि.मी. (स्रोतानुसार वेगळे), नाशिकमार्गे. प्रवासाचा वेळ आम्हाला पडताळलेला सापडलेला नाही (नोंदवलेले, अद्याप पडताळलेले नाही). बहुतेक जण आधी नाशिकला जाऊन बस बदलतात. निघण्यापूर्वी नकाशा अ‍ॅप तपासा.
+
+पुणे से त्र्यंबकेश्वर कितने किलोमीटर? सड़क मार्ग से लगभग 209 से 240 किमी (स्रोत के अनुसार अलग), नाशिक होकर। यात्रा का समय हमें सत्यापित नहीं मिला (रिपोर्ट किया गया, अभी सत्यापित नहीं)। ज़्यादातर लोग पहले नाशिक जाकर बस बदलते हैं। निकलने से पहले मैप ऐप जाँच लें।
+
+## What to see and read next
+
+- Pune to Nashik by bus
+
+- Nashik CBS to Trimbakeshwar
+
+- Nashik Road station to Trimbakeshwar
+
+- Shirdi to Trimbakeshwar
+
+- Nashik to Trimbakeshwar distance: the full table
+
+- How to reach Nashik for Kumbh Mela 2027
+
+- Transport hub
+
+- Trimbakeshwar Temple guide
+
+- Things to do in Trimbakeshwar
+
+## Sources, by claim
+
+- Pune to Trimbakeshwar road distance (published figures; none measured by us) Rome2Rio: Pune to Trimbakeshwar (about 231 km by road); Maharashtra Planet: How to reach Trimbakeshwar (about 209 km); Ghumakkar: Trimbakeshwar Jyotirling yatra (240 km)
+
+- MSRTC bus services Maharashtra State Road Transport Corporation (MSRTC)
+
+- Kumbh dates and arrangements Nashik–Trimbakeshwar Kumbh Mela Authority (Office of the Divisional Commissioner, Nashik)
+
+## Frequently asked questions
+
+### How far is Trimbakeshwar from Pune?
+
+Published road figures run from about 209 km to 240 km (Maharashtra Planet 209 km, Rome2Rio about 231 km, Ghumakkar 240 km), depending on the route counted. They are reported, not measured by our editor.
+
+### How long does it take to go from Pune to Trimbakeshwar?
+
+We have not found a verified travel time and do not calculate one. Plan it as two stages: Pune to Nashik, then Nashik to Trimbakeshwar (about 55–60 minutes from the CBS on our Google Maps check of 22 November 2026).
+
+### Is there a direct bus from Pune to Trimbakeshwar?
+
+We have not verified one. The usual plan is a bus to Nashik, then a local bus or cab to Trimbakeshwar. Check MSRTC for timings.
+
+### Which route does the road from Pune to Trimbakeshwar take?
+
+A travel blog describes the road from Sangamner to Nashik as passing Sinnar. We have not found a source describing the whole route, so check a live map.
+
+### Is there a train from Pune to Trimbakeshwar?
+
+Trimbakeshwar has no railway station that we could find. Maharashtra Planet says trains reach Nashik from Pune, but we have not verified any timing. Continue from Nashik Road by bus or cab.
+
+### Can I visit Trimbakeshwar from Pune in one day?
+
+It is a long journey each way and we have no verified travel time. A cab you control makes it possible on a quiet day; we would not plan it for a festival day or a Kumbh date.
+
+### Is Pune to Trimbakeshwar the same distance as Trimbakeshwar to Pune?
+
+Yes. It is the same road, so the kilometres are the same; the time depends on traffic.
+
+### How will Kumbh Mela 2027 affect this journey?
+
+No official traffic or parking plan for the Pune approach has been located. Expect delays on Amrut Snan dates (11 and 12 September 2027 for the third snan) and check live updates before travelling.
+
+## How current is this page?
+
+Information status
+
+○Not yet verified
+
+Published
+
+12 Dec 2026
+
+Last updated
+
+12 Dec 2026
+
+Last verified
+
+Not yet verified against official sources
+
+Last reviewed
+
+12 Dec 2026
+
+Sources to check
+
+- Nashik District Administration Official
+
+- Maharashtra State Road Transport Corporation (MSRTC) Official
+
+- Nashik–Trimbakeshwar Kumbh Mela Authority (Office of the Divisional Commissioner, Nashik) Official
+
+Details can change. Confirm before travelling.
+
+Change history
+
+- 12 Dec 2026 — Guide published: Pune to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified.
+
+### Key facts
+
+- Road distanceAbout 209–240 km (sources differ) ⚠Sources differ
+
+- TimeNot yet confirmed ○Not yet verified
+
+- Direct trainNone found
+
+### Related
+
+- Pune to Nashik by bus
+
+- Nashik CBS to Trimbakeshwar
+
+- Nashik Road station to Trimbakeshwar
+
+- Shirdi to Trimbakeshwar
+
+
+------------------------------------------------------------------------
+
+# Nashik CBS to Trimbakeshwar: Bus, Time and Distance
+URL: https://nashiktourism.com/transport/nashik-cbs-to-trimbakeshwar/
+
+Transport
+
+# Nashik CBS to Trimbakeshwar: Bus, Time and Distance
+
+The short hop from Nashik's central bus stand to the Jyotirlinga: the distance, the bus, and which stand to look for.
+
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Last verified: Not yet verified against official sources
+
+Quick answer
+
+Nashik CBS (Central Bus Stand) is about 29–30 km from Trimbakeshwar by road, roughly 55–60 minutes on Google Maps (22 November 2026), and MSRTC buses are the usual low-cost way. A news report in May 2026 also described AC electric buses every 30 minutes. We have no verified fare or last-bus time.
+
+How to read the figures on this page
+
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+
+Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
+
+## Going for Kumbh 2027?
+
+The Mela and Amrut Snan dates are marked Verified (checked 22 Nov 2026 against the Authority’s official FAQ). Passes, roads and other arrangements are still being confirmed.
+
+- Kumbh Mela 2027 guide: dates, passes, roads and safety
+
+- Amrut Snan dates for 2027, day by day ✓Verified 22 Nov 2026
+
+- Where to stay for the Nashik Kumbh Mela
+
+- Plan my Kumbh trip: send an enquiry
+
+This is the Nashik leg for anyone who has already reached the city, by train at Nashik Road or by bus from Mumbai, Pune or Shirdi. It ends at Trimbakeshwar (also written Trimbak or Tryambakeshwar). If you are still deciding how to reach Nashik, start with our guide to reaching Nashik; for city buses inside Nashik, see the Citilinc city bus guide.
+
+Trimbakeshwar Temple, the end of the route.
+
+## How far is Trimbakeshwar from the Nashik CBS?
+
+Road distance to Trimbakeshwar from the Nashik CBS: measured and reported figures
+| Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
+
+| Nashik CBS (Central Bus Stand) / Old CBS | About 29–30 km ✓Verified 22 Nov 2026 | Roughly 55–60 min (late-morning traffic) ✓Verified 22 Nov 2026 | MSRTC bus from the CBS (reported; confirm the platform and timings with MSRTC) | The usual reference point for "Nashik to Trimbakeshwar". Google Maps showed routes of 29.3, 29.4 and 29.6 km, fastest 56 min. We have no separate figure for Old CBS; use this one as a guide. Full guide for this route Sources: Google Maps: CBS to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026; Nashik District tourism site: Trimbakeshwar page (about 30 km from the city)
+
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
+
+Google Maps showed driving routes of 29.3, 29.4 and 29.6 km from the CBS, fastest about 56 minutes, measured on 22 November 2026 in late-morning traffic ✓Verified. Trimbakeshwar to the CBS is the same road in the other direction.
+
+### Other figures you may see
+
+Other pages give slightly different figures, usually because they count from a different point in the city: about 28 km in the Kumbh Mela Authority’s official FAQ, 28.3 km in an MSRTC fare list reported by Lokmat Times, and about 30 km on the Nashik district tourism site. ◐Reported, not confirmed They all point the same way; trust a live map for your own start.
+
+## How do you travel from Nashik CBS to Trimbakeshwar: bus, shared jeep, cab or self-drive?
+
+- MSRTC bus: The usual low-cost choice. MSRTC runs Nashik to Trimbakeshwar buses and adds extra ones on pilgrim days: Lokmat Times (24 Feb 2025) reported 45 buses on the Nashik–Trimbakeshwar route for Mahashivratri. We publish no timetable or fare, because the figures on aggregator sites disagree; ask at the enquiry desk or check MSRTC. ◐Reported, not confirmed
+
+- AC electric city bus: The Free Press Journal (17 May 2026) reported AC electric buses on the Nashik–Trimbakeshwar route every 30 minutes from 5.30 am to 7.30 pm, via Mahiravani, Anjaneri and Pegalwadi, run by the Nashik municipal transport corporation. We have not ridden it or confirmed that it is still running; ask at the stand. ◐Reported, not confirmed
+
+- Shared jeep: We have found no documented shared-jeep service from the CBS. Do not rely on one; ask locally. ○Not yet verified
+
+- Cab or taxi: The practical choice for a family or a group, or if you arrive after the last bus. We publish no fare because none is verified; agree the fare, waiting time and return before you set off. ○Not yet verified
+
+- Self-drive: Use a live maps app on the day. Parking close to the temple and the Kushavarta Kund fills early on busy days, and we have no verified parking figures.
+
+## How long does it really take?
+
+Google Maps showed about 55–60 minutes by road on the late morning of 22 November 2026, and the Authority’s FAQ says about an hour on an ordinary day ◐Reported, not confirmed. A bus will not necessarily match a car: add waiting time at the stand, stops on the way and the darshan queue at the temple. We have no verified last-bus time from Trimbakeshwar, so confirm it before you queue for darshan, and keep a cab as a fallback.
+
+### Which stand should you look for?
+
+Nashik has more than one bus stand, and the names are used loosely. Lokmat Times (2 Aug 2024) said the extra Shravan buses to Trimbakeshwar were arranged at the New CBS (Thakkar Bus Station), and an older Ghumakkar trip report describes a separate Trimbakeshwar bus stand in Nashik. We have not confirmed which stand your bus will use on the day, and we found no source linking the Mahamarg stand to Trimbakeshwar services. Do not assume: ask the enquiry desk or read the board on your ticket. ◐Reported, not confirmed
+
+## What changes during Kumbh Mela 2027?
+
+The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbakeshwar; see the dates table for the official Amrut Snan dates, including the third snan on Saturday 11 September 2027 (Nashik) and Sunday 12 September 2027 (Trimbakeshwar) ✓Verified.
+
+- Nashik to Trimbakeshwar: Reported (official FAQ): about 28 km, about an hour on an ordinary day, several hours during the Mela with roads closed and diversions ◐Reported, not confirmed
+
+- Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported, not confirmed
+
+- Rail: Planned (long-distance specials and short-distance MEMU services); no timetable or routes located ◐Reported, not confirmed
+
+Expect the CBS area and the Trimbakeshwar road to be crowded on bathing dates, and plan for the park-and-ride arrangement rather than a direct bus to the temple gate. Check live updates before you travel.
+
+## Quick answers in Marathi and Hindi
+
+नाशिक सीबीएस ते त्र्यंबकेश्वर किती कि.मी.? गूगल मॅप्सनुसार रस्त्याने सुमारे 29–30 कि.मी., सुमारे ५५ ते ६० मिनिटे (२२ नोव्हेंबर २०२६, सकाळच्या उत्तरार्धातील वाहतूक). एसटी बस हा नेहमीचा स्वस्त पर्याय आहे; वेळापत्रक आणि भाडे आम्ही पडताळलेले नाही.
+
+नाशिक सीबीएस से त्र्यंबकेश्वर कितने किलोमीटर? गूगल मैप्स के अनुसार सड़क मार्ग से लगभग 29–30 किमी, करीब 55 से 60 मिनट (22 नवंबर 2026, सुबह के आख़िरी हिस्से का ट्रैफ़िक)। एसटी बस आम सस्ता विकल्प है; समय-सारणी और किराया हमने सत्यापित नहीं किया है।
+
+## What to see and read next
+
+- Nashik Road station to Trimbakeshwar
+
+- Nashik Citilinc city bus guide
+
+- Trimbakeshwar to Panchavati and Ramkund
+
+- Nashik to Trimbakeshwar distance: the full table
+
+- How to reach Nashik for Kumbh Mela 2027
+
+- Transport hub
+
+- Trimbakeshwar Temple guide
+
+- Things to do in Trimbakeshwar
+
+## Sources, by claim
+
+- Nashik CBS to Trimbakeshwar distance and time (Google Maps, 22 Nov 2026) Google Maps: CBS to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026; Nashik District tourism site: Trimbakeshwar page (about 30 km from the city)
+
+- Other published distances Kumbh Mela Authority FAQ (about 28 km (official FAQ, Nashik to Trimbakeshwar)); Lokmat Times, 24 Feb 2025 (28.3 km (MSRTC fare list for the Mahashivratri extra buses)); Nashik District tourism site (about 30 km (from the city))
+
+- Bus services and stands Free Press Journal: AC electric buses every 30 minutes (17 May 2026); Lokmat Times: extra buses at New CBS (Thakkar Bus Station), 2 Aug 2024; Lokmat Times: Mahashivratri extra buses, 24 Feb 2025; Ghumakkar: Trimbakeshwar Jyotirling yatra (trip report); Maharashtra State Road Transport Corporation (MSRTC)
+
+- Kumbh dates and arrangements Nashik–Trimbakeshwar Kumbh Mela Authority (Office of the Divisional Commissioner, Nashik)
+
+## Frequently asked questions
+
+### How far is Trimbakeshwar from the Nashik CBS?
+
+About 29–30 km by road, roughly 55–60 minutes, from Google Maps driving routes of 29.3, 29.4 and 29.6 km measured on 22 November 2026. Other pages say 28 to 30 km.
+
+### How do I get from the Nashik CBS to Trimbakeshwar?
+
+By MSRTC bus from the CBS area, by cab, or in a private vehicle. A May 2026 news report also described AC electric buses every 30 minutes. Confirm bus details with MSRTC; we publish no timetable or fares.
+
+### Which bus stand in Nashik goes to Trimbakeshwar?
+
+Reports name the New CBS (Thakkar Bus Station) for extra Trimbakeshwar buses. We have not confirmed which stand serves your bus on the day, so ask the enquiry desk.
+
+### How often do buses run from Nashik to Trimbakeshwar?
+
+We have no verified frequency for MSRTC. A news report says the AC electric service runs every 30 minutes from 5.30 am to 7.30 pm; confirm it locally.
+
+### What is the last bus from Trimbakeshwar to Nashik?
+
+We have no verified last-bus time and do not publish one. Ask at the Trimbakeshwar stand and keep a cab as a fallback.
+
+### Is Trimbakeshwar to Nashik CBS the same distance?
+
+Yes. It is the same road, so the kilometres are the same; the time depends on traffic.
+
+### Is there a shared jeep from the Nashik CBS to Trimbakeshwar?
+
+We have found no documented shared-jeep service; do not rely on one.
+
+### How will Kumbh Mela 2027 affect this journey?
+
+The Authority says the trip takes several hours during the Mela, with roads closed and diversions, and that private vehicles stop at outer parking on Snan days. Check live updates before travelling.
+
+## How current is this page?
+
+Information status
+
+○Not yet verified
+
+Published
+
+12 Dec 2026
+
+Last updated
+
+12 Dec 2026
+
+Last verified
+
+Not yet verified against official sources
+
+Last reviewed
+
+12 Dec 2026
+
+Sources to check
+
+- Nashik District Administration Official
+
+- Maharashtra State Road Transport Corporation (MSRTC) Official
+
+- Nashik–Trimbakeshwar Kumbh Mela Authority (Office of the Divisional Commissioner, Nashik) Official
+
+Details can change. Confirm before travelling.
+
+Change history
+
+- 12 Dec 2026 — Guide published: Nashik CBS to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified.
+
+### Key facts
+
+- Road distanceAbout 29–30 km ✓Verified 22 Nov 2026
+
+- TimeRoughly 55–60 min (late-morning traffic) ✓Verified
+
+- Direct trainNone found
+
+### Related
+
+- Nashik Road station to Trimbakeshwar
+
+- Nashik Citilinc city bus guide
+
+- Trimbakeshwar to Panchavati and Ramkund
+
+- Nashik to Trimbakeshwar distance: the full table
+
+
+------------------------------------------------------------------------
+
+# Igatpuri to Trimbakeshwar: Distance, Bus and Cab Options
+URL: https://nashiktourism.com/transport/igatpuri-to-trimbakeshwar/
+
+Transport
+
+# Igatpuri to Trimbakeshwar: Distance, Bus and Cab Options
+
+From the hill-station town on the Mumbai line to the Jyotirlinga: the distance, the time, and how to travel.
+
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Last verified: Not yet verified against official sources
+
+Quick answer
+
+Igatpuri to Trimbakeshwar is about 50 to 57 km by road, depending on the source, and about an hour on one cab operator's listing. Some calculators show 26 km, which is the straight-line figure, not the road. Buses run mainly on festival days, and no regular timetable is verified. These figures are reported, not verified.
+
+How to read the figures on this page
+
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+
+Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
+
+## Going for Kumbh 2027?
+
+The Mela and Amrut Snan dates are marked Verified (checked 22 Nov 2026 against the Authority’s official FAQ). Passes, roads and other arrangements are still being confirmed.
+
+- Kumbh Mela 2027 guide: dates, passes, roads and safety
+
+- Amrut Snan dates for 2027, day by day ✓Verified 22 Nov 2026
+
+- Where to stay for the Nashik Kumbh Mela
+
+- Plan my Kumbh trip: send an enquiry
+
+Igatpuri sits on the Mumbai–Nashik railway line and highway, and many visitors use it as a base for waterfalls, forts and the Vipassana centre before going on to Trimbakeshwar (also written Trimbak or Tryambakeshwar). This guide covers the road between the two. For the town itself, see the Igatpuri guide, the Dhamma Giri guide and our Igatpuri vs Bhandardara comparison. Nothing here is marked Verified: the figures are published by the named sources and our editor has not measured them.
+
+Trimbakeshwar Temple, the end of the route.
+
+## How far is Trimbakeshwar from Igatpuri?
+
+Road distance to Trimbakeshwar from Igatpuri: published figures
+| Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
+
+| Igatpuri | About 50–57 km (sources differ) ⚠Sources differ | About 1 hr 10 min (one cab operator's listing) ◐Reported, not confirmed | Not yet confirmed | Published road figures differ: about 50 km (HexaHome, OpenStreetMap route) and about 57 km (Savaari and a distance calculator). Neither is a Google Maps measurement by our editor, and no figure here is calculated by us. Do not confuse the 26 km straight-line figure some calculators show with the road distance. Full guide for this route Sources: HexaHome: Trimbakeshwar nearest railway station (OpenStreetMap driving route, 2 Dec 2026); Savaari: Mumbai to Igatpuri (table: Igatpuri to Trimbak 57.1 km, 1 hr 11 min); distancebetween2.com: Igatpuri to Trimbakeshwar (57 km driving; 26 km straight line)
+
+How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
+
+Published road figures disagree ⚠Sources differ: about 50 km (HexaHome, an OpenStreetMap driving route measured on 2 December 2026), and about 57 km (Savaari and distancebetween2.com). We have not measured it on Google Maps. Trimbakeshwar to Igatpuri is the same road in the other direction.
+
+### Other figures you may see
+
+The distance calculator also shows about 26 km. That is the straight-line distance between the two towns, not a road distance, so do not plan a drive around it. The same calculator’s travel time is worked out from an assumed speed, so we have not used it. The one time we found from a cab operator is about 1 hour 11 minutes for 57.1 km ◐Reported, not confirmed.
+
+## How do you travel from Igatpuri to Trimbakeshwar: bus, shared jeep, cab or self-drive?
+
+- MSRTC bus: We have no verified regular timetable. Lokmat Times (2 Aug 2024) reported 5 extra buses from Igatpuri to Trimbak, via Mhasurti and Vaitrana, on the special Shravan Mondays of 2024, arranged through the Nashik division. That was a festival arrangement, so do not assume a bus on an ordinary day; ask at the Igatpuri stand or check with MSRTC. ◐Reported, not confirmed
+
+- Train and onward: Igatpuri has its own railway station on the Mumbai–Nashik line. HexaHome says Igatpuri makes sense for Trimbakeshwar only if your train does not stop at Nashik Road or you are driving up from Mumbai. If you can reach Nashik Road instead, see Nashik Road station to Trimbakeshwar. ◐Reported, not confirmed
+
+- Shared jeep: A shared jeep from Igatpuri to Trimbakeshwar is not something we have found documented. Do not rely on one; ask locally. ○Not yet verified
+
+- Cab or taxi: The practical choice for a family or a group, and the way most published figures are quoted. We publish no fare because none is verified. Agree the fare, tolls, waiting time and return before you set off. ○Not yet verified
+
+- Self-drive: We have not checked the route ourselves. The extra Shravan buses reported above went via Mhasurti and Vaitrana, but a live maps app will show the best road on the day. Ghat roads can be slippery and foggy in the monsoon, and parking at the temple fills early on busy days.
+
+## How long does it really take?
+
+A cab operator’s listing gives about 1 hour 11 minutes ◐Reported, not confirmed, and one other calculator gives a figure of the same size but works it out from an assumed speed, so we ignore it. We have not timed the drive. Allow more for the ghat sections, a meal, and the darshan queue, and far more on Amrut Snan days. If you are combining Igatpuri with Trimbakeshwar in a day, fix the return before you go: confirm the last bus or agree a return cab.
+
+## What changes during Kumbh Mela 2027?
+
+The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbakeshwar; see the dates table for the official Amrut Snan dates, including the third snan on Saturday 11 September 2027 (Nashik) and Sunday 12 September 2027 (Trimbakeshwar) ✓Verified.
+
+- Nashik to Trimbakeshwar: Reported (official FAQ): about 28 km, about an hour on an ordinary day, several hours during the Mela with roads closed and diversions ◐Reported, not confirmed
+
+- Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported, not confirmed
+
+- Rail: Planned (long-distance specials and short-distance MEMU services); no timetable or routes located ◐Reported, not confirmed
+
+Expect delays on the Mumbai–Nashik highway and on the road into Trimbakeshwar on bathing dates; no official traffic plan for the Igatpuri approach has been located. Check live updates before you travel.
+
+## Quick answers in Marathi and Hindi
+
+इगतपुरी ते त्र्यंबकेश्वर किती कि.मी.? रस्त्याने सुमारे ५० ते ५७ कि.मी. (स्रोतानुसार वेगळे); एका कॅब ऑपरेटरच्या यादीनुसार सुमारे १ तास ११ मिनिटे (नोंदवलेले, अद्याप पडताळलेले नाही). काही कॅल्क्युलेटर २६ कि.मी. दाखवतात, ते सरळ रेषेतील अंतर आहे, रस्त्याचे नाही.
+
+इगतपुरी से त्र्यंबकेश्वर कितने किलोमीटर? सड़क मार्ग से लगभग 50 से 57 किमी (स्रोत के अनुसार अलग); एक कैब ऑपरेटर की सूची के अनुसार करीब 1 घंटा 11 मिनट (रिपोर्ट किया गया, अभी सत्यापित नहीं)। कुछ कैलकुलेटर 26 किमी दिखाते हैं, वह सीधी रेखा की दूरी है, सड़क की नहीं।
+
+## What to see and read next
+
+- Igatpuri: waterfalls, places to visit and best time
+
+- Dhamma Giri Vipassana guide
+
+- Igatpuri vs Bhandardara
+
+- Mumbai to Trimbakeshwar
+
+- Nashik Road station to Trimbakeshwar
+
+- Nashik to Trimbakeshwar distance: the full table
+
+- Transport hub
+
+- Trimbakeshwar Temple guide
+
+- Things to do in Trimbakeshwar
+
+## Sources, by claim
+
+- Igatpuri to Trimbakeshwar distance and time (published figures; none measured by us) HexaHome: Trimbakeshwar nearest railway station (OpenStreetMap driving route, 2 Dec 2026); Savaari: Mumbai to Igatpuri (table: Igatpuri to Trimbak 57.1 km, 1 hr 11 min); distancebetween2.com: Igatpuri to Trimbakeshwar (57 km driving; 26 km straight line)
+
+- Buses from Igatpuri to Trimbak Lokmat Times: extra buses for Brahmagiri Pradakshina (2 Aug 2024); Maharashtra State Road Transport Corporation (MSRTC)
+
+- Kumbh dates and arrangements Nashik–Trimbakeshwar Kumbh Mela Authority (Office of the Divisional Commissioner, Nashik)
+
+## Frequently asked questions
+
+### How far is Trimbakeshwar from Igatpuri?
+
+Published road figures are about 50 km (HexaHome, OpenStreetMap route) and about 57 km (Savaari, distancebetween2.com). They are reported, not measured by our editor. Some calculators show 26 km, which is the straight-line distance.
+
+### How long does it take to go from Igatpuri to Trimbakeshwar?
+
+One cab operator lists about 1 hour 11 minutes for 57.1 km (reported, not verified). Allow more for the ghat roads, traffic and the darshan queue.
+
+### Is there a bus from Igatpuri to Trimbakeshwar?
+
+Lokmat Times reported extra Igatpuri to Trimbak buses on the special Shravan Mondays of 2024, via Mhasurti and Vaitrana. We have not verified a regular timetable, so ask at the stand or check with MSRTC.
+
+### Is Igatpuri a good place to stop on the way to Trimbakeshwar?
+
+It can be if you are coming from Mumbai and want waterfalls, forts or the Vipassana centre first. See the Igatpuri guide for what to see.
+
+### Is there a train from Igatpuri to Trimbakeshwar?
+
+Igatpuri has a railway station but Trimbakeshwar does not. Continue by bus or cab; for Nashik Road, see the station guide.
+
+### Is Trimbakeshwar to Igatpuri the same distance?
+
+Yes. It is the same road, so the kilometres are the same; the time depends on traffic.
+
+### What is the best way to travel from Igatpuri to Trimbakeshwar?
+
+For most families a pre-booked cab is the simplest; agree fare, tolls, waiting time and return in advance. Self-drive suits those comfortable with ghat roads.
+
+### How will Kumbh Mela 2027 affect this journey?
+
+No official traffic or parking plan for the Igatpuri approach has been located. Expect delays on Amrut Snan dates (11 and 12 September 2027 for the third snan) and check live updates before travelling.
+
+## How current is this page?
+
+Information status
+
+○Not yet verified
+
+Published
+
+12 Dec 2026
+
+Last updated
+
+12 Dec 2026
+
+Last verified
+
+Not yet verified against official sources
+
+Last reviewed
+
+12 Dec 2026
+
+Sources to check
+
+- Nashik District Administration Official
+
+- Maharashtra State Road Transport Corporation (MSRTC) Official
+
+- Nashik–Trimbakeshwar Kumbh Mela Authority (Office of the Divisional Commissioner, Nashik) Official
+
+Details can change. Confirm before travelling.
+
+Change history
+
+- 12 Dec 2026 — Guide published: Igatpuri to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified.
+
+### Key facts
+
+- Road distanceAbout 50–57 km (sources differ) ⚠Sources differ
+
+- TimeAbout 1 hr 10 min (one cab operator's listing) ◐Reported, not confirmed
+
+- Railway stationIgatpuri (Mumbai–Nashik line)
+
+### Related
+
+- Igatpuri: waterfalls, places to visit and best time
+
+- Dhamma Giri Vipassana guide
+
+- Igatpuri vs Bhandardara
+
+- Mumbai to Trimbakeshwar
 
 
 ------------------------------------------------------------------------
@@ -1263,7 +2087,7 @@ By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 
 
 Countdown to the Amrut Snan
 
-234 days
+233 days
 
 First Amrut Snan · Monday 2 August 2027
 
@@ -2828,7 +3652,7 @@ Where to stay by area: distance, who it suits and snan-day access
 
 | Gangapur Road | Not yet confirmed. ○Not yet verified | Visitors who prefer quieter outskirts and can travel to the ghat. | The Authority lists an outer parking (Tomato Market) and an inner parking (NMC School) on Gangapur Road; the ghat for it is not yet announced.
 
-| Igatpuri (overflow) | To Trimbakeshwar by road: Not yet confirmed ○Not yet verified | Only if Nashik and Trimbakeshwar are full. We have no sourced distance, journey time or snan-day plan. | Not covered by the Authority's parking and routes pages that we read.
+| Igatpuri (overflow) | To Trimbakeshwar by road: About 50–57 km (sources differ) ⚠Sources differ | Only if Nashik and Trimbakeshwar are full. We have no sourced distance, journey time or snan-day plan. | Not covered by the Authority's parking and routes pages that we read.
 
 Distances shown as Verified are Google Maps road routes measured on 22 November 2026. Where a figure is not yet confirmed we show none and never add or subtract one figure to get another. For more on each stay type, read our guides to dharamshalas and ashrams and hotels near Trimbakeshwar, and see Ramkund or Trimbakeshwar to decide where to bathe.
 
@@ -5695,7 +6519,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 पुढील अमृत स्नानापर्यंत
 
-234 दिवस
+233 दिवस
 
 पहिल्या अमृत स्नानाला · सोमवार, 2 ऑगस्ट 2027
 
@@ -6438,9 +7262,9 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 | नाशिक (ओझर) विमानतळ | सुमारे 40–55 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही; आगाऊ बुक केलेली टॅक्सी हा नेहमीचा पर्याय | बहुतेक यादींत सुमारे 40 कि.मी., एका ठिकाणी सुमारे 55 कि.मी. या विमानतळाभोवती योजना आखण्यापूर्वी कोणती उड्डाणे सुरू आहेत ते तपासा. स्रोत: इक्सिगो: त्र्यंबक (विमानतळ सुमारे 40 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 40 कि.मी.); इझइंडियाट्रिप: त्र्यंबकेश्वरला कसे जावे (सुमारे 55 कि.मी.)
 
-| इगतपुरी | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित रस्त्याचा आकडा सापडला नाही, आणि आम्ही तो इतर आकड्यांवरून काढत नाही. नकाशा अ‍ॅपवर पाहा.
+| इगतपुरी | सुमारे 50–57 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | सुमारे 1 तास 10 मिनिटे (एका कॅब ऑपरेटरची यादी) ◐वृत्तांनुसार, अद्याप पुष्टी नाही | अद्याप निश्चित नाही | प्रकाशित आकडे वेगवेगळे आहेत (सुमारे 50 आणि सुमारे 57 कि.मी.); आमच्या संपादकाने गूगल मॅप्सवर मोजलेले नाहीत. काही कॅल्क्युलेटर दाखवतात ते 26 कि.मी. सरळ रेषेतील अंतर आहे, रस्त्याचे नाही. स्रोत: हेक्साहोम: त्र्यंबकेश्वरचे जवळचे रेल्वे स्थानक (ओपनस्ट्रीटमॅप मार्ग, 2 डिसेंबर 2026); सावारी: मुंबई ते इगतपुरी (तक्ता: इगतपुरी ते त्र्यंबक 57.1 कि.मी., 1 तास 11 मिनिटे); डिस्टन्सबिटवीन२ डॉट कॉम: इगतपुरी ते त्र्यंबकेश्वर (रस्त्याने 57 कि.मी.; सरळ रेषेत 26 कि.मी.)
 
-| मुंबई | सुमारे 166–193 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही | मुंबईहून येताना कसे यायचे यासाठी नाशिकला पोहोचण्याचे मार्गदर्शक पाहा. स्रोत: रोम2रिओ: मुंबई ते त्र्यंबक (रस्त्याने 166 कि.मी.); घुमक्कड: त्र्यंबकेश्वर ज्योतिर्लिंग यात्रा (193 कि.मी.)
+| मुंबई | सुमारे 166–193 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | सुमारे 4.5–6 तास (एका कॅब ऑपरेटरचा अंदाज) ◐वृत्तांनुसार, अद्याप पुष्टी नाही | अद्याप निश्चित नाही | ठाणे, कसारा, इगतपुरी आणि नाशिकमार्गे. एका कॅब ऑपरेटरच्या मते सुमारे 180–190 कि.मी.; आमच्या संपादकाने गूगल मॅप्सवर मोजलेले नाही. स्रोत: रोम2रिओ: मुंबई ते त्र्यंबक (रस्त्याने 166 कि.मी.); घुमक्कड: त्र्यंबकेश्वर ज्योतिर्लिंग यात्रा (193 कि.मी.); चिकू कॅब: मुंबई ते त्र्यंबकेश्वर एका दिवसाची सहल (28 जानेवारी 2026); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (मुंबई 166 कि.मी., ठाणे–कसारा–इगतपुरी मार्गे)
 
 | पुणे | सुमारे 209–240 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही | कोणता मार्ग धरला यावर अंदाज सुमारे 209 ते सुमारे 240 कि.मी. असे बदलतात. स्रोत: रोम2रिओ: पुणे ते त्र्यंबकेश्वर (रस्त्याने सुमारे 231 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 209 कि.मी.); घुमक्कड: त्र्यंबकेश्वर ज्योतिर्लिंग यात्रा (240 कि.मी.)
 

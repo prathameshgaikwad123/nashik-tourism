@@ -798,6 +798,30 @@
       "path": "/blog/nashik-dev-deepawali-tripurari-purnima/",
       "type": "published",
       "summary": "Guide published: Dev Deepawali in Nashik from a 25 November 2026 Hindi press report and a secondary source; no 2027 programme is stated."
+    },
+    {
+      "date": "2026-12-12",
+      "path": "/transport/mumbai-to-trimbakeshwar/",
+      "type": "published",
+      "summary": "Guide published: Mumbai to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified."
+    },
+    {
+      "date": "2026-12-12",
+      "path": "/transport/pune-to-trimbakeshwar/",
+      "type": "published",
+      "summary": "Guide published: Pune to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified."
+    },
+    {
+      "date": "2026-12-12",
+      "path": "/transport/nashik-cbs-to-trimbakeshwar/",
+      "type": "published",
+      "summary": "Guide published: Nashik CBS to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified."
+    },
+    {
+      "date": "2026-12-12",
+      "path": "/transport/igatpuri-to-trimbakeshwar/",
+      "type": "published",
+      "summary": "Guide published: Igatpuri to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified."
     }
   ]
 }
