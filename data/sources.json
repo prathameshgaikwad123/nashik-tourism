@@ -1122,6 +1122,141 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "kapaleshwar-trust",
+      "name": "Kapaleshwar Mahadev Mandir (temple website)",
+      "url": "https://kapaleshwar.in/",
+      "category": "attractions",
+      "reliability": "business_official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "The temple's own website, cited for its tradition about the missing Nandi; the claim is attributed to the trust, not stated as fact",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "just-nashik",
+      "name": "Just Nashik",
+      "url": "https://justnashik.com/explorenashik/street-food-in-nashik/",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A local guide cited for a description of vada pav chutney; no outlet is ranked or endorsed",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "so-city",
+      "name": "So City (Nashik)",
+      "url": "https://so.city/nashik/article/find-the-7-best-spots-for-tucking-into-some-authentic-street-food-in-nashik",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "An older secondary street-food article cited for general description only; no outlet is named",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "hd-heritage-walks",
+      "name": "HD Heritage Walks",
+      "url": "https://hdheritagewalks.wordpress.com/2023/09/28/gondeshwara-temple-sinnar-nashik-district-maharashtra/",
+      "category": "attractions",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A heritage walk blog (2023) cited for the plan, dimensions and condition of the Gondeshwar temple; never alone as confirmation",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "gsrtc",
+      "name": "Gujarat State Road Transport Corporation (GSRTC)",
+      "url": "https://www.gsrtc.in/GSRTCPhonepe/",
+      "category": "transport",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "The state corporation's booking page and enquiry directory, cited for where to search and the Saputara control point number; no timetable or fare is stated",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "gujarat-tourism",
+      "name": "Gujarat Tourism",
+      "url": "https://gujarattourism.com/south-zone/dang/saputara-lake.html",
+      "category": "tourism",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for the location, altitude, lake and river at Saputara",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "indian-express",
+      "name": "The Indian Express",
+      "url": "https://indianexpress.com/article/cities/pune/nashiks-rahad-festival-the-over-250-year-old-peshwa-tradition-of-plunging-into-pools-of-colour-10572564/lite/",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A 9 March 2026 report cited for the Rahad tradition and the 2026 celebration; where reports differ, the difference is shown",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "maharashtra-planet",
+      "name": "Maharashtra Planet",
+      "url": "https://maharashtraplanet.com/?p=3437",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A travel site cited for access routes and trek estimates for Dhodap; its figures differ from other sources",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "holidify",
+      "name": "Holidify",
+      "url": "https://www.holidify.com/places/nasik/dhodap-trek-sightseeing-8245.html",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A travel site cited for trek-time and difficulty descriptions for Dhodap; never alone as confirmation",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }

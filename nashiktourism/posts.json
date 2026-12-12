@@ -529,5 +529,68 @@
     "date": "2026-12-11",
     "image": "/img/blog/nashik-dev-deepawali-tripurari-purnima-card.webp",
     "featured": false
+  },
+  {
+    "slug": "kapaleshwar-temple-nashik-nandi-tradition",
+    "title": "Kapaleshwar Temple Nashik: The Nandi Tradition",
+    "excerpt": "Kapaleshwar Mahadev temple near Ramkund: the tradition of Shiva with no Nandi facing him, the differing accounts and how to visit respectfully.",
+    "category": "History & Heritage",
+    "date": "2026-12-12",
+    "image": "/img/blog/kapaleshwar-temple-nashik-nandi-tradition-card.webp",
+    "featured": false
+  },
+  {
+    "slug": "muktidham-nashik-marble-temple-jyotirlingas",
+    "title": "Muktidham Nashik: Jyotirlinga Replicas and Visitor Guide",
+    "excerpt": "Muktidham near Nashik Road station: its white marble architecture, the twelve Jyotirlinga replicas, Gita inscriptions and what to check before visiting.",
+    "category": "History & Heritage",
+    "date": "2026-12-12",
+    "image": "/img/blog/muktidham-nashik-marble-temple-jyotirlingas-card.webp",
+    "featured": false
+  },
+  {
+    "slug": "nashik-vada-pav-sweet-sour-chutney",
+    "title": "Nashik Vada Pav: Chutneys and Local Street Food",
+    "excerpt": "Nashik-style vada pav: what is inside, how the sweet and sour chutneys vary, how to ask for less spice and what to check about allergies and fasting.",
+    "category": "Food & Culture",
+    "date": "2026-12-12",
+    "image": "/img/blog/nashik-vada-pav-sweet-sour-chutney-card.webp",
+    "featured": false
+  },
+  {
+    "slug": "gondeshwar-temple-sinnar-panchayatana-architecture",
+    "title": "Gondeshwar Temple Sinnar: Panchayatana Architecture",
+    "excerpt": "Gondeshwar Temple in Sinnar: the five-shrine plan, the Bhumija tower, the 12th-century dating and what to check before visiting.",
+    "category": "History & Heritage",
+    "date": "2026-12-12",
+    "image": "/img/blog/gondeshwar-temple-sinnar-panchayatana-architecture-card.webp",
+    "featured": false
+  },
+  {
+    "slug": "dhodap-fort-nashik-trek-hatti",
+    "title": "Dhodap Fort Trek: Hatti Route and Safety Guide",
+    "excerpt": "Plan a Dhodap Fort trek from Hatti near Chandwad: where published distances, times and difficulty differ, what to carry and why to avoid technical rock.",
+    "category": "Nature & Adventure",
+    "date": "2026-12-12",
+    "image": "/img/blog/dhodap-fort-nashik-trek-hatti-card.webp",
+    "featured": false
+  },
+  {
+    "slug": "nashik-to-saputara-bus-guide",
+    "title": "Nashik to Saputara by Bus: Booking and Border Stops",
+    "excerpt": "Plan a bus from Nashik to Saputara in Gujarat: how to search GSRTC, why the stop name matters, what we could not verify and how to plan the return.",
+    "category": "Travel Tips",
+    "date": "2026-12-12",
+    "image": "/img/blog/nashik-to-saputara-bus-guide-card.webp",
+    "featured": false
+  },
+  {
+    "slug": "nashik-rang-panchami-rahad-festival",
+    "title": "Nashik Rang Panchami 2027: Rahad Festival Guide",
+    "excerpt": "Nashik Rahad festival explained: the Peshwa-era colour pits of Old Nashik, how 2026 reports differ and what to confirm before a 2027 Rang Panchami visit.",
+    "category": "Seasons & Events",
+    "date": "2026-12-12",
+    "image": "/img/blog/nashik-rang-panchami-rahad-festival-card.webp",
+    "featured": false
   }
 ]

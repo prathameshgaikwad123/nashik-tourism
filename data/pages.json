@@ -1207,6 +1207,118 @@
         "msrtc",
         "ntka"
       ]
+    },
+    "/blog/kapaleshwar-temple-nashik-nandi-tradition/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-12",
+      "sources": [
+        "kapaleshwar-trust",
+        "ntka-portal",
+        "maharashtra-tourism",
+        "nashik-district"
+      ]
+    },
+    "/blog/muktidham-nashik-marble-temple-jyotirlingas/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-12",
+      "sources": [
+        "nashik-district",
+        "incredible-india"
+      ]
+    },
+    "/blog/nashik-vada-pav-sweet-sour-chutney/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-12",
+      "sources": [
+        "just-nashik",
+        "local-samosa",
+        "so-city"
+      ]
+    },
+    "/blog/gondeshwar-temple-sinnar-panchayatana-architecture/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-12",
+      "sources": [
+        "devalayam",
+        "hd-heritage-walks",
+        "nashik-district"
+      ]
+    },
+    "/blog/dhodap-fort-nashik-trek-hatti/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-12",
+      "sources": [
+        "wikipedia",
+        "freepressjournal",
+        "maharashtra-planet",
+        "holidify"
+      ]
+    },
+    "/blog/nashik-to-saputara-bus-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-12",
+      "sources": [
+        "gsrtc",
+        "gujarat-tourism"
+      ]
+    },
+    "/blog/nashik-rang-panchami-rahad-festival/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-12",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-12",
+      "sources": [
+        "indian-express",
+        "loksatta",
+        "pudhari"
+      ]
     }
   }
 }
