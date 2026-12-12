@@ -19,6 +19,26 @@ ANJ_WIKI = ("Wikipedia: Anjaneri", "https://en.wikipedia.org/wiki/Anjaneri")
 BS = ("Search summary of trek and food guides (read 8 Dec 2026; pages not opened in full)", None)
 
 
+LOK_SHRAVAN = ("Lokmat Times: extra buses for Brahmagiri Pradakshina, Shravan 2024 (2 Aug 2024)", "https://www.lokmattimes.com/nashik/shravan-maas-2024-additional-buses-arranged-for-brahmagiri-pradakshina-at-trimbakeshwar-during-sawan-month-a505/amp/")
+LOK_SHIVRATRI = ("Lokmat Times: Mahashivratri 2025 extra buses (24 Feb 2025)", "https://www.lokmattimes.com/nashik/maha-shivratri-2025-additional-buses-arranged-for-mahashivratri-yatra-in-nashik-a519/amp")
+START_POINTS = [("cbs", "/transport/nashik-cbs-to-trimbakeshwar/", "Nashik CBS"), ("station", "/transport/nashik-road-station-to-trimbakeshwar/", "Nashik Road station"),
+                ("shirdi", "/transport/shirdi-to-trimbakeshwar/", "Shirdi"), ("mumbai", "/transport/mumbai-to-trimbakeshwar/", "Mumbai"),
+                ("pune", "/transport/pune-to-trimbakeshwar/", "Pune"), ("igatpuri", "/transport/igatpuri-to-trimbakeshwar/", "Igatpuri"),
+                ("airport", "/transport/nashik-airport-to-trimbakeshwar/", "Nashik (Ozar) airport")]
+PLAN_FOR = {"cbs": "Half day is easy; a full day if you add Gangadwar or Anjaneri.", "station": "Half day if you arrive by an early train; the bus change at the CBS adds time.",
+            "shirdi": "A long day. Treat Trimbakeshwar as the whole trip, not an add-on.", "mumbai": "Stay a night if you want more than the temple and Kushavarta.",
+            "pune": "Stay a night near Nashik; the drive leaves little room for the hills.", "igatpuri": "Half day works; combine with Igatpuri sights on another day.",
+            "airport": "Plan a half day and confirm which flights operate first."}
+
+
+def _plan_table():
+    rows = []
+    for rid, path, label in START_POINTS:
+        r = kit.dist(rid)
+        rows.append(['<a href="%s">%s</a>' % (path, label), esc(r["km"]) + "<br>" + aeo.claim(r["status"], date=r.get("measuredOn"), short=True), esc(PLAN_FOR[rid])])
+    return kit.table("Which Trimbakeshwar plan fits where you start", ["Starting point", "By road to Trimbakeshwar", "Plan that fits"], rows)
+
+
 def _kf():
     d = kit.dist("cbs")
     rows = [
@@ -80,16 +100,31 @@ def body(fig):
     </ol>
     <p>This is an order of stops, not a timetable: we have no verified hours or travel times for the hills, so allow generous time.</p>
 
+    <h2 id="which-plan-fits">Which plan fits where you start?</h2>
+    <p>The half-day and full-day plans above assume you start from Nashik. If you come from further away, the journey decides how much of Trimbakeshwar you can fit in. Every figure is a published road distance with its status; each start point has its own guide for the road, the bus and the Kumbh notes.</p>
+    %(plan)s
+
+    <h2 id="shravan-mondays-and-festival-days">Shravan Mondays and festival days</h2>
+    <p>The Brahmagiri circuit is busiest on the Mondays of Shravan, and the state transport corporation adds buses for it. For Shravan 2024 the Nashik division arranged 33 extra buses on the special Mondays, at the New CBS (Thakkar Bus Station): 25 from Nashik, 5 from Igatpuri via Mhasurti and Vaitrana, and 3 from Peth via Amboli %(lok1)s. For Mahashivratri 2025 it reported 45 buses on the Nashik&ndash;Trimbakeshwar route %(lok2)s. These are past arrangements, so they show what to expect, not what will run: we have not found the Shravan or Mahashivratri plan for 2026 or 2027. On those days allow far more time, go early, and keep a way home that does not depend on the last bus.</p>
+
+    <h2 id="combine-with-other-trips">Combine Trimbakeshwar with other trips</h2>
+    <ul>
+      <li><strong>Shirdi:</strong> many pilgrims pair the two; see <a href="/transport/shirdi-to-trimbakeshwar/">Shirdi to Trimbakeshwar</a> for the road and the distance figures that differ between sites.</li>
+      <li><strong>Igatpuri:</strong> a waterfall, fort and Vipassana base on the Mumbai line. Read the <a href="/transport/igatpuri-to-trimbakeshwar/">Igatpuri to Trimbakeshwar</a> guide for the road, the <a href="/discover-nashik/igatpuri/">Igatpuri guide</a> for what to see and the <a href="/blog/dhamma-giri-igatpuri-vipassana-guide/">Dhamma Giri guide</a> if you want a retreat.</li>
+      <li><strong>Bhandardara:</strong> a lake-and-falls weekend further on; see the <a href="/discover-nashik/bhandardara/">Bhandardara guide</a>, and <a href="/blog/igatpuri-vs-bhandardara/">Igatpuri vs Bhandardara</a> to decide between them.</li>
+    </ul>
+
     <h2 id="how-to-reach-trimbakeshwar">How to reach Trimbakeshwar</h2>
     <ul>
       <li><a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance and routes</a>: bus, jeep, cab and self-drive.</li>
       <li><a href="/transport/nashik-road-station-to-trimbakeshwar/">Nashik Road station to Trimbakeshwar</a> and <a href="/transport/nashik-airport-to-trimbakeshwar/">Nashik airport to Trimbakeshwar</a>.</li>
       <li><a href="/transport/trimbakeshwar-to-panchavati-ramkund/">Trimbakeshwar to Panchavati and Ramkund</a>.</li>
+      <li>From further away: <a href="/transport/mumbai-to-trimbakeshwar/">Mumbai</a>, <a href="/transport/pune-to-trimbakeshwar/">Pune</a> and <a href="/transport/nashik-cbs-to-trimbakeshwar/">the Nashik CBS bus</a>.</li>
     </ul>
     <p>Visiting during the Kumbh? Third Amrut Snan at Kushavarta is %(d4)s %(c_d4)s. Roads and parking are not yet announced; see the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> and <a href="/blog/hotels-near-trimbakeshwar/">hotels near Trimbakeshwar</a>.</p>
     """ % {"fig": fig, "km": esc(d["km"].lower()), "dchip": aeo.claim(d["status"], date=d["measuredOn"], short=True), "kf": _kf(), "nv": NV, "rep": REP,
            "c_k": chip("kumbh.kushavarta.description"), "c_t": chip("kumbh.kushavarta.timings") + " (not yet announced)",
-           "ir": ANJ_IR[1], "wiki": ANJ_WIKI[1], "d4": kit.snan_date("kumbh.snan.3.trimbak"), "c_d4": chip("kumbh.snan.3.trimbak")}
+           "ir": ANJ_IR[1], "wiki": ANJ_WIKI[1], "d4": kit.snan_date("kumbh.snan.3.trimbak"), "c_d4": chip("kumbh.snan.3.trimbak"), "plan": _plan_table(), "lok1": aeo.claim("reported", short=True), "lok2": aeo.claim("reported", short=True)}
 
 
 def place_ld():
@@ -115,16 +150,20 @@ SPEC = {
         ("Which temples are in Trimbakeshwar?", "The main one is the Trimbakeshwar Jyotirlinga temple. The Authority also describes the Brahmagiri temple at the source of the Godavari, and Kushavarta has its own tank and mandapa. For rules, pujas and queue advice, see our Trimbakeshwar temple guide."),
         ("What is Kushavarta Kund?", "Kushavarta Kund, officially Kushavarta Tirth, is a square stone tank with ghats and a mandapa a short distance from the temple. The Authority calls it the visible source of the Godavari. Visiting hours are not yet announced. See our Kushavarta Kund guide for rules and snan-day changes."),
         ("What is Gangadwar and how do I reach it?", "Gangadwar is a place on the Brahmagiri plateau where a stream emerges from a cleft in the hill, per the Authority. It is reached by a climb. The Authority advises against climbing at night, in rain or alone. We have no verified duration, so ask locally and start early."),
+        ("Is Trimbakeshwar busier on Shravan Mondays?", "Yes, reportedly. Lokmat Times said the Nashik division arranged 33 extra buses for the special Shravan Mondays of 2024 for the Brahmagiri circuit. That was a past arrangement; we have not found the 2026 or 2027 plan, so go early and keep a return option."),
         ("How many hours do I need for Trimbakeshwar from Nashik?", "A half day covers the temple and Kushavarta Kund; a full day can add Gangadwar or Anjaneri in dry weather. We have no verified travel or trek times, so allow generous time and avoid late-evening plans. See the distance guide for routes."),
     ],
     "sources": [
         ("Gangadwar, Brahmagiri source, the Brahmagiri pheri, Kushavarta Tirth", [kit.NTKMA_PARIKRAMA]),
         ("Third Amrut Snan at Kushavarta Tirth", [kit.NTKMA_SNAN]),
         ("Anjaneri Hill", [ANJ_IR, ANJ_WIKI]),
+        ("Extra buses on Shravan Mondays and Mahashivratri", [LOK_SHRAVAN, LOK_SHIVRATRI]),
+        ("Distances from other starting points", ["nashik-district"]),
         ("Nashik CBS to Trimbakeshwar distance (our measurement, 22 November 2026)", [("Google Maps: Nashik CBS to Trimbakeshwar Jyotirling Mandir", kit.dist("cbs")["sources"][0]["url"])]),
     ],
     "related": [("/discover-nashik/trimbakeshwar/", "Trimbakeshwar Temple guide"), ("/discover-nashik/kushavarta-kund/", "Kushavarta Kund"),
                 ("/blog/trimbakeshwar-to-nashik-distance-route/", "Nashik to Trimbakeshwar"), ("/blog/hotels-near-trimbakeshwar/", "Hotels near Trimbakeshwar"),
-                ("/discover-nashik/panchavati/", "Panchavati and Ramkund")],
+                ("/discover-nashik/panchavati/", "Panchavati and Ramkund"), ("/transport/shirdi-to-trimbakeshwar/", "Shirdi to Trimbakeshwar"),
+                ("/transport/igatpuri-to-trimbakeshwar/", "Igatpuri to Trimbakeshwar"), ("/discover-nashik/bhandardara/", "Bhandardara")],
     "dates_card": True,
 }
