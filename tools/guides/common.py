@@ -42,7 +42,9 @@ def time_cell(r):
 
 ROW_GUIDES = {"station": "/transport/nashik-road-station-to-trimbakeshwar/", "ramkund": "/transport/trimbakeshwar-to-panchavati-ramkund/",
               "shirdi": "/transport/shirdi-to-trimbakeshwar/", "airport": "/transport/nashik-airport-to-trimbakeshwar/",
-              "sula": "/transport/trimbakeshwar-to-sula-vineyards/"}
+              "sula": "/transport/trimbakeshwar-to-sula-vineyards/",
+              "mumbai": "/transport/mumbai-to-trimbakeshwar/", "pune": "/transport/pune-to-trimbakeshwar/",
+              "cbs": "/transport/nashik-cbs-to-trimbakeshwar/", "igatpuri": "/transport/igatpuri-to-trimbakeshwar/"}
 
 
 def notes_cell(r):

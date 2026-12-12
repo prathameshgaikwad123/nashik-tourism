@@ -17,6 +17,20 @@ def chip(status):
     return aeo.claim(status, short=True)
 
 
+def kumbh_section(local):
+    """The 'What changes during Kumbh Mela 2027?' body for the new route pages. Every Kumbh statement is read from data/facts.json
+    (display text and status), so no Kumbh claim is typed in a page module. `local` is the page's own, non-Kumbh advice."""
+    from nt import render
+    f = render.facts_index()
+    pick = lambda i: "%s %s" % (render.esc(f[i]["display"]), aeo.claim(f[i]["status"], short=True))
+    return ("<p>The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbakeshwar; see the <a href=\"/kumbh-mela-2027/#dates\">dates table</a> "
+            "for the official Amrut Snan dates, including the third snan on %s (Nashik) and %s (Trimbakeshwar) %s.</p>"
+            "<ul><li><strong>Nashik to Trimbakeshwar:</strong> %s</li><li><strong>Parking:</strong> %s</li><li><strong>Rail:</strong> %s</li></ul>"
+            "<p>%s Check <a href=\"/kumbh-mela-2027/live-updates/\">live updates</a> before you travel.</p>") % (
+        render.esc(f["kumbh.snan.3.nashik"]["display"]), render.esc(f["kumbh.snan.3.trimbak"]["display"]), aeo.claim(f["kumbh.snan.3.nashik"]["status"], short=True),
+        pick("kumbh.transport.nashik-trimbak"), pick("kumbh.parking.official"), pick("kumbh.transport.special-services"), local)
+
+
 def mode_list(items):
     return "<ul>%s</ul>" % "".join("<li><strong>%s</strong> %s</li>" % (k, v) for k, v in items)
 
@@ -80,7 +94,7 @@ def page(spec):
         articlekit.side_links("Related", spec["next"][:4]))
     articlekit.build(spec["path"], title=spec["title"], h1=spec["h1"], lede=spec["lede"], description=spec["desc"],
                      crumbs=articlekit.crumbs_for(spec["crumb"], ("Transport", "/transport/")), body=body, side=side, faq=spec["faq"],
-                     quick=spec["quick"], published="2026-11-30", topic_label="Transport", about=spec.get("about"))
+                     quick=spec["quick"], published=spec.get("published", "2026-11-30"), topic_label="Transport", about=spec.get("about"))
 
 
 NEXT_COMMON = [("/blog/trimbakeshwar-to-nashik-distance-route/", "Nashik to Trimbakeshwar distance: the full table"),
