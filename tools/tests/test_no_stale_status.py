@@ -70,7 +70,7 @@ class HomepageAndKumbhTemplates(unittest.TestCase):
     """The homepage and every Kumbh generator: status SENTENCES, not just chips, must come from facts.json (nt/statuslang.py)."""
     BANNED = re.compile(r"still being confirmed|still being finalised|verified by our editors|checked them on|All of these dates are|"
                         r"are <strong>verified|dates are verified", re.I)
-    LABELS = re.compile(r"Reported, not yet confirmed|Not yet verified|Verified</strong>")   # the vocabulary lives in render.FACT_BADGES only
+    LABELS = re.compile(r"Reported, not yet confirmed|Check before you go|Verified</strong>")   # the vocabulary lives in render.FACT_BADGES only
     FILES = ["build-home.py", "build-kumbh.py", "templates/home/hero.html", "templates/home/trust.html", "templates/home/about.html",
              "templates/home/explore.html", "templates/home/plan.html", "templates/home/dur.html", "templates/home/split.html"]
 

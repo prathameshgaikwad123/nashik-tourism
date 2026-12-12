@@ -88,7 +88,7 @@ def after_history():
 
       <section id="kids-and-age-rules">
         <h2>Are kids allowed in Sula Vineyards?</h2>
-        <p>We cannot answer this from a source. Sula&rsquo;s FAQ page does not state a rule for children, and its website opens with an &ldquo;are you old enough to drink?&rdquo; check before showing the site. Whether children can join the vineyard walk, the grounds or the restaurants, and from what age, is not stated, so it is <strong>Not yet verified</strong> %(nv)s. Ask the estate before you bring a child, and carry photo ID if you plan to taste; the legal drinking age in Maharashtra is set by the state, not by the estate.</p>
+        <p>We cannot answer this from a source. Sula&rsquo;s FAQ page does not state a rule for children, and its website opens with an &ldquo;are you old enough to drink?&rdquo; check before showing the site. Whether children can join the vineyard walk, the grounds or the restaurants, and from what age, is not stated, so we cannot confirm it %(nv)s. Ask the estate before you bring a child, and carry photo ID if you plan to taste; the legal drinking age in Maharashtra is set by the state, not by the estate.</p>
         <p>The FAQ does say the vineyard is pet friendly, with a designated area, while the restaurants, the tasting room and some resort options are not.</p>
       </section>
 

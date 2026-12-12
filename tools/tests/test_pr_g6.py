@@ -9,7 +9,7 @@ REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 HUB = "kumbh-mela-2027"
 EPASS = "blog/nashik-kumbh-mela-e-pass-registration-2027"
 HELI = "blog/nashik-kumbh-mela-helicopter-tour-2027"
-LABELS = ("Verified", "Reported", "Sources differ", "Not yet verified")
+LABELS = ("Verified", "Reported", "Sources differ", "Check before you go")
 
 
 def read(rel):
@@ -79,13 +79,13 @@ class Pages(unittest.TestCase):
         for q, a in faq_pairs(h):
             if "cost" in q or "booking open" in q:
                 self.assertTrue(40 <= len(text(a).split()) <= 60, q)
-                self.assertIn("Not yet verified", text(a))
+                self.assertRegex(text(a), r"Not announced|Not confirmed|Check before you go")
 
     def test_no_verified_chip_added_in_new_blocks(self):
         for p in (EPASS, HELI):
             h = read(p)
             for m in re.finditer(r"<!-- BEGIN:NT-G6-QA -->(.*?)<!-- END:NT-G6-QA -->", h, re.S):
-                self.assertNotIn("Verified", re.sub(r"Not yet verified", "", m.group(1)))
+                self.assertNotIn("Verified", re.sub(r"Check before you go|Not announced", "", m.group(1)))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 > An independent, source-checked guide to Nashik, Trimbakeshwar and the Simhastha Kumbh Mela 2026-28.
 
-NashikTourism.com is an independent publisher. It is not affiliated with, endorsed by, or operated by any government body, temple trust, the Nashik-Trimbakeshwar Kumbh Mela Authority or any tourism board. Every factual claim carries its own status (Verified, Reported or Not yet verified) with a named source; unconfirmed figures are labelled rather than stated as fact.
+NashikTourism.com is an independent publisher. It is not affiliated with, endorsed by, or operated by any government body, temple trust, the Nashik-Trimbakeshwar Kumbh Mela Authority or any tourism board. Every factual claim carries its own status (Verified, Reported, Sources differ or Check before you go) with a named source; unconfirmed figures are labelled rather than stated as fact.
 
 Language: English, with short Hindi and Marathi answers on the distance guide and five original Marathi (mr) pages under /mr/ that each declare their English twin with hreflang. Region: Nashik district, Maharashtra, India. Pages show a "Last updated" and "Last verified" date.
 
@@ -91,7 +91,7 @@ Full text of the main pages: https://nashiktourism.com/llms-full.txt
 - [Mangi Tungi Jain Temple Near Nashik: Visit Guide](https://nashiktourism.com/blog/mangi-tungi-jain-pilgrimage-guide/): Mangi Tungi in Satana taluka: twin sacred peaks about 125 km from Nashik, the 108-foot Rishabhdev statue and what to confirm before a Jain pilgrimage.
 - [Dhamma Giri Igatpuri: Visitor Rules and Vipassana Courses](https://nashiktourism.com/blog/dhamma-giri-igatpuri-vipassana-guide/): Dhamma Giri, Igatpuri: the academy says visitors are not allowed inside. How ten-day Vipassana courses work, how to apply and how to reach Igatpuri.
 - [Naroshankar Temple Bell Nashik: Portuguese Church Story](https://nashiktourism.com/blog/naroshankar-bell-nashik-portuguese-history/): The Naroshankar Temple bell in Panchavati is said to come from a Portuguese church after the Vasai campaign. What is reported and what is not verified.
-- [Mamdapur Conservation Reserve Near Yeola: Blackbuck](https://nashiktourism.com/blog/mamdapur-conservation-reserve-blackbuck-nashik/): Mamdapur Conservation Reserve near Yeola: 54.46 sq km, notified 24 June 2014, with blackbuck reported nearby. Access and safari are not yet verified.
+- [Mamdapur Conservation Reserve Near Yeola: Blackbuck](https://nashiktourism.com/blog/mamdapur-conservation-reserve-blackbuck-nashik/): Mamdapur Conservation Reserve near Yeola: 54.46 sq km, notified 24 June 2014, with blackbuck reported nearby. Check access and safari details locally.
 - [Bohada Masks of Surgana: Nashik's Ritual Theatre](https://nashiktourism.com/blog/bohada-mask-festival-surgana-nashik/): Bohada masks of Surgana: MTDC on the 52 Sohang masks, the 2-4 October 2026 festival at Pimpalsond and Chinchpada, and what to confirm before visiting.
 - [Coin Museum Near Anjaneri, Nashik: Money and History](https://nashiktourism.com/blog/coin-museum-anjaneri-money-history/): The Coin Museum near Anjaneri, now the Shanti-Krishna Museum of Money & History, is 19 km from Nashik. What it holds, reported hours and what to confirm.
 - [Rang Mahal Chandwad: Ahilyabai Holkar's Palace](https://nashiktourism.com/blog/chandwad-rang-mahal-ahilyabai-holkar/): Rang Mahal in Chandwad, built by Ahilyabai Holkar in the 18th century, with stepwells and carved pillars. Access is unverified after a 2025 closure report.

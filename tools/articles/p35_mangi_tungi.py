@@ -11,7 +11,7 @@ def body(fig):
         ["Distance from Nashik city", "About 125 km by road, a district estimate rather than a live route"],
         ["Distance from Nashik Road station", "About 130 km (district page)"],
         ["Peaks", "Mangi (west, 4,343 ft) and Tungi (east, 4,366 ft), as listed by the district"],
-        ["Entry, lift or vehicle arrangements, opening hours, step counts", "Not yet verified. Ask the pilgrimage management"],
+        ["Entry, lift or vehicle arrangements, opening hours, step counts", "Check before you go: ask the pilgrimage management"],
     ])
     return """
     %(fig)s

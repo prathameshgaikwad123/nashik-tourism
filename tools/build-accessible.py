@@ -48,7 +48,7 @@ def main():
         note = ""
         if p.get("notes"):
             note = "<p>%s</p>" % render.esc(p["notes"])
-        ver = ('Verified %s' % render.esc(render.fmt_date(p["verifiedAt"], short=True))) if p.get("verifiedAt") else "Not yet verified by our editors"
+        ver = ('Verified %s' % render.esc(render.fmt_date(p["verifiedAt"], short=True))) if p.get("verifiedAt") else "Awaiting an editor&rsquo;s check"
         places.append("""<li class="a-place"><h3><a href="/discover-nashik/%s/">%s</a></h3>
       <div>%s</div>%s<p class="t-fs">%s</p></li>""" % (render.esc(p["slug"]), render.esc(render.plain(d["name"])), render.access_badge(p["status"]), note, ver))
 
@@ -75,7 +75,7 @@ def main():
 <nav class="sec-nav" aria-label="On this page" data-section-nav><ul>%(nav)s</ul></nav>
 <section class="sec"><div class="inner">
   <div class="status-notice" role="note"><p class="sn-title">What this page does and does not tell you</p>
-  <p>We have not yet verified step-free access, accessible toilets or assistance arrangements at any place we cover. &ldquo;Accessibility unknown&rdquo; is a statement about what we know, not about the place. Please ask the venue before you travel &mdash; the questions below help &mdash; and <a href="/contact/">tell us what you find</a> so we can verify and publish it.</p></div>
+  <p>We have not yet confirmed step-free access, accessible toilets or assistance arrangements at any place we cover. &ldquo;Accessibility unknown&rdquo; is a statement about what we know, not about the place. Please ask the venue before you travel &mdash; the questions below help &mdash; and <a href="/contact/">tell us what you find</a> so we can verify and publish it.</p></div>
   <h2 class="sec-title" id="status">How we classify access</h2>
   <p class="sec-sub">Four statuses, always shown as words as well as symbols.</p>
   <dl class="a-legend">%(legend)s</dl>

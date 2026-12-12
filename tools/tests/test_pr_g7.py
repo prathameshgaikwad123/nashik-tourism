@@ -42,7 +42,7 @@ class PindDaan(unittest.TestCase):
         blk = h[i:h.index("END:NT-G7-DATES")]
         self.assertIn("Sources differ", blk)
         self.assertIn("drikpanchang.com", blk)
-        self.assertNotRegex(re.sub("Not yet verified", "", text(blk)), r"\bVerified\b")
+        self.assertNotRegex(re.sub("Check before you go", "", text(blk)), r"\bVerified\b")
 
     def test_faqs_in_schema_40_to_60_words(self):
         h = page()

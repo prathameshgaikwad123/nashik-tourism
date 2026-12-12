@@ -11,7 +11,7 @@ def body(fig):
         ["Area", "54.46 sq km"],
         ["Notification date", "24 June 2014"],
         ["Deer and blackbuck near Yeola", "Reported by Sakal in August 2026; not a census"],
-        ["Safari, entry points, timings and fees", "Not yet verified"],
+        ["Safari, entry points, timings and fees", "Check before you go"],
     ])
     return """
     %(fig)s
@@ -37,7 +37,7 @@ SPEC = {
     "title": "Mamdapur Conservation Reserve Near Yeola: Blackbuck",
     "h1": "Mamdapur Conservation Reserve Near Yeola: Nashik's Blackbuck Landscape",
     "lede": "A 54.46 sq km conservation reserve in Nashik district. What official statistics and a recent report say, and what visitors must confirm first.",
-    "desc": "Mamdapur Conservation Reserve near Yeola: 54.46 sq km, notified 24 June 2014, with blackbuck reported nearby. Access and safari are not yet verified.",
+    "desc": "Mamdapur Conservation Reserve near Yeola: 54.46 sq km, notified 24 June 2014, with blackbuck reported nearby. Check access and safari details locally.",
     "quick": "Mamdapur Conservation Reserve lies in the Yeola region of Nashik district. Maharashtra's Environment Statistics lists it at 54.46 sq km, notified on 24 June 2014. Sakal reports deer and blackbuck in the nearby Rajapur-Mamdapur forest. Safari, entry points, timings and fees are not verified, so confirm with forest officials.",
     "hero": ("/img/blog/mamdapur-conservation-reserve-blackbuck-nashik-hero.webp",
              "AI-generated painting of a male blackbuck with spiral horns and grazing deer in dry golden grassland.",

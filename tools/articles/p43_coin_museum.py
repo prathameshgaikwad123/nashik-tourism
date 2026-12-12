@@ -10,7 +10,7 @@ def body(fig):
         ["Location", "On the Nashik-Trimbakeshwar Road, in the campus of the institute, 19 km from Nashik city and 3 km from Anjaneri"],
         ["Timings (as printed)", "09:30 AM to 01:00 PM and 02:00 PM to 05:30 (the page prints 'AM', which we read as a typo). Closed on Sundays and public holidays"],
         ["Size", "About 12,000 sq ft after an expansion of almost 9,000 sq ft in 2018"],
-        ["Entry price and photography rules", "Not yet verified"],
+        ["Entry price and photography rules", "Check before you go"],
     ])
     return """
     %(fig)s

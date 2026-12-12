@@ -6,13 +6,13 @@ PATH = "/blog/nashik-to-saputara-bus-guide/"
 
 
 def body(fig):
-    t = kit.table("What to confirm before you travel", ["Item", "Status"], [
-        ["Direct bus from Nashik", "Not yet verified: reported in search-result summaries only; check GSRTC for your date"],
-        ["Journey time", "Not yet verified: search-result summaries suggest about two hours, but we could not open the listings"],
-        ["Fare", "Not stated: no live fare was checked"],
-        ["Stop name (town or border)", "Confirm on the ticket; a separate border stop label was reported but we could not confirm it"],
-        ["Return service", "Search the reverse journey separately and confirm the last departure"],
-        ["Enquiry line", "GSRTC enquiry directory lists a Saputara control point at 02631-237279"],
+    t = kit.table("What to confirm before you travel", ["Item", "What we know", "What to do"], [
+        ["Direct bus from Nashik", "Reported in search-result summaries only", "Search GSRTC for your date"],
+        ["Journey time", "Summaries suggest about two hours, but we could not open the listings", "Confirm when you book"],
+        ["Fare", "No live fare was checked", "Use the official quote"],
+        ["Stop name (town or border)", "A separate border stop label was reported, but we could not confirm it", "Check the stop name on the ticket"],
+        ["Return service", "Not checked", "Search the reverse journey and confirm the last departure"],
+        ["Enquiry line", "GSRTC enquiry directory lists a Saputara control point at 02631-237279", "Call to confirm before relying on it"],
     ])
     return """
     %(fig)s
@@ -20,7 +20,7 @@ def body(fig):
     <p>Saputara is a hill station in the Dang district of Gujarat, not in Nashik district or Maharashtra. Gujarat Tourism places it in the Sahyadri range at about 1,000 metres and describes a lake and the Sarpanganga river there %(rep)s. For a Nashik traveller it is a cross-border excursion, so buses, tickets and rules follow Gujarat&rsquo;s transport system for part of the journey.</p>
 
     <h2 id="booking">How to look for a bus</h2>
-    <p>Start with the official Gujarat State Road Transport Corporation (GSRTC) online reservation page and search Nashik to Saputara for your date. We could open that page, but it shows a search form only, with no route or timetable content, so we cannot say which services it returns on any given day. If it shows nothing suitable, GSRTC&rsquo;s enquiry directory lists a Saputara control point (02631-237279) and you can ask a depot. We have not called the number. Commercial booking sites also list this corridor, and search-result summaries suggest direct services, but those pages refused our request and we could not read them, so treat that as %(nv)s.</p>
+    <p>Start with the official Gujarat State Road Transport Corporation (GSRTC) online reservation page and search Nashik to Saputara for your date. We could open that page, but it shows a search form only, with no route or timetable content, so we cannot say which services it returns on any given day. If it shows nothing suitable, GSRTC&rsquo;s enquiry directory lists a Saputara control point (02631-237279) and you can ask a depot. We have not called the number. Commercial booking sites also list this corridor, and search-result summaries suggest direct services, but those pages refused our request and we could not read them, so treat that as unconfirmed %(nv)s.</p>
     %(t)s
 
     <h2 id="stops">Saputara or Saputara Border?</h2>

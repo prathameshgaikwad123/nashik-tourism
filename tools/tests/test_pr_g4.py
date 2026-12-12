@@ -31,7 +31,7 @@ class ThingsToDo(unittest.TestCase):
         self.assertNotIn("₹", t)
         self.assertNotRegex(t, r"\b\d{1,2}[:.]\d{2}\s?(am|pm|AM|PM)\b")
         self.assertNotRegex(t, r"\b\d+\s+steps\b")
-        self.assertIn("Not yet verified", t)
+        self.assertIn("Check before you go", t)
 
     def test_temple_and_kushavarta_are_linked_not_repeated(self):
         h = read(URL)

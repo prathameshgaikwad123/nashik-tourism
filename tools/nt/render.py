@@ -88,7 +88,7 @@ def unconfirmed(link=True):
 FACT_BADGES = {
     "verified":     ("✓", "Verified"),
     "reported":     ("◐", "Reported, not yet confirmed"),
-    "not_verified": ("○", "Not yet verified"),
+    "not_verified": ("", "Check before you go"),   # plain amber text, no pill and no glyph (12 Dec 2026): the status stays "not_verified" in data
     "disputed":     ("⚠", "Sources differ"),
 }
 UPDATE_BADGES = {
@@ -118,8 +118,8 @@ def badge(kind, table, key, label=None, extra=""):
     text = label or default
     if extra:
         text = "%s %s" % (text, extra)
-    return ('<span class="st st-%s st-%s"><span class="st-i" aria-hidden="true">%s</span>%s</span>'
-            % (esc(kind), esc(key), glyph, esc(text)))
+    icon = '<span class="st-i" aria-hidden="true">%s</span>' % glyph if glyph else ""
+    return '<span class="st st-%s st-%s">%s%s</span>' % (esc(kind), esc(key), icon, esc(text))
 
 
 def fact_badge(status, verified_at=None):
@@ -199,7 +199,7 @@ def fact_card(f, sources=None):
     if f.get("verifiedAt"):
         meta.append("<dt>Verified</dt><dd>%s</dd>" % time_tag(f["verifiedAt"]))
     else:
-        meta.append("<dt>Verified</dt><dd>Not yet verified by our editors</dd>")
+        meta.append("<dt>Verified</dt><dd>Awaiting an editor&rsquo;s check</dd>")
     if f.get("lastCheckedAt"):
         meta.append("<dt>Last checked</dt><dd>%s</dd>" % time_tag(f["lastCheckedAt"]))
     rows.append('<dl class="meta-dl">%s</dl>' % "".join("<div>%s</div>" % m for m in meta))
@@ -255,7 +255,7 @@ def update_card(u, when=None, tag="h3", compact=False):
     rows = [("Source", source),
             ("Published", time_tag(u.get("publishedAt"))),
             ("Updated", time_tag(update_modified(u))),
-            ("Verified", time_tag(u["verifiedAt"]) if u.get("verifiedAt") else "Not yet verified"),
+            ("Verified", time_tag(u["verifiedAt"]) if u.get("verifiedAt") else "Awaiting an editor&rsquo;s check"),
             ("Last checked", time_tag(u.get("lastCheckedAt")))]
     if u.get("expiresAt"):
         rows.append(("Expires" if st != "archived" else "Expired", time_tag(u["expiresAt"])))
@@ -319,7 +319,7 @@ def event_card(e, tag="h3"):
             ("Price", price_html),
             ("Accessibility", access_badge(e.get("accessibility", "accessibility_unknown"))),
             ("Source", source),
-            ("Verified", time_tag(e["lastVerified"]) if e.get("lastVerified") else "Not yet verified"),
+            ("Verified", time_tag(e["lastVerified"]) if e.get("lastVerified") else "Awaiting an editor&rsquo;s check"),
             ("Last checked", time_tag(e.get("lastCheckedAt")) if e.get("lastCheckedAt") else "Not recorded")]
     book = ""
     if e.get("bookingUrl"):
@@ -387,7 +387,7 @@ def verify_block(path, status="not_verified", verified_at=None, reviewed_at=None
         rows.append(("Published", time_tag(published_at)))
     if updated_at:
         rows.append(("Last updated", time_tag(updated_at)))
-    rows.append(("Last verified", time_tag(verified_at) if verified_at else "Not yet verified against official sources"))
+    rows.append(("Last verified", time_tag(verified_at)) if verified_at else ("Basis", "The sources listed below. Details can change, so check before you go."))
     if reviewed_at:
         rows.append(("Last reviewed", time_tag(reviewed_at)))
     src = sources_list_html(list(source_ids))

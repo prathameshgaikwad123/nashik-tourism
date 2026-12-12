@@ -78,7 +78,7 @@ def body(fig):
     <p>Anjaneri is a hill fort on the Nashik&ndash;Trimbakeshwar road that tradition links to Hanuman&rsquo;s birth, with a hilltop temple and caves on the trek %(rep)s. It is a physical climb; check conditions, go in good weather, and expect monkeys on the trail, so keep food covered. Trek durations in listings differ, so we give none. Sources: <a href="%(ir)s" rel="noopener noreferrer" target="_blank">Incredible India</a>; <a href="%(wiki)s" rel="noopener noreferrer" target="_blank">Wikipedia</a>.</p>
 
     <h2 id="neel-parvat">Neel Parvat</h2>
-    <p>Neel Parvat is a hill near Trimbakeshwar that travel guides describe as a quiet spot with views, and some link it with a temple on the route. We found no official source, trail length or timings, so everything about it is <strong>Not yet verified</strong> %(nv)s. Ask locally before you go.</p>
+    <p>Neel Parvat is a hill near Trimbakeshwar that travel guides describe as a quiet spot with views, and some link it with a temple on the route. We found no official source, trail length or timings, so we cannot confirm anything about it %(nv)s. Ask locally before you go.</p>
 
     <h2 id="local-food-in-trimbakeshwar">Local food in Trimbakeshwar</h2>
     <p>Travel guides mention simple local dishes at modest food joints: misal pav, puran poli and bhakri with zunka %(nv)s. We name no restaurant, price or opening hour. Pilgrim towns are commonly vegetarian by custom; ask locally if it matters to you.</p>
@@ -138,7 +138,7 @@ SPEC = {
     "path": PATH, "parent": ("Discover Nashik", "/discover-nashik/"), "label": "Trimbakeshwar", "published": CHECKED,
     "title": "Things to Do in Trimbakeshwar: Temple, Brahmagiri & More",
     "h1": "Things to Do in Trimbakeshwar: Temple, Kushavarta, Brahmagiri and Anjaneri",
-    "lede": "What to see in and around Trimbakeshwar, in a sensible order, with half-day and full-day plans and honest notes on what is not yet verified.",
+    "lede": "What to see in and around Trimbakeshwar, in a sensible order, with half-day and full-day plans and honest notes on what we could not confirm.",
     "desc": "Things to do in Trimbakeshwar: the temple, Kushavarta Kund, Brahmagiri and Gangadwar, Anjaneri, Neel Parvat, food, and half-day and full-day plans.",
     "quick": "The main things to do in Trimbakeshwar are the Jyotirlinga temple, Kushavarta Kund beside it, and the Brahmagiri hill with Gangadwar, the reported source of the Godavari. Anjaneri Hill lies on the road from Nashik. Most opening hours are not announced, so we give a half-day and a full-day order of stops.",
     "hero": ("/img/hero/things-to-do-trimbakeshwar-hero.webp",
@@ -146,7 +146,7 @@ SPEC = {
              "Illustration: AI-generated artwork, not a photograph of the place."), "body": body, "extra_ld": [place_ld],
     "faq": [
         ("What are the things to do in Trimbakeshwar?", "Visit the Jyotirlinga temple and Kushavarta Kund, then, in dry weather, climb towards Gangadwar on Brahmagiri. Anjaneri Hill is on the road from Nashik. We have no verified hours for most of these, so ask locally. See the half-day and full-day plans above."),
-        ("What are the places to visit in Trimbakeshwar?", "The temple, Kushavarta Kund, Gangadwar and the Brahmagiri hill, Anjaneri Hill and, per travel guides, Neel Parvat. The first three are covered by the Authority's portal; Neel Parvat is Not yet verified. Our guide sets out each place with its source and status."),
+        ("What are the places to visit in Trimbakeshwar?", "The temple, Kushavarta Kund, Gangadwar and the Brahmagiri hill, Anjaneri Hill and, per travel guides, Neel Parvat. The first three are covered by the Authority's portal; we could not confirm anything about Neel Parvat. Our guide sets out each place with its source and status."),
         ("Which temples are in Trimbakeshwar?", "The main one is the Trimbakeshwar Jyotirlinga temple. The Authority also describes the Brahmagiri temple at the source of the Godavari, and Kushavarta has its own tank and mandapa. For rules, pujas and queue advice, see our Trimbakeshwar temple guide."),
         ("What is Kushavarta Kund?", "Kushavarta Kund, officially Kushavarta Tirth, is a square stone tank with ghats and a mandapa a short distance from the temple. The Authority calls it the visible source of the Godavari. Visiting hours are not yet announced. See our Kushavarta Kund guide for rules and snan-day changes."),
         ("What is Gangadwar and how do I reach it?", "Gangadwar is a place on the Brahmagiri plateau where a stream emerges from a cleft in the hill, per the Authority. It is reached by a climb. The Authority advises against climbing at night, in rain or alone. We have no verified duration, so ask locally and start early."),

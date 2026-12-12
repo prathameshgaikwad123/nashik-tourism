@@ -9,7 +9,7 @@ def body(fig):
     t = kit.table("What is reported, and by whom", ["Claim", "Source", "Status"], [
         ["Church bells taken from Portuguese churches hang in several Maharashtra temples, including Nashik's Naro Shankar (Rameshwar) temple", "Deccan Herald, 2016", "Reported"],
         ["The bells were taken as victory symbols after Maratha wins in the Vasai&ndash;Kalyan belt", "Deccan Herald, 2016", "Reported"],
-        ["The temple was built in 1747; the bell is said to come from a Portuguese church at Vasai after 1739", "Devalayam (secondary)", "Not yet verified"],
+        ["The temple was built in 1747; the bell is said to come from a Portuguese church at Vasai after 1739", "Devalayam (secondary)", "Check before you go"],
         ["The exact church, route and inscription", "None of the sources we read", "Not established"],
     ])
     return """

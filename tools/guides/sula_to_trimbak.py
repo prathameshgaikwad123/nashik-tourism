@@ -28,7 +28,7 @@ def build():
         "caption": "Road distance from the Trimbakeshwar temple to Sula Vineyards: editor's estimate",
         "far_extra": """<p>About %s km, roughly %s by car; %s. %s It is an estimate by our editor, not a Google Maps measurement and not taken from any published source. Sula Vineyards&rsquo; own site is the place to check opening hours and tasting arrangements.</p>""" % (km, tm, live, est),
         "modes": [
-            ("MSRTC bus:", "We have no verified bus between Trimbakeshwar and Sula. The reported public route is an MSRTC bus between Trimbakeshwar and the Nashik CBS; how to continue from the CBS to Sula, and all timings and fares, are not yet verified. %s" % c("not_verified")),
+            ("MSRTC bus:", "We have no verified bus between Trimbakeshwar and Sula. The reported public route is an MSRTC bus between Trimbakeshwar and the Nashik CBS; how to continue from the CBS to Sula, and all timings and fares, are unconfirmed. %s" % c("not_verified")),
             ("Shared jeep:", "A common way to make the Nashik&ndash;Trimbakeshwar trip; whether any run to Sula, and from where, is not verified. Ask locally. %s" % c("not_verified")),
             ("Cab or taxi:", "The practical door-to-door option for a half-day combining both stops. Agree the fare, waiting time at each stop and the return before you set off; no fares are verified."),
             ("Self-drive:", "Use a live maps app for the route (%s). Do not assume parking close to the Trimbakeshwar temple or the Kushavarta Kund on busy days; check Sula&rsquo;s own arrangements for its visitor hours." % live),

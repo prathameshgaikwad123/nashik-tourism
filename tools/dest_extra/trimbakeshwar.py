@@ -85,7 +85,7 @@ def after_history():
         ("Special or paid darshan lines", "We have not verified whether a separate line exists, how it works or what it costs."),
         ("Queue length on an ordinary day", "No verified figure. Expect it to be shorter on a weekday than on a festival day."),
         ("Festival-day closures", "Not verified. Check the trust&rsquo;s notice before you travel.")]),
-        checked_note("Every timing in this section is Not yet verified."))
+        checked_note("We could not confirm any timing in this section, so check before you go."))
 
     dress = """      <section id="dress-and-entry-rules">
         <h2>What are the dress and entry rules?</h2>
@@ -99,7 +99,7 @@ def after_history():
         ("Mobile phones, cameras and bags", "No verified rule. Check on arrival whether they are allowed or must be deposited."),
         ("Entry fee for ordinary darshan", "Not yet confirmed (see the quick facts at the top of this page)."),
         ("Who may enter the inner sanctum", "Not verified. Ask at the temple; do not rely on a third party&rsquo;s account.")]),
-        checked_note("Every rule in this section other than the general advice on modest dress is Not yet verified."))
+        checked_note("Every rule in this section other than the general advice on modest dress is unconfirmed, so check before you go."))
 
     pujas = """      <section id="pujas-at-trimbakeshwar">
         <h2>Which pujas do pilgrims come to Trimbakeshwar for?</h2>
@@ -119,7 +119,7 @@ def after_history():
           <li>Allow time. If a ritual runs over more than one day, plan your lodging first (see <a href="#where-to-stay-near-trimbakeshwar">where to stay</a>).</li>
         </ul>
         %(note)s
-      </section>""" % {"nv": NV, "note": checked_note("The descriptions are general and traditional, and how booking works is Not yet verified.")}
+      </section>""" % {"nv": NV, "note": checked_note("The descriptions are general and traditional, and how booking works is unconfirmed, so check before you go.")}
 
     kush = """      <section id="kushavarta-and-nearby-temples">
         <h2>What is Kushavarta Kund, and what else is near the temple?</h2>
