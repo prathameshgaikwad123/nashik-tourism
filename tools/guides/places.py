@@ -49,7 +49,7 @@ PLACES = [
     ("someshwar", "Someshwar Waterfall", "/discover-nashik/#place-someshwar", "Waterfall and temple", "Nature", "1 to 2 hours", "Daytime, in or after the monsoon",
      "A waterfall on the Godavari near Gangapur Road, close to the old Someshwar Shiva temple. Listings describe it as best in or just after the monsoon, with slippery rocks. Distances and timings differ between listings, so check locally.",
      "reported", [TRAWELL("someshwar-waterfalls-dudhsagar-falls", "Trawell: Someshwar Waterfalls"), ("Incredible India: Someshwar Temple", "https://www.incredibleindia.gov.in/en/maharashtra/nashik/someshwar-temple")]),
-    ("muktidham", "Muktidham", "/blog/ramkund-ghat-nashik-guide/#what-to-see-near-ramkund", "Temple", "Pilgrimage", "About 1 hour", "Morning",
+    ("muktidham", "Muktidham", "/blog/muktidham-nashik-marble-temple-jyotirlingas/", "Temple", "Pilgrimage", "About 1 hour", "Morning",
      "A white marble temple featuring replicas of India's twelve Jyotirlingas, a convenient way to see all twelve in one place. Our earlier copy gives no source for the details, so confirm timings and location before you go.",
      "not_verified", []),
     ("coin-museum", "Coin Museum", "/discover-nashik/#place-coin-museum", "Museum", "Heritage", "1 hour", "Morning or early afternoon",

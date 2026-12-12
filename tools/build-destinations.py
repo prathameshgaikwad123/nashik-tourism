@@ -766,7 +766,7 @@ DAY_SACRED = ("The sacred city", "spiritual heritage", [
         ("12:30 PM &middot; Lunch in the old city", "Food", "About an hour",
          "Maharashtrian thali near the main chowk.", None),
         ("2:30 PM &middot; Muktidham Temple", "Spiritual", "About 30 minutes",
-         "Marble replicas of all twelve Jyotirlingas under one roof.", None),
+         "Marble replicas of all twelve Jyotirlingas under one roof.", "/blog/muktidham-nashik-marble-temple-jyotirlingas/"),
     ]),
     ("Evening", [
         ("7:00 PM &middot; Evening aarti at Ramkund", "Spiritual", "An hour or so",
