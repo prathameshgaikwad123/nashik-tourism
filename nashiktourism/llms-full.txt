@@ -2,7 +2,7 @@
 
 > An independent, source-checked guide to Nashik, Trimbakeshwar and the Simhastha Kumbh Mela 2026-28.
 
-NashikTourism.com is an independent publisher. It is not affiliated with, endorsed by, or operated by any government body, temple trust, the Nashik-Trimbakeshwar Kumbh Mela Authority or any tourism board. Every factual claim carries its own status (Verified, Reported or Not yet verified) with a named source; unconfirmed figures are labelled rather than stated as fact.
+NashikTourism.com is an independent publisher. It is not affiliated with, endorsed by, or operated by any government body, temple trust, the Nashik-Trimbakeshwar Kumbh Mela Authority or any tourism board. Every factual claim carries its own status (Verified, Reported, Sources differ or Check before you go) with a named source; unconfirmed figures are labelled rather than stated as fact.
 
 Each page below is reproduced as plain text. The live page is the source of truth; check its "Last updated" and "Last verified" dates and its per-claim status labels.
 
@@ -28,7 +28,7 @@ Nashik to Trimbakeshwar is about 29–30 km by road from Nashik city (CBS), roug
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
@@ -48,7 +48,7 @@ Nashik to Trimbakeshwar and Trimbakeshwar to Nashik are the same road, so the di
 
 ## How far is it from Nashik to Trimbakeshwar, by starting point?
 
-The distance depends on where in Nashik you start. Nashik Road railway station is further than the city centre. Every figure below shows its own status: Verified means our editor measured it on Google Maps (driving, 22 November 2026; times vary with traffic); Reported means the named sources publish it but our editor has not measured it; Sources differ means the published figures disagree and we show all of them; Not yet verified means we have no supporting source yet.
+The distance depends on where in Nashik you start. Nashik Road railway station is further than the city centre. Every figure below shows its own status: Verified means our editor measured it on Google Maps (driving, 22 November 2026; times vary with traffic); Reported means the named sources publish it but our editor has not measured it; Sources differ means the published figures disagree and we show all of them; Check before you go marks a figure we could not confirm.
 
 Road distance to Trimbakeshwar from each starting point
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
@@ -59,11 +59,11 @@ Road distance to Trimbakeshwar from each starting point
 
 | Panchavati / Ramkund | About 30–31 km ✓Verified 22 Nov 2026 | Roughly 1 hr ✓Verified 22 Nov 2026 | MSRTC bus from the CBS or Panchavati stand (reported; confirm with MSRTC) | Google Maps showed routes of 30.3, 30.5 and 31.1 km, taking 1 hr to 1 hr 7 min. See the Panchavati and Ramkund guide. Full guide for this route Sources: Google Maps: Ramkund, Panchavati to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026
 
-| Tapovan | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
+| Tapovan | Not yet confirmed Check before you go | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
-| Kapaleshwar temple | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
+| Kapaleshwar temple | Not yet confirmed Check before you go | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
-| Sula Vineyards (from the Trimbakeshwar temple) | About 25–30 km ○Editor's estimate — not a Google Maps measurement | Roughly 35–45 minutes by car; check live traffic ○Editor's estimate — not a Google Maps measurement | Not yet confirmed | Editor's estimate. No published page we found gives this figure, so it is credited to no source, and it is not a Google Maps measurement. Check live traffic before you set out. Full guide for this route Check live traffic on Google Maps
+| Sula Vineyards (from the Trimbakeshwar temple) | About 25–30 km Editor's estimate — not a Google Maps measurement | Roughly 35–45 minutes by car; check live traffic Editor's estimate — not a Google Maps measurement | Not yet confirmed | Editor's estimate. No published page we found gives this figure, so it is credited to no source, and it is not a Google Maps measurement. Check live traffic before you set out. Full guide for this route Check live traffic on Google Maps
 
 | Nashik (Ozar) airport | About 40–55 km (sources differ) ⚠Sources differ | Not yet confirmed | Not yet confirmed; a pre-booked taxi is the usual choice | Most listings say about 40 km; one says about 55 km. Confirm which flights are operating before you plan around this airport. Full guide for this route Sources: Ixigo: Trimbak (airport about 40 km); Maharashtra Planet: How to reach Trimbakeshwar (about 40 km); EaseIndiaTrip: How to reach Trimbakeshwar (about 55 km)
 
@@ -196,6 +196,10 @@ Rooms may be limited around the Amrut Snan dates, so booking early is sensible. 
 Search hotels Affiliate link
 
 ##
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
 
 ## Sources, by claim
 
@@ -356,7 +360,7 @@ Nashik Road railway station is about 37–39 km from Trimbakeshwar by road, roug
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 ## Going for Kumbh 2027?
 
@@ -535,7 +539,7 @@ Trimbakeshwar is about 30–31 km from Ramkund in Panchavati by road, roughly 1 
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
@@ -562,9 +566,9 @@ Road distance to Trimbakeshwar from Ramkund, Panchavati and nearby
 
 | Panchavati / Ramkund | About 30–31 km ✓Verified 22 Nov 2026 | Roughly 1 hr ✓Verified 22 Nov 2026 | MSRTC bus from the CBS or Panchavati stand (reported; confirm with MSRTC) | Google Maps showed routes of 30.3, 30.5 and 31.1 km, taking 1 hr to 1 hr 7 min. See the Panchavati and Ramkund guide. Full guide for this route Sources: Google Maps: Ramkund, Panchavati to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026
 
-| Tapovan | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
+| Tapovan | Not yet confirmed Check before you go | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
-| Kapaleshwar temple | Not yet confirmed ○Not yet verified | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
+| Kapaleshwar temple | Not yet confirmed Check before you go | Not yet confirmed | Not yet confirmed | No published figure found; check a maps app. Needs a Google Maps measurement by the editor.
 
 How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
@@ -599,6 +603,10 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 - Nashik Road station to Trimbakeshwar
 
 - Nashik two-day itinerary
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
 
 ## Sources, by claim
 
@@ -702,7 +710,7 @@ Shirdi to Trimbakeshwar is about 100–110 km by road via Sinnar and Nashik, rou
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 ## Going for Kumbh 2027?
 
@@ -737,11 +745,11 @@ Other sites publish different distances for this route, and we have not measured
 
 ## How do you travel from Shirdi to Trimbakeshwar: bus, shared jeep, cab or self-drive?
 
-- MSRTC bus: We have not found a verified direct bus from Shirdi to Trimbakeshwar, and the only public link we know of is the reported Nashik CBS to Trimbakeshwar bus service. Whether to change at Nashik, and the timings and fares, are not yet verified; ask at the Shirdi bus stand or check with MSRTC. ○Not yet verified
+- MSRTC bus: We have not found a verified direct bus from Shirdi to Trimbakeshwar, and the only public link we know of is the reported Nashik CBS to Trimbakeshwar bus service. Whether to change at Nashik, and the timings and fares, are unconfirmed; ask at the Shirdi bus stand or check with MSRTC.
 
-- Shared jeep: A shared jeep from Shirdi to Trimbakeshwar is not something we have found documented. Do not rely on one; ask locally. ○Not yet verified
+- Shared jeep: A shared jeep from Shirdi to Trimbakeshwar is not something we have found documented. Do not rely on one; ask locally.
 
-- Cab or taxi: The practical door-to-door choice for a family or a group, and the route the lead figure comes from. We publish no fare because none is verified. Agree the fare, tolls, waiting time and whether it includes the return before you set off. ○Not yet verified
+- Cab or taxi: The practical door-to-door choice for a family or a group, and the route the lead figure comes from. We publish no fare because none is verified. Agree the fare, tolls, waiting time and whether it includes the return before you set off. Check before you go
 
 - Self-drive: The route reported runs via Sinnar and Nashik; we have not checked it ourselves. Tolls, road works and closures change. Use a live maps app on the day, and do not assume parking close to the temple or the Kushavarta Kund on busy days.
 
@@ -772,6 +780,14 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 - Trimbakeshwar Temple guide
 
 - Things to do in Trimbakeshwar
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- Whether to change at Nashik, and the timings and fares, are unconfirmed; ask at the Shirdi bus stand or check with MSRTC.
+
+- Do not rely on one; ask locally.
 
 ## Sources, by claim
 
@@ -885,7 +901,7 @@ Transport
 
 The road, the train and the one-day question for pilgrims coming from Mumbai, with every figure labelled by source.
 
-By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Based on the sources listed below
 
 Quick answer
 
@@ -893,7 +909,7 @@ Mumbai to Trimbakeshwar is about 166 to 193 km by road, depending on the source 
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
@@ -930,15 +946,15 @@ Sites that quote a time as well as a distance mostly take it from a car-routing 
 
 ## How do you travel from Mumbai to Trimbakeshwar: bus, shared jeep, cab or self-drive?
 
-- Car or cab (door to door): The simplest way to do it in one go, and the way most of the published distances are measured. The usual route named by sources is Mumbai, Thane, Kasara, Igatpuri, Nashik, then Trimbakeshwar. We publish no fare because none is verified; agree the fare, tolls, waiting time and return before you set off. ○Not yet verified
+- Car or cab (door to door): The simplest way to do it in one go, and the way most of the published distances are measured. The usual route named by sources is Mumbai, Thane, Kasara, Igatpuri, Nashik, then Trimbakeshwar. We publish no fare because none is verified; agree the fare, tolls, waiting time and return before you set off.
 
 - Train to Nashik Road, then onward: Our Mumbai to Nashik train guide lists what third-party sites show for Mumbai CSMT to Nashik Road. From Nashik Road the last leg is by bus via the CBS or by cab: see Nashik Road station to Trimbakeshwar and Nashik CBS to Trimbakeshwar. ◐Reported, not confirmed
 
-- Train to Igatpuri, then onward: Igatpuri is on the Mumbai–Nashik line before Nashik Road, and HexaHome describes it as an alternative if your train does not stop at Nashik Road. See Igatpuri to Trimbakeshwar for the road leg. Whether it saves time is not verified. ○Not yet verified
+- Train to Igatpuri, then onward: Igatpuri is on the Mumbai–Nashik line before Nashik Road, and HexaHome describes it as an alternative if your train does not stop at Nashik Road. See Igatpuri to Trimbakeshwar for the road leg. Whether it saves time is not verified.
 
-- Suburban line to Kasara: If you live on the Central Line, the Kasara guide covers what is known about continuing by road; there is no verified timetable. ○Not yet verified
+- Suburban line to Kasara: If you live on the Central Line, the Kasara guide covers what is known about continuing by road; there is no verified timetable.
 
-- Direct bus: We have not verified a direct Mumbai to Trimbakeshwar bus. The sensible plan is to reach Nashik first and change; for the Nashik end, see our MSRTC booking notes (written for Pune, but the booking steps are the same) and check MSRTC for timings. ○Not yet verified
+- Direct bus: We have not verified a direct Mumbai to Trimbakeshwar bus. The sensible plan is to reach Nashik first and change; for the Nashik end, see our MSRTC booking notes (written for Pune, but the booking steps are the same) and check MSRTC for timings. Check before you go
 
 ## How long does it really take?
 
@@ -981,6 +997,14 @@ Expect long delays on the Mumbai–Nashik road on bathing dates; no official roa
 - Trimbakeshwar Temple guide
 
 - Things to do in Trimbakeshwar
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- We publish no fare because none is verified; agree the fare, tolls, waiting time and return before you set off.
+
+- Whether it saves time is not verified.
 
 ## Sources, by claim
 
@@ -1030,7 +1054,7 @@ No official traffic or parking plan for the Mumbai approach has been located. Ex
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -1040,9 +1064,9 @@ Last updated
 
 12 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Last reviewed
 
@@ -1092,7 +1116,7 @@ Transport
 
 How far it is, which way the road runs, and how to split the journey, for pilgrims coming from Pune.
 
-By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Based on the sources listed below
 
 Quick answer
 
@@ -1100,7 +1124,7 @@ Pune to Trimbakeshwar is about 209 to 240 km by road, depending on the source an
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
@@ -1137,11 +1161,11 @@ Our Pune to Nashik bus guide quotes an independent route guide at about 210 km a
 
 ## How do you travel from Pune to Trimbakeshwar: bus, shared jeep, cab or self-drive?
 
-- MSRTC or private bus to Nashik, then a local bus: The common public route. Board a Nashik bus in Pune (our bus guide covers the stands and booking), then change at Nashik for Trimbakeshwar: see Nashik CBS to Trimbakeshwar. We have not verified a direct Pune to Trimbakeshwar bus, and no fares or timings are published here. ○Not yet verified
+- MSRTC or private bus to Nashik, then a local bus: The common public route. Board a Nashik bus in Pune (our bus guide covers the stands and booking), then change at Nashik for Trimbakeshwar: see Nashik CBS to Trimbakeshwar. We have not verified a direct Pune to Trimbakeshwar bus, and no fares or timings are published here.
 
 - Train: Maharashtra Planet says trains run to Nashik from Pune, among other cities, and names Nashik as the nearest station to Trimbakeshwar. We have not verified any Pune to Nashik Road train, timing or fare, so check the railway’s own enquiry channels. From Nashik Road, see Nashik Road station to Trimbakeshwar. ◐Reported, not confirmed
 
-- Cab or taxi: The practical door-to-door choice for a family or group. We publish no fare because none is verified; agree the fare, tolls, waiting time and return before you set off. ○Not yet verified
+- Cab or taxi: The practical door-to-door choice for a family or group. We publish no fare because none is verified; agree the fare, tolls, waiting time and return before you set off.
 
 - Self-drive: The route reported runs via Sangamner and Sinnar to Nashik, then on to Trimbakeshwar; we have not checked it ourselves. Tolls, road works and closures change, so use a live maps app on the day, and do not assume parking close to the temple or the Kushavarta Kund on busy days.
 
@@ -1186,6 +1210,14 @@ Expect long delays on the Pune–Nashik road on bathing dates; no official road-
 - Trimbakeshwar Temple guide
 
 - Things to do in Trimbakeshwar
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- We have not verified a direct Pune to Trimbakeshwar bus, and no fares or timings are published here.
+
+- We publish no fare because none is verified; agree the fare, tolls, waiting time and return before you set off.
 
 ## Sources, by claim
 
@@ -1233,7 +1265,7 @@ No official traffic or parking plan for the Pune approach has been located. Expe
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -1243,9 +1275,9 @@ Last updated
 
 12 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Last reviewed
 
@@ -1269,7 +1301,7 @@ Change history
 
 - Road distanceAbout 209–240 km (sources differ) ⚠Sources differ
 
-- TimeNot yet confirmed ○Not yet verified
+- TimeNot yet confirmed Check before you go
 
 - Direct trainNone found
 
@@ -1295,7 +1327,7 @@ Transport
 
 The short hop from Nashik's central bus stand to the Jyotirlinga: the distance, the bus, and which stand to look for.
 
-By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Based on the sources listed below
 
 Quick answer
 
@@ -1303,7 +1335,7 @@ Nashik CBS (Central Bus Stand) is about 29–30 km from Trimbakeshwar by road, r
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
@@ -1344,9 +1376,9 @@ Other pages give slightly different figures, usually because they count from a d
 
 - AC electric city bus: The Free Press Journal (17 May 2026) reported AC electric buses on the Nashik–Trimbakeshwar route every 30 minutes from 5.30 am to 7.30 pm, via Mahiravani, Anjaneri and Pegalwadi, run by the Nashik municipal transport corporation. We have not ridden it or confirmed that it is still running; ask at the stand. ◐Reported, not confirmed
 
-- Shared jeep: We have found no documented shared-jeep service from the CBS. Do not rely on one; ask locally. ○Not yet verified
+- Shared jeep: We have found no documented shared-jeep service from the CBS. Do not rely on one; ask locally.
 
-- Cab or taxi: The practical choice for a family or a group, or if you arrive after the last bus. We publish no fare because none is verified; agree the fare, waiting time and return before you set off. ○Not yet verified
+- Cab or taxi: The practical choice for a family or a group, or if you arrive after the last bus. We publish no fare because none is verified; agree the fare, waiting time and return before you set off.
 
 - Self-drive: Use a live maps app on the day. Parking close to the temple and the Kushavarta Kund fills early on busy days, and we have no verified parking figures.
 
@@ -1393,6 +1425,14 @@ Expect the CBS area and the Trimbakeshwar road to be crowded on bathing dates, a
 - Trimbakeshwar Temple guide
 
 - Things to do in Trimbakeshwar
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- Do not rely on one; ask locally.
+
+- We publish no fare because none is verified; agree the fare, waiting time and return before you set off.
 
 ## Sources, by claim
 
@@ -1442,7 +1482,7 @@ The Authority says the trip takes several hours during the Mela, with roads clos
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -1452,9 +1492,9 @@ Last updated
 
 12 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Last reviewed
 
@@ -1504,7 +1544,7 @@ Transport
 
 From the hill-station town on the Mumbai line to the Jyotirlinga: the distance, the time, and how to travel.
 
-By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 12 Dec 2026 · Based on the sources listed below
 
 Quick answer
 
@@ -1512,7 +1552,7 @@ Igatpuri to Trimbakeshwar is about 50 to 57 km by road, depending on the source,
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
@@ -1553,9 +1593,9 @@ The distance calculator also shows about 26 km. That is the straight-line distan
 
 - Train and onward: Igatpuri has its own railway station on the Mumbai–Nashik line. HexaHome says Igatpuri makes sense for Trimbakeshwar only if your train does not stop at Nashik Road or you are driving up from Mumbai. If you can reach Nashik Road instead, see Nashik Road station to Trimbakeshwar. ◐Reported, not confirmed
 
-- Shared jeep: A shared jeep from Igatpuri to Trimbakeshwar is not something we have found documented. Do not rely on one; ask locally. ○Not yet verified
+- Shared jeep: A shared jeep from Igatpuri to Trimbakeshwar is not something we have found documented. Do not rely on one; ask locally.
 
-- Cab or taxi: The practical choice for a family or a group, and the way most published figures are quoted. We publish no fare because none is verified. Agree the fare, tolls, waiting time and return before you set off. ○Not yet verified
+- Cab or taxi: The practical choice for a family or a group, and the way most published figures are quoted. We publish no fare because none is verified. Agree the fare, tolls, waiting time and return before you set off. Check before you go
 
 - Self-drive: We have not checked the route ourselves. The extra Shravan buses reported above went via Mhasurti and Vaitrana, but a live maps app will show the best road on the day. Ghat roads can be slippery and foggy in the monsoon, and parking at the temple fills early on busy days.
 
@@ -1600,6 +1640,12 @@ Expect delays on the Mumbai–Nashik highway and on the road into Trimbakeshwar 
 - Trimbakeshwar Temple guide
 
 - Things to do in Trimbakeshwar
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- Do not rely on one; ask locally.
 
 ## Sources, by claim
 
@@ -1647,7 +1693,7 @@ No official traffic or parking plan for the Igatpuri approach has been located. 
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -1657,9 +1703,9 @@ Last updated
 
 12 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Last reviewed
 
@@ -1717,7 +1763,7 @@ Nashik (Ozar) airport is reported at about 40 km from Trimbakeshwar by road, but
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 ## Going for Kumbh 2027?
 
@@ -1744,13 +1790,13 @@ Road distance to Trimbakeshwar from Nashik (Ozar) airport: the published figures
 
 How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
-Most listings say about 40 km (Ixigo, Maharashtra Planet); one says about 55 km (EaseIndiaTrip). The figure is ⚠Sources differ and the journey time is ○Not yet verified. Sources: Ixigo: Trimbak (airport about 40 km); Maharashtra Planet: How to reach Trimbakeshwar (about 40 km); EaseIndiaTrip: How to reach Trimbakeshwar (about 55 km). The distance from Trimbakeshwar to the airport is the same road in the other direction. Before you build a plan around this airport, confirm with the operator and the Airports Authority which flights are actually running.
+Most listings say about 40 km (Ixigo, Maharashtra Planet); one says about 55 km (EaseIndiaTrip). The figure is ⚠Sources differ and the journey time is. Sources: Ixigo: Trimbak (airport about 40 km); Maharashtra Planet: How to reach Trimbakeshwar (about 40 km); EaseIndiaTrip: How to reach Trimbakeshwar (about 55 km). The distance from Trimbakeshwar to the airport is the same road in the other direction. Before you build a plan around this airport, confirm with the operator and the Airports Authority which flights are actually running.
 
 ## How do you travel from Nashik airport to Trimbakeshwar: bus, shared jeep, cab or self-drive?
 
-- MSRTC bus: We have no verified bus from the airport to Trimbakeshwar. The reported public route is by road to the Nashik CBS and then an MSRTC bus to Trimbakeshwar; how you reach the CBS from the airport, and the timings and fares, are not yet verified. ○Not yet verified
+- MSRTC bus: We have no verified bus from the airport to Trimbakeshwar. The reported public route is by road to the Nashik CBS and then an MSRTC bus to Trimbakeshwar; how you reach the CBS from the airport, and the timings and fares, are unconfirmed.
 
-- Shared jeep: Not verified for the airport. Shared jeeps are mentioned for the Nashik–Trimbakeshwar leg, but pickup points and fares are unknown. Ask locally. ○Not yet verified
+- Shared jeep: Not verified for the airport. Shared jeeps are mentioned for the Nashik–Trimbakeshwar leg, but pickup points and fares are unknown. Ask locally. Check before you go
 
 - Cab or taxi: A pre-booked taxi is the usual choice from the airport (reported, no fare verified). Agree the fare, and whether it is one way or a day trip with waiting time, before you set off. App-based intercity cabs list a Nashik to Trimbakeshwar route; availability and fares vary.
 
@@ -1758,7 +1804,7 @@ Most listings say about 40 km (Ixigo, Maharashtra Planet); one says about 55 km 
 
 ## How long does it really take?
 
-We have no verified time for this journey ○Not yet verified. It depends on the route you take, Nashik traffic and the time of day; allow generously, and add time for any wait at arrivals and for a darshan queue. From the Nashik CBS the drive was roughly 55–60 minutes on Google Maps on 22 November 2026 (see the hub table), but we do not add that to an airport leg, because the roads differ.
+We have no verified time for this journey. It depends on the route you take, Nashik traffic and the time of day; allow generously, and add time for any wait at arrivals and for a darshan queue. From the Nashik CBS the drive was roughly 55–60 minutes on Google Maps on 22 November 2026 (see the hub table), but we do not add that to an airport leg, because the roads differ.
 
 ## What changes during Kumbh Mela 2027?
 
@@ -1785,6 +1831,14 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 - Trimbakeshwar Temple guide
 
 - Things to do in Trimbakeshwar
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- The figure is ⚠Sources differ and the journey time is.
+
+- We have no verified time for this journey.
 
 ## Sources, by claim
 
@@ -1870,7 +1924,7 @@ Change history
 
 - Road distanceAbout 40–55 km (sources differ) ⚠Sources differ
 
-- TimeNot yet confirmed ○Not yet verified
+- TimeNot yet confirmed Check before you go
 
 - Usual choicePre-booked taxi
 
@@ -1904,7 +1958,7 @@ From the Trimbakeshwar temple to Sula Vineyards is about 25–30 km, roughly 35�
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 ## Going for Kumbh 2027?
 
@@ -1927,17 +1981,17 @@ Trimbakeshwar Temple, the end of the route.
 Road distance from the Trimbakeshwar temple to Sula Vineyards: editor's estimate
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
 
-| Sula Vineyards (from the Trimbakeshwar temple) | About 25–30 km ○Editor's estimate — not a Google Maps measurement | Roughly 35–45 minutes by car; check live traffic ○Editor's estimate — not a Google Maps measurement | Not yet confirmed | Editor's estimate. No published page we found gives this figure, so it is credited to no source, and it is not a Google Maps measurement. Check live traffic before you set out. Full guide for this route Check live traffic on Google Maps
+| Sula Vineyards (from the Trimbakeshwar temple) | About 25–30 km Editor's estimate — not a Google Maps measurement | Roughly 35–45 minutes by car; check live traffic Editor's estimate — not a Google Maps measurement | Not yet confirmed | Editor's estimate. No published page we found gives this figure, so it is credited to no source, and it is not a Google Maps measurement. Check live traffic before you set out. Full guide for this route Check live traffic on Google Maps
 
 How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
-About 25–30 km, roughly 35–45 minutes by car; check live traffic on Google Maps. ○Editor's estimate — not a Google Maps measurement It is an estimate by our editor, not a Google Maps measurement and not taken from any published source. Sula Vineyards’ own site is the place to check opening hours and tasting arrangements.
+About 25–30 km, roughly 35–45 minutes by car; check live traffic on Google Maps. Editor's estimate — not a Google Maps measurement It is an estimate by our editor, not a Google Maps measurement and not taken from any published source. Sula Vineyards’ own site is the place to check opening hours and tasting arrangements.
 
 ## How do you travel from Trimbakeshwar to Sula Vineyards: bus, shared jeep, cab or self-drive?
 
-- MSRTC bus: We have no verified bus between Trimbakeshwar and Sula. The reported public route is an MSRTC bus between Trimbakeshwar and the Nashik CBS; how to continue from the CBS to Sula, and all timings and fares, are not yet verified. ○Not yet verified
+- MSRTC bus: We have no verified bus between Trimbakeshwar and Sula. The reported public route is an MSRTC bus between Trimbakeshwar and the Nashik CBS; how to continue from the CBS to Sula, and all timings and fares, are unconfirmed.
 
-- Shared jeep: A common way to make the Nashik–Trimbakeshwar trip; whether any run to Sula, and from where, is not verified. Ask locally. ○Not yet verified
+- Shared jeep: A common way to make the Nashik–Trimbakeshwar trip; whether any run to Sula, and from where, is not verified. Ask locally. Check before you go
 
 - Cab or taxi: The practical door-to-door option for a half-day combining both stops. Agree the fare, waiting time at each stop and the return before you set off; no fares are verified.
 
@@ -1945,7 +1999,7 @@ About 25–30 km, roughly 35–45 minutes by car; check live traffic on Google M
 
 ## How long does it really take?
 
-Our editor’s estimate is roughly 35–45 minutes by car ○Editor's estimate — not a Google Maps measurement; it is not a measured time, so check live traffic on Google Maps. It runs through or around Nashik, so allow for city traffic, and add time for a darshan queue at Trimbakeshwar and any tasting at Sula. Do not plan a tight connection, and keep the return leg flexible.
+Our editor’s estimate is roughly 35–45 minutes by car Editor's estimate — not a Google Maps measurement; it is not a measured time, so check live traffic on Google Maps. It runs through or around Nashik, so allow for city traffic, and add time for a darshan queue at Trimbakeshwar and any tasting at Sula. Do not plan a tight connection, and keep the return leg flexible.
 
 ## What changes during Kumbh Mela 2027?
 
@@ -1970,6 +2024,10 @@ The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and 
 - Kumbh Mela 2027 hub
 
 - Things to do in Trimbakeshwar
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
 
 ## Sources, by claim
 
@@ -2055,9 +2113,9 @@ Change history
 
 ### Key facts
 
-- Road distanceAbout 25–30 km ○Editor's estimate — not a Google Maps measurement
+- Road distanceAbout 25–30 km Editor's estimate — not a Google Maps measurement
 
-- TimeRoughly 35–45 minutes by car; check live traffic ○Not yet verified
+- TimeRoughly 35–45 minutes by car; check live traffic Check before you go
 
 ### Related
 
@@ -2083,7 +2141,7 @@ A guide to the Simhastha Kumbh Mela (सिंहस्थ कुंभमेळ
 
 Facts last checked: 8 December 2026Phase: Mela open
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 21 Nov 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 21 Nov 2026 · Based on the sources listed below
 
 Countdown to the Amrut Snan
 
@@ -2206,7 +2264,7 @@ Short answers, each with its status. Sources are on the linked pages.
 
 ### Do I need to register or have a pass?
 
-○Not yet verified No general-visitor pass or registration has been announced in sources we could locate. Passes and registration. Checked 22 Nov 2026
+Check before you go No general-visitor pass or registration has been announced in sources we could locate. Passes and registration. Checked 22 Nov 2026
 
 ### How do I register as a volunteer?
 
@@ -2279,7 +2337,7 @@ Rail, road and air. Special services for the Mela have not been announced in a f
 The most common question, and one we will not guess at.
 
 A general-visitor e-pass or registration is required to attend
-○Not yet verified
+Check before you go
 
 Not confirmed — no such requirement has been found in official sources
 
@@ -2291,7 +2349,7 @@ Nashik–Trimbakeshwar Authority
 
 Verified
 
-Not yet verified by our editors
+Awaiting an editor’s check
 
 Last checked
 
@@ -2310,14 +2368,14 @@ Free Press Journal (4 Nov 2026) and Punekar News
 
 Verified
 
-Not yet verified by our editors
+Awaiting an editor’s check
 
 Last checked
 
 22 Nov 2026
 
 Charge to attend or bathe at the Mela
-○Not yet verified
+Check before you go
 
 Not confirmed. Earlier guide copy said there is no charge.
 
@@ -2329,7 +2387,7 @@ Nashik–Trimbakeshwar Authority
 
 Verified
 
-Not yet verified by our editors
+Awaiting an editor’s check
 
 Our e-pass and registration guide was written before any official scheme was announced and carries a notice to that effect. Check the Authority’s official channels before paying anyone for a “pass”.
 
@@ -2350,7 +2408,7 @@ Free Press Journal — 4,500 buses planned for Simhastha Kumbh Mela 2027
 
 Verified
 
-Not yet verified by our editors
+Awaiting an editor’s check
 
 Last checked
 
@@ -2391,7 +2449,7 @@ Free Press Journal (Pune/Nashik)
 
 Verified
 
-Not yet verified by our editors
+Awaiting an editor’s check
 
 Last checked
 
@@ -2419,7 +2477,7 @@ General advice for any large gathering — none of it depends on arrangements th
 
 ## Accessibility at the Kumbh
 
-Ramkund and Kushavarta are reached by steps, and arrangements for older and disabled pilgrims will be set by the Authority. We have not yet verified step-free routes, accessible toilets or assistance points. See Accessible Nashik for how we classify access, the questions to ask, and what we are collecting.
+Ramkund and Kushavarta are reached by steps, and arrangements for older and disabled pilgrims will be set by the Authority. We have not yet confirmed step-free routes, accessible toilets or assistance points. See Accessible Nashik for how we classify access, the questions to ask, and what we are collecting.
 
 ## Guides for every kind of visitor
 
@@ -2538,7 +2596,7 @@ Nashik Divisional Commissioner — Administrative Approvals
 
 Verified
 
-Not yet verified by our editors
+Awaiting an editor’s check
 
 Last checked
 
@@ -2561,7 +2619,7 @@ PIB — Ministry of Railways release on Nashik Simhastha preparations
 
 Verified
 
-Not yet verified by our editors
+Awaiting an editor’s check
 
 Last checked
 
@@ -2580,11 +2638,15 @@ PIB — Major Railway Infrastructure Upgrade announced for Nashik ahead of Simha
 
 Verified
 
-Not yet verified by our editors
+Awaiting an editor’s check
 
 Last checked
 
 4 Oct 2026
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
 
 ## Frequently asked questions
 
@@ -3002,7 +3064,7 @@ Is registration mandatory? Is there an e-pass? What has been reported so far, wh
 
 Kumbh Mela8 min read
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 26 Apr 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 26 Apr 2026 · Based on the sources listed below
 
 The Godavari ghatsNashikRamkundPanchavati, NashikTrimbakeshwarBeside Kushavarta Tirth
 
@@ -3114,7 +3176,7 @@ Search Nashik Hotels Affiliate link
 
 No registration or pass for general visitors has been announced, and volunteer registration is only reported in the press. Here is each question with its status.
 
-- ○Not yet verified General visitors: no e-pass or registration requirement announced in sources we could locate.
+- Check before you go General visitors: no e-pass or registration requirement announced in sources we could locate.
 
 - ◐Reported, not yet confirmed Volunteers: registration for student volunteers (“Kumbhdoot”) is reported in the press. We found no public sign-up page and the official portal lists none.
 
@@ -3123,6 +3185,10 @@ No registration or pass for general visitors has been announced, and volunteer r
 Last checked 8 December 2026.
 
 If you want to volunteer, ask the Authority directly through the channels on our sources page before sharing personal details. See also the Kumbh quick answers.
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
 
 ## Frequently Asked Questions
 
@@ -3144,7 +3210,7 @@ No general-visitor e-pass has been announced, so be very wary of any website or 
 
 ### Where can I register for Nashik Kumbh Mela 2027?
 
-Not yet verified: no registration for general visitors has been announced, so there is nothing to register for and no official page to do it on. Registration is reported only for religious organisations and student volunteers. Check the Authority’s own channels on our sources page before you travel.
+Not announced: no registration for general visitors has been announced, so there is nothing to register for and no official page to do it on. Registration is reported only for religious organisations and student volunteers. Check the Authority’s own channels on our sources page before you travel.
 
 ### How do I register as a volunteer for Nashik Kumbh Mela 2027?
 
@@ -3162,7 +3228,7 @@ Deciding what to see? Browse top tourist places in Nashik.
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -3172,9 +3238,9 @@ Last updated
 
 8 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Last reviewed
 
@@ -3261,7 +3327,7 @@ URL: https://nashiktourism.com/blog/how-to-reach-nashik-for-kumbh-mela/
 Travel Tips
 8 min read
 
-By the NashikTourism.com Editorial Team · Last updated 22 Nov 2026 · Published 5 Apr 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 22 Nov 2026 · Published 5 Apr 2026 · Based on the sources listed below
 
 The Godavari ghatsNashikRamkundPanchavati, NashikTrimbakeshwarBeside Kushavarta Tirth
 
@@ -3467,6 +3533,10 @@ Tell us your dates, group size and budget. With your consent, a verified travel 
 
 Plan my Kumbh trip
 
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
 ## Frequently Asked Questions
 
 ### Which is the nearest airport to Nashik?
@@ -3495,7 +3565,7 @@ Deciding what to see? Browse the best places to see in Nashik.
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -3505,9 +3575,9 @@ Last updated
 
 22 Nov 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Sources to check
 
@@ -3587,7 +3657,7 @@ URL: https://nashiktourism.com/blog/where-to-stay-nashik-kumbh-mela/
 Hotels & Stay
 7 min read
 
-By the NashikTourism.com Editorial Team · Last updated 1 Dec 2026 · Published 5 Apr 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 1 Dec 2026 · Published 5 Apr 2026 · Based on the sources listed below
 
 The Godavari ghatsNashikRamkundPanchavati, NashikTrimbakeshwarBeside Kushavarta Tirth
 
@@ -3650,7 +3720,7 @@ Where to stay by area: distance, who it suits and snan-day access
 
 | Nashik Road | About 8–14 km from Ramkund (sources differ). ⚠Sources differ Station to Trimbakeshwar: About 37–39 km ✓Verified 22 Nov 2026 | Arrivals by train who want the station close. | The Authority says pick-up points from railway stations will be published closer to the Mela. Arrive the day before.
 
-| Gangapur Road | Not yet confirmed. ○Not yet verified | Visitors who prefer quieter outskirts and can travel to the ghat. | The Authority lists an outer parking (Tomato Market) and an inner parking (NMC School) on Gangapur Road; the ghat for it is not yet announced.
+| Gangapur Road | Not yet confirmed. Check before you go | Visitors who prefer quieter outskirts and can travel to the ghat. | The Authority lists an outer parking (Tomato Market) and an inner parking (NMC School) on Gangapur Road; the ghat for it is not yet announced.
 
 | Igatpuri (overflow) | To Trimbakeshwar by road: About 50–57 km (sources differ) ⚠Sources differ | Only if Nashik and Trimbakeshwar are full. We have no sourced distance, journey time or snan-day plan. | Not covered by the Authority's parking and routes pages that we read.
 
@@ -3816,6 +3886,10 @@ Tell us your dates, group size and budget. With your consent, a verified travel 
 
 Plan my Kumbh trip
 
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
 ## Frequently Asked Questions
 
 ### How far in advance should I book hotels for Kumbh Mela 2027?
@@ -3848,7 +3922,7 @@ Deciding what to see? Browse the best places to see in Nashik.
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -3858,9 +3932,9 @@ Last updated
 
 1 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Sources to check
 
@@ -3951,7 +4025,7 @@ The sacred bathing ghat on the Godavari river. Heart of Nashik spirituality and 
 
 Nashik GuidesApril 20267 min read
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 12 Apr 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 12 Apr 2026 · Based on the sources listed below
 
 This page has affiliate links. We may earn a commission if you book through them, at no extra cost to you; listings are not paid for and commission never changes ranking or verification status. How this works.
 
@@ -4003,7 +4077,7 @@ Goda Aarti answers
 
 - Evening Goda Aarti: most often listed at about 7:00 to 8:00 PM, around sunset. One guide says daily; another says it shifts a little with the season. We found no time from the temple trust or the municipal corporation. ◐Reported, not confirmed
 
-- Morning aarti: no time found. Check at the ghat. ○Not yet verified
+- Morning aarti: no time found. Check at the ghat. Check before you go
 
 - Ghat hours: sources differ (open at all hours in one listing, about 5:30 AM to 9:30 PM in our earlier copy). ⚠Sources differ
 
@@ -4018,7 +4092,7 @@ Ramkund key facts
 
 | Seasonal variation | A second guide: around sunset, shifting slightly with the season ◐Reported, not confirmed | EaseIndiaTrip: Ramkund guide | 8 Dec 2026
 
-| Morning aarti | No time found ○Not yet verified | No source found | Not checked
+| Morning aarti | No time found Check before you go | No source found | Not checked
 
 | Ghat open hours | Open at all hours (one listing) versus about 5:30 AM to 9:30 PM (our earlier copy) ⚠Sources differ | Incredible India: Ramkund | 8 Dec 2026
 
@@ -4168,6 +4242,10 @@ Ramkund is reported to be one of the main bathing sites at Nashik during the Kum
 
 The Amrut Snan dates for 2027 at Ramtirth (Ramkund), Nashik are Monday 2 August 2027, Tuesday 31 August 2027 and Saturday 11 September 2027 ✓Verified 22 Nov 2026, with the third snan also on Sunday 12 September 2027 at Kushavarta Tirth, Trimbakeshwar, according to the Nashik–Trimbakeshwar Authority’s official FAQ. Procession timings, the order of bathing and when general public bathing opens have not been announced. See our Kumbh Mela 2027 dates, safety notes and latest updates.
 
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
 ## Frequently Asked Questions
 
 ### Is Ramkund open every day?
@@ -4216,7 +4294,7 @@ Deciding what to see? Browse the best places to see in Nashik.
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -4226,9 +4304,9 @@ Last updated
 
 8 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Sources to check
 
@@ -4336,7 +4414,7 @@ Trimbakeshwar is a temple town in the hills west of Nashik, built around one of 
 -
 -
 
-By the NashikTourism.com Editorial Team · Last updated 7 Dec 2026 · Published 21 Nov 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 7 Dec 2026 · Published 21 Nov 2026 · Based on the sources listed below
 
 Location
 
@@ -4371,7 +4449,7 @@ Official website
 
 Not yet confirmed
 
-Information verified: not yet — see sources and verification. Timings may change during festivals. Confirm before travelling. Check with the official authority.
+Information based on the listed sources — see sources and verification. Timings may change during festivals. Confirm before travelling. Check with the official authority.
 
 ## Going for Kumbh 2027?
 
@@ -4406,15 +4484,15 @@ Pilgrims ask first about hours: when the temple opens, when the aartis are, whet
 Trimbakeshwar darshan: what we can and cannot say
 | Item | What we can say | Status
 
-| Temple opening and closing hours | No source we hold gives them. Not published here. | ○Not yet verified
+| Temple opening and closing hours | No source we hold gives them. Not published here. | Check before you go
 
-| Aarti and abhishek times | No source we hold gives them. Not published here. | ○Not yet verified
+| Aarti and abhishek times | No source we hold gives them. Not published here. | Check before you go
 
-| Special or paid darshan lines | We have not verified whether a separate line exists, how it works or what it costs. | ○Not yet verified
+| Special or paid darshan lines | We have not verified whether a separate line exists, how it works or what it costs. | Check before you go
 
-| Queue length on an ordinary day | No verified figure. Expect it to be shorter on a weekday than on a festival day. | ○Not yet verified
+| Queue length on an ordinary day | No verified figure. Expect it to be shorter on a weekday than on a festival day. | Check before you go
 
-| Festival-day closures | Not verified. Check the trust’s notice before you travel. | ○Not yet verified
+| Festival-day closures | Not verified. Check the trust’s notice before you travel. | Check before you go
 
 What we can say is general. Queues at Trimbakeshwar lengthen considerably on auspicious days, and an ordinary weekday is a very different experience from a festival day. Plan your day around the darshan, not the other way round: build in time for the queue, a meal, and the return to Nashik, and do not assume a late-evening bus back (see by MSRTC bus).
 
@@ -4428,7 +4506,7 @@ What we can say is general. Queues at Trimbakeshwar lengthen considerably on aus
 
 - Travel with a companion if you are elderly, unwell or with small children, and agree a meeting point in case you are separated.
 
-Source and last check. Every timing in this section is Not yet verified. The temple trust’s official website is not yet confirmed in our source list (our sources), so nothing here comes from it. Reviewed 7 Dec 2026.
+Source and last check. We could not confirm any timing in this section, so check before you go. The temple trust’s official website is not yet confirmed in our source list (our sources), so nothing here comes from it. Reviewed 7 Dec 2026.
 
 ## What are the dress and entry rules?
 
@@ -4437,19 +4515,19 @@ Temples in Maharashtra generally expect modest dress, and Trimbakeshwar is a wor
 Trimbakeshwar entry and dress rules: what we can and cannot say
 | Item | What we can say | Status
 
-| Dress code | Modest dress is generally expected at temples in Maharashtra (general advice). The temple’s own written rule has not been verified. | ○Not yet verified
+| Dress code | Modest dress is generally expected at temples in Maharashtra (general advice). The temple’s own written rule has not been verified. | Check before you go
 
-| Footwear | Usually left outside at temples; the temple’s arrangement here has not been verified. | ○Not yet verified
+| Footwear | Usually left outside at temples; the temple’s arrangement here has not been verified. | Check before you go
 
-| Mobile phones, cameras and bags | No verified rule. Check on arrival whether they are allowed or must be deposited. | ○Not yet verified
+| Mobile phones, cameras and bags | No verified rule. Check on arrival whether they are allowed or must be deposited. | Check before you go
 
-| Entry fee for ordinary darshan | Not yet confirmed (see the quick facts at the top of this page). | ○Not yet verified
+| Entry fee for ordinary darshan | Not yet confirmed (see the quick facts at the top of this page). | Check before you go
 
-| Who may enter the inner sanctum | Not verified. Ask at the temple; do not rely on a third party’s account. | ○Not yet verified
+| Who may enter the inner sanctum | Not verified. Ask at the temple; do not rely on a third party’s account. | Check before you go
 
 A practical approach: wear clothes that cover shoulders and knees and are easy to wear in a queue, expect to leave footwear outside, carry only what you need, and be ready for the possibility that bags or phones are not allowed in. These are sensible precautions, not stated rules. On a Kumbh bathing day the arrangements around the temple may be tighter still; see Kumbh 2027 changes.
 
-Source and last check. Every rule in this section other than the general advice on modest dress is Not yet verified. The temple trust’s official website is not yet confirmed in our source list (our sources), so nothing here comes from it. Reviewed 7 Dec 2026.
+Source and last check. Every rule in this section other than the general advice on modest dress is unconfirmed, so check before you go. The temple trust’s official website is not yet confirmed in our source list (our sources), so nothing here comes from it. Reviewed 7 Dec 2026.
 
 ## Which pujas do pilgrims come to Trimbakeshwar for?
 
@@ -4457,15 +4535,15 @@ Many families travel to Trimbakeshwar not only for darshan but to have a specifi
 
 ### Kaal Sarp puja
 
-In tradition, a ritual performed for what is called Kaal Sarp Dosh, an astrological condition said to be read from a person’s birth chart. Trimbakeshwar is one of the places where it is traditionally performed. ○Not yet verified
+In tradition, a ritual performed for what is called Kaal Sarp Dosh, an astrological condition said to be read from a person’s birth chart. Trimbakeshwar is one of the places where it is traditionally performed. Check before you go
 
 ### Narayan Nagbali
 
-In tradition, a ritual associated with ancestors and with remedies for ancestral or serpent-related afflictions, performed at Trimbakeshwar. Ask the priest what the ritual involves, how many days it takes and what the family needs to bring. ○Not yet verified
+In tradition, a ritual associated with ancestors and with remedies for ancestral or serpent-related afflictions, performed at Trimbakeshwar. Ask the priest what the ritual involves, how many days it takes and what the family needs to bring. Check before you go
 
 ### Tripindi Shraddha
 
-In tradition, a ritual of offerings for ancestors, performed by priests. For the wider background on ancestral rites in Nashik, see our pind daan guide. ○Not yet verified
+In tradition, a ritual of offerings for ancestors, performed by priests. For the wider background on ancestral rites in Nashik, see our pind daan guide. Check before you go
 
 ### How does booking a puja work?
 
@@ -4479,13 +4557,13 @@ We have not verified how booking works: whether the temple trust arranges it, wh
 
 - Allow time. If a ritual runs over more than one day, plan your lodging first (see where to stay).
 
-Source and last check. The descriptions are general and traditional, and how booking works is Not yet verified. The temple trust’s official website is not yet confirmed in our source list (our sources), so nothing here comes from it. Reviewed 7 Dec 2026.
+Source and last check. The descriptions are general and traditional, and how booking works is unconfirmed, so check before you go. The temple trust’s official website is not yet confirmed in our source list (our sources), so nothing here comes from it. Reviewed 7 Dec 2026.
 
 ## What is Kushavarta Kund, and what else is near the temple?
 
 - Kushavarta Kund: Reported (official portal): a square tank with stone ghats and a mandapa, a short distance from the temple, regarded as the visible source of the Godavari ◐Reported, not yet confirmed (NTKMA official portal: Parikrama and Pilgrimage Routes)
 
-- Visiting hours: Not yet announced: no official visiting hours or entry rules for Kushavarta Tirth found ○Not yet verified (NTKMA official portal: Parikrama and Pilgrimage Routes (no hours given))
+- Visiting hours: Not yet announced: no official visiting hours or entry rules for Kushavarta Tirth found (NTKMA official portal: Parikrama and Pilgrimage Routes (no hours given))
 
 Kushavarta is a short distance from the temple, and most visitors combine the two; our Kushavarta Kund guide covers rules and what changes on snan days. Other places commonly mentioned along or near the Nashik–Trimbakeshwar road include Brahmagiri mountain, traditionally associated with the source of the Godavari, and Anjaneri Hill; we have not verified distances to them, and the route guide lists what you pass. For the full list of what to do around the temple, see things to do in Trimbakeshwar. Back in Nashik city, Panchavati and Ramkund is the other half of the Kumbh, and Pandavleni Caves and Igatpuri make quieter half-days.
 
@@ -4523,7 +4601,7 @@ Trimbakeshwar is a compact temple town, so staying close saves the queue-and-tra
 
 - Official advice: Reported (official FAQ): book early through official or trusted channels; beware fake booking websites and agents; arrive the day before an Amrut Snan, never on the morning ◐Reported, not yet confirmed (NTKMA official FAQ: 'Where can I stay' and 'When should I plan to arrive' (read 1 Dec 2026))
 
-- Official tent city: Not yet announced: the Authority's FAQ says to watch official announcements for the tent city location and facilities ○Not yet verified (NTKMA official FAQ: 'Where can I stay during the Mela?' (read 1 Dec 2026))
+- Official tent city: Not yet announced: the Authority's FAQ says to watch official announcements for the tent city location and facilities (NTKMA official FAQ: 'Where can I stay during the Mela?' (read 1 Dec 2026))
 
 - Private tent cities: Reported (press, 29 Sep 2026): an Authority SOP lets approved private operators run tent cities; no approved list, prices or booking site published ◐Reported, not yet confirmed (Free Press Journal: private tent cities to expand accommodation for Simhastha 2027 pilgrims)
 
@@ -4547,7 +4625,7 @@ Trimbakeshwar is one of the two bathing sites of the Nashik–Trimbakeshwar Simh
 
 - Crowds: Reported (official portal): avoid the Amrut Snan days, travel with a companion who stays with you, choose quieter days and cooler hours ◐Reported, not yet confirmed (NTKMA official portal: Accessibility Guidance (read 1 Dec 2026))
 
-- Accessibility: Not yet announced: the Authority says arrangements will be announced as confirmed and shown on its facilities map ○Not yet verified (NTKMA official portal: Accessibility Guidance (read 1 Dec 2026))
+- Accessibility: Not yet announced: the Authority says arrangements will be announced as confirmed and shown on its facilities map (NTKMA official portal: Accessibility Guidance (read 1 Dec 2026))
 
 - Sadhugram: Reported (official portal): proposed Sadhugram at Tapovan in Nashik and one at Trimbakeshwar; locations may change ◐Reported, not yet confirmed (NTKMA official portal: Akhada Camp Locations (read 1 Dec 2026))
 
@@ -4557,7 +4635,7 @@ The full calendar, with every status and source, is on the Kumbh Mela 2027 hub a
 
 ?Accessibility unknown
 
-Not yet verified by our editors. “Accessibility unknown” describes what we know, not the place — please ask before you travel. See Accessible Nashik.
+Awaiting an editor’s check. “Accessibility unknown” describes what we know, not the place — please ask before you travel. See Accessible Nashik.
 
 ## Best time to visit
 
@@ -4598,6 +4676,16 @@ Dates, ghats and what to expect across the Mela.
 Stay
 Where to stay near Ramkund
 Areas, options and what to book early.
+
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- Visiting hours: Not yet announced: no official visiting hours or entry rules for Kushavarta Tirth found.
+
+- Official tent city: Not yet announced: the Authority's FAQ says to watch official announcements for the tent city location and facilities.
+
+- Accessibility: Not yet announced: the Authority says arrangements will be announced as confirmed and shown on its facilities map.
 
 ## Frequently asked questions
 
@@ -4657,11 +4745,11 @@ No live updates for this place right now. See all updates.
 
 Information status
 
-○Not yet verified
+Check before you go
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Sources to check
 
@@ -4675,7 +4763,7 @@ Timings may change during festivals. Confirm before travelling.
 
 Change history
 
-- 7 Dec 2026 — Rebuilt as the main Trimbakeshwar temple guide: darshan timings and queue, dress and entry rules, the main pujas, Kushavarta and nearby temples, nearest station and airport (linking the transport pages), where to stay, Kumbh 2027 changes read from the fact file, and nine more FAQs. Every timing or rule we could not source reads Not yet verified.
+- 7 Dec 2026 — Rebuilt as the main Trimbakeshwar temple guide: darshan timings and queue, dress and entry rules, the main pujas, Kushavarta and nearby temples, nearest station and airport (linking the transport pages), where to stay, Kumbh 2027 changes read from the fact file, and nine more FAQs. Every timing or rule we could not source is marked unconfirmed.
 
 - 4 Oct 2026 — Added quick facts with verification status, how to reach, accessibility, latest updates and sources.
 
@@ -4745,7 +4833,7 @@ Panchavati is the old quarter of Nashik on the north bank of the Godavari, and R
 -
 -
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 21 Nov 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 21 Nov 2026 · Based on the sources listed below
 
 Quick answers
 
@@ -4764,7 +4852,7 @@ North bank of the Godavari, Nashik city
 Timings
 
 Approx. 5:30 AM – 9:30 PM, year round
-○Not yet verified
+Check before you go
 
 Entry
 
@@ -4786,7 +4874,7 @@ Official website
 
 Not yet confirmed
 
-Information verified: not yet — see sources and verification. Timings may change during festivals. Confirm before travelling. Check with the official authority.
+Information based on the listed sources — see sources and verification. Timings may change during festivals. Confirm before travelling. Check with the official authority.
 
 ## Going for Kumbh 2027?
 
@@ -4882,7 +4970,7 @@ An 18th-century stone temple on the Godavari bank, associated with Shiva, built 
 
 We have no sourced description, timings or distance for Tapovan, so we do not describe it. It is on the list because visitors ask about it; we will add it when we have read a source. Check locally.
 
-○Not yet verified
+Check before you go
 
 ## Panchavati walking order map
 
@@ -4892,7 +4980,7 @@ Our own schematic drawing of the suggested order. It is not to scale and shows n
 
 ## Panchavati timings
 
-There is no single set of Panchavati timings. Ramkund is an open ghat; its hours and the evening Goda Aarti are covered, with sources and status, in the Ramkund guide. For Kalaram Mandir, guides give different opening and closing times (one lists early morning to 10 PM, another a split day with an afternoon break), and the official pages we read give none, so we publish none ○Not yet verified. Temples in Nashik commonly close for part of the afternoon, so check at the gate and avoid planning a tight connection.
+There is no single set of Panchavati timings. Ramkund is an open ghat; its hours and the evening Goda Aarti are covered, with sources and status, in the Ramkund guide. For Kalaram Mandir, guides give different opening and closing times (one lists early morning to 10 PM, another a split day with an afternoon break), and the official pages we read give none, so we publish none. Temples in Nashik commonly close for part of the afternoon, so check at the gate and avoid planning a tight connection.
 
 ## Where is Panchavati?
 
@@ -4920,7 +5008,7 @@ Access, queues and crowd rules during the Mela will be set by the Authority and 
 
 Ramkund is a working ghat reached by steps. During the Mela, access will be set by the Authority and may differ from ordinary days.
 
-Not yet verified by our editors. “Accessibility unknown” describes what we know, not the place — please ask before you travel. See Accessible Nashik.
+Awaiting an editor’s check. “Accessibility unknown” describes what we know, not the place — please ask before you travel. See Accessible Nashik.
 
 ## Best time to visit
 
@@ -4966,6 +5054,10 @@ Getting there
 Nashik to Trimbakeshwar distance and routes
 Distance table by starting point, with bus, jeep, cab and Kumbh 2027 notes.
 
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
 ## Frequently asked questions
 
 What are the Panchavati timings?
@@ -5000,11 +5092,11 @@ No live updates for this place right now. See all updates.
 
 Information status
 
-○Not yet verified
+Check before you go
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Sources to check
 
@@ -5094,7 +5186,7 @@ Igatpuri sits in the Western Ghats in Nashik district — hills, reservoirs and,
 -
 -
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 21 Nov 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 21 Nov 2026 · Based on the sources listed below
 
 Quick answers
 
@@ -5106,7 +5198,7 @@ Quick answers
 
 - From Mumbai: sources differ: about 120 km (Maharashtra Tourism) to 136–137 km (travel guides). ⚠Sources differ, checked 8 Dec 2026
 
-- From Pune: we found no source for this distance, so we give none. ○Not yet verified
+- From Pune: we found no source for this distance, so we give none.
 
 ## Igatpuri key facts
 
@@ -5117,13 +5209,13 @@ Igatpuri key facts
 
 | Distance from Mumbai | About 120 km (Maharashtra Tourism); 136–137 km in travel guides ⚠Sources differ | Maharashtra Tourism: Igatpuri | 8 Dec 2026
 
-| Distance from Pune | No source found ○Not yet verified | No source found | Not checked
+| Distance from Pune | No source found Check before you go | No source found | Not checked
 
 | Railway station | Igatpuri, on the Central Railway line; about 4 km from Dhammagiri ◐Reported, not confirmed | Nashik District site: Dhammagiri | 8 Dec 2026
 
 | Best time | Monsoon June to September; winter October to February ◐Reported, not confirmed | Maharashtra Tourism: Igatpuri | 8 Dec 2026
 
-| Opening hours, fees | Not confirmed for any sight ○Not yet verified | No source found | Not checked
+| Opening hours, fees | Not confirmed for any sight Check before you go | No source found | Not checked
 
 Location
 
@@ -5153,7 +5245,7 @@ Official website
 
 Not yet confirmed
 
-Information verified: not yet — see sources and verification. Timings may change during festivals. Confirm before travelling. Check with the official authority.
+Information based on the listed sources — see sources and verification. Timings may change during festivals. Confirm before travelling. Check with the official authority.
 
 ## Why visit Igatpuri
 
@@ -5237,7 +5329,7 @@ See how to reach Nashik for the Mumbai and Pune legs.
 
 A hill landscape with limited public transport between points; access varies by viewpoint.
 
-Not yet verified by our editors. “Accessibility unknown” describes what we know, not the place — please ask before you travel. See Accessible Nashik.
+Awaiting an editor’s check. “Accessibility unknown” describes what we know, not the place — please ask before you travel. See Accessible Nashik.
 
 ## Best time to visit
 
@@ -5291,6 +5383,12 @@ Getting there
 Nashik to Trimbakeshwar distance and routes
 Distance table by starting point, with bus, jeep, cab and Kumbh 2027 notes.
 
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- From Pune: we found no source for this distance, so we give none.
+
 ## Frequently asked questions
 
 Where is Igatpuri?
@@ -5329,11 +5427,11 @@ No live updates for this place right now. See all updates.
 
 Information status
 
-○Not yet verified
+Check before you go
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Sources to check
 
@@ -5402,17 +5500,17 @@ Nature and weekend trips
 
 The lake, the falls and the fireflies in Akole taluka, Ahilyanagar district, with honest labels on every figure.
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 22 Nov 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 22 Nov 2026 · Based on the sources listed below
 
 This page has affiliate links. We may earn a commission if you book through them, at no extra cost to you; listings are not paid for and commission never changes ranking or verification status. How this works.
 
 Quick answer
 
-Bhandardara is a lake and waterfall area in the Western Ghats, reported at about 70–73 km from Nashik, 156 km from Pune and 177 km from Mumbai. Its highlights are Arthur Lake, Randha Falls and, in the monsoon, Umbrella Falls; fireflies are reported from about May to June. These details are reported, not yet verified.
+Bhandardara is a lake and waterfall area in the Western Ghats, reported at about 70–73 km from Nashik, 156 km from Pune and 177 km from Mumbai. Its highlights are Arthur Lake, Randha Falls and, in the monsoon, Umbrella Falls; fireflies are reported from about May to June. These details are reported, not confirmed.
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 Bhandardara is in the Western Ghats, in Akole taluka of Ahilyanagar (formerly Ahmednagar) district, Maharashtra. It lies close to the Nashik district boundary, not inside Nashik district, and is a common weekend trip from Mumbai, Pune and Nashik. It is often combined with Igatpuri, which is in Nashik district. Every figure below shows its status: Reported means published by the sources named, not yet confirmed by our editor.
 
@@ -5431,7 +5529,7 @@ Bhandardara key facts
 
 | Best time | Monsoon for the falls and greenery; October to February for pleasant temperatures; about May to June for fireflies | ◐Reported, not confirmed | Trawell: About Bhandardara
 
-| Entry, timings, fees | Not yet confirmed | ○Not yet verified | No source linked yet
+| Entry, timings, fees | Not yet confirmed | Check before you go | No source linked yet
 
 ## Bhandardara best time to visit
 
@@ -5547,6 +5645,10 @@ We publish no temperature or rainfall figures because we have none that is verif
 
 - Best time to visit Nashik and the two-day itinerary
 
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
 ## Sources, by claim
 
 - Arthur Lake, Wilson Dam, Randha and Umbrella Falls Maharashtra Tourism: Bhandardara Dam; Trawell: About Bhandardara; Wikipedia: Bhandardara
@@ -5605,9 +5707,9 @@ Last updated
 
 8 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Sources to check
 
@@ -5666,7 +5768,7 @@ Sula is the best-known name in Indian wine and the estate that made Nashik a win
 -
 -
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 21 Nov 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 21 Nov 2026 · Based on the sources listed below
 
 Quick answers
 
@@ -5676,9 +5778,9 @@ Quick answers
 
 - Tour and tasting: winery tour ₹200 weekdays / ₹300 weekends; tour with a six-wine tasting ₹600 / ₹800. ◐Reported, not confirmed, checked 8 Dec 2026
 
-- Kids: Sula’s FAQ gives no age or children’s rule. Ask the estate before you go. ○Not yet verified
+- Kids: Sula’s FAQ gives no age or children’s rule. Ask the estate before you go. Check before you go
 
-- From Trimbakeshwar: about 25–30 km, roughly 35–45 minutes by car. This is our editor’s estimate, not a measured route. ○Not yet verified
+- From Trimbakeshwar: about 25–30 km, roughly 35–45 minutes by car. This is our editor’s estimate, not a measured route.
 
 ## Sula Vineyards key facts
 
@@ -5703,7 +5805,7 @@ Sula Vineyards key facts
 
 | From Mumbai | About 180 km, about 4 hours by road ◐Reported, not confirmed | Sula Vineyards official FAQ | 8 Dec 2026
 
-| Children and age rules | Not stated on the FAQ page ○Not yet verified | No source found | Not checked
+| Children and age rules | Not stated on the FAQ page Check before you go | No source found | Not checked
 
 Where this comes from. Every price and time in the table was read on 8 December 2026 from Sula’s own FAQ page. That page carries no date and still lists a 2025 festival, so it may be out of date; we mark it Reported, not Verified. Prices and sessions change, especially on long weekends, so confirm on the day. See our sources.
 
@@ -5714,7 +5816,7 @@ In the hills outside Nashik city
 From Nashik city
 
 15 km
-○Not yet verified
+Check before you go
 
 Timings
 
@@ -5743,7 +5845,7 @@ Official website
 sulavineyards.com (official site)
 ◐Reported, not yet confirmed
 
-Information verified: not yet — see sources and verification. Timings may change during festivals. Confirm before travelling. Check with the official authority.
+Information based on the listed sources — see sources and verification. Timings may change during festivals. Confirm before travelling. Check with the official authority.
 
 ## Going for Kumbh 2027?
 
@@ -5821,7 +5923,7 @@ These prices are separate from the entry coupon. We have not confirmed whether t
 
 ## Are kids allowed in Sula Vineyards?
 
-We cannot answer this from a source. Sula’s FAQ page does not state a rule for children, and its website opens with an “are you old enough to drink?” check before showing the site. Whether children can join the vineyard walk, the grounds or the restaurants, and from what age, is not stated, so it is Not yet verified ○Not yet verified. Ask the estate before you bring a child, and carry photo ID if you plan to taste; the legal drinking age in Maharashtra is set by the state, not by the estate.
+We cannot answer this from a source. Sula’s FAQ page does not state a rule for children, and its website opens with an “are you old enough to drink?” check before showing the site. Whether children can join the vineyard walk, the grounds or the restaurants, and from what age, is not stated, so we cannot confirm it. Ask the estate before you bring a child, and carry photo ID if you plan to taste; the legal drinking age in Maharashtra is set by the state, not by the estate.
 
 The FAQ does say the vineyard is pet friendly, with a designated area, while the restaurants, the tasting room and some resort options are not.
 
@@ -5847,7 +5949,7 @@ Sula Vineyards is in Nashik district, Maharashtra. Nashik itself is reachable by
 
 ### From Nashik city
 
-- Distance from Nashik city 15 km ○Not yet verified
+- Distance from Nashik city 15 km Check before you go
 
 Check the transport hub for official sources before you travel.
 
@@ -5869,7 +5971,7 @@ A trip to Sula pairs with a temple day: see the Trimbakeshwar temple guide and t
 
 Ask the estate directly about step-free routes and accessible toilets.
 
-Not yet verified by our editors. “Accessibility unknown” describes what we know, not the place — please ask before you travel. See Accessible Nashik.
+Awaiting an editor’s check. “Accessibility unknown” describes what we know, not the place — please ask before you travel. See Accessible Nashik.
 
 ## Best time to visit
 
@@ -5913,6 +6015,14 @@ Getting there
 Nashik to Trimbakeshwar distance and routes
 Distance table by starting point, with bus, jeep, cab and Kumbh 2027 notes.
 
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- This is our editor’s estimate, not a measured route.
+
+- Whether children can join the vineyard walk, the grounds or the restaurants, and from what age, is not stated, so we cannot confirm it.
+
 ## Frequently asked questions
 
 What is the Sula Vineyards entry fee?
@@ -5929,7 +6039,7 @@ Reported (Sula's FAQ, read 8 Dec 2026): a winery tour is ₹200 on weekdays and 
 
 Are kids allowed in Sula Vineyards?
 
-Not yet verified. Sula's FAQ page does not state an age or children's rule, and we have found no other source. Ask the estate before bringing a child, and note that tasting is for adults of legal drinking age. Carry photo ID if you plan to taste. The restaurants and tasting room may have their own rules.
+Not stated. Sula's FAQ page does not state an age or children's rule, and we have found no other source. Ask the estate before bringing a child, and note that tasting is for adults of legal drinking age. Carry photo ID if you plan to taste. The restaurants and tasting room may have their own rules.
 
 What is the best time to visit Sula Vineyards?
 
@@ -5955,11 +6065,11 @@ No live updates for this place right now. See all updates.
 
 Information status
 
-○Not yet verified
+Check before you go
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Sources to check
 
@@ -6022,9 +6132,9 @@ Trimbakeshwar
 
 # Things to Do in Trimbakeshwar: Temple, Kushavarta, Brahmagiri and Anjaneri
 
-What to see in and around Trimbakeshwar, in a sensible order, with half-day and full-day plans and honest notes on what is not yet verified.
+What to see in and around Trimbakeshwar, in a sensible order, with half-day and full-day plans and honest notes on what we could not confirm.
 
-By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 8 Dec 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 8 Dec 2026 · Based on the sources listed below
 
 Quick answer
 
@@ -6032,7 +6142,7 @@ The main things to do in Trimbakeshwar are the Jyotirlinga temple, Kushavarta Ku
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
@@ -6047,9 +6157,9 @@ Trimbakeshwar at a glance
 
 | Distance from Nashik CBS | About 29–30 km; roughly 55–60 min (late-morning traffic) ✓Verified | Google Maps, measured by us | 22 Nov 2026
 
-| Trimbakeshwar temple timings | Not verified; see the temple guide ○Not yet verified | No source found | Not checked
+| Trimbakeshwar temple timings | Not verified; see the temple guide Check before you go | No source found | Not checked
 
-| Kushavarta Kund hours | Not yet announced ○Not yet verified | NTKMA portal | 8 Dec 2026
+| Kushavarta Kund hours | Not yet announced Check before you go | NTKMA portal | 8 Dec 2026
 
 | Gangadwar and Brahmagiri | On the Brahmagiri plateau; source of the Godavari per the Authority ◐Reported, not confirmed | NTKMA: Parikrama and Pilgrimage Routes | 8 Dec 2026
 
@@ -6057,11 +6167,11 @@ Trimbakeshwar at a glance
 
 ## Trimbakeshwar temple
 
-The Jyotirlinga temple is the main reason people come. We keep its darshan, dress rules, pujas and queue advice in one place, so read the Trimbakeshwar temple guide rather than a summary here. We have no verified darshan timings ○Not yet verified.
+The Jyotirlinga temple is the main reason people come. We keep its darshan, dress rules, pujas and queue advice in one place, so read the Trimbakeshwar temple guide rather than a summary here. We have no verified darshan timings.
 
 ## Kushavarta Kund
 
-A short distance from the temple is Kushavarta Tirth, which the Authority’s portal calls the visible source of the Godavari, a square tank with stone ghats and a mandapa ◐Reported, not confirmed. The Shaiva akhadas bathe here during the Kumbh. Visiting hours are ○Not yet verified (not yet announced). See the Kushavarta Kund guide for rules and what changes on snan days.
+A short distance from the temple is Kushavarta Tirth, which the Authority’s portal calls the visible source of the Godavari, a square tank with stone ghats and a mandapa ◐Reported, not confirmed. The Shaiva akhadas bathe here during the Kumbh. Visiting hours are Check before you go (not yet announced). See the Kushavarta Kund guide for rules and what changes on snan days.
 
 ## Brahmagiri and Gangadwar
 
@@ -6069,7 +6179,7 @@ The Authority says that on the Brahmagiri plateau there is a place called Gangad
 
 - Safety: the Authority advises against climbing Brahmagiri at night, in the rain or alone (see our Kushavarta guide for its wording).
 
-- How long it takes: trek listings give different durations and difficulty, and we have no verified figure ○Not yet verified. Ask locally and start early on a dry day.
+- How long it takes: trek listings give different durations and difficulty, and we have no verified figure. Ask locally and start early on a dry day.
 
 - Steps and facilities: we publish no step count or fee. Our Kushavarta guide reports the Authority’s figure for the climb to Gangadwar.
 
@@ -6079,11 +6189,11 @@ Anjaneri is a hill fort on the Nashik–Trimbakeshwar road that tradition links 
 
 ## Neel Parvat
 
-Neel Parvat is a hill near Trimbakeshwar that travel guides describe as a quiet spot with views, and some link it with a temple on the route. We found no official source, trail length or timings, so everything about it is Not yet verified ○Not yet verified. Ask locally before you go.
+Neel Parvat is a hill near Trimbakeshwar that travel guides describe as a quiet spot with views, and some link it with a temple on the route. We found no official source, trail length or timings, so we cannot confirm anything about it. Ask locally before you go.
 
 ## Local food in Trimbakeshwar
 
-Travel guides mention simple local dishes at modest food joints: misal pav, puran poli and bhakri with zunka ○Not yet verified. We name no restaurant, price or opening hour. Pilgrim towns are commonly vegetarian by custom; ask locally if it matters to you.
+Travel guides mention simple local dishes at modest food joints: misal pav, puran poli and bhakri with zunka Check before you go. We name no restaurant, price or opening hour. Pilgrim towns are commonly vegetarian by custom; ask locally if it matters to you.
 
 ## Trimbakeshwar half-day plan
 
@@ -6152,6 +6262,16 @@ The Brahmagiri circuit is busiest on the Mondays of Shravan, and the state trans
 
 Visiting during the Kumbh? Third Amrut Snan at Kushavarta is 12 Sep 2027 ✓Verified 22 Nov 2026. Roads and parking are not yet announced; see the Kumbh Mela 2027 hub and hotels near Trimbakeshwar.
 
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
+- We have no verified darshan timings.
+
+- How long it takes: trek listings give different durations and difficulty, and we have no verified figure.
+
+- We found no official source, trail length or timings, so we cannot confirm anything about it.
+
 ## Sources, by claim
 
 - Gangadwar, Brahmagiri source, the Brahmagiri pheri, Kushavarta Tirth NTKMA: Parikrama and Pilgrimage Routes
@@ -6174,7 +6294,7 @@ Visit the Jyotirlinga temple and Kushavarta Kund, then, in dry weather, climb to
 
 ### What are the places to visit in Trimbakeshwar?
 
-The temple, Kushavarta Kund, Gangadwar and the Brahmagiri hill, Anjaneri Hill and, per travel guides, Neel Parvat. The first three are covered by the Authority's portal; Neel Parvat is Not yet verified. Our guide sets out each place with its source and status.
+The temple, Kushavarta Kund, Gangadwar and the Brahmagiri hill, Anjaneri Hill and, per travel guides, Neel Parvat. The first three are covered by the Authority's portal; we could not confirm anything about Neel Parvat. Our guide sets out each place with its source and status.
 
 ### Which temples are in Trimbakeshwar?
 
@@ -6200,7 +6320,7 @@ A half day covers the temple and Kushavarta Kund; a full day can add Gangadwar o
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -6210,9 +6330,9 @@ Last updated
 
 12 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Last reviewed
 
@@ -6280,7 +6400,7 @@ Nature and weekend trips
 
 Distances, seasons, sights, stay and crowds side by side, with a plain verdict and a source for every figure.
 
-By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 8 Dec 2026 · Last verified: Not yet verified against official sources
+By the NashikTourism.com Editorial Team · Last updated 12 Dec 2026 · Published 8 Dec 2026 · Based on the sources listed below
 
 Quick answer
 
@@ -6288,7 +6408,7 @@ Choose Igatpuri if you want the hills close to the Mumbai–Nashik road and rail
 
 How to read the figures on this page
 
-Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Not yet verified means we have no supporting source yet. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
+Each figure carries its own status. Verified means an editor read the cited source and it supports the figure. Reported means the named sources publish it but an editor has not yet confirmed it. Sources differ means published figures disagree, so we show them all. Where we could not confirm a detail, the text says so and the guide closes with a Check before you go note. Routes, fares and timetables change; confirm with the operator before you travel. See how we mark what we know and our sources.
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
@@ -6308,7 +6428,7 @@ Igatpuri vs Bhandardara, side by side
 
 | From Mumbai | About 120 km (Maharashtra Tourism) or 136–137 km (travel guides) ⚠Sources differ | 177 km by road ◐Reported, not confirmed Maharashtra Tourism: Bhandardara Dam
 
-| From Pune | No source found, so no figure ○Not yet verified | 156 km by road ◐Reported, not confirmed Maharashtra Tourism: Bhandardara Dam
+| From Pune | No source found, so no figure Check before you go | 156 km by road ◐Reported, not confirmed Maharashtra Tourism: Bhandardara Dam
 
 | Nearest railway station | Igatpuri has its own station on the Central Railway line ◐Reported, not confirmed | Igatpuri, 44 km away per Maharashtra Tourism (other sources 35–45 km) ◐Reported, not confirmed
 
@@ -6316,9 +6436,9 @@ Igatpuri vs Bhandardara, side by side
 
 | Main sights | Vihigaon Waterfall, Camel Valley and Bhatsa River Valley, Tringalwadi Fort, Ghatandevi Temple, Dhamma Giri ◐Reported, not confirmed | Arthur Lake and Wilson Dam, Randha Falls, Umbrella Falls in the monsoon, Kalsubai, fireflies ◐Reported, not confirmed
 
-| Stay type | We publish no properties and have not verified any listing ○Not yet verified | Lakeside and hillside resorts, homestays and camping are mentioned in guides; none verified ○Not yet verified
+| Stay type | We publish no properties and have not verified any listing Check before you go | Lakeside and hillside resorts, homestays and camping are mentioned in guides; none verified Check before you go
 
-| Crowd level | No measured data; guides describe monsoon weekends as busy ○Not yet verified | No measured data; guides describe weekends in season as busy ○Not yet verified
+| Crowd level | No measured data; guides describe monsoon weekends as busy Check before you go | No measured data; guides describe weekends in season as busy Check before you go
 
 ## Which is better, Igatpuri or Bhandardara?
 
@@ -6390,6 +6510,10 @@ Many visitors add the Jyotirlinga at Trimbakeshwar, which is in Nashik district.
 
 - Nashik in two days
 
+Check before you go
+
+Some details on this page are unconfirmed, because we could not find or read a source for them. Ask the operator, venue or authority before you travel.
+
 ## Sources, by claim
 
 - Igatpuri distances, seasons, sights Maharashtra Tourism: Igatpuri; Nashik District site: Dhammagiri
@@ -6428,7 +6552,7 @@ No. Bhandardara is in Akole taluka of Ahilyanagar (formerly Ahmednagar) district
 
 Information status
 
-○Not yet verified
+Check before you go
 
 Published
 
@@ -6438,9 +6562,9 @@ Last updated
 
 12 Dec 2026
 
-Last verified
+Basis
 
-Not yet verified against official sources
+The sources listed below. Details can change, so check before you go.
 
 Last reviewed
 
@@ -6521,9 +6645,9 @@ An editor has read the official source we link to and it supports the statement.
 
 Credible reporting, or an official page we have located, says so — but an editor has not yet confirmed it against the official source. Treat it as likely, not settled.
 
-○Not yet verified
+Check before you go
 
-Carried over from earlier copy with no source behind it. Shown so you can see it, labelled so you do not rely on it.
+A detail we could not confirm against a source. The text says so, and you should check it with the operator, venue or authority before you go.
 
 ⚠Sources differ
 
@@ -6581,7 +6705,7 @@ Some links to hotel and booking sites on this website are affiliate links. We ma
 
 - Listings are not paid for. A property or booking site does not buy its place in a guide; where we mention a place to look, it is because it is useful to the traveller, and we say we have not verified its rates or availability.
 
-- Commission never changes ranking or verification status. It cannot move a place up a list, soften a caveat, or turn a Reported or Not yet verified label into a Verified one. Verification is done by a named human editor against a source, whether or not a commission exists.
+- Commission never changes ranking or verification status. It cannot move a place up a list, soften a caveat, or turn a Reported or Check before you go label into a Verified one. Verification is done by a named human editor against a source, whether or not a commission exists.
 
 - We take no bookings and handle no payments. You book on the other site, on its prices and terms.
 
@@ -6684,11 +6808,11 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 हा सर्वात जास्त विचारला जाणारा प्रश्न आहे, आणि त्याचे उत्तर आम्ही अंदाजाने देणार नाही.
 
-- कुंभमेळ्याला येण्यासाठी सर्वसामान्य यात्रेकरूंना ई-पास किंवा नोंदणी आवश्यक आहे का? ○अद्याप पडताळलेले नाही अशी कोणतीही अट अधिकृत स्रोतांत आढळली नाही. धार्मिक व धर्मादाय संस्थांसाठी (क्यूआर एकल खिडकी) आणि विद्यार्थी स्वयंसेवक (“कुंभदूत”) यांच्यासाठी नोंदणी सुरू झाल्याचे आणि संकेतस्थळ व मोबाइल अ‍ॅपला प्रशासकीय मान्यता मिळाल्याचे वृत्त आहे. प्राधिकरण स्पष्ट सांगेपर्यंत “पास लागतो” किंवा “लागत नाही” असे कोणीही सांगितले तरी त्यावर विश्वास ठेवू नका.
+- कुंभमेळ्याला येण्यासाठी सर्वसामान्य यात्रेकरूंना ई-पास किंवा नोंदणी आवश्यक आहे का? जाण्यापूर्वी तपासा अशी कोणतीही अट अधिकृत स्रोतांत आढळली नाही. धार्मिक व धर्मादाय संस्थांसाठी (क्यूआर एकल खिडकी) आणि विद्यार्थी स्वयंसेवक (“कुंभदूत”) यांच्यासाठी नोंदणी सुरू झाल्याचे आणि संकेतस्थळ व मोबाइल अ‍ॅपला प्रशासकीय मान्यता मिळाल्याचे वृत्त आहे. प्राधिकरण स्पष्ट सांगेपर्यंत “पास लागतो” किंवा “लागत नाही” असे कोणीही सांगितले तरी त्यावर विश्वास ठेवू नका.
 
 - अधिकृत सिंहस्थ संकेतस्थळ आणि अ‍ॅप: ◐वृत्तांनुसार, अद्याप पुष्टी नाही नोव्हेंबर 2026 च्या सुरुवातीला संकेतस्थळ सुरू झाल्याचे वृत्त आहे (वृत्तात दिलेला पत्ता: simhasthamahakumbh.maharashtra.gov.in); अ‍ॅप सुरू झाल्याची पुष्टी नाही. स्रोत: फ्री प्रेस जर्नल (4 नोव्हेंबर 2026) आणि पुणेकर न्यूज.
 
-- मेळ्यात येण्यासाठी किंवा स्नानासाठी शुल्क: ○अद्याप पडताळलेले नाही पुष्टी नाही. आमच्या जुन्या मजकुरात विनाशुल्क प्रवेश असल्याचे बिनस्रोत लिहिले होते; ते आम्ही मागे घेतले आहे. पार्किंग, निवास, विशेष प्रवेश यांचे शुल्क हा वेगळा प्रश्न आहे.
+- मेळ्यात येण्यासाठी किंवा स्नानासाठी शुल्क: जाण्यापूर्वी तपासा पुष्टी नाही. आमच्या जुन्या मजकुरात विनाशुल्क प्रवेश असल्याचे बिनस्रोत लिहिले होते; ते आम्ही मागे घेतले आहे. पार्किंग, निवास, विशेष प्रवेश यांचे शुल्क हा वेगळा प्रश्न आहे.
 
 - कुंभदूत आणि डिजिलॉकर: कुंभदूत एआय चौकटीत डिजिलॉकरमध्ये ठेवता येणारा ऐच्छिक, संमतीवर आधारित “कुंभ पास” असल्याचे वृत्त आहे (चाचणी नियोजित); तो सक्तीचा असल्याचे कुठेही म्हटलेले नाही. ◐वृत्तांनुसार, अद्याप पुष्टी नाही स्रोत: पुणेकर न्यूज: कुंभदूत.
 
@@ -6728,7 +6852,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ## सुलभता
 
-रामकुंड आणि कुशावर्त येथे पायऱ्यांनी जावे लागते. वृद्ध आणि दिव्यांग यात्रेकरूंसाठीच्या व्यवस्था प्राधिकरण ठरवेल. पायऱ्याविरहित मार्ग, सुलभ स्वच्छतागृहे किंवा मदत केंद्रे आम्ही अजून पडताळलेली नाहीत ○अद्याप पडताळलेले नाही.
+रामकुंड आणि कुशावर्त येथे पायऱ्यांनी जावे लागते. वृद्ध आणि दिव्यांग यात्रेकरूंसाठीच्या व्यवस्था प्राधिकरण ठरवेल. पायऱ्याविरहित मार्ग, सुलभ स्वच्छतागृहे किंवा मदत केंद्रे आम्ही अजून पडताळलेली नाहीत जाण्यापूर्वी तपासा.
 
 ## कुंभमेळ्यासाठी काय सोबत घ्यावे
 
@@ -6776,6 +6900,10 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 112 या भारताच्या एकाच आणीबाणी क्रमांकावर. मेळ्यासाठीच्या विशेष क्रमांकांसाठी प्राधिकरणाचे अधिकृत संपर्क पान पाहा.
 
+जाण्यापूर्वी तपासा
+
+या पानावरील काही तपशील अद्याप निश्चित झालेले नाहीत, कारण त्यासाठी आम्हाला स्रोत मिळाला नाही. प्रवासापूर्वी संबंधित संस्था, ठिकाण किंवा प्राधिकरणाकडे खात्री करा.
+
 ## दावेनिहाय स्रोत
 
 - मेळ्याच्या सर्व तारखा नाशिक–त्र्यंबकेश्वर कुंभमेळा प्राधिकरण: अधिकृत प्रश्नोत्तरे (पान 17 नोव्हेंबर 2026 रोजी अद्यतनित)
@@ -6816,7 +6944,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 - मेळा समाप्त24 जुलै 2028 ✓पडताळले 22 नोव्हेंबर 2026
 
-- सर्वसामान्य पासजाहीर नाही ○अद्याप पडताळलेले नाही
+- सर्वसामान्य पासजाहीर नाही जाण्यापूर्वी तपासा
 
 ### इतर मराठी मार्गदर्शक
 
@@ -6881,7 +7009,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 | सोमवार, 24 जुलै 2028 | मेळा समाप्त: ध्वजावतरण, दुपारी 3:36 वाजता | समारोप | ✓पडताळले 22 नोव्हेंबर 2026
 
-टीप. तक्त्यातील वार दिनदर्शिकेच्या गणिताने तपासलेले आहेत. फक्त अधिकृत प्रश्नोत्तरांतील दिनांक येथे दिले आहेत. इतर पारंपरिक पर्वांचे दिवस (एकादशी, पौर्णिमा, संक्रांत इत्यादी) मेळ्याचे स्नानाचे दिवस म्हणून जाहीर झाल्याचे आम्हाला आढळले नाही, आणि त्यांच्या तिथी पंचांगाशी पडताळलेल्या नसल्याने आम्ही त्या येथे देत नाही ○अद्याप पडताळलेले नाही. प्राधिकरण आणखी किंवा बदललेले दिनांक जाहीर करू शकते; भेटीपूर्वी कुंभमेळा मार्गदर्शकावर आणि प्राधिकरणाच्या अधिकृत सूचनांवर पाहा.
+टीप. तक्त्यातील वार दिनदर्शिकेच्या गणिताने तपासलेले आहेत. फक्त अधिकृत प्रश्नोत्तरांतील दिनांक येथे दिले आहेत. इतर पारंपरिक पर्वांचे दिवस (एकादशी, पौर्णिमा, संक्रांत इत्यादी) मेळ्याचे स्नानाचे दिवस म्हणून जाहीर झाल्याचे आम्हाला आढळले नाही, आणि त्यांच्या तिथी पंचांगाशी पडताळलेल्या नसल्याने आम्ही त्या येथे देत नाही जाण्यापूर्वी तपासा. प्राधिकरण आणखी किंवा बदललेले दिनांक जाहीर करू शकते; भेटीपूर्वी कुंभमेळा मार्गदर्शकावर आणि प्राधिकरणाच्या अधिकृत सूचनांवर पाहा.
 
 ## कोणती तारीख निवडावी?
 
@@ -6916,6 +7044,10 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 ### अमृत स्नानाच्या दिवशी प्रवेशाचे नियम काय असतील?
 
 असे नियम जाहीर झालेले आम्हाला सापडले नाहीत. अधिकृत पार्किंग, वाहतूक किंवा प्रवेश-योजना जाहीर झाल्यावर ती प्राधिकरणाच्या माध्यमांवर पाहा; आम्ही ती आमच्या ताज्या माहितीत देऊ.
+
+जाण्यापूर्वी तपासा
+
+या पानावरील काही तपशील अद्याप निश्चित झालेले नाहीत, कारण त्यासाठी आम्हाला स्रोत मिळाला नाही. प्रवासापूर्वी संबंधित संस्था, ठिकाण किंवा प्राधिकरणाकडे खात्री करा.
 
 ## दावेनिहाय स्रोत
 
@@ -6989,7 +7121,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ## अधिकृत स्थिती, 22 नोव्हेंबर 2026 रोजीची
 
-सर्वसामान्य यात्रेकरूंसाठी पास किंवा सक्तीची नोंदणी: आम्ही तपासलेल्या स्रोतांत जाहीर झालेली नाही ○अद्याप पडताळलेले नाही.
+सर्वसामान्य यात्रेकरूंसाठी पास किंवा सक्तीची नोंदणी: आम्ही तपासलेल्या स्रोतांत जाहीर झालेली नाही जाण्यापूर्वी तपासा.
 
 - अधिकृत संकेतस्थळ: प्राधिकरणाचे अधिकृत सिंहस्थ संकेतस्थळ सुरू झाले असून घोषणांसाठी तेच ठिकाण आहे, असे फ्री प्रेस जर्नल (4 नोव्हेंबर 2026) (4 नोव्हेंबर 2026) आणि पुणेकर न्यूज यांचे वृत्त आहे; वृत्तात दिलेला पत्ता simhasthamahakumbh.maharashtra.gov.in. ◐वृत्तांनुसार, अद्याप पुष्टी नाही तुम्हाला कोणी दिलेली लिंक प्राधिकरणाच्या स्वतःच्या माध्यमांवरील पत्त्याशी जुळते का ते पाहा.
 
@@ -6999,7 +7131,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ## ई-पास म्हणजे काय?
 
-सर्वसाधारणपणे ई-पास म्हणजे मोठ्या कार्यक्रमांचे आयोजक गर्दीचा ओघ सांभाळण्यासाठी (उदा. गर्दीच्या भागात वाहनप्रवेशासाठी) वापरू शकतात असा डिजिटल परवाना. नाशिक कुंभमेळ्यात सर्वसामान्य यात्रेकरूंसाठी असा ई-पास किंवा नोंदणी योजना कोणत्याही स्रोतात जाहीर झाल्याचे आम्हाला सापडले नाही; त्यामुळे तो कसा चालेल हे सांगता येत नाही. मेळ्याला येण्यासाठी, किंवा रामकुंड किंवा कुशावर्त कुंडात स्नानासाठी तिकीट, पास किंवा शुल्क लागेल का, हेही कोणत्याही बाजूने पुष्टी झालेले नाही ○अद्याप पडताळलेले नाही. पार्किंग, निवास किंवा विशेष प्रवेश यांचे शुल्क हा वेगळा प्रश्न आहे.
+सर्वसाधारणपणे ई-पास म्हणजे मोठ्या कार्यक्रमांचे आयोजक गर्दीचा ओघ सांभाळण्यासाठी (उदा. गर्दीच्या भागात वाहनप्रवेशासाठी) वापरू शकतात असा डिजिटल परवाना. नाशिक कुंभमेळ्यात सर्वसामान्य यात्रेकरूंसाठी असा ई-पास किंवा नोंदणी योजना कोणत्याही स्रोतात जाहीर झाल्याचे आम्हाला सापडले नाही; त्यामुळे तो कसा चालेल हे सांगता येत नाही. मेळ्याला येण्यासाठी, किंवा रामकुंड किंवा कुशावर्त कुंडात स्नानासाठी तिकीट, पास किंवा शुल्क लागेल का, हेही कोणत्याही बाजूने पुष्टी झालेले नाही जाण्यापूर्वी तपासा. पार्किंग, निवास किंवा विशेष प्रवेश यांचे शुल्क हा वेगळा प्रश्न आहे.
 
 प्राधिकरण वेगळे काही म्हणेपर्यंत, पास निश्चित लागतो किंवा निश्चित लागत नाही असे सांगणारा कोणीही विश्वासार्ह नाही असे समजा.
 
@@ -7071,6 +7203,10 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 याची पुष्टी झालेली नाही. आमच्या जुन्या मजकुरात विनाशुल्क प्रवेश असल्याचे बिनस्रोत लिहिले होते; ते मागे घेतले आहे. प्राधिकरणाकडे खात्री करा.
 
+जाण्यापूर्वी तपासा
+
+या पानावरील काही तपशील अद्याप निश्चित झालेले नाहीत, कारण त्यासाठी आम्हाला स्रोत मिळाला नाही. प्रवासापूर्वी संबंधित संस्था, ठिकाण किंवा प्राधिकरणाकडे खात्री करा.
+
 ## दावेनिहाय स्रोत
 
 - सर्वसामान्य यात्रेकरूंसाठी पास किंवा नोंदणी जाहीर नसणे नाशिक–त्र्यंबकेश्वर कुंभमेळा प्राधिकरण (नाशिक विभागीय आयुक्त कार्यालय); नाशिक–त्र्यंबकेश्वर कुंभमेळा प्राधिकरण: अधिकृत प्रश्नोत्तरे (पान 17 नोव्हेंबर 2026 रोजी अद्यतनित)
@@ -7105,7 +7241,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### महत्त्वाचे मुद्दे
 
-- सर्वसामान्य पासजाहीर नाही ○अद्याप पडताळलेले नाही
+- सर्वसामान्य पासजाहीर नाही जाण्यापूर्वी तपासा
 
 - सल्लापासासाठी पैसे देऊ नका
 
@@ -7145,7 +7281,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 अधिकृत तारखा, 22 नोव्हेंबर 2026 रोजी प्राधिकरणाच्या प्रश्नोत्तरांशी पडताळलेल्या: मेळा सुरू: 31 ऑक्टोबर 2026 · अमृत स्नान: 2 ऑगस्ट 2027, 31 ऑगस्ट 2027, 11 सप्टेंबर 2027 (नाशिक) आणि 12 सप्टेंबर 2027 (त्र्यंबकेश्वर) · मेळा समाप्त: 24 जुलै 2028. ✓पडताळले 22 नोव्हेंबर 2026
 
-अमृत स्नानाच्या तारखांच्या आसपास (2 ऑगस्ट, 31 ऑगस्ट, 11–12 सप्टेंबर 2027) नाशिकमध्ये राहण्याची सोय मिळवणे कठीण जाऊ शकते. येणाऱ्या गर्दीचे अंदाज खूप वेगवेगळे आहेत आणि एकही पुष्टी झालेला नाही; पण रामकुंड आणि त्र्यंबकेश्वरजवळच्या खोल्या मर्यादित असू शकतात, म्हणून लवकर बुक करणे शहाणपणाचे. दर किंवा उपलब्धता आम्ही पडताळलेली नाही; प्रत्येक ठिकाणी थेट तपासा ○अद्याप पडताळलेले नाही.
+अमृत स्नानाच्या तारखांच्या आसपास (2 ऑगस्ट, 31 ऑगस्ट, 11–12 सप्टेंबर 2027) नाशिकमध्ये राहण्याची सोय मिळवणे कठीण जाऊ शकते. येणाऱ्या गर्दीचे अंदाज खूप वेगवेगळे आहेत आणि एकही पुष्टी झालेला नाही; पण रामकुंड आणि त्र्यंबकेश्वरजवळच्या खोल्या मर्यादित असू शकतात, म्हणून लवकर बुक करणे शहाणपणाचे. दर किंवा उपलब्धता आम्ही पडताळलेली नाही; प्रत्येक ठिकाणी थेट तपासा जाण्यापूर्वी तपासा.
 
 ## नाशिकमध्ये कुठे राहावे: चार भाग
 
@@ -7227,7 +7363,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ## किती बजेट ठेवावे?
 
-तुमचे बजेट तुमच्या प्रवासाच्या पद्धतीवर आणि तुम्ही कुठून निघता यावर ठरते, आणि आमच्याकडे पडताळलेले दर नाहीत ○अद्याप पडताळलेले नाही. हॉटेल, खासगी वाहतूक आणि काही खाद्यविक्रेते अमृत स्नानाच्या तारखांच्या (2 ऑगस्ट, 31 ऑगस्ट, 11–12 सप्टेंबर 2027) आसपास नेहमीपेक्षा जास्त दर आकारू शकतात; किती ते सांगता येत नाही. म्हणून बुकिंगपूर्वी चालू दर तपासा आणि थोडी राखीव रक्कम ठेवा.
+तुमचे बजेट तुमच्या प्रवासाच्या पद्धतीवर आणि तुम्ही कुठून निघता यावर ठरते, आणि आमच्याकडे पडताळलेले दर नाहीत जाण्यापूर्वी तपासा. हॉटेल, खासगी वाहतूक आणि काही खाद्यविक्रेते अमृत स्नानाच्या तारखांच्या (2 ऑगस्ट, 31 ऑगस्ट, 11–12 सप्टेंबर 2027) आसपास नेहमीपेक्षा जास्त दर आकारू शकतात; किती ते सांगता येत नाही. म्हणून बुकिंगपूर्वी चालू दर तपासा आणि थोडी राखीव रक्कम ठेवा.
 
 - नाशिकपर्यंत जाण्या-येण्याचा प्रवास: भाडी चालक/यंत्रणा ठरवतात; प्रवासी संख्येने गुणा. टॅक्सीचे भाडे चालकाशी ठरते. रेल्वेची स्वतःची आरक्षण यंत्रणा, एसटी.
 
@@ -7262,6 +7398,10 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 ### त्र्यंबकेश्वरमध्ये राहावे की नाशिकमध्ये?
 
 कुशावर्त कुंडावरील कार्यक्रमांना जाणार असाल आणि खूप गर्दीचा दिवस असेल तर त्र्यंबकेश्वरमध्ये राहणे सोपे पडू शकते. कमी गर्दीच्या दिवशी नाशिकमधून जाणे शक्य आहे; सीबीएसपासून सुमारे 55–60 मिनिटे (गूगल मॅप्स, 22 नोव्हेंबर 2026). उपलब्धता आणि दर आम्ही पडताळलेले नाहीत.
+
+जाण्यापूर्वी तपासा
+
+या पानावरील काही तपशील अद्याप निश्चित झालेले नाहीत, कारण त्यासाठी आम्हाला स्रोत मिळाला नाही. प्रवासापूर्वी संबंधित संस्था, ठिकाण किंवा प्राधिकरणाकडे खात्री करा.
 
 ## दावेनिहाय स्रोत
 
@@ -7346,11 +7486,11 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 | पंचवटी / रामकुंड | सुमारे 30–31 कि.मी. ✓पडताळले 22 नोव्हेंबर 2026 | साधारण 1 तास ✓पडताळले 22 नोव्हेंबर 2026 | सीबीएस किंवा पंचवटी बसस्थानकावरून एसटी बस (वृत्तांनुसार; एसटीकडे खात्री करा) | गूगल मॅप्सवर 30.3, 30.5 आणि 31.1 कि.मी.चे मार्ग दिसले; वेळ 1 तास ते 1 तास 7 मिनिटे. स्रोत: गूगल मॅप्स: रामकुंड, पंचवटी ते त्र्यंबकेश्वर ज्योतिर्लिंग मंदिर, वाहन मार्ग, 22 नोव्हेंबर 2026
 
-| तपोवन | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा. संपादकाने गूगल मॅप्सवर मोजणे बाकी.
+| तपोवन | अद्याप निश्चित नाही जाण्यापूर्वी तपासा | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा. संपादकाने गूगल मॅप्सवर मोजणे बाकी.
 
-| कपालेश्वर मंदिर | अद्याप निश्चित नाही ○अद्याप पडताळलेले नाही | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा. संपादकाने गूगल मॅप्सवर मोजणे बाकी.
+| कपालेश्वर मंदिर | अद्याप निश्चित नाही जाण्यापूर्वी तपासा | अद्याप निश्चित नाही | अद्याप निश्चित नाही | प्रकाशित आकडा सापडला नाही; नकाशा अ‍ॅपवर पाहा. संपादकाने गूगल मॅप्सवर मोजणे बाकी.
 
-| सुला व्हाइनयार्ड्स (त्र्यंबकेश्वर मंदिरापासून) | सुमारे 25–30 कि.मी. ○संपादकाचा अंदाज — गूगल मॅप्सवरील मोजमाप नाही | कारने साधारण 35–45 मिनिटे; थेट वाहतूक तपासा ○संपादकाचा अंदाज — गूगल मॅप्सवरील मोजमाप नाही | अद्याप निश्चित नाही | संपादकाचा अंदाज. हा आकडा देणारे कोणतेही प्रकाशित पान आम्हाला सापडले नाही, म्हणून तो कोणत्याही स्रोताचा म्हणून दिलेला नाही, आणि ते गूगल मॅप्सवरील मोजमाप नाही. निघण्यापूर्वी थेट वाहतूक तपासा.
+| सुला व्हाइनयार्ड्स (त्र्यंबकेश्वर मंदिरापासून) | सुमारे 25–30 कि.मी. संपादकाचा अंदाज — गूगल मॅप्सवरील मोजमाप नाही | कारने साधारण 35–45 मिनिटे; थेट वाहतूक तपासा संपादकाचा अंदाज — गूगल मॅप्सवरील मोजमाप नाही | अद्याप निश्चित नाही | संपादकाचा अंदाज. हा आकडा देणारे कोणतेही प्रकाशित पान आम्हाला सापडले नाही, म्हणून तो कोणत्याही स्रोताचा म्हणून दिलेला नाही, आणि ते गूगल मॅप्सवरील मोजमाप नाही. निघण्यापूर्वी थेट वाहतूक तपासा.
 
 | नाशिक (ओझर) विमानतळ | सुमारे 40–55 कि.मी. (स्रोतांत मतभेद) ⚠स्रोतांत मतभेद | अद्याप निश्चित नाही | अद्याप निश्चित नाही; आगाऊ बुक केलेली टॅक्सी हा नेहमीचा पर्याय | बहुतेक यादींत सुमारे 40 कि.मी., एका ठिकाणी सुमारे 55 कि.मी. या विमानतळाभोवती योजना आखण्यापूर्वी कोणती उड्डाणे सुरू आहेत ते तपासा. स्रोत: इक्सिगो: त्र्यंबक (विमानतळ सुमारे 40 कि.मी.); महाराष्ट्र प्लॅनेट: त्र्यंबकेश्वरला कसे जावे (सुमारे 40 कि.मी.); इझइंडियाट्रिप: त्र्यंबकेश्वरला कसे जावे (सुमारे 55 कि.मी.)
 
@@ -7382,13 +7522,13 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ## नाशिक आणि त्र्यंबकेश्वरच्या वाटेत काय लागते?
 
-वाटेवर किंवा जवळ गंगापूर धरण, अंजनेरी डोंगर (परंपरेनुसार हनुमानाशी जोडलेला), ब्रह्मगिरी पर्वत (परंपरेनुसार गोदावरीचे उगमस्थान) आणि शेवटी त्र्यंबक हे तीर्थक्षेत्र येते, असे सामान्यतः नमूद केले जाते. या ठिकाणांची अंतरे आम्ही पडताळलेली नाहीत ○अद्याप पडताळलेले नाही; नकाशा अ‍ॅपवर पाहा.
+वाटेवर किंवा जवळ गंगापूर धरण, अंजनेरी डोंगर (परंपरेनुसार हनुमानाशी जोडलेला), ब्रह्मगिरी पर्वत (परंपरेनुसार गोदावरीचे उगमस्थान) आणि शेवटी त्र्यंबक हे तीर्थक्षेत्र येते, असे सामान्यतः नमूद केले जाते. या ठिकाणांची अंतरे आम्ही पडताळलेली नाहीत जाण्यापूर्वी तपासा; नकाशा अ‍ॅपवर पाहा.
 
 ## कुंभमेळ्यामुळे प्रवासावर काय परिणाम होईल?
 
 नाशिक कुंभमेळा दोन ठिकाणी भरतो: नाशिक शहरातील रामकुंड आणि त्र्यंबकेश्वरमधील कुशावर्त कुंड. दोन्ही ठिकाणांमधील रस्त्यावर मेळ्याच्या काळात काय व्यवस्था असेल, हे आम्हाला सापडलेल्या कोणत्याही स्रोतात जाहीर झालेले नाही. लक्षात ठेवा:
 
-- वाहतूक निर्बंध: अधिकृत पार्किंग, वाहतूक किंवा वाहन-निर्बंध योजना आम्हाला सापडलेली नाही. निर्बंध पोलीस आणि प्राधिकरण ठरवतील आणि रोज बदलू शकतात ○अद्याप पडताळलेले नाही.
+- वाहतूक निर्बंध: अधिकृत पार्किंग, वाहतूक किंवा वाहन-निर्बंध योजना आम्हाला सापडलेली नाही. निर्बंध पोलीस आणि प्राधिकरण ठरवतील आणि रोज बदलू शकतात जाण्यापूर्वी तपासा.
 
 - शटल आणि विशेष सेवा: नाशिक ते त्र्यंबकेश्वर शटल बसची योजना आम्हाला आढळली नाही. रेल्वेने विशेष गाड्या नियोजित असल्याचे सांगितले आहे, पण संख्या, मार्ग किंवा दिनांक प्रकाशित नाहीत.
 
@@ -7425,6 +7565,10 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 ### कुंभमेळ्याच्या काळात नाशिक–त्र्यंबकेश्वर प्रवास कसा असेल?
 
 या मार्गासाठी अधिकृत वाहतूक, पार्किंग किंवा शटल योजना आम्हाला सापडलेली नाही. गर्दीच्या दिवशी प्रवासवेळ खूप वाढू शकतो; एका दिवशी एकच ठिकाण करणे अधिक सोयीचे ठरेल.
+
+जाण्यापूर्वी तपासा
+
+या पानावरील काही तपशील अद्याप निश्चित झालेले नाहीत, कारण त्यासाठी आम्हाला स्रोत मिळाला नाही. प्रवासापूर्वी संबंधित संस्था, ठिकाण किंवा प्राधिकरणाकडे खात्री करा.
 
 ## दावेनिहाय स्रोत
 

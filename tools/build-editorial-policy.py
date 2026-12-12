@@ -35,7 +35,7 @@ CSS = """    .pol { max-width: 760px; margin: 0 auto; }
 FACT_MEANING = [
     ("verified", "An editor has read the official source we link to and it supports the statement. The date is shown."),
     ("reported", "Credible reporting, or an official page we have located, says so &mdash; but an editor has not yet confirmed it against the official source. Treat it as likely, not settled."),
-    ("not_verified", "Carried over from earlier copy with no source behind it. Shown so you can see it, labelled so you do not rely on it."),
+    ("not_verified", "A detail we could not confirm against a source. The text says so, and you should check it with the operator, venue or authority before you go."),
     ("disputed", "Sources disagree. We show every figure, with what each one counts and where it comes from, instead of picking one."),
 ]
 
@@ -94,7 +94,7 @@ def main():
   <p>Some links to hotel and booking sites on this website are affiliate links. We may earn a commission if you book through them, at no extra cost to you. Each one carries a visible <span class="aff-mark">Affiliate link</span> marker and <code>rel="sponsored nofollow"</code>, and any page that has one says so at the top.</p>
   <ul>
     <li><strong>Listings are not paid for.</strong> A property or booking site does not buy its place in a guide; where we mention a place to look, it is because it is useful to the traveller, and we say we have not verified its rates or availability.</li>
-    <li><strong>Commission never changes ranking or verification status.</strong> It cannot move a place up a list, soften a caveat, or turn a Reported or Not yet verified label into a Verified one. Verification is done by a named human editor against a source, whether or not a commission exists.</li>
+    <li><strong>Commission never changes ranking or verification status.</strong> It cannot move a place up a list, soften a caveat, or turn a Reported or Check before you go label into a Verified one. Verification is done by a named human editor against a source, whether or not a commission exists.</li>
     <li><strong>We take no bookings and handle no payments.</strong> You book on the other site, on its prices and terms.</li>
   </ul>
 

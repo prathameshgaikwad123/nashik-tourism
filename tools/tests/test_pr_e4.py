@@ -59,7 +59,7 @@ class TrimbakeshwarGuide(unittest.TestCase):
         self.assertNotRegex(t, r"(?i)\bRs\.? ?\d|\bINR\b")
         self.assertNotRegex(t, r"\b\d{1,2}[:.]\d{2}\s?(am|pm|AM|PM)\b")       # no invented clock times
         sec = re.search(r'<section id="darshan-timings">.*?</section>', page(), re.S).group(0)
-        self.assertIn("Not yet verified", sec)
+        self.assertIn("Check before you go", sec)
         self.assertNotIn("st-verified", sec)
         pujas = re.search(r'<section id="pujas-at-trimbakeshwar">.*?</section>', page(), re.S).group(0)
         for p in ("Kaal Sarp", "Narayan Nagbali", "Tripindi"):

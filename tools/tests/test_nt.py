@@ -182,8 +182,9 @@ class Rendering(unittest.TestCase):
     def test_status_is_never_colour_only(self):
         for status in enums.FACT_STATUS:
             html = render.fact_badge(status)
-            self.assertIn("st-i", html)                       # a glyph
-            self.assertRegex(html, r">[A-Za-z]")              # and a text label
+            if status != "not_verified":
+                self.assertIn("st-i", html)                   # a glyph
+            self.assertRegex(html, r">[A-Za-z]")              # and always a text label (not_verified is plain amber words, "Check before you go", with no pill or glyph)
 
     def test_weekday_of_second_snan(self):
         self.assertEqual(render.fmt_date("2027-08-31", weekday=True), "Tuesday 31 August 2027")

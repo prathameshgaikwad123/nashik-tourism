@@ -31,7 +31,7 @@ def chip(status="reported"):
 def build():
     quick = ("Bhandardara is a lake and waterfall area in the Western Ghats, reported at about 70&ndash;73 km from Nashik, "
              "156 km from Pune and 177 km from Mumbai. Its highlights are Arthur Lake, Randha Falls and, in the monsoon, "
-             "Umbrella Falls; fireflies are reported from about May to June. These details are reported, not yet verified.")
+             "Umbrella Falls; fireflies are reported from about May to June. These details are reported, not confirmed.")
     facts = aeo.key_facts([
         {"label": "Where it is", "value": "Akole taluka, Ahilyanagar (formerly Ahmednagar) district, Maharashtra; close to the Nashik district boundary", "status": "reported", "source": WIKI},
         {"label": "What it is", "value": "A lake and waterfall area around Arthur Lake, formed by Wilson Dam on the Pravara river", "status": "reported", "source": MT},

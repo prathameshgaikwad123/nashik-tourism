@@ -20,7 +20,7 @@ def status_sentence():
     elif s["verified"]:
         dates = "%d of the %d Mela dates are marked Verified; the rest show how sure we are." % (s["verified"], s["total"])
     else:
-        dates = "The Mela dates are not yet verified; each one shows how sure we are."
+        dates = "The Mela dates are not yet confirmed; each one shows how sure we are."
     return "%s %s" % (dates, statuslang.arrangements_sentence())
 
 

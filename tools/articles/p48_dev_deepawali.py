@@ -10,7 +10,7 @@ def body(fig):
         ["Timing", "Full moon of Kartik; the civil date moves each year"],
         ["2026 celebration", "Tuesday 24 November 2026, reported by Navbharat Times"],
         ["Places named in the report", "Ramkund, Gandhi Talav and the Godavari ghats; Kalaram, Kapaleshwar, Naroshankar and other temples"],
-        ["2027 local programme", "Not yet verified"],
+        ["2027 local programme", "Check before you go"],
     ])
     return """
     %(fig)s

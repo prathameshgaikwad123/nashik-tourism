@@ -129,7 +129,7 @@ def quick_facts_html(d):
     cell("Official website", h if d.get("officialWebsite") else '<span class="unconfirmed">Not yet confirmed</span>', st if d.get("officialWebsite") else None)
 
     lv = d.get("lastVerified")
-    verified = ("Information verified: %s" % render.time_tag(lv)) if lv else "Information verified: not yet &mdash; see <a href=\"#verification\">sources and verification</a>"
+    verified = ("Information verified: %s" % render.time_tag(lv)) if lv else "Information based on the listed sources &mdash; see <a href=\"#verification\">sources and verification</a>"
     return """      <div id="quick-facts" class="qf-wrap">
       <dl class="quick-facts" aria-label="Quick facts">
         %s
@@ -167,7 +167,7 @@ def access_section_html(d):
     if not acc:
         return ""
     note = "<p>%s</p>" % render.esc(acc["notes"]) if acc.get("notes") else ""
-    ver = ("Verified %s." % render.esc(render.fmt_date(acc["verifiedAt"]))) if acc.get("verifiedAt") else "Not yet verified by our editors."
+    ver = ("Verified %s." % render.esc(render.fmt_date(acc["verifiedAt"]))) if acc.get("verifiedAt") else "Awaiting an editor&rsquo;s check."
     return """      <section id="accessibility">
         <h2>Accessibility</h2>
         <p>%s</p>

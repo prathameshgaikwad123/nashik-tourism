@@ -32,6 +32,7 @@ def article(path):
 
 def words(path):
     a = re.sub(r"<!-- BEGIN:NT-VERIFY.*?END:NT-VERIFY -->", "", article(path), flags=re.S)
+    a = re.sub(r"<!-- BEGIN:NT-CHECK-GO -->.*?<!-- END:NT-CHECK-GO -->", "", a, flags=re.S)       # the closing note is furniture, not article length
     a = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", a, flags=re.S)
     return len(htmllib.unescape(re.sub(r"<[^>]+>", " ", a)).split())
 

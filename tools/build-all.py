@@ -59,6 +59,7 @@ STEPS = [
     ("build-home-guides.py", "the homepage's latest-guide cards"),
     ("build-embed.py", "/embed/kumbh-2027-dates/ (noindex iframe card)"),
     ("build-press.py", "/press/ (media page)"),
+    ("apply-check-notes.py", "plain-words 'Check before you go' treatment: drops chips that repeat a caveat, adds the closing note"),
     ("build-news-sitemap.py", "news-sitemap.xml (updates published in the last 48 hours)"),
     ("build-search.py", "search index and /search/"),
     ("build-sitemap.py", "sitemap.xml"),

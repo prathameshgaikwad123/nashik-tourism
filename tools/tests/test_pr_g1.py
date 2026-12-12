@@ -46,7 +46,7 @@ class SulaPage(unittest.TestCase):
     def test_kids_answer_is_not_invented(self):
         h = page()
         sec = h[h.index('id="kids-and-age-rules"'):h.index('id="best-time-to-visit-sula-vineyards"')]
-        self.assertIn("Not yet verified", sec)
+        self.assertRegex(sec, r"cannot confirm|Check before you go")      # the sentence itself says it; the chip would only repeat it
         self.assertNotRegex(sec, r"(?i)children (are|under) .{0,30}(free|allowed|not allowed|welcome)|\b\d+ years")
 
     def test_schema_and_faq(self):

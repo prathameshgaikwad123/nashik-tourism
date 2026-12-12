@@ -113,7 +113,7 @@ def section_html():
       %(qa)s
       %(by)s
       <h2 id="places-top-h">Top places to visit in Nashik</h2>
-      <p>Nashik's sights fall into four groups: <strong>pilgrimage</strong> (Trimbakeshwar, Ramkund and the Panchavati temples), <strong>heritage</strong> (Pandavleni Caves, the Coin Museum), <strong>wine</strong> (Sula Vineyards) and <strong>nature</strong> (waterfalls, dams and the Western Ghats). Each place below shows its own status: <em>Verified</em> means our editor checked it, <em>Reported</em> means the named sources say so, and <em>Not yet verified</em> means we have no supporting source yet. We show no opening hours or fees, because the sources disagree or we have not verified them.</p>
+      <p>Nashik's sights fall into four groups: <strong>pilgrimage</strong> (Trimbakeshwar, Ramkund and the Panchavati temples), <strong>heritage</strong> (Pandavleni Caves, the Coin Museum), <strong>wine</strong> (Sula Vineyards) and <strong>nature</strong> (waterfalls, dams and the Western Ghats). Each place below shows its own status: <em>Verified</em> means our editor checked it, <em>Reported</em> means the named sources say so, and <em>Check before you go</em> marks a detail we could not confirm. We show no opening hours or fees, because the sources disagree or we have not verified them.</p>
       <ol class="places-list">%(items)s</ol>
 
       <h2 id="places-at-a-glance">Places to visit in Nashik at a glance</h2>

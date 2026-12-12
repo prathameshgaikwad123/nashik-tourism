@@ -1101,6 +1101,15 @@ footer { background: var(--dark); padding: var(--s-16) var(--gutter) var(--s-8);
 .st-verified, .st-confirmed, .st-verified_accessible, .st-completed { background: #E3F3EC; color: #0B5B3D; border-color: rgba(15,105,72,0.3); }
 .st-reported, .st-developing, .st-partially_accessible, .st-rescheduled, .st-postponed { background: #FFF1D3; color: #6E4F12; border-color: rgba(127,92,24,0.35); }
 .st-not_verified, .st-accessibility_unknown, .st-scheduled, .st-archived { background: var(--stone); color: var(--stone-ink); border-color: var(--border-strong); }
+/* "Check before you go" (status not_verified): plain amber words, not a pill, so it reads as an instruction and not a warning. */
+.st-i:empty { display: none; }
+.st-fact.st-not_verified { display: inline; padding: 0; border: 0; background: none; border-radius: 0; color: #7A4E00; font-family: inherit; font-size: 0.92em; font-weight: 700; letter-spacing: 0; vertical-align: baseline; }
+p > .st-fact.st-not_verified:first-child::after, li > .st-fact.st-not_verified:first-child::after { content: ":"; }
+.check-go { margin: var(--s-6) 0; padding: var(--s-4) var(--s-5); background: #FDF6E6; border-left: 4px solid #C9A24A; border-radius: 0 var(--r-md, 8px) var(--r-md, 8px) 0; }
+.check-go .cg-title { margin: 0 0 var(--s-2); font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6B4A00; }
+.check-go p { margin: 0 0 var(--s-2); }
+.check-go ul { margin: var(--s-2) 0 0; padding-left: 1.2rem; }
+.check-go li { margin: 0 0 var(--s-1); }
 .st-disputed, .st-changed, .st-accessibility_varies_by_event { background: #FCE6D8; color: #8F3B0E; border-color: rgba(169,70,17,0.4); }
 .st-cancelled { background: #F9DEDE; color: #8A1C1C; border-color: rgba(138,28,28,0.4); }
 .tag { display: inline-flex; align-items: center; padding: 0.22rem 0.6rem; border-radius: var(--r-sm); background: var(--primary); color: #fff; font-family: var(--font-display); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }

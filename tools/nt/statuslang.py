@@ -39,7 +39,7 @@ def dates_card_sentence(ids=SNAN_DATES):
     elif s["verified"]:
         d = "%d of these %d dates are marked Verified; the others show how sure we are." % (s["verified"], s["total"])
     else:
-        d = "These dates are not yet verified; each one shows how sure we are."
+        d = "These dates are not yet confirmed; each one shows how sure we are."
     return "%s %s" % (d, arrangements_sentence())
 
 
@@ -77,7 +77,7 @@ def dates_sec_sub(ids=SNAN_DATES):
     if s["all"]:
         return "All of these dates are <strong>Verified</strong>: our editors checked them on %s against the Authority&rsquo;s official FAQ" % esc(fmt_date(s["when"]))
     if s["verified"]:
-        return "%d of these %d dates are <strong>Verified</strong> (checked %s); the rest are marked Reported or Not yet verified" % (s["verified"], s["total"], esc(fmt_date(s["when"])))
+        return "%d of these %d dates are <strong>Verified</strong> (checked %s); the rest are marked Reported or Check before you go" % (s["verified"], s["total"], esc(fmt_date(s["when"])))
     return "None of these dates is Verified yet; each is marked with how sure we are"
 
 
@@ -85,7 +85,7 @@ def live_sub(ids=SNAN_DATES):
     s = summary(ids)
     if s["all"]:
         return "Verified against the Authority&rsquo;s official FAQ on %s." % esc(fmt_date(s["when"]))
-    return "%d of %d dates verified; the rest are marked Reported or Not yet verified." % (s["verified"], s["total"])
+    return "%d of %d dates verified; the rest are marked Reported or Check before you go." % (s["verified"], s["total"])
 
 
 def plans_clause():
@@ -97,4 +97,4 @@ def faq_dates_sentence(ids=SNAN_DATES):
     s = summary(ids)
     if s["all"]:
         return "These dates are <strong>verified against the Authority&rsquo;s official FAQ</strong> (checked %s)" % esc(fmt_date(s["when"]))
-    return "%d of these %d dates are verified against the Authority&rsquo;s official FAQ; the rest are marked Reported or Not yet verified" % (s["verified"], s["total"])
+    return "%d of these %d dates are verified against the Authority&rsquo;s official FAQ; the rest are marked Reported or Check before you go" % (s["verified"], s["total"])

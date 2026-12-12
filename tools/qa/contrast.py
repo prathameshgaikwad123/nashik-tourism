@@ -67,7 +67,7 @@ def main():
     for tn, tv in text:
         for bg in light:
             rows.append(("%s on %s" % (tn, bg[6:-1]), tv, bg, 4.5))
-    badges = [("verified", "#0B5B3D", "#E3F3EC"), ("reported", "#6E4F12", "#FFF1D3"), ("not_verified", "var(--stone-ink)", "var(--stone)"),
+    badges = [("verified", "#0B5B3D", "#E3F3EC"), ("reported", "#6E4F12", "#FFF1D3"), ("not_verified (plain amber words on page backgrounds)", "#7A4E00", "var(--cream)"), ("not_verified on white", "#7A4E00", "var(--white)"), ("check-go note title", "#6B4A00", "#FDF6E6"), ("check-go note text", "var(--ink)", "#FDF6E6"),
               ("disputed", "#8F3B0E", "#FCE6D8"), ("cancelled", "#8A1C1C", "#F9DEDE"), ("status-notice body", "var(--body-clr)", "#FFF9EC"),
               ("status-notice title", "var(--gold-deep)", "#FFF9EC")]
     for n, fg, bg in badges:

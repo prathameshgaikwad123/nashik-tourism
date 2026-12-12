@@ -11,7 +11,7 @@ def body(fig):
         ["Materials", "Once heavy wood, now typically lighter papier-m&acirc;ch&eacute; (paper pulp, clay, natural adhesives)"],
         ["Nashik Living Heritage Festival 2026", "2&ndash;4 October 2026 at Shribhuvan Chinchpada and Pimpalsond villages, Surgana"],
         ["Bohada Information Centre", "Inaugurated at Pimpalsond on 2 October 2026"],
-        ["Next festival or village ritual dates", "Not yet verified"],
+        ["Next festival or village ritual dates", "Check before you go"],
     ])
     return """
     %(fig)s

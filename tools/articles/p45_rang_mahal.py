@@ -7,10 +7,10 @@ PATH = "/blog/chandwad-rang-mahal-ahilyabai-holkar/"
 
 def body(fig):
     t = kit.table("Visitor questions", ["Question", "Current position"], [
-        ["Admission and opening hours", "Not yet verified"],
+        ["Admission and opening hours", "Check before you go"],
         ["Is the palace open?", "A March 2025 press report said the entrance was closed for repair work; the current position is not verified"],
         ["Restoration status", "Structural restoration by the State Archaeology Department is described; completion is not verified"],
-        ["Interior photography", "Not yet verified. Ask for permission"],
+        ["Interior photography", "Check before you go: ask for permission"],
     ])
     return """
     %(fig)s

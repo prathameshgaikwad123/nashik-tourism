@@ -146,7 +146,7 @@ def epass_qa():
 
 EPASS_FAQS = [
     ("Where can I register for Nashik Kumbh Mela 2027?",
-     "Not yet verified: no registration for general visitors has been announced, so there is nothing to register for and no official page to do it on. Registration is reported only for religious organisations and student volunteers. Check the Authority&rsquo;s own channels on <a href=\"/sources/\">our sources page</a> before you travel."),
+     "Not announced: no registration for general visitors has been announced, so there is nothing to register for and no official page to do it on. Registration is reported only for religious organisations and student volunteers. Check the Authority&rsquo;s own channels on <a href=\"/sources/\">our sources page</a> before you travel."),
     ("How do I register as a volunteer for Nashik Kumbh Mela 2027?",
      "Reported, not confirmed: the press describes registration for student volunteers called &ldquo;Kumbhdoot&rdquo;, but we found no public sign-up page, and the official portal lists none. Ask the Authority through the channels on <a href=\"/sources/\">our sources page</a> before sharing any personal details."),
 ]
@@ -164,9 +164,9 @@ def heli_qa():
 
 HELI_FAQS = [
     ("How much will a helicopter ride for Nashik Kumbh Mela 2027 cost?",
-     "Not yet verified: no price has been announced. The helicopter service is only reported as under planning, and we found no operator, route or fare. Be wary of any figure quoted now, since none has a source. We will add a price here only if the Authority or an operator publishes one."),
+     "Not announced: no price has been announced. The helicopter service is only reported as under planning, and we found no operator, route or fare. Be wary of any figure quoted now, since none has a source. We will add a price here only if the Authority or an operator publishes one."),
     ("When will helicopter booking open for Nashik Kumbh Mela 2027?",
-     "Not yet verified: no booking date has been announced. A helicopter service is reported as under planning, but no operator or booking system has been located. Confirm any future announcement through the Authority&rsquo;s own channels on <a href=\"/sources/\">our sources page</a> before you pay anyone."),
+     "Not announced: no booking date has been announced. A helicopter service is reported as under planning, but no operator or booking system has been located. Confirm any future announcement through the Authority&rsquo;s own channels on <a href=\"/sources/\">our sources page</a> before you pay anyone."),
 ]
 FAQ_ANCHOR = r'<p style="font-size:\.82rem;color:var\(--muted\);border-top'
 
@@ -220,9 +220,9 @@ def pinddaan_dates():
 
 PIND_FAQS = [
     ("Where is pind daan done in Nashik?",
-     "Not yet verified by an official source: tradition places it at Ramkund on the Godavari in Nashik, with Narayan Nagbali and Tripindi Shraddha at Trimbakeshwar. Whether designated spaces or rules will apply during the Kumbh has not been announced. Confirm the place and the priest locally before you travel."),
+     "Not confirmed by an official source: tradition places it at Ramkund on the Godavari in Nashik, with Narayan Nagbali and Tripindi Shraddha at Trimbakeshwar. Whether designated spaces or rules will apply during the Kumbh has not been announced. Confirm the place and the priest locally before you travel."),
     ("How much does pind daan cost in Nashik?",
-     "Not yet verified: we found no sourced fee. The cost depends on the ritual and its length, the materials, and the priest, and Trimbakeshwar rituals are separate. Agree the total and what it covers before the ritual begins, and confirm with the priest. Do not agree to additions mid-ritual."),
+     "No sourced fee: we found none. The cost depends on the ritual and its length, the materials, and the priest, and Trimbakeshwar rituals are separate. Agree the total and what it covers before the ritual begins, and confirm with the priest. Do not agree to additions mid-ritual."),
     ("When is Pitru Paksha 2027?",
      "Sources differ slightly: Drik Panchang and others list Pitru Paksha as 15 to 29 September 2027, ending on Sarva Pitru Amavasya, 29 September. One listing gives 30 September for that day. Tithis can vary by location, so confirm the exact day with your priest&rsquo;s Nashik panchang."),
 ]

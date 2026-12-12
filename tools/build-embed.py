@@ -37,7 +37,7 @@ CSS = """    :root { --ink:#1f1b2e; --muted:#5c566b; --line:#e3dff0; --brand:#2D
     .st { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; border: 1px solid transparent; }
     .st-verified { background: #E3F3EC; color: #0B5B3D; border-color: rgba(15,105,72,0.3); }
     .st-reported { background: #FFF1D3; color: #6E4F12; border-color: rgba(127,92,24,0.35); }
-    .st-not_verified { background: #EEEAF5; color: #4a4560; border-color: #cfc9de; }
+    .st-not_verified { background: none; border: 0; padding: 0; color: #7A4E00; }
     .st-disputed { background: #FCE6D8; color: #8F3B0E; border-color: rgba(169,70,17,0.4); }
     .note { margin: 10px 0 6px; color: var(--muted); font-size: 0.78rem; }
     .credit { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.85rem; }

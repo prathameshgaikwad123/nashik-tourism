@@ -124,7 +124,7 @@ def build_docs():
             if isinstance(v, dict) and "$fact" in v and v["$fact"] in facts:
                 parts.append(facts[v["$fact"]]["display"])
         add("%s: how to reach it from Nashik" % name, base + "#how-to-reach", "answer",
-            (", ".join(parts) + " — not yet verified") if parts else "See the page for how to reach it; distances have not been verified.",
+            (", ".join(parts) + " — check before you go") if parts else "See the page for how to reach it; distances have not been verified.",
             "reach distance route getting from nashik travel " + name.lower(), "Answer · " + name, 0.9)
 
     posts = json.load(open(os.path.join(ROOT, "posts.json"), encoding="utf-8"))
@@ -135,7 +135,7 @@ def build_docs():
         for q in faq_questions(p["slug"]):
             add(q, "/blog/%s/#frequently-asked-questions" % p["slug"], "answer",
                 "Covered in the guide: %s. The answer in that guide has not been verified against official sources." % plain_title(p["title"]),
-                p["slug"].replace("-", " "), "From a guide · not yet verified", 0.7)
+                p["slug"].replace("-", " "), "From a guide · check before you go", 0.7)
 
     for u in content.live_updates():
         add(u["title"], "/updates/#u-" + u["id"], "update", u["summary"], " ".join(u.get("tags", [])) + " " + u["category"].lower(),

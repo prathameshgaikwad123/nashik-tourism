@@ -293,7 +293,7 @@ def hub():
 
     access = """<section class="sec k-sec" id="accessibility" aria-labelledby="h-acc"><div class="inner">
   <h2 id="h-acc">Accessibility at the Kumbh</h2>
-  <p class="prose">Ramkund and Kushavarta are reached by steps, and arrangements for older and disabled pilgrims will be set by the Authority. We have not yet verified step-free routes, accessible toilets or assistance points. See <a href="/accessible-nashik/">Accessible Nashik</a> for how we classify access, the questions to ask, and what we are collecting.</p>
+  <p class="prose">Ramkund and Kushavarta are reached by steps, and arrangements for older and disabled pilgrims will be set by the Authority. We have not yet confirmed step-free routes, accessible toilets or assistance points. See <a href="/accessible-nashik/">Accessible Nashik</a> for how we classify access, the questions to ask, and what we are collecting.</p>
 </div></section>"""
 
     guides = """<section class="sec sec-alt k-sec" id="guides" aria-labelledby="h-guides"><div class="inner">

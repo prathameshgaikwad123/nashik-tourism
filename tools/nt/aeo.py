@@ -124,7 +124,7 @@ def word_count(html_text):
 
 
 STATUS_WORD = {"verified": "Verified", "reported": "Reported, not confirmed",
-               "disputed": "Sources differ", "not_verified": "Not yet verified"}
+               "disputed": "Sources differ", "not_verified": "Check before you go"}
 
 
 def claim(status, source_name=None, source_url=None, date=None, short=False, label=None):
@@ -142,7 +142,8 @@ def claim(status, source_name=None, source_url=None, date=None, short=False, lab
             txt += ", checked %s" % fmt_date(date, short=True)
     if label:                      # a row-specific honest label (e.g. "Editor's estimate"); the status class, and so the styling, is unchanged
         txt = label
-    return '<span class="st st-fact st-%s"><span class="st-i" aria-hidden="true">%s</span>%s</span>' % (esc(status), glyph, esc(txt))
+    icon = '<span class="st-i" aria-hidden="true">%s</span>' % glyph if glyph else ""
+    return '<span class="st st-fact st-%s">%s%s</span>' % (esc(status), icon, esc(txt))
 
 
 def key_facts(rows, caption="Key facts", cls=""):
@@ -183,11 +184,11 @@ def source_list(groups, heading="Sources, by claim", hid="sources-by-claim"):
 
 def byline(updated, verified=None, published=None):
     a = author()
-    ver = ("Verified <time datetime=\"%s\">%s</time>" % (esc(verified), esc(fmt_date(verified, short=True)))) if verified \
-        else "Not yet verified against official sources"
+    ver = ("Last verified: Verified <time datetime=\"%s\">%s</time>" % (esc(verified), esc(fmt_date(verified, short=True)))) if verified \
+        else "Based on the sources listed below"
     pub = (' &middot; Published <time datetime="%s">%s</time>' % (esc(published), esc(fmt_date(published, short=True)))) if published else ""
     return ('<!-- BEGIN:NT-BYLINE -->\n<p class="byline" data-byline>By <a href="%s" rel="author">%s</a>'
-            ' &middot; Last updated <time datetime="%s">%s</time>%s &middot; Last verified: %s</p>\n<!-- END:NT-BYLINE -->'
+            ' &middot; Last updated <time datetime="%s">%s</time>%s &middot; %s</p>\n<!-- END:NT-BYLINE -->'
             % (esc(a["path"]), esc(a["byline"]), esc(updated), esc(fmt_date(updated, short=True)), pub, ver))
 
 

@@ -10,7 +10,7 @@ def body(fig):
         ["Where", "Close to Someshwar Temple on the Godavari, on the way to Gangapur dam"],
         ["Distance", "About 8 km from Nashik (district page); the temple is also given as 8 km from the Central Bus Stand"],
         ["Size", "A cascade about 10 m wide, as the district page describes it"],
-        ["Fee, hours, parking, current access", "Not yet verified"],
+        ["Fee, hours, parking, current access", "Check before you go"],
         ["Swimming or crossing rocks in the flow", "Our advice: do not"],
     ])
     return """
