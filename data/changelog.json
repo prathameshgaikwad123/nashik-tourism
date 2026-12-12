@@ -822,6 +822,18 @@
       "path": "/transport/igatpuri-to-trimbakeshwar/",
       "type": "published",
       "summary": "Guide published: Igatpuri to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified."
+    },
+    {
+      "date": "2026-12-12",
+      "path": "/discover-nashik/things-to-do-in-trimbakeshwar/",
+      "type": "updated",
+      "summary": "Added a start-point planner linked to the route guides, the reported Shravan Monday and Mahashivratri extra buses, and a combine-with section for Shirdi, Igatpuri and Bhandardara."
+    },
+    {
+      "date": "2026-12-12",
+      "path": "/blog/igatpuri-vs-bhandardara/",
+      "type": "updated",
+      "summary": "Added a which-suits-you table, a one-weekend order of stops and an adding-Trimbakeshwar section linked to the new Igatpuri and Mumbai route guides."
     }
   ]
 }

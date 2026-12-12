@@ -74,10 +74,30 @@ def build():
     <h2 id="monsoon-notes-for-both">Monsoon notes for both</h2>
     <p>Both are at their greenest in the monsoon and both have slippery trails and rock, low visibility on ghat roads and fast water. Keep away from edges and fast water, avoid night driving on ghat roads and follow local notices. This is general advice, not an official notice. Details are in the <a href="/discover-nashik/igatpuri/#igatpuri-monsoon-safety">Igatpuri</a> and <a href="/discover-nashik/bhandardara/#bhandardara-weather-and-monsoon-safety">Bhandardara</a> guides.</p>
 
+    <h2 id="which-suits-you">Which one suits you?</h2>
+    <p>The table above compares the places; this one compares the trips. It uses only the reported details already on this page, so treat the fit as guidance.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Table: Which of Igatpuri and Bhandardara suits which trip"><table class="key-facts wrap-text"><caption>Which trip suits which place</caption>
+    <thead><tr><th scope="col">If your trip is&hellip;</th><th scope="col">Better fit</th><th scope="col">Why</th></tr></thead><tbody>
+    <tr><th scope="row">A day or a short weekend from Mumbai or Nashik</th><td>Igatpuri</td><td>On the highway and the rail line, with its own station %(rep)s.</td></tr>
+    <tr><th scope="row">Starting from Pune</th><td>Bhandardara</td><td>Maharashtra Tourism gives a road figure from Pune for Bhandardara; we found none for Igatpuri %(rep)s.</td></tr>
+    <tr><th scope="row">Waterfalls and forts in the monsoon</th><td>Igatpuri</td><td>Vihigaon, Camel Valley and Tringalwadi are grouped close together %(rep)s.</td></tr>
+    <tr><th scope="row">A lake, a dam and large falls</th><td>Bhandardara</td><td>Arthur Lake, Wilson Dam and Randha Falls %(rep)s.</td></tr>
+    <tr><th scope="row">A meditation retreat</th><td>Igatpuri</td><td>The Dhamma Giri Vipassana centre is there; see our <a href="/blog/dhamma-giri-igatpuri-vipassana-guide/">Dhamma Giri guide</a>.</td></tr>
+    <tr><th scope="row">A firefly evening</th><td>Bhandardara</td><td>Guides place it about May to June, and it is not predictable year to year %(rep)s.</td></tr>
+    </tbody></table></div>
+
+    <h2 id="doing-both-in-one-weekend">Doing both in one weekend</h2>
+    <p>Igatpuri is on the way, so the natural order from Mumbai is Igatpuri first, then Bhandardara. The distance between them is published as about 35 to 45 km, with Maharashtra Tourism saying 44 km; we found no measured road route or drive time, so we give none. We have no verified hours for the sights, so use the order, not a timetable: start at Igatpuri early, keep waterfalls and forts to dry daylight, and reach Bhandardara before dark, since ghat roads are slow in the monsoon. Both guides cover what to see: <a href="/discover-nashik/igatpuri/">Igatpuri</a> and <a href="/discover-nashik/bhandardara/">Bhandardara</a>.</p>
+
+    <h2 id="adding-trimbakeshwar">Adding Trimbakeshwar to either trip</h2>
+    <p>Many visitors add the Jyotirlinga at Trimbakeshwar, which is in Nashik district. From Igatpuri, published road figures run from about 50 to 57 km; the <a href="/transport/igatpuri-to-trimbakeshwar/">Igatpuri to Trimbakeshwar guide</a> lists each with its source and the buses reported on festival days. If you come from Mumbai, see <a href="/transport/mumbai-to-trimbakeshwar/">Mumbai to Trimbakeshwar</a>. The <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance guide</a> has the full table, the <a href="/discover-nashik/trimbakeshwar/">Trimbakeshwar Temple guide</a> covers darshan and rules, and <a href="/transport/shirdi-to-trimbakeshwar/">Shirdi to Trimbakeshwar</a> helps if your trip is a pilgrimage circuit. We have not verified any of these combinations as a single timed route.</p>
+
     <h2 id="read-next">Read next</h2>
     <ul>
       <li><a href="/discover-nashik/igatpuri/">Igatpuri: waterfalls, places to visit and best time</a></li>
       <li><a href="/discover-nashik/bhandardara/">Bhandardara: Arthur Lake, Randha Falls and how to reach</a></li>
+      <li><a href="/blog/dhamma-giri-igatpuri-vipassana-guide/">Dhamma Giri Vipassana guide</a></li>
+      <li><a href="/transport/igatpuri-to-trimbakeshwar/">Igatpuri to Trimbakeshwar</a></li>
       <li><a href="/blog/best-time-to-visit-nashik/">Best time to visit Nashik</a></li>
       <li><a href="/blog/nashik-2-day-itinerary/">Nashik in two days</a></li>
     </ul>
@@ -96,6 +116,7 @@ def build():
         ("Is Bhandardara in Nashik district?", "No. Bhandardara is in Akole taluka of Ahilyanagar (formerly Ahmednagar) district, close to the Nashik district boundary. Igatpuri is in Nashik district. Both are common weekend trips and are often combined, as Igatpuri is on the way from Mumbai."),
     ]
     side = articlekit.sidebar(articlekit.side_links("Guides", [("/discover-nashik/igatpuri/", "Igatpuri"), ("/discover-nashik/bhandardara/", "Bhandardara"),
+                                                               ("/transport/igatpuri-to-trimbakeshwar/", "Igatpuri to Trimbakeshwar"), ("/blog/dhamma-giri-igatpuri-vipassana-guide/", "Dhamma Giri guide"),
                                                                ("/blog/best-time-to-visit-nashik/", "Best time to visit Nashik"), ("/blog/nashik-2-day-itinerary/", "Nashik in two days")]))
     fig, og, _missing = _kit.hero("/img/hero/igatpuri-vs-bhandardara-hero.webp",
                                   "Illustration of the Sahyadri hills in the monsoon: a misty slope with several waterfalls above a winding road on one side, and a lake with a dam spillway on the other.",
