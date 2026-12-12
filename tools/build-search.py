@@ -144,7 +144,7 @@ def build_docs():
     for e in upcoming + past:
         add(e["title"], "/events/#e-" + e["id"], "event", "%s. %s" % (render.fmt_date(e["date"], weekday=True), e["description"]),
             " ".join(e.get("tags", [])) + " " + e["category"].lower() + " " + e["location"].lower(),
-            "Event · %s · %s" % (render.fmt_date(e["date"], short=True), "Verified" if e.get("verificationStatus") == "verified" else "Reported, not yet confirmed"), 1.05)
+            "Event · %s · %s" % (render.fmt_date(e["date"], short=True), "Verified" if e.get("verificationStatus") == "verified" else "Reported by sources"), 1.05)
 
     # Facts as answers — each shows its status next to the value.
     tsecs = store.load("transport")["sections"]
