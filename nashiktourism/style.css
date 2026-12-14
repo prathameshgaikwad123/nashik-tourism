@@ -1356,6 +1356,8 @@ p > .st-fact.st-not_verified:first-child::after, li > .st-fact.st-not_verified:f
    .table-scroll region instead. */
 .article-wrap > *, .dest-wrap > *, .article-body, .dest-body, .sidebar { min-width: 0; }
 .article-body pre, .article-body code { overflow-wrap: anywhere; }
+/* A web address printed in running text (the Marathi and Hindi pages write out the official site's address) is one unbreakable word. On a phone narrower than about 350px it was wider than the screen and stretched the whole page, with the fixed bars at the top growing along with it. break-word only splits a word that cannot fit on a line of its own, so ordinary text is unaffected. */
+.article-body p, .article-body li { overflow-wrap: break-word; }
 
 /* Headings never push the page wider than the screen; hotel/booking buttons meet the 44px target. */
 h1, h2, h3 { overflow-wrap: break-word; }
