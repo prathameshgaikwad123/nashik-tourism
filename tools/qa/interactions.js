@@ -78,14 +78,20 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  { const c=await ctx(b); const p=await c.newPage();
    p.on('pageerror',e=>errs.push('blog: '+e.message));
    await p.goto(B+'/blog/',{waitUntil:'load'}); await p.waitForTimeout(600);
+   // Expected counts come from the source data, never hard-coded: every posts.json entry plus each live sponsored
+   // post (build-blog.py lists those only here, in the Kumbh Mela group) is one card.
+   const posts=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','nashiktourism','posts.json'),'utf8'));
+   const liveSponsored=['beecodes-post1','beecodes-post2'].filter(n=>{ try { return JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','data',n+'.json'),'utf8')).mode==='live'; } catch(e) { return false; } }).length;
+   const wantAll=posts.length+liveSponsored, wantKumbh=posts.filter(x=>x.category==='Kumbh Mela').length+liveSponsored;
    const vis=async()=>p.$$eval('[data-filter-items] [data-tags]',els=>els.filter(e=>!e.hidden).length);
    const total=await p.$$eval('[data-filter-items] [data-tags]',e=>e.length);
-   ok('all 18 guides participate in filtering', total===18, 'got '+total);
+   const cards=await p.$$eval('[data-filter-items] .gcard, [data-filter-items] .feature-band',e=>e.length);   // the featured guide is a band, not a grid card
+   ok('all '+wantAll+' guides (posts.json + live sponsored) participate in filtering', total===wantAll && cards===total, 'got '+total+' filterable of '+cards+' cards');
    await p.click('#cat-kumbh-mela'); await p.waitForTimeout(200);
-   ok('Kumbh filter -> 9', await vis()===9, 'got '+await vis());
+   ok('Kumbh filter -> '+wantKumbh, await vis()===wantKumbh, 'got '+await vis());
    await p.click('[data-filter="all"]');
    await p.fill('[data-filter-search]','vineyard'); await p.waitForTimeout(320);
-   const n=await vis(); ok('search "vineyard" narrows', n>0 && n<18, 'got '+n);
+   const n=await vis(); ok('search "vineyard" narrows', n>0 && n<total, 'got '+n+' of '+total);
    await p.fill('[data-filter-search]','zzzzqqq'); await p.waitForTimeout(320);
    ok('no-match shows empty state', await p.$eval('[data-filter-empty]',e=>!e.hidden) && await vis()===0);
    await c.close(); }
@@ -110,12 +116,20 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    ok('body scroll restored', await p.$eval('body',e=>e.style.overflow===''));
    await c.close(); }
  { const c=await ctx(b); const p=await c.newPage();
+   // The desktop bar exists from 1200px, where the design hides the chevrons: dropdowns open on hover and on keyboard
+   // focus (:focus-within). Test that behaviour on the first item that has a dropdown, whatever it is called.
    await p.goto(B+'/blog/',{waitUntil:'load'}); await p.waitForTimeout(400);
-   await p.click('.chevron-btn'); await p.waitForTimeout(250);
-   ok('dropdown opens on chevron click', await p.$eval('.dropdown',e=>e.classList.contains('open')));
-   ok('dropdown aria-expanded', await p.getAttribute('.chevron-btn','aria-expanded')==='true');
-   await p.keyboard.press('Escape'); await p.waitForTimeout(250);
-   ok('Escape closes dropdown', await p.$eval('.dropdown',e=>!e.classList.contains('open')));
+   const shown=()=>p.$eval('.nav-menu > li:has(.dropdown) .dropdown',e=>{const s=getComputedStyle(e);return s.visibility==='visible'&&+s.opacity>0;});
+   ok('chevrons stay hidden on the desktop bar (by design)', await p.$$eval('.chevron-btn',els=>els.every(e=>getComputedStyle(e).display==='none')));
+   ok('dropdown hidden initially', !(await shown()));
+   await p.focus('.nav-menu > li:has(.dropdown) > a'); await p.waitForTimeout(450);
+   ok('keyboard focus on the top link opens its dropdown', await shown());
+   await p.focus('.nav-menu > li:has(.dropdown) .dropdown a'); await p.waitForTimeout(250);
+   ok('dropdown links are reachable by keyboard (still open while focused)', await shown());
+   await p.evaluate(()=>document.activeElement.blur()); await p.mouse.move(5,600); await p.waitForTimeout(450);
+   ok('moving focus away closes the dropdown', !(await shown()));
+   await p.hover('.nav-menu > li:has(.dropdown) > a'); await p.waitForTimeout(450);
+   ok('hover opens the dropdown', await shown());
    await c.close(); }
 
  // ── Sticky section nav active state

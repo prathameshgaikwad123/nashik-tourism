@@ -11,6 +11,8 @@ return something the site does not say:
     updates         live items in data/updates.json
     events          data/events.json
     pages           hubs and their sections (Kumbh, Transport, Accessible Nashik...)
+    everything else any other indexable page, from its own <title> and meta description
+                    (route pages, Kumbh guides, Marathi/Hindi pages...); paid posts excluded
 
 Two honesty rules:
   * an answer built from a fact repeats the fact's STATUS with its value ("Not yet
@@ -179,7 +181,50 @@ def build_docs():
         add("Accessible Nashik: " + t["title"], "/accessible-nashik/#" + t["id"], "page", t["intro"], "accessible accessibility " + t["id"], "Accessibility hub section", 0.95)
     for u, t, s, kw, m in STATIC_PAGES:
         add(t, u, "page", s, kw, m, 0.95)
+    add_unlisted_pages(docs, add)
     return docs
+
+
+# Every indexable page must be findable here, and linked from the /search/ browse list, even when it is published
+# outside posts.json / destinations.json (route pages, Kumbh guides, Marathi and Hindi pages, generated articles...).
+# Before this, 33 indexable pages were missing and each new generator had to remember to register its pages.
+# These docs use the page's own <title> and meta description, so search says exactly what the page says.
+SEARCH_SKIP = {"/search/"}
+GUIDE_PREFIXES = ("/blog/", "/transport/", "/discover-nashik/", "/kumbh-mela-2027/", "/mr/", "/hi/")
+
+
+def indexable_pages():
+    """(path, title, description) for every built page without a noindex robots meta, in path order.
+    Paid partner posts (data-sponsored-disclosure) are left out: by policy they are listed only on /blog/, marked Sponsored."""
+    out = []
+    for dirpath, _d, files in os.walk(ROOT):
+        if "index.html" not in files:
+            continue
+        rel = os.path.relpath(dirpath, ROOT).replace(os.sep, "/")
+        path = "/" if rel == "." else "/" + rel + "/"
+        with open(os.path.join(dirpath, "index.html"), encoding="utf-8") as fh:
+            html = fh.read()
+        head = html[:html.find("</head>")]
+        if re.search(r'<meta name="robots" content="[^"]*noindex', head) or path in SEARCH_SKIP or "data-sponsored-disclosure" in html:
+            continue
+        t = re.search(r"<title>(.*?)</title>", head, re.S)
+        d = re.search(r'<meta name="description" content="([^"]*)"', head)
+        if t:
+            out.append((path, render.plain(t.group(1)), render.plain(d.group(1)) if d else ""))
+    return sorted(out)
+
+
+def add_unlisted_pages(docs, add):
+    listed = {d["u"] for d in docs if "#" not in d["u"]}
+    for path, title, desc in indexable_pages():
+        if path in listed:
+            continue
+        hub = path.strip("/").split("/")[0] + "/" if path.count("/") > 2 else ""
+        guide = path.startswith(GUIDE_PREFIXES) and path not in GUIDE_PREFIXES
+        kind = "guide" if guide else "page"
+        label = {"transport/": "Route guide", "kumbh-mela-2027/": "Kumbh guide", "discover-nashik/": "Destination guide",
+                 "mr/": "Guide · मराठी", "hi/": "Guide · हिन्दी"}.get(hub, "Guide" if guide else "Page")
+        add(plain_title(title), path, kind, desc, path.strip("/").replace("/", " ").replace("-", " "), label, 0.85)
 
 
 def browse_html(docs):

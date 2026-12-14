@@ -58,11 +58,14 @@ def slots(lang):
 
 def band_html(lang):
     figs = []
-    for img, alt, cap, sub in slots(lang):
+    for i, (img, alt, cap, sub) in enumerate(slots(lang)):
         base = CLD + "f_auto,q_auto,c_fill,g_auto,ar_3:2,"
+        # The band sits near the top of <main>: its first image is inside the first mobile viewport and is the
+        # LCP element on several guides, so it must not be lazy-loaded. The other two stay lazy.
+        lazy = "" if i == 0 else ' loading="lazy"'
         figs.append('<figure class="kb-fig"><img src="%sw_640/%s" srcset="%sw_480/%s 480w, %sw_640/%s 640w, %sw_960/%s 960w" sizes="(min-width: 900px) 360px, 90vw" '
-                    'alt="%s" width="640" height="427" loading="lazy" decoding="async" /><figcaption><strong>%s</strong><span>%s</span></figcaption></figure>'
-                    % (base, img, base, img, base, img, base, img, esc(alt), esc(cap), esc(sub)))
+                    'alt="%s" width="640" height="427"%s decoding="async" /><figcaption><strong>%s</strong><span>%s</span></figcaption></figure>'
+                    % (base, img, base, img, base, img, base, img, esc(alt), lazy, esc(cap), esc(sub)))
     label = {"mr": "कुंभमेळा: घाट आणि तीर्थस्थळे", "hi": "कुंभ मेला: घाट और तीर्थस्थल"}.get(lang, "The two Kumbh sites and the river between them")
     return '%s<section class="kumbh-band" aria-label="%s"><div class="kb-inner" tabindex="0">%s</div></section>%s\n' % (BAND[0], esc(label), "".join(figs), BAND[1])
 
