@@ -246,7 +246,7 @@ def whatsapp_cta(cls="wa-cta", label="Follow our WhatsApp channel for Kumbh upda
     url = whatsapp_url()
     if not url:
         return ""
-    return '<a class="btn btn-outline %s" href="%s" rel="noopener" data-track="signup_whatsapp">%s</a>' % (esc(cls), esc(url), esc(label))
+    return '<a class="btn btn-outline %s" href="%s" rel="noopener">%s</a>' % (esc(cls), esc(url), esc(label))
 
 
 def enquiry_action():

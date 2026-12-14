@@ -51,6 +51,7 @@ STEPS = [
     ("apply-enquiry-cta.py", "one enquiry call-to-action block on the Kumbh hub, stay and reach guides"),
     ("apply-kumbh-block.py", "the contextual 'Going for Kumbh 2027?' block on the distance hub, transport pages, Trimbakeshwar, Panchavati and Ramkund"),
     ("apply-site-alert.py", "the prominent notice (data/site-alerts.json) at the top of the pages it names, while its update is live"),
+    ("apply-sponsor-tracking.py", "analytics attributes on sponsored articles and their /blog/ cards (data/sponsors.json); sponsored content untouched"),
     ("apply-contextual-links.py", "in-body contextual links into the Kumbh hub, where-to-stay and snan-dates pages (data/contextual-links.json)"),
     ("apply-embed-box.py", "the 'Use this on your site' iframe box on the Kumbh hub and the snan-dates guide"),
     ("apply-fact-cards.py", "the Kumbh dates sidebar card, generated from facts.json on every hand-written guide"),

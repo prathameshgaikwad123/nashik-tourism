@@ -63,7 +63,7 @@ def form_html(action=None):
     dates = ('<div class="field"><label for="dates">Approximate dates</label><select id="dates" name="dates" required><option value="" disabled selected>Choose one</option>%s'
              '<option value="a_month">A month, not a snan date (write it below)</option><option value="not_decided">Not decided yet</option></select></div>'
              '<div class="field"><label for="month">Month, if you chose &ldquo;a month&rdquo; <span class="opt">(optional)</span></label><input id="month" name="month" type="text" autocomplete="off" /></div>' % snan_options())
-    return """<form id="enquiryForm" class="enq" action="%(action)s" method="POST" data-track="enquiry_submit">
+    return """<form id="enquiryForm" class="enq" action="%(action)s" method="POST">
   <input type="hidden" name="_subject" value="Kumbh trip enquiry" />
   <input type="hidden" name="topic" value="kumbh_trip_enquiry" />
   <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>

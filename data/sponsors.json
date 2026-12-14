@@ -1,0 +1,23 @@
+{
+  "_about": "Which pages and cards are sponsored placements, for analytics only (ENG-001). tools/apply-sponsor-tracking.py adds data-sponsor attributes to them (an attribute on the wrapper: the sponsored content itself is never touched) and site.js reports sponsor_article_view, sponsor_impression, sponsor_click and partner_click from those attributes. id = the party that bought the placement; contentId = a stable, readable id for one piece of sponsored content (never changes after launch, so reports stay comparable); partnerDomains = the sites its links go to. No prices, contract values or personal data belong in this file. It is public: commercial terms stay outside Git.",
+  "sponsors": [
+    {
+      "id": "beecodes",
+      "name": "BEECODES",
+      "placements": [
+        {
+          "contentId": "kaal-sarp-pitra-dosh-puja-guide",
+          "path": "/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/",
+          "partnerDomains": ["trimbakeshwarpandit.org"],
+          "blogCard": true
+        },
+        {
+          "contentId": "kaal-sarp-dosh-types-remedies",
+          "path": "/blog/kaal-sarp-dosh-types-remedies-puja-trimbakeshwar/",
+          "partnerDomains": ["trimbakpurohit.com"],
+          "blogCard": true
+        }
+      ]
+    }
+  ]
+}

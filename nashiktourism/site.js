@@ -364,16 +364,40 @@
       if (!window.NTA) return;
       try { window.NTA.track(name, params || {}, opts); } catch (e) { /* optional */ }
     }
+    /* One click is one event. The first rule that matches decides; nothing is sent twice for one click. */
+    var WA = /^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|chat\.whatsapp\.com|(www\.)?whatsapp\.com)$/;
+    function placement(a) {
+      var p = a.getAttribute('data-track-placement'); if (p) return p;
+      var c = a.closest('[data-sponsor-placement]'); if (c) return c.getAttribute('data-sponsor-placement');
+      return a.closest('footer') ? 'footer' : a.closest('header, nav') ? 'header' : a.closest('aside') ? 'sidebar' : 'content';
+    }
+    function sponsorOf(el) {
+      var c = el.closest ? el.closest('[data-sponsor]') : null;
+      return c ? { sponsor_id: c.getAttribute('data-sponsor'), content_id: c.getAttribute('data-sponsor-content') || '' } : null;
+    }
     document.addEventListener('click', function (ev) {
       var a = ev.target.closest ? ev.target.closest('a[href]') : null;
       if (!a) return;
       var explicit = a.getAttribute('data-track');
       var href = a.getAttribute('href') || '';
       var host = a.hostname;
-      if (explicit) {
+      var sp = sponsorOf(a);
+      var paid = /(^|\s)sponsored(\s|$)/.test(a.rel || '');
+      if (a.protocol === 'tel:') {
+        send('phone_click', { placement: placement(a), page_path: location.pathname });   // never the number
+      } else if (WA.test(host)) {
+        send('whatsapp_click', { placement: placement(a), intent: /chat\.whatsapp\.com|\/channel\//.test(a.href) ? 'channel' : 'chat', page_path: location.pathname });
+      } else if (sp && a.hasAttribute('data-sponsor')) {
+        // the sponsored card itself (a link to the sponsored content on this site)
+        send('sponsor_click', { sponsor_id: sp.sponsor_id, content_id: sp.content_id, placement: placement(a), page_path: location.pathname });
+      } else if (sp && paid) {
+        // a link from sponsored content out to the sponsor's own website
+        send('partner_click', { sponsor_id: sp.sponsor_id, content_id: sp.content_id, placement: placement(a), link_domain: host,
+                                item_id: a.pathname, page_path: location.pathname });
+      } else if (explicit) {
         send(explicit, { item_id: a.getAttribute('data-track-item') || href, link_domain: host, page_path: location.pathname });
-      } else if (/(^|\s)sponsored(\s|$)/.test(a.rel || '')) {
-        send('accommodation_click', { link_domain: host, page_path: location.pathname });
+      } else if (paid) {
+        send('accommodation_click', { link_domain: host, page_path: location.pathname });   // affiliate hotel-search links only
       } else if (/^\/discover-nashik\/[a-z-]+\/?(#.*)?$/.test(href)) {
         send('destination_click', { item_id: href.replace(/^\/discover-nashik\/|\/.*$/g, ''), page_path: location.pathname });
       } else if (/^\/plan-your-trip\/#(day-|itineraries)/.test(href) || a.closest('[data-planner] [data-plan]')) {
@@ -384,6 +408,38 @@
         send('update_click', { item_id: href, page_path: location.pathname });
       }
     }, true);
+
+    /* Sponsored placements (attributes added by tools/apply-sponsor-tracking.py and the stay directory builder).
+       sponsor_article_view: the visitor opened a sponsored article (once per page, after consent).
+       sponsor_impression: a card or listing was at least half on screen for a continuous second (once per page per placement). */
+    (function sponsored() {
+      var els = document.querySelectorAll('[data-sponsor]');
+      Array.prototype.forEach.call(els, function (el) {
+        var sp = sponsorOf(el), place = el.getAttribute('data-sponsor-placement') || '';
+        if (!sp) return;
+        if (place === 'article') {
+          send('sponsor_article_view', { sponsor_id: sp.sponsor_id, content_id: sp.content_id, page_path: location.pathname },
+               { once: 'page', key: sp.content_id, defer: true });
+          return;
+        }
+        if (!('IntersectionObserver' in window)) return;
+        var timer = null;
+        new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+              if (timer) return;
+              timer = setTimeout(function () {
+                timer = null;
+                if (document.hidden) return;
+                send('sponsor_impression', { sponsor_id: sp.sponsor_id, content_id: sp.content_id, placement: place, page_path: location.pathname },
+                     { once: 'page', key: place + ':' + sp.content_id, defer: true });
+                obs.disconnect();
+              }, 1000);
+            } else if (timer) { clearTimeout(timer); timer = null; }
+          });
+        }, { threshold: [0, 0.5] }).observe(el);
+      });
+    })();
 
     /* AI referral channel: visits arriving from an AI answer engine are tagged with an
        `ai_referral` event (and an `ai_referrer` user property) so they can be segmented
@@ -702,6 +758,15 @@
      CONTACT FORM — submits to Formspree without leaving the page. Errors are
      announced in a live region rather than an alert().
      ───────────────────────────────────────────────────────────────────────── */
+  /* generate_lead: sent ONLY when the server has accepted the form (res.ok), never on click or submit. Carries the kind of lead and,
+     for the contact form, the topic from a fixed list; never a name, address, phone number, message or any other field. */
+  var LEAD_TOPICS = { travel_query: 1, business_listing: 1, press: 1, advertising: 1, kumbh_updates: 1, content: 1, other: 1 };
+  function leadEvent(kind, topic) {
+    if (kind === 'contact' && topic === 'privacy') return;     // a privacy request is not a lead and is not recorded
+    var p = { lead_type: kind, page_path: location.pathname };
+    if (kind === 'contact') p.topic = LEAD_TOPICS[topic] ? topic : 'other';
+    if (window.NTA) { try { window.NTA.track('generate_lead', p, { once: 'page', key: kind }); } catch (e) { /* optional */ } }
+  }
   (function contactForm() {
     var form = $('#contactForm');
     // /contact/?topic=advertising (or content, kumbh_updates...) preselects the enquiry type.
@@ -732,6 +797,7 @@
         headers: { Accept: 'application/json' },
       }).then(function (res) {
         if (!res.ok) return fail('Something went wrong sending your message. Please try again, or email us directly.');
+        leadEvent('contact', (form.querySelector('#subject') || {}).value);
         form.hidden = true;
         if (success) { success.hidden = false; success.setAttribute('tabindex', '-1'); success.focus(); }
       }).catch(function () {
@@ -761,6 +827,8 @@
       };
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then(function (res) {
         if (!res.ok) return fail('Something went wrong sending your enquiry. Please try again, or use the contact page.');
+        var trap = form.querySelector('[name="_gotcha"]');
+        if (!trap || !trap.value) leadEvent('trip_enquiry', '');     // a filled honeypot is a bot, not a lead
         form.hidden = true;
         if (success) { success.hidden = false; success.setAttribute('tabindex', '-1'); success.focus(); }
       }).catch(function () {
