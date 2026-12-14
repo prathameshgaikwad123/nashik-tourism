@@ -13,7 +13,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import aeo, pagekit, statuslang, store  # noqa: E402
+from nt import aeo, analytics, pagekit, statuslang, store  # noqa: E402
 from nt.render import esc, fmt_date  # noqa: E402
 
 PATH = "/kumbh-mela-2027/plan-my-trip/"
@@ -118,18 +118,34 @@ PRIVACY = """
   <h2 id="deletion">Deletion and correction</h2>
   <p>You can ask us to delete or correct your details at any time through the <a href="/contact/?topic=privacy">contact page</a> (choose &ldquo;Privacy: delete or correct my details&rdquo;). We will remove them from our email records and tell any partner who received them to do the same.</p>
   <h2 id="analytics">Analytics and cookies</h2>
-  <p>This site uses Google Analytics to count visits and which pages are read, and a browser setting stored for the session to remember that you dismissed the Kumbh bar. We do not use advertising profiles of our own.</p>
+  <p>We use Google Analytics 4 to count visits and see which guides are read and which links are used, so we know what to improve. We do not use advertising features or advertising profiles, and we do not link analytics to the contact form or the trip enquiry form: what you type into a form is never sent to analytics.</p>
+  <ul>
+    <li><strong>What it records:</strong> the pages you open (without any search words or other text after a &ldquo;?&rdquo; in the address), the page you came from, the kind of device and browser, an approximate location (city or region, worked out from your network address, which Google does not store), and clicks on outbound links, partner links and sponsored links. Search words on the site&rsquo;s search page are only counted in a shortened form, with email addresses and long numbers removed.</li>
+    <li><strong>Your choice:</strong> on your first visit a notice asks you to accept or decline. %(declined)s If you accept, Google Analytics may set the cookies <code>_ga</code> and <code>_ga_&hellip;</code> in your browser. We remember your answer in your browser (not on our servers) so we do not keep asking, and we ask again if this notice materially changes. A browser that sends the Global Privacy Control signal is treated as having declined.</li>
+    <li><strong>Changing your mind:</strong> use &ldquo;Privacy choices&rdquo; in the footer of any page, or the button below, to accept or decline again. Declining removes the analytics cookies on this site.</li>
+    <li><strong>Sponsored posts and advertisers:</strong> a sponsored post is labelled as such. If we report results to a sponsor, the figures are totals (for example, how many people opened the post). They never identify a visitor.</li>
+    <li><strong>Other storage:</strong> a browser setting remembers, for the session, that you dismissed the Kumbh bar.</li>
+  </ul>
+  <p id="analytics-choices"><button type="button" class="btn btn-outline" data-privacy-choices>Change my analytics choice</button></p>
   <h2 id="changes">Changes and contact</h2>
   <p>If this notice changes, the new version replaces this page. Questions: <a href="/contact/?topic=privacy">contact us</a>.</p>
 </div></section>
 """
 
 
+def privacy_html():
+    # the sentence about declining must match how the loader behaves (data/site-config.json > analytics.consent.mode)
+    declined = ("If you decline, analytics stays off and no Google analytics script is loaded."
+                if analytics.config()["mode"] == "basic" else
+                "If you decline, no cookies are set, but Google may still receive anonymous counts of page views that do not use cookies.")
+    return PRIVACY.replace("%(declined)s", declined)
+
+
 def privacy_page():
     head = pagekit.page_head("Privacy notice", "What the contact and trip enquiry forms collect, who may see it, and how to have it deleted.",
                              crumbs=[("Home", "/"), ("Privacy", None)], eyebrow="Privacy")
     html = pagekit.render("/privacy/", "Privacy notice", "What the NashikTourism.com contact and Kumbh trip enquiry forms collect, who may see it, and how to ask for deletion.",
-                          head + PRIVACY, crumbs=[("Home", "/"), ("Privacy", "/privacy/")], raw_title=True, modified=store.today().isoformat())
+                          head + privacy_html(), crumbs=[("Home", "/"), ("Privacy", "/privacy/")], raw_title=True, modified=store.today().isoformat())
     pagekit.write("/privacy/", html)
 
 

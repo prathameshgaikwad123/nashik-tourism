@@ -244,7 +244,15 @@
   <h2 id="deletion">Deletion and correction</h2>
   <p>You can ask us to delete or correct your details at any time through the <a href="/contact/?topic=privacy">contact page</a> (choose &ldquo;Privacy: delete or correct my details&rdquo;). We will remove them from our email records and tell any partner who received them to do the same.</p>
   <h2 id="analytics">Analytics and cookies</h2>
-  <p>This site uses Google Analytics to count visits and which pages are read, and a browser setting stored for the session to remember that you dismissed the Kumbh bar. We do not use advertising profiles of our own.</p>
+  <p>We use Google Analytics 4 to count visits and see which guides are read and which links are used, so we know what to improve. We do not use advertising features or advertising profiles, and we do not link analytics to the contact form or the trip enquiry form: what you type into a form is never sent to analytics.</p>
+  <ul>
+    <li><strong>What it records:</strong> the pages you open (without any search words or other text after a &ldquo;?&rdquo; in the address), the page you came from, the kind of device and browser, an approximate location (city or region, worked out from your network address, which Google does not store), and clicks on outbound links, partner links and sponsored links. Search words on the site&rsquo;s search page are only counted in a shortened form, with email addresses and long numbers removed.</li>
+    <li><strong>Your choice:</strong> on your first visit a notice asks you to accept or decline. If you decline, analytics stays off and no Google analytics script is loaded. If you accept, Google Analytics may set the cookies <code>_ga</code> and <code>_ga_&hellip;</code> in your browser. We remember your answer in your browser (not on our servers) so we do not keep asking, and we ask again if this notice materially changes. A browser that sends the Global Privacy Control signal is treated as having declined.</li>
+    <li><strong>Changing your mind:</strong> use &ldquo;Privacy choices&rdquo; in the footer of any page, or the button below, to accept or decline again. Declining removes the analytics cookies on this site.</li>
+    <li><strong>Sponsored posts and advertisers:</strong> a sponsored post is labelled as such. If we report results to a sponsor, the figures are totals (for example, how many people opened the post). They never identify a visitor.</li>
+    <li><strong>Other storage:</strong> a browser setting remembers, for the session, that you dismissed the Kumbh bar.</li>
+  </ul>
+  <p id="analytics-choices"><button type="button" class="btn btn-outline" data-privacy-choices>Change my analytics choice</button></p>
   <h2 id="changes">Changes and contact</h2>
   <p>If this notice changes, the new version replaces this page. Questions: <a href="/contact/?topic=privacy">contact us</a>.</p>
 </div></section>
@@ -312,6 +320,7 @@
           <li><a href="/sources/">Our Sources</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/privacy/#analytics-choices" data-privacy-choices>Privacy choices</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/press/">Press</a></li>
           <li><a href="/advertise/">Advertise</a></li>
@@ -326,14 +335,15 @@
   </div>
 </footer>
 
-<!-- Deferred third-party: analytics loads last and never blocks rendering -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H04PTE8QL1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-H04PTE8QL1');
-</script>
 <script src="/site.js" defer></script>
+<!-- BEGIN:NT-ANALYTICS -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+window.NTA={q:[],track:function(){this.q.push([0,arguments])},user:function(){this.q.push([1,arguments])}};
+window.NT_ANALYTICS={"id":"G-H04PTE8QL1","hosts":["nashiktourism.com","www.nashiktourism.com"],"mode":"basic","v":1};NT_ANALYTICS.l=location.href;NT_ANALYTICS.r=document.referrer;
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+</script>
+<script src="/analytics.js" defer></script>
+<!-- END:NT-ANALYTICS -->
 </body>
 </html>

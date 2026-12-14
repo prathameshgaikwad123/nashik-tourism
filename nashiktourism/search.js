@@ -223,7 +223,7 @@
     return q;
   }
   function track(name, params) {
-    if (typeof window.gtag === 'function') { try { window.gtag('event', name, params); } catch (e) { /* analytics is optional */ } }
+    if (window.NTA) { try { window.NTA.track(name, params); } catch (e) { /* analytics is optional */ } }
   }
 
   window.NTSearch = { load: load, search: search, render: render, trackable: trackable, track: track,

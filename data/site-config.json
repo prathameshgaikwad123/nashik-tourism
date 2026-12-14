@@ -119,8 +119,21 @@
     "formEndpoint": "contact form is handled by the existing Formspree integration on /contact/"
   },
   "analytics": {
-    "_note": "GA4 (existing measurement ID) is on the home, discover, plan and destination pages and on every page added in this phase. sitewide=true makes apply-chrome add it to the remaining legacy guides too — a decision for the site owner, so it ships off.",
-    "sitewide": false
+    "_note": "GA4 loader and consent (ENG-001). measurementId is the one property the site reports to. hosts: the only hostnames that may send data; previews (*.pages.dev), localhost and CI never do. consent.mode: 'basic' loads no Google script until the visitor accepts; 'advanced' loads it at once with every storage permission denied (Google receives cookieless pings until the visitor accepts). Which one is acceptable is a decision for the site owner (and legal advice): it ships as 'basic', the stricter. Bump consent.version to ask every visitor again (for example after the privacy notice changes). sitewide=true puts the loader on every page that has a normal layout (the 17 legacy guides, /blog/, /about/, /contact/, /disclaimer/ had none).",
+    "enabled": true,
+    "measurementId": "G-H04PTE8QL1",
+    "hosts": [
+      "nashiktourism.com",
+      "www.nashiktourism.com"
+    ],
+    "sitewide": true,
+    "excludePaths": [
+      "/embed/"
+    ],
+    "consent": {
+      "mode": "basic",
+      "version": 1
+    }
   },
   "news": {
     "_note": "Google News / Discover. Every published update needs an image at least 1200px wide (validate-data fails otherwise). defaultImage is a photograph the site already owns (source 4032x2268, served here at 1600x900); cms.py uses it when an editor does not pass a more specific one.",
