@@ -22,6 +22,16 @@ def read(name):
     return open(os.path.join(ROOT, name), encoding="utf-8").read()
 
 
+ALERT_RE = re.compile(r"<!-- BEGIN:NT-SITE-ALERT(?:-CHIP)? -->.*?<!-- END:NT-SITE-ALERT(?:-CHIP)? -->", re.S)
+
+
+def sponsor_content(html):
+    """The page without the site's own closure notice (tools/apply-site-alert.py, added to this page by ENG-001). The notice is the
+    site's editorial notice, not the sponsor's text: it has its own heading and its own official-source link, and is tested in
+    test_site_alert.py. Every check below is about the sponsored content and is unchanged."""
+    return ALERT_RE.sub("", html)
+
+
 def page():
     return read(((FINAL if LIVE else PREVIEW).strip("/")) + "/index.html")
 
@@ -42,7 +52,7 @@ class Post2(unittest.TestCase):
             self.assertIn("PREVIEW", h)
 
     def test_badge_above_h1_and_disclosure_before_first_h2(self):
-        m = page()
+        m = sponsor_content(page())
         m = m[m.index("<main"):]
         self.assertLess(m.index('class="sponsored-label"'), m.index("<h1"))
         self.assertLess(m.index("data-sponsored-disclosure"), m.index("<h2"))
@@ -58,7 +68,7 @@ class Post2(unittest.TestCase):
         self.assertIn('<figcaption>Illustration supplied by the sponsor.</figcaption>', h)
 
     def test_exactly_two_external_links_all_sponsored_nofollow(self):
-        h = page()
+        h = sponsor_content(page())
         main = h[h.index("<main"):h.index("</main>")]
         ext = re.findall(r'<a\s[^>]*href="https?://(?!nashiktourism\.com)[^"]*"[^>]*>', main)
         self.assertEqual(len(ext), 2, ext)

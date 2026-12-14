@@ -58,7 +58,8 @@ def snan_date(fid):
 
 def table(caption, headers, rows, cls="wrap-text"):
     """rows: lists of html cells; the first cell is the row header."""
-    head = "".join('<th scope="col">%s</th>' % h for h in headers)
+    # the corner cell above the row headers is often blank; a blank <th> has no accessible name, so give it a hidden one
+    head = "".join('<th scope="col">%s</th>' % (h or '<span class="sr-only">Topic</span>') for h in headers)
     body = "".join("<tr><th scope=\"row\">%s</th>%s</tr>" % (r[0], "".join("<td>%s</td>" % c for c in r[1:])) for r in rows)
     return ('<div class="table-scroll" tabindex="0" role="region" aria-label="%s"><table class="key-facts %s"><caption>%s</caption>'
             '<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (esc("Table: " + caption), cls, esc(caption), head, body))

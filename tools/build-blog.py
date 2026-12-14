@@ -62,7 +62,7 @@ CSS = """    .blog-hero { background: var(--dark); padding: 8rem var(--gutter) 3
     .chip { display:inline-flex; align-items:center; gap:0.3rem; white-space:nowrap; min-height:var(--tap); padding:0 var(--s-4); border:1.5px solid var(--border-strong); border-radius:var(--r-pill); background:var(--white); color:var(--muted); font-family:var(--font-display); font-size:var(--t-eyebrow); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; transition:background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
     .chip:hover { border-color:var(--primary); color:var(--primary); }
     .chip[aria-pressed="true"] { background:var(--primary); border-color:var(--primary); color:#fff; }
-    .chip .n { font-size:0.65rem; opacity:0.75; font-weight:600; }
+    .chip .n { font-size:0.65rem; opacity:1; font-weight:600; }
     .guide-search { position:relative; flex:0 1 260px; }
     .guide-search input { width:100%; min-height:var(--tap); padding:0 var(--s-4) 0 2.4rem; border:1.5px solid var(--border-strong); border-radius:var(--r-pill); background:var(--white); font-family:var(--font-display); font-size:var(--t-meta); color:var(--ink); }
     .guide-search input:focus { border-color:var(--primary); }
