@@ -29,5 +29,7 @@ jobs:
         run: node tools/qa/interactions.js
       - name: No JavaScript
         run: node tools/qa/no-javascript.js
+      - name: Horizontal overflow on every page
+        run: node tools/qa/overflow-scan.js
       - name: Search ranking
         run: node tools/qa/search-test.js

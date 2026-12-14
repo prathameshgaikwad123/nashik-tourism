@@ -12,6 +12,7 @@ node tools/qa/viewports.js        # overflow, CLS, LCP, tap targets, image dims
 node tools/qa/interactions.js     # explorer, planner, guide filter, nav, keyboard
 node tools/qa/no-javascript.js    # what a crawler with JS disabled actually sees
 node tools/qa/search-test.js      # search ranking on the brief's example queries (no browser)
+node tools/qa/overflow-scan.js    # every sitemap page at 320 to 1920 px: fails if any page is wider than its screen (nowrap text, crowded header)
 python3 tools/qa/html_balance.py <files>   # tags balance, unique ids, no 'undefined'/'null' text
 python3 tools/qa/contrast.py      # computed contrast of every colour pair the design uses
 ```
