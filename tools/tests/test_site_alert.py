@@ -106,10 +106,51 @@ class BuiltPages(unittest.TestCase):
     def test_pages_it_was_not_asked_for_do_not_carry_it(self):
         named = set(sitealert.pages())
         for p in ("/discover-nashik/kushavarta-kund/", "/mr/trimbakeshwar-te-nashik-antar/", "/hi/trimbakeshwar-se-nashik-doori/",
-                  "/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/", "/", "/transport/trimbakeshwar-to-sula-vineyards/"):
+                  "/", "/transport/trimbakeshwar-to-sula-vineyards/"):
             with self.subTest(page=p):
                 self.assertNotIn(p, named)
                 self.assertNotIn("NT-SITE-ALERT", page(p))
+
+
+SPONSORED = ("/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/", "/blog/kaal-sarp-dosh-types-remedies-puja-trimbakeshwar/")
+
+
+class SponsoredPosts(unittest.TestCase):
+    """The notice is added to the sponsored guides deliberately (ENG-001): it is the site's own notice, above the sponsor's text, and
+    the sponsored content itself must not change."""
+
+    def test_both_sponsored_guides_carry_the_notice_once(self):
+        for p in SPONSORED:
+            with self.subTest(page=p):
+                self.assertIn(p, sitealert.pages())
+                h = page(p)
+                self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT -->"), 1)
+                self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT-CHIP -->"), 1)
+
+    def test_the_notice_sits_outside_the_sponsored_disclosure_and_is_not_sponsored_or_verified_content(self):
+        for p in SPONSORED:
+            with self.subTest(page=p):
+                h = page(p)
+                notice = re.search(r"<!-- BEGIN:NT-SITE-ALERT -->.*?<!-- END:NT-SITE-ALERT -->", h, re.S).group(0)
+                self.assertNotIn("data-sponsored", notice)
+                self.assertNotIn("sponsored", re.sub(r"\s+", " ", " ".join(re.findall(r'rel="([^"]*)"', notice))))
+                # the page still opens with its Sponsored badge above the title and its "Sponsored post" byline;
+                # the notice comes after them and before the sponsor's own text
+                body = h[h.index("<main"):]
+                self.assertLess(body.index('class="sponsored-label"'), body.index("<h1"))
+                self.assertLess(body.index("<h1"), body.index("<!-- BEGIN:NT-SITE-ALERT-CHIP -->"))
+                self.assertLess(body.index("<!-- BEGIN:NT-SITE-ALERT -->"), body.index("data-sponsored-disclosure"))
+                self.assertIn("Sponsored post &middot; Published", body[:body.index("<!-- BEGIN:NT-SITE-ALERT -->")])
+
+    def test_sponsored_content_is_unchanged_by_the_notice(self):
+        """Take the notice out and what is left is exactly what the sponsored builders wrote: still two sponsored/nofollow links."""
+        for p in SPONSORED:
+            with self.subTest(page=p):
+                h = page(p)
+                bare = re.sub(r"<!-- BEGIN:NT-SITE-ALERT(?:-CHIP)? -->.*?<!-- END:NT-SITE-ALERT(?:-CHIP)? -->\n?", "", h, flags=re.S)
+                self.assertNotIn("NT-SITE-ALERT", bare)
+                self.assertEqual(len(re.findall(r'<a [^>]*rel="sponsored nofollow"', bare)), 2)
+                self.assertEqual(len(re.findall(r"data-sponsored-disclosure", bare)), 1)
 
 
 class Lifecycle(unittest.TestCase):
