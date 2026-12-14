@@ -214,7 +214,7 @@ def pinddaan_dates():
     return ('<h2 id="pitru-paksha-2027-dates">When Is Pitru Paksha 2027? Dates for Pind Daan</h2>\n'
             '<p>%s <strong>Pitru Paksha 2027 is listed as running 15 to 29 September, with Sarva Pitru Amavasya on 29 September 2027.</strong> One listing gives 30 September for Sarva Pitru Amavasya, so the sources differ by a day. Tithis can differ by location, so confirm the day with your priest&rsquo;s Nashik panchang.</p>\n'
             '<ul>\n<li><a href="%s" rel="noopener" target="_blank">%s</a>: %s</li>\n<li><a href="%s" rel="noopener" target="_blank">%s</a>: %s</li>\n</ul>\n'
-            '<p class="qa-checked">Last checked %s. We could not open the Drik Panchang page directly; these dates come from its search listing and two other panchang sites, and have not been confirmed.</p>'
+            '<p class="qa-checked qa-checked-note">Last checked %s. We could not open the Drik Panchang page directly; these dates come from its search listing and two other panchang sites, and have not been confirmed.</p>'
             % (render.fact_badge(f["status"]), esc(a["source"]["url"]), esc(a["source"]["name"]), esc(a["value"]), esc(b["source"]["url"]), esc(b["source"]["name"]), esc(b["value"]), esc(fmt_date(f["lastCheckedAt"]))))
 
 
