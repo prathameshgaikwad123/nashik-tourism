@@ -1422,6 +1422,81 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "rbi",
+      "name": "Reserve Bank of India (working paper on grapes)",
+      "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=22721",
+      "category": "tourism",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for Maharashtra's share of grape production and the grower institutions of the Nashik belt",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "antiquity",
+      "name": "Antiquity (Cambridge University Press)",
+      "url": "https://www.cambridge.org/core/journals/antiquity/article/ethnoarchaeology-of-foreign-coins-in-india-reinterpreting-venetian-ducat-design-and-implications-for-archaeonumismatics/E886AB209CE40B9161B655280BDBB7B4",
+      "category": "attractions",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A peer-reviewed study with 2019 fieldwork in Nashik, cited for the jewellery trade, the number of showrooms in Saraf Bazaar and the putali dies; it concerns gold ornament traditions",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "tambat-study",
+      "name": "Journal of Heritage Management (2017 Tambat Ali study)",
+      "url": "https://doi.org/10.1177/2455929617726930",
+      "category": "attractions",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A 2017 study cited, through its DOI record and abstract, for Old Tambat Ali as living heritage and the reasons for the decline of its craft",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "hindustan-times",
+      "name": "Hindustan Times (Pune)",
+      "url": "https://www.hindustantimes.com/cities/pune-news/ngt-asks-authorities-to-submit-report-on-visitors-policy-ahead-of-fireflies-festival-101745694298984.html",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A 2025 report cited for the National Green Tribunal's request for a visitor-policy report before the fireflies festival",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "xerces",
+      "name": "Xerces Society",
+      "url": "https://xerces.org/endangered-species/fireflies/tourism",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A US conservation group cited only for general firefly-tourism guidance; it does not describe Bhandardara",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }
