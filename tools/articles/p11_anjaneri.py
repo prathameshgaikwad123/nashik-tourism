@@ -49,7 +49,7 @@ def body(fig):
     </ul>
 
     <h2 id="anjaneri-forest-rules">Are there forest restrictions at Anjaneri?</h2>
-    <p>The Free Press Journal reported on 17 July 2026 that the Nashik West Forest Division had issued strict guidelines for tourist destinations including Brahmagiri, Anjaneri, Harihar Fort, Dugarwadi Waterfall and Necklace Falls after an attack on tourists near Bhavli Dam, and that alcohol was strictly prohibited at these places, with legal action for people found intoxicated or misbehaving %(rep)s. Such orders can change. We could not obtain an Anjaneri-specific order for December 2026, so we do not say the hill is open or closed %(nv)s.</p>
+    <p>The Free Press Journal reported on 17 July 2026 that the Nashik West Forest Division had issued strict guidelines for tourist destinations including Brahmagiri, Anjaneri, <a href="/blog/harihar-fort-nashik-trek-safety/">Harihar Fort</a>, Dugarwadi Waterfall and Necklace Falls after an attack on tourists near Bhavli Dam, and that alcohol was strictly prohibited at these places, with legal action for people found intoxicated or misbehaving %(rep)s. Such orders can change. We could not obtain an Anjaneri-specific order for December 2026, so we do not say the hill is open or closed %(nv)s.</p>
     <p>Before you leave, ask the forest office or check notices from the <a href="https://nashik.gov.in/" rel="noopener noreferrer" target="_blank">Nashik district administration</a> and the Maharashtra Forest Department. A travel blog or a social media video is not permission to enter, and we have not verified any fee or entry gate %(nv)s.</p>
 
     <h2 id="what-to-carry">What should you carry and how should you behave?</h2>

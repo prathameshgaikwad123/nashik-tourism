@@ -1257,6 +1257,81 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "deshdoot",
+      "name": "Deshdoot (Nashik)",
+      "url": "https://deshdoot.com/nashik-news-tourists-banned-from-entering-harihar-fort/",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "An August 2026 Marathi report cited for the Harihar Fort entry ban and the reasons given",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "treks-and-trails",
+      "name": "Treks and Trails (alerts tracker)",
+      "url": "https://www.treksandtrails.in/alerts/",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A secondary closure tracker cited for the date of its last check and its stated post-reopening rules for Harihar Fort; never alone as confirmation",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "mtdc",
+      "name": "Maharashtra Tourism Development Corporation (MTDC) booking page",
+      "url": "https://www.mtdc.co/listing?tab=aquatic",
+      "category": "tourism",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited only as the place to check boating; the page is a search form with no activity details until a destination is chosen",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "highway-police",
+      "name": "Maharashtra Highway Traffic Police",
+      "url": "https://highwaypolice.maharashtra.gov.in/list-of-highway/",
+      "category": "transport",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for the listed length of the Mumbai-Thane-Nashik highway (190 km)",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "traveltriangle",
+      "name": "TravelTriangle",
+      "url": "https://traveltriangle.com/blog/shopping-in-nashik/",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A travel blog cited for descriptions and locations of Nashik markets; never alone as confirmation",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }
