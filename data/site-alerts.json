@@ -1,0 +1,23 @@
+{
+  "_about": "Which pages show a prominent notice for a published update, and where it is read from. The wording, source link, dates and expiry all come from the update record in data/updates.json (nothing is typed here), so they cannot drift. An alert shows only while its update is live; when the update expires or is archived, the next build (the daily rebuild) removes it, and the browser hides it at the expiry time without a rebuild. Placed by tools/apply-site-alert.py as the first element of the page's article body. Pages must exist; tests check that.",
+  "alerts": [
+    {
+      "updateId": "2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31",
+      "_pages": "The temple guide and the pages a visitor uses to plan a visit to the temple: the distance hub, every /transport/ route that ends at Trimbakeshwar, the things-to-do and hotels guides, and the 2-day itinerary that sends day 2 to Trimbakeshwar. Not the Marathi and Hindi distance pages: the notice is English and translations need the owner's proofreading. Not Kushavarta Kund (a separate bathing site; no source says it is closed). Not the sponsored post.",
+      "pages": [
+        "/discover-nashik/trimbakeshwar/",
+        "/discover-nashik/things-to-do-in-trimbakeshwar/",
+        "/blog/trimbakeshwar-to-nashik-distance-route/",
+        "/blog/hotels-near-trimbakeshwar/",
+        "/blog/nashik-2-day-itinerary/",
+        "/transport/nashik-cbs-to-trimbakeshwar/",
+        "/transport/nashik-road-station-to-trimbakeshwar/",
+        "/transport/nashik-airport-to-trimbakeshwar/",
+        "/transport/shirdi-to-trimbakeshwar/",
+        "/transport/mumbai-to-trimbakeshwar/",
+        "/transport/pune-to-trimbakeshwar/",
+        "/transport/igatpuri-to-trimbakeshwar/"
+      ]
+    }
+  ]
+}

@@ -69,7 +69,10 @@ def main():
             rows.append(("%s on %s" % (tn, bg[6:-1]), tv, bg, 4.5))
     badges = [("verified", "#0B5B3D", "#E3F3EC"), ("reported", "#6E4F12", "#FFF1D3"), ("not_verified (plain amber words on page backgrounds)", "#7A4E00", "var(--cream)"), ("not_verified on white", "#7A4E00", "var(--white)"), ("check-go note title", "#6B4A00", "#FDF6E6"), ("check-go note text", "var(--ink)", "#FDF6E6"),
               ("disputed", "#8F3B0E", "#FCE6D8"), ("cancelled", "#8A1C1C", "#F9DEDE"), ("status-notice body", "var(--body-clr)", "#FFF9EC"),
-              ("status-notice title", "var(--gold-deep)", "#FFF9EC")]
+              ("status-notice title", "var(--gold-deep)", "#FFF9EC"),
+              ("site-alert label and heading accent", "var(--saffron-deep)", "#FFF4E5"), ("site-alert title", "var(--ink)", "#FFF4E5"),
+              ("site-alert text", "var(--body-clr)", "#FFF4E5"), ("site-alert meta", "var(--stone-ink)", "#FFF4E5"), ("site-alert link", "var(--primary)", "#FFF4E5"),
+              ("site-alert icon (white on saffron-deep)", "#FFFFFF", "var(--saffron-deep)")]
     for n, fg, bg in badges:
         rows.append(("badge: " + n, fg, bg, 4.5))
     dark = [("on-dark", "var(--on-dark)", "var(--dark)"), ("on-dark-muted", "var(--on-dark-muted)", "var(--dark)"),

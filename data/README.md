@@ -14,6 +14,7 @@ and run `python3 tools/validate-data.py`. Git history is the revision history.
 | `accessibility.json` | Per-place access status and the hub's topics. Nothing is "verified accessible" without a source. |
 | `transport.json` | Modular transport sections: which facts, which official sources, which live-update categories each shows. |
 | `pages.json` | Metadata for hand-written guides (notice type, sources, verification status). |
+| `site-alerts.json` | Which pages show a prominent notice for a published update. The wording, source link, dates and expiry are read from the update record; this file only says where. An alert disappears by itself when its update expires (next build, and in the browser at the expiry time). To add one: publish the update with `tools/cms.py` (a high-risk item needs a named approver), then add its id and pages here. |
 | `changelog.json` | Visible revision history; also drives sitemap `lastmod` and the corrections log. |
 | `site-config.json` | Kumbh lifecycle phases, pipeline policy, freshness limits, analytics switch. |
 | `pipeline/candidates/` | Machine- or search-derived leads awaiting a human. **Never published by themselves.** |

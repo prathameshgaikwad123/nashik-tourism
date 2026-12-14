@@ -322,6 +322,7 @@
     $$('[data-expires]').forEach(function (card) {
       var t = Date.parse(card.getAttribute('data-expires'));
       if (!t || t >= now || card.getAttribute('data-status') === 'archived') return;
+      if (card.hasAttribute('data-site-alert')) { card.hidden = true; return; }   // a page notice simply goes away at its expiry
       card.setAttribute('data-status', 'archived');
       var badge = $('.st', card);
       if (badge) {
