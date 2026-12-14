@@ -25,7 +25,8 @@ from articles import (kit, p1_dharamshalas, p2_hotels_trimbak, p3_where_to_stay,
                       p28_genealogy, p29_saptashrungi, p30_khandeshi, p31_phalke, p32_ramshej, p33_pune_bus, p34_marathi_day,
                       p35_mangi_tungi, p36_dhamma_giri, p37_sweets, p38_naroshankar, p39_mamdapur, p40_kasara, p41_bohada,
                       p42_flag, p43_coin_museum, p44_upvas, p45_rang_mahal, p46_someshwar, p47_shirdi_bus, p48_dev_deepawali,
-                      p49_kapaleshwar, p50_muktidham, p51_vada_pav, p52_gondeshwar, p53_dhodap, p54_saputara_bus, p55_rahad)
+                      p49_kapaleshwar, p50_muktidham, p51_vada_pav, p52_gondeshwar, p53_dhodap, p54_saputara_bus, p55_rahad,
+                      p56_harihar, p57_sita_gufa, p58_gangapur, p59_name_origin, p60_mumbai_car, p61_cafes, p62_shopping)
 
 PAGES = [p1_dharamshalas, p2_hotels_trimbak, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly, p7_things_to_do_trimbak,
          # editorial batch 01 (11 Dec 2026): heritage day trips, misal, Pandavleni history, Anjaneri, airport to city, grape harvest
@@ -35,7 +36,8 @@ PAGES = [p1_dharamshalas, p2_hotels_trimbak, p4_ramkund_or_trimbak, p5_kushavart
          p28_genealogy, p29_saptashrungi, p30_khandeshi, p31_phalke, p32_ramshej, p33_pune_bus, p34_marathi_day,
          p35_mangi_tungi, p36_dhamma_giri, p37_sweets, p38_naroshankar, p39_mamdapur, p40_kasara, p41_bohada,
          p42_flag, p43_coin_museum, p44_upvas, p45_rang_mahal, p46_someshwar, p47_shirdi_bus, p48_dev_deepawali,
-         p49_kapaleshwar, p50_muktidham, p51_vada_pav, p52_gondeshwar, p53_dhodap, p54_saputara_bus, p55_rahad]
+         p49_kapaleshwar, p50_muktidham, p51_vada_pav, p52_gondeshwar, p53_dhodap, p54_saputara_bus, p55_rahad,
+         p56_harihar, p57_sita_gufa, p58_gangapur, p59_name_origin, p60_mumbai_car, p61_cafes, p62_shopping]
 
 
 def main():

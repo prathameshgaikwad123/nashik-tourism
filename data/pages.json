@@ -1319,6 +1319,117 @@
         "loksatta",
         "pudhari"
       ]
+    },
+    "/blog/harihar-fort-nashik-trek-safety/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-14",
+      "sources": [
+        "freepressjournal",
+        "deshdoot",
+        "treks-and-trails"
+      ]
+    },
+    "/blog/sita-gufa-nashik-ramayana-visitor-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-14",
+      "sources": [
+        "nashik-district",
+        "maharashtra-tourism"
+      ]
+    },
+    "/blog/gangapur-dam-nashik-boating-sunset/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-14",
+      "sources": [
+        "maharashtra-tourism",
+        "freepressjournal",
+        "times-of-india",
+        "nashik-district",
+        "mtdc"
+      ]
+    },
+    "/blog/how-nashik-got-its-name-history/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "nashik-district"
+      ]
+    },
+    "/blog/mumbai-to-nashik-by-car-road-trip/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-14",
+      "sources": [
+        "highway-police",
+        "nashik-district",
+        "pib",
+        "times-of-india"
+      ]
+    },
+    "/blog/nashik-cafes-for-couples-weekend/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "nashik-district",
+        "maharashtra-tourism"
+      ]
+    },
+    "/blog/nashik-shopping-markets-local-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "so-city",
+        "holidify",
+        "traveltriangle"
+      ]
     }
   }
 }
