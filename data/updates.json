@@ -40,13 +40,13 @@
       "summary": "The Shri Trimbakeshwar Devasthan Trust says that, under an order dated 2 December 2026 by the Collector of Nashik as Chairman of the District Disaster Management Authority, Shri Trimbakeshwar Temple is closed to all devotees from 5 December 2026 to 31 January 2027. Do not plan a darshan visit in this period, and check the Trust's notice before you travel.",
       "category": "Government",
       "status": "confirmed",
-      "contentStatus": "draft",
+      "contentStatus": "published",
       "sourceId": "trimbakeshwar-devasthan",
       "sourceName": "Shri Trimbakeshwar Devasthan Trust: notice on its website citing the Nashik Collector's order of 2 December 2026",
       "sourceUrl": "https://www.trimbakeshwartrust.com/",
-      "publishedAt": "2026-12-14T12:00:00+05:30",
-      "verifiedAt": null,
-      "lastCheckedAt": "2026-12-14T11:58:55+05:30",
+      "publishedAt": "2026-12-14T14:45:00+05:30",
+      "verifiedAt": "2026-12-14",
+      "lastCheckedAt": "2026-12-14",
       "image": {
         "url": "https://res.cloudinary.com/duhuxaukd/image/upload/f_jpg,q_auto,c_fill,g_auto,ar_16:9,w_1600/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg",
         "width": 1600,
@@ -65,8 +65,8 @@
         "/discover-nashik/things-to-do-in-trimbakeshwar/"
       ],
       "origin": "manual",
-      "approvedBy": null,
-      "approvedAt": null
+      "approvedBy": "NashikTourism Team",
+      "approvedAt": "2026-12-14"
     }
   ]
 }
