@@ -85,6 +85,7 @@ the reason. Details: `data/README.md`.
 | `/about/editorial-team/`, `/advertise/` | `build-about-pages.py` | seo, monetization |
 | quick answer, byline, Article / FAQ / breadcrumb JSON-LD on the other guides | `apply-aeo.py` | pages (front-matter), changelog |
 | booking-link rel and affiliate parameters, every page | `apply-affiliate.py` | monetization, env |
+| prominent notice (chip under the title + full notice at the top of the article) on the pages named in `data/site-alerts.json`, while its update is live | `apply-site-alert.py` (`tools/nt/sitealert.py`) | site-alerts, updates |
 | `sitemap.xml` | `build-sitemap.py` | changelog, front-matter dates |
 | `robots.txt`, `_redirects`, `llms.txt`, `llms-full.txt`, IndexNow key file | `build-seo-files.py` | redirects, seo |
 
