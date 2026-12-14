@@ -1080,6 +1080,9 @@ footer { background: var(--dark); padding: var(--s-16) var(--gutter) var(--s-8);
 .sec p.prose, .prose p { font-size: 1rem; color: var(--body-clr); line-height: var(--lh-prose); max-width: var(--measure); margin-bottom: var(--s-4); }
 .prose a, .sec .sec-sub a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
 .prose a:hover, .sec .sec-sub a:hover { color: var(--saffron-deep); }
+/* In-body contextual links (tools/apply-contextual-links.py) are plain <p> elements: without this rule their links had no underline and no colour, so a reader could not tell them from text (WCAG 1.4.1). Same look as .prose a. */
+.ctx-link a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.ctx-link a:hover { color: var(--saffron-deep); }
 .prose ul, .prose ol { margin: 0 0 var(--s-4) 1.3rem; }
 .prose li { color: var(--body-clr); line-height: var(--lh-body); margin-bottom: var(--s-2); max-width: var(--measure); }
 .prose h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--ink); margin: var(--s-6) 0 var(--s-2); }

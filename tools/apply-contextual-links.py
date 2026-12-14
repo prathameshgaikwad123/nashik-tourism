@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-In-body contextual links into /kumbh-mela-2027/, /blog/where-to-stay-nashik-kumbh-mela/ and /blog/kumbh-mela-2027-all-snan-dates/
-(PR E3 item 7), from data/contextual-links.json. Marker based and idempotent; run after the page builders and before apply-chrome.
+In-body contextual links from data/contextual-links.json: into /kumbh-mela-2027/, /blog/where-to-stay-nashik-kumbh-mela/ and
+/blog/kumbh-mela-2027-all-snan-dates/ (PR E3 item 7), and, from the Step 01 follow-up, the accommodation sub-guides, the Ramkund guide
+and the Trimbakeshwar pages where a page already discusses them. Marker based and idempotent; run after the page builders and before apply-chrome.
 
 Usage:  python3 tools/apply-contextual-links.py [--check]
 """
