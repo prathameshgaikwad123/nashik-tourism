@@ -95,7 +95,7 @@ def after_history():
       <section id="best-time-to-visit-sula-vineyards">
         <h2>Best time to visit Sula Vineyards</h2>
         <p>Sula&rsquo;s FAQ says the vineyards are &ldquo;beautiful all year around&rdquo; and that each season gives a different experience, with green rows and a full Gangapur lake as the draw %(c)s. We have no official statement on a single best month.</p>
-        <p>General planning, not an official rule: the cooler months after the monsoon are the most comfortable for being outdoors, the rains turn the hills green, and weekday afternoons are usually quieter than weekends. SulaFest is the estate&rsquo;s wine and music festival. The only date on Sula&rsquo;s FAQ is a 2025 one, so we publish no SulaFest date for 2027 and have no source for harvest-season dates. See our <a href="/blog/best-time-to-visit-nashik/">month-by-month Nashik guide</a>.</p>
+        <p>For how Nashik became a wine region, see <a href='/blog/why-nashik-wine-capital-india/'>why Nashik is the wine capital</a>. General planning, not an official rule: the cooler months after the monsoon are the most comfortable for being outdoors, the rains turn the hills green, and weekday afternoons are usually quieter than weekends. SulaFest is the estate&rsquo;s wine and music festival. The only date on Sula&rsquo;s FAQ is a 2025 one, so we publish no SulaFest date for 2027 and have no source for harvest-season dates. See our <a href="/blog/best-time-to-visit-nashik/">month-by-month Nashik guide</a>.</p>
       </section>
 
       <section id="other-nashik-wineries">

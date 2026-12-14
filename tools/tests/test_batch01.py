@@ -34,7 +34,8 @@ SLUGS = ["heritage-day-trips-near-nashik", "nashik-misal-pav-food-guide", "panda
          "harihar-fort-nashik-trek-safety", "sita-gufa-nashik-ramayana-visitor-guide", "gangapur-dam-nashik-boating-sunset", "how-nashik-got-its-name-history",
          "mumbai-to-nashik-by-car-road-trip", "nashik-cafes-for-couples-weekend", "nashik-shopping-markets-local-guide",
          "dugarwadi-waterfall-nashik-access-safety", "maharashtrian-thali-nashik-food-guide", "nashik-photography-locations-guide", "romantic-things-to-do-nashik-couples",
-         "surat-to-nashik-bus-train-road-guide", "tringalwadi-fort-igatpuri-trek-history"]
+         "surat-to-nashik-bus-train-road-guide", "tringalwadi-fort-igatpuri-trek-history",
+         "why-nashik-wine-capital-india", "nashik-saraf-bazaar-silver-jewellery", "nashik-tambat-ali-copper-craft", "bhandardara-fireflies-season-2027", "things-to-do-nashik-at-night"]
 # The Nagar Pradakshina page re-uses the site's existing dated "Verified" Kumbh facts (the Pradakshina and Amrut Snan dates, verified 22 Nov 2026) through
 # the fact chips; nothing new on any page may be marked verified.
 VERIFIED_FACT_PAGES = {"nashik-kumbh-nagar-pradakshina-2027"}

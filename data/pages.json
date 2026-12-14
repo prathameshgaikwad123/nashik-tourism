@@ -1523,6 +1523,84 @@
         "etrain",
         "distancesfrom"
       ]
+    },
+    "/blog/why-nashik-wine-capital-india/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "indian-express",
+        "rbi",
+        "maharashtra-tourism",
+        "nashik-district"
+      ]
+    },
+    "/blog/nashik-saraf-bazaar-silver-jewellery/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "pib",
+        "antiquity",
+        "so-city",
+        "traveltriangle"
+      ]
+    },
+    "/blog/nashik-tambat-ali-copper-craft/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "tambat-study"
+      ]
+    },
+    "/blog/bhandardara-fireflies-season-2027/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-14",
+      "sources": [
+        "sakal",
+        "hindustan-times",
+        "xerces"
+      ]
+    },
+    "/blog/things-to-do-nashik-at-night/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "maharashtra-police"
+      ]
     }
   }
 }

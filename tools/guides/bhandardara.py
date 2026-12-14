@@ -85,7 +85,7 @@ def build():
     <p>Kalsubai, reported as Maharashtra&rsquo;s highest peak, lies about 12 km from Bhandardara %(c)s. Any trek is a physical commitment and conditions change with the weather; check with local operators and the forest department before you go.</p>
 
     <h2 id="fireflies-season">When is the fireflies season at Bhandardara?</h2>
-    <p>Travel guides place the firefly display in the pre-monsoon window, roughly <strong>May to June</strong>, shifting with the arrival of the monsoon, and say it fades as regular rain sets in %(c)s. Dates vary by year and there is no official calendar that we found. Reporting also links unsustainable tourism and habitat change to falling firefly numbers (%(monga)s), so watch from a distance, avoid torches and flash photography, and stay on paths. This is general advice, not an official rule.</p>
+    <p>Travel guides place the firefly display in the pre-monsoon window, roughly <strong>May to June</strong>, shifting with the arrival of the monsoon, and say it fades as regular rain sets in %(c)s. Dates vary by year and there is no official calendar that we found. See our <a href="/blog/bhandardara-fireflies-season-2027/">fireflies 2027 guide</a> for the 2026 rules and responsible viewing. Reporting also links unsustainable tourism and habitat change to falling firefly numbers (%(monga)s), so watch from a distance, avoid torches and flash photography, and stay on paths. This is general advice, not an official rule.</p>
 
     <h2 id="igatpuri-vs-bhandardara">Igatpuri or Bhandardara: which should you choose?</h2>
     <p>Many visitors combine them, since Igatpuri is on the way from Mumbai. The table compares what the sources let us say.</p>
