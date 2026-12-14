@@ -39,6 +39,12 @@ def updates():
     return json.load(open(os.path.join(REPO, "data", "updates.json"), encoding="utf-8"))["updates"]
 
 
+def paged_updates():
+    """The updates that get their own /updates/<id>/ page (build-updates.update_pages): published, updated or archived.
+    A draft or an item under review has no page until an editor publishes it."""
+    return [u for u in updates() if u["contentStatus"] in ("published", "updated", "archived")]
+
+
 class RobotsMeta(unittest.TestCase):
     def test_every_page_states_index_follow_max_image_preview_or_a_page_level_noindex(self):
         for f in pages():
@@ -70,14 +76,17 @@ class UpdateImages(unittest.TestCase):
 
 class NewsPages(unittest.TestCase):
     def test_every_published_update_has_its_own_page_with_newsarticle_schema(self):
-        for u in updates():
+        for u in paged_updates():
             h = read("/updates/%s/" % u["id"])
             ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1))
             art = next(n for n in ld["@graph"] if n["@type"] == "NewsArticle")
             self.assertEqual(art["datePublished"], u["publishedAt"])
             self.assertTrue(art["dateModified"])
             self.assertEqual(art["author"]["@type"], "Organization")
-            self.assertEqual(art["author"]["@id"], "https://nashiktourism.com/#organization")
+            # The author is the editorial team (own @id, no personal name), part of the site Organization, which publishes.
+            self.assertEqual(art["author"]["@id"], "https://nashiktourism.com/#editorial-team")
+            self.assertEqual(art["author"]["parentOrganization"]["@id"], "https://nashiktourism.com/#organization")
+            self.assertEqual(art["publisher"]["@id"], "https://nashiktourism.com/#organization")
             self.assertGreaterEqual(art["image"][0]["width"], 1200)
             self.assertIn("Published", h)
             self.assertIn("Updated", h)
@@ -95,7 +104,7 @@ class NewsPages(unittest.TestCase):
 
     def test_sitemap_has_update_pages_with_lastmod(self):
         xml = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
-        for u in updates():
+        for u in paged_updates():
             m = re.search(r"<loc>https://nashiktourism.com/updates/%s/</loc>(.*?)</url>" % re.escape(u["id"]), xml, re.S)
             self.assertIsNotNone(m)
             self.assertRegex(m.group(1), r"<lastmod>")

@@ -43,8 +43,15 @@ def author():
 
 
 def author_id():
-    """Articles are credited to the site's Organization; there is no personal author."""
-    return ORG_ID
+    """Articles are credited to the site's editorial team, an Organization that is part of the site's Organization; there is no personal author.
+    It has its own @id: giving the site Organization's @id a second name ("Editorial Team" vs "NashikTourism.com") made one entity carry two names."""
+    return SITE + "/#" + author()["id"]
+
+
+def author_ld():
+    """The author node used on every article and declared in full on the editorial-team page (the byline's rel="author" target)."""
+    a = author()
+    return {"@type": "Organization", "@id": author_id(), "name": a["name"], "url": SITE + a["path"], "parentOrganization": {"@id": ORG_ID}}
 
 
 # ── JSON-LD ──────────────────────────────────────────────────────────────────
@@ -70,7 +77,7 @@ def website_ld():
 def article_ld(path, headline, description, published, modified, image=None, kind="Article", about=None):
     d = {"@type": kind, "@id": SITE + path + "#article", "headline": headline[:110], "description": description,
          "datePublished": published, "dateModified": modified or published,
-         "author": {"@type": "Organization", "@id": ORG_ID, "name": author()["name"], "url": SITE + "/"},
+         "author": author_ld(),
          "publisher": {"@id": ORG_ID},
          "mainEntityOfPage": {"@type": "WebPage", "@id": SITE + path},
          "isPartOf": {"@id": WEBSITE_ID}, "inLanguage": "en-IN"}

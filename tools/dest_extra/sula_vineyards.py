@@ -130,6 +130,6 @@ def kumbh_changes():
     return ""
 
 
-def article_ld(url_path, modified):
-    return aeo.article_ld(url_path, "Sula Vineyards Nashik: timings, entry fee, tours and how to reach", DESCRIPTION, PUBLISHED, modified, None,
+def article_ld(url_path, modified, image=None):
+    return aeo.article_ld(url_path, "Sula Vineyards Nashik: timings, entry fee, tours and how to reach", DESCRIPTION, PUBLISHED, modified, image,
                           about={"@id": "https://nashiktourism.com" + url_path + "#attraction"})

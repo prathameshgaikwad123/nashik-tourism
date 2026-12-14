@@ -126,6 +126,6 @@ def kumbh_changes():
     return ""
 
 
-def article_ld(url_path, modified):
-    return aeo.article_ld(url_path, "Panchavati Nashik: places to visit, timings and walking map", DESCRIPTION, PUBLISHED, modified, None,
+def article_ld(url_path, modified, image=None):
+    return aeo.article_ld(url_path, "Panchavati Nashik: places to visit, timings and walking map", DESCRIPTION, PUBLISHED, modified, image,
                           about={"@id": "https://nashiktourism.com" + url_path + "#attraction"})

@@ -62,9 +62,10 @@ def editorial_team_page():
   <p>Found a mistake or an out-of-date figure? <a href="/contact/?topic=content">Tell us</a>, with the official source if you have it. Corrections are logged on the <a href="/editorial-policy/#corrections">editorial policy page</a>.</p>
 </div></div></section>
 """ % {"items": "".join(items)}
-    ld = [{"@type": "AboutPage", "@id": SITE + a["path"] + "#webpage", "url": SITE + a["path"], "name": a["name"],
-           "about": {"@id": aeo.ORG_ID}, "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en-IN"},
-          aeo.organization_ld()]
+    # pagekit already emits this page's AboutPage node (same @id, named after the title); this only adds what it is about, so the
+    # one @id does not carry two names. The editorial team (every article's author) is declared here, linked to its parent Organization.
+    ld = [{"@type": "AboutPage", "@id": SITE + a["path"] + "#webpage", "about": {"@id": aeo.author_id()}},
+          aeo.author_ld(), aeo.organization_ld()]
     html = pagekit.render(a["path"], "Editorial team: how NashikTourism.com researches and verifies",
                           "How the NashikTourism.com Editorial Team researches, verifies and updates its Nashik guides: official sources first, a status on every claim, dated updates and logged corrections.",
                           body, crumbs=[("Home", "/"), ("About", "/about/"), ("Editorial team", a["path"])], css=CSS, jsonld=ld, raw_title=True,

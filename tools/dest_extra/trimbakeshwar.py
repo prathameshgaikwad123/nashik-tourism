@@ -177,5 +177,5 @@ def kumbh_changes():
         ("kumbh.sadhugram.locations", "Sadhugram:")))
 
 
-def article_ld(url_path, modified):
-    return aeo.article_ld(url_path, "Trimbakeshwar Temple: darshan, pujas, how to reach and Kumbh 2027", DESCRIPTION, PUBLISHED, modified, None, about={"@id": "https://nashiktourism.com" + url_path + "#attraction"})
+def article_ld(url_path, modified, image=None):
+    return aeo.article_ld(url_path, "Trimbakeshwar Temple: darshan, pujas, how to reach and Kumbh 2027", DESCRIPTION, PUBLISHED, modified, image, about={"@id": "https://nashiktourism.com" + url_path + "#attraction"})

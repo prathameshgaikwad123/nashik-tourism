@@ -566,7 +566,7 @@ def build(dest):
         "x_top": x.top() if x and hasattr(x, "top") else "",
         "h1": getattr(x, "H1", None) or dest["name"],
         "byline": aeo.byline(modified, None, x.PUBLISHED) if x else "",
-        "article_ld": ("\n      " + json.dumps(x.article_ld("/discover-nashik/%s/" % slug, modified), ensure_ascii=False, indent=2).replace("\n", "\n      ") + ",") if x else "",
+        "article_ld": ("\n      " + json.dumps(x.article_ld("/discover-nashik/%s/" % slug, modified, og_img(dest)), ensure_ascii=False, indent=2).replace("\n", "\n      ") + ",") if x else "",
         "nav_x1": "".join('      <li><a href="#%s">%s</a></li>\n' % n for n in x.NAV[:4]) if x else "",
         "nav_x2": "".join('\n      <li><a href="#%s">%s</a></li>' % n for n in x.NAV[4:]) if x else "",
         "during_kumbh": kumbh_section_html(dest),

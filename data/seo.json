@@ -14,7 +14,7 @@
     "name": "NashikTourism.com Editorial Team",
     "byline": "the NashikTourism.com Editorial Team",
     "path": "/about/editorial-team/",
-    "_note": "No personal name appears anywhere on the site. Articles are credited to the site's Organization entity; the page at `path` explains how the team researches and verifies, with no names."
+    "_note": "No personal name appears anywhere on the site. Articles are credited to the editorial team as an Organization node (@id https://nashiktourism.com/#<id>, parentOrganization = the site Organization, which is the publisher); the page at `path` declares it and explains how the team researches and verifies, with no names."
   },
   "bing": {
     "verificationEnvVar": "NT_MSVALIDATE",

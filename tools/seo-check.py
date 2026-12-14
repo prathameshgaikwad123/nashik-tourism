@@ -11,6 +11,16 @@ Errors (fail):
   from sitemap.xml (or a noindex/missing page IN it), invalid JSON-LD, broken
   breadcrumb, missing Open Graph / Twitter tags, anything other than exactly one
   <h1>, broken internal links and broken #anchors, images without alt/size.
+  Crawl and identity rules (Step 01): sitemap.xml parses, every <loc> is an absolute
+  https URL on the production origin with no query, lastmod is a real past date and
+  equals the page's Article dateModified; robots.txt names the sitemap and lets
+  Googlebot, Bingbot and OAI-SearchBot fetch every sitemap URL and the CSS/JS;
+  /preview/ stays disallowed, noindex and header-protected; og:url equals the
+  canonical; share images are absolute https and local ones exist; one name per
+  JSON-LD @id; no "</script" inside JSON-LD; every Article has an image; the 404
+  page is noindex; _redirects has no wildcard rules and a no-slash 301 for every
+  page; every indexable /blog/ guide is listed on /blog/; every indexable,
+  non-sponsored page is in the site search index.
 Warnings: heading-level skips, orphan pages (no inbound link), title/description
 length, links to pages carrying noindex.
 """
@@ -35,6 +45,7 @@ class Page(HTMLParser):
         self.title = None
         self._in_title = False
         self.meta = {}
+        self.robots_metas = []      # every robots / googlebot / bingbot directive: crawlers apply the most restrictive one
         self.canonical = []
         self.headings = []
         self.ids = set()
@@ -61,6 +72,9 @@ class Page(HTMLParser):
             key = a.get("name") or a.get("property")
             if key:
                 self.meta[key.lower()] = a.get("content", "")
+                if key.lower() in ("robots", "googlebot", "bingbot"):
+                    self.robots_metas.append(a.get("content", "").lower())
+                    self.meta["robots"] = ", ".join(self.robots_metas)   # every rule that reads meta["robots"] sees all directives
         elif tag == "link" and "canonical" in (a.get("rel") or "").split():
             self.canonical.append(a.get("href"))
         elif tag == "script" and a.get("type") == "application/ld+json":
@@ -109,6 +123,138 @@ def load_sitemap():
     return set(re.findall(r"<loc>%s(.*?)</loc>" % re.escape(SITE), open(p, encoding="utf-8").read()))
 
 
+CRAWLERS = ("Googlebot", "Bingbot", "OAI-SearchBot")      # search engines and ChatGPT search; the training-crawler policy is the owner's and is not tested here
+ESSENTIAL_ASSETS = ("/style.css", "/site.js", "/search.js")
+
+
+def _ld_nodes(obj):
+    if isinstance(obj, dict):
+        yield obj
+        for v in obj.values():
+            yield from _ld_nodes(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _ld_nodes(v)
+
+
+def crawl_and_identity_checks(pages, raw_pages, indexable, err):
+    """Crawlability, sitemap, canonical and entity rules added in Step 01 (see the module docstring)."""
+    import xml.etree.ElementTree as ET
+    from urllib.robotparser import RobotFileParser
+    from nt import store
+
+    today = store.now().date().isoformat()
+    origin = urlparse(SITE)
+
+    # sitemap.xml: parses, absolute production URLs, honest lastmod
+    lastmods = {}
+    try:
+        root = ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot()
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        for u in root.findall("s:url", ns):
+            loc = (u.findtext("s:loc", default="", namespaces=ns) or "").strip()
+            lm = (u.findtext("s:lastmod", default="", namespaces=ns) or "").strip()
+            p = urlparse(loc)
+            if p.scheme != "https" or p.netloc != origin.netloc or p.query or p.fragment or not p.path.endswith("/"):
+                err(loc, "sitemap <loc> must be an absolute https URL on %s with a trailing slash and no query" % origin.netloc)
+            if lm:
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm):
+                    err(p.path, "sitemap lastmod %r is not YYYY-MM-DD" % lm)
+                elif lm > today:
+                    err(p.path, "sitemap lastmod %s is in the future" % lm)
+                lastmods[p.path] = lm
+    except (ET.ParseError, OSError) as e:
+        err("/sitemap.xml", "sitemap does not parse: %s" % e)
+
+    # robots.txt: names the sitemap, and the search crawlers can reach every sitemap URL and the assets that render it
+    robots_txt = open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read()
+    if "Sitemap: %s/sitemap.xml" % SITE not in robots_txt.splitlines():
+        err("/robots.txt", "robots.txt must name %s/sitemap.xml" % SITE)
+    rp = RobotFileParser()
+    rp.parse(robots_txt.splitlines())
+    for bot in CRAWLERS:
+        for p in sorted(set(lastmods) | set(ESSENTIAL_ASSETS)):
+            if not rp.can_fetch(bot, SITE + p):
+                err(p, "robots.txt blocks %s" % bot)
+    # private previews: disallowed, noindex in the page, and noindex by header (Cloudflare Pages _headers)
+    if "Disallow: /preview/" not in robots_txt:
+        err("/robots.txt", "robots.txt must Disallow /preview/")
+    headers = open(os.path.join(ROOT, "_headers"), encoding="utf-8").read()
+    if not re.search(r"^/preview/\*\n\s+X-Robots-Tag: noindex", headers, re.M):
+        err("/_headers", "/preview/* must send X-Robots-Tag: noindex")
+    for path, p in pages.items():
+        if path.startswith("/preview/") and "noindex" not in p.meta.get("robots", ""):
+            err(path, "preview page without noindex")
+    if "noindex" not in pages.get("/404.html", Page()).meta.get("robots", ""):
+        err("/404.html", "the 404 page must carry noindex (the host also serves it at /404 with a 200)")
+
+    # _redirects: permanent, no wildcards that could swallow real paths, and a no-slash rule for every page
+    rules = [ln.split() for ln in open(os.path.join(ROOT, "_redirects"), encoding="utf-8").read().splitlines()
+             if ln.strip() and not ln.lstrip().startswith("#")]
+    sources = {}
+    for r in rules:
+        if len(r) != 3 or r[2] != "301":
+            err("/_redirects", "rule is not 'from to 301': %s" % " ".join(r))
+        elif "*" in r[0] or ":" in r[0]:
+            err("/_redirects", "wildcard/placeholder rule could swallow real paths: %s" % " ".join(r))
+        else:
+            sources[r[0]] = r[1]
+    for path in sorted(pages):
+        if path.endswith("/") and path != "/" and sources.get(path.rstrip("/")) != path:
+            err(path, "no '%s %s 301' rule in _redirects" % (path.rstrip("/"), path))
+
+    # page-level: canonical/og:url agreement, share images, JSON-LD identity and safety
+    names_by_id = defaultdict(set)
+    for path, p in sorted(pages.items()):
+        raw = raw_pages[path]
+        if p.canonical and p.meta.get("og:url") and p.meta["og:url"] != p.canonical[0]:
+            err(path, "og:url %s != canonical %s" % (p.meta["og:url"], p.canonical[0]))
+        for key in ("og:image", "twitter:image"):
+            v = p.meta.get(key)
+            if not v:
+                continue
+            u = urlparse(v)
+            if u.scheme != "https":
+                err(path, "%s must be an absolute https URL: %s" % (key, v[:80]))
+            elif u.netloc == origin.netloc and not os.path.isfile(os.path.join(ROOT, unquote(u.path).lstrip("/"))):
+                err(path, "%s points at a missing file: %s" % (key, u.path))
+        for block in p.jsonld:
+            if re.search(r"</script|<!--", block, re.I):
+                err(path, "JSON-LD contains '</script' or '<!--' (unsafe inside a script element)")
+            try:
+                data = json.loads(block)
+            except ValueError:
+                continue      # reported above
+            for n in _ld_nodes(data):
+                if n.get("@id") and n.get("name") and n.get("@type"):
+                    names_by_id[n["@id"]].add(n["name"])
+                if n.get("@type") in ("Article", "NewsArticle", "BlogPosting") and path in indexable:
+                    if not n.get("image"):
+                        err(path, "%s structured data has no image" % n["@type"])
+                    dm = str(n.get("dateModified", ""))[:10]
+                    if dm and path in lastmods and lastmods[path] != dm:
+                        err(path, "sitemap lastmod %s != %s dateModified %s" % (lastmods[path], n["@type"], dm))
+    for i, names in sorted(names_by_id.items()):
+        if len(names) > 1:
+            err(i, "one JSON-LD @id carries several names: %s" % " | ".join(sorted(names)))
+
+    # the guide index: every indexable /blog/ guide is listed on /blog/ (a guide published without a posts.json entry used to vanish from it)
+    blog_index = set(re.findall(r'href="(/blog/[^"#?]+/)"', raw_pages.get("/blog/", "")))
+    for path in sorted(indexable):
+        if path.startswith("/blog/") and path != "/blog/" and path not in blog_index:
+            err(path, "indexable guide not listed on /blog/ (add it to posts.json)")
+
+    # site search: every indexable page a reader can reach must also be findable (paid posts are listed only on /blog/)
+    try:
+        docs = json.load(open(os.path.join(ROOT, "search-index.json"), encoding="utf-8"))["docs"]
+        in_search = {d["u"] for d in docs}
+        for path in sorted(indexable - {"/404.html", "/search/"}):
+            if path.endswith("/") and path not in in_search and "data-sponsored-disclosure" not in raw_pages[path]:
+                err(path, "indexable page missing from search-index.json")
+    except (OSError, ValueError, KeyError) as e:
+        err("/search-index.json", "search index unreadable: %s" % e)
+
+
 def main():
     pages, errors, warnings, page_text, raw_pages = {}, [], [], {}, {}
     for dirpath, _d, files in os.walk(ROOT):
@@ -134,7 +280,9 @@ def main():
     indexable = set()
     for path, p in sorted(pages.items()):
         robots = p.meta.get("robots", "")
-        noindex = "noindex" in robots
+        noindex = "noindex" in robots or "none" in re.split(r"[\s,]+", robots)
+        if len(p.robots_metas) > 1:
+            err(path, "%d robots meta tags (%s): crawlers apply the most restrictive, keep one" % (len(p.robots_metas), " | ".join(p.robots_metas)))
         if not noindex:
             indexable.add(path)
         if not p.title or not p.title.strip():
@@ -354,6 +502,8 @@ def main():
                 err("/blog/%s/" % post["slug"], "posts.json excerpt differs from the page meta description")
     except (OSError, ValueError):
         pass
+
+    crawl_and_identity_checks(pages, raw_pages, indexable, err)
 
     print("pages: %d (%d indexable); sitemap URLs: %d" % (len(pages), len(indexable), len(sitemap)))
     for w in warnings:
