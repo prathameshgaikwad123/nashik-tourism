@@ -184,7 +184,8 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await p.route('**/updates/',async r=>{const resp=await r.fetch(); let body=await resp.text();
      body=body.replace(/data-status="changed"/,'data-status="changed" data-expires="2020-01-01T23:59:59+05:30"'); r.fulfill({response:resp,body});});
    await p.goto(B+'/updates/',{waitUntil:'load'}); await p.waitForTimeout(400);
-   ok('an update past its expiry is shown as Archived without a rebuild', await p.$eval('.update-card',e=>e.getAttribute('data-status')==='archived' && /Archived/.test(e.querySelector('.st').textContent)));
+   // Assert on the card the route handler modified (found by the injected expiry), not on whichever card happens to be first on the page.
+   ok('an update past its expiry is shown as Archived without a rebuild', await p.$eval('.update-card[data-expires="2020-01-01T23:59:59+05:30"]',e=>e.getAttribute('data-status')==='archived' && /Archived/.test(e.querySelector('.st').textContent)).catch(()=>false));
    await c.close(); }
  for (const [when, wantBand, wantTop, wantReduced] of [['2026-10-04T10:00:00+05:30',false,true,false],['2027-08-02T10:00:00+05:30',true,true,false],['2028-08-05T10:00:00+05:30',false,false,true]]) {
    const c=await ctx(b); const p=await c.newPage();
