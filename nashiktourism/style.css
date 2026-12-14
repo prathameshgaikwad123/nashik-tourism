@@ -1543,3 +1543,5 @@ html.strip-off .kumbh-strip { display: none; }
 .qa-row h3 { margin: 0 0 .25rem; font-size: 1rem; }
 .qa-row p { margin: 0; }
 .qa-checked { font-size: .8rem; color: var(--muted, #6b6258); white-space: nowrap; }
+/* A long, sentence-length checked note: let it wrap (nowrap above is for the short inline stamp). */
+.qa-checked.qa-checked-note { white-space: normal; overflow-wrap: anywhere; }
