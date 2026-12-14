@@ -14,6 +14,16 @@ CFG = json.load(open(os.path.join(DATA, "beecodes-post1.json"), encoding="utf-8"
 PATH = CFG["finalPath"]
 
 
+ALERT_RE = re.compile(r"<!-- BEGIN:NT-SITE-ALERT(?:-CHIP)? -->.*?<!-- END:NT-SITE-ALERT(?:-CHIP)? -->", re.S)
+
+
+def sponsor_content(html):
+    """The page without the site's own closure notice (tools/apply-site-alert.py, added to this page by ENG-001). The notice is the
+    site's editorial notice, not the sponsor's text: it has its own heading and its own official-source link, and is tested in
+    test_site_alert.py. Every check below is about the sponsored content and is unchanged."""
+    return ALERT_RE.sub("", html)
+
+
 def page():
     return open(os.path.join(ROOT, PATH.strip("/"), "index.html"), encoding="utf-8").read()
 
@@ -35,7 +45,7 @@ class LivePost(unittest.TestCase):
         self.assertIn('<link rel="canonical" href="https://nashiktourism.com%s" />' % PATH, h)
 
     def test_badge_above_h1_and_disclosure_before_first_h2(self):
-        m = page()
+        m = sponsor_content(page())
         m = m[m.index("<main"):]
         self.assertLess(m.index('class="sponsored-label"'), m.index("<h1"))
         self.assertLess(m.index("data-sponsored-disclosure"), m.index("<h2"))
@@ -44,7 +54,7 @@ class LivePost(unittest.TestCase):
         self.assertNotIn("Editorial Team</a>", m[m.index("data-byline"):m.index("data-byline") + 300])
 
     def test_exactly_two_external_links_all_sponsored_nofollow_and_bold(self):
-        h = page()
+        h = sponsor_content(page())
         main = h[h.index("<main"):h.index("</main>")]
         ext = re.findall(r'<a\s[^>]*href="https?://(?!nashiktourism\.com)[^"]*"[^>]*>', main)
         self.assertEqual(len(ext), 2, ext)
