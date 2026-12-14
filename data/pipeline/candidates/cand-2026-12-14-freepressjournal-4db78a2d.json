@@ -1,0 +1,34 @@
+{
+  "id": "cand-2026-12-14-freepressjournal-4db78a2d",
+  "createdAt": "2026-12-14T13:18:38.422661+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Pune: PMRDA Clears Rs 100.14 Crore For Upgrading Seven Roads In Chakan Industrial Belt",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "pricing"
+    ]
+  },
+  "excerpt": "Pune: PMRDA Clears Rs 100.14 Crore For Upgrading Seven Roads In Chakan Industrial Belt\nPune: IndiGo Cancels Five Flights After Microsoft Outage Disrupts Airport Operations\nNashik: 65% Of Rs 1,400-Crore Road Projects Pending As Simhastha Deadline Nears\nJalgaon: Renowned Dancer Shama Bhate Conferred Lifetime Achievement Award By Jain Foundation\nNashik: Rs 1.22 Crore Sanctioned For Four Chemical Waste Tankers At Ambad CETP\nNashik: Igatpuri Residents Seek 20-Minute Halt For All Trains Ahead Of Simhastha Kumbh\nJalgaon: Girish Mahajan Takes Charge Of District Bank, Promises Spending Cuts To Tackle 59% NPA\nFollowing the elections for the bank’s Board of Directors, the Mahayuti (ruling alliance) secured... Read More\n‘Congress Has Hit Rock Bottom, Must Apologise To Nation’, Says Ashish Shelar, Targets Rahul Gandhi Over Jinnah Row\nMaharashtra Cultural Affairs Minister Ashish Shelar criticised the Congress over the Jinnah... Read More\nPune: Four Dams Hold 19.81 TMC, Nearly 6 TMC Less Than Last Year; Minister Seeks Conservation Plan\nThe decline comes amid drought conditions in several parts of Maharashtra and concerns over water... Read More\nChhatrapati Sambhajinagar: Gas Leak Neutralisation S",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
