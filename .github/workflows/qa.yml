@@ -33,5 +33,7 @@ jobs:
         run: node tools/qa/overflow-scan.js
       - name: Analytics loader and consent notice
         run: node tools/qa/analytics.js
+      - name: Analytics events
+        run: node tools/qa/analytics-events.js
       - name: Search ranking
         run: node tools/qa/search-test.js

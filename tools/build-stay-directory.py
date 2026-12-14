@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import aeo, pagekit  # noqa: E402
+from nt import aeo, pagekit, sponsors  # noqa: E402
 from nt.paths import DATA  # noqa: E402
 from nt.render import esc  # noqa: E402
 
@@ -48,11 +48,11 @@ def validate(listings):
 
 
 def card(l):
-    return ('<article class="listing" id="l-%s" data-sponsored>%s<h3>%s</h3><p class="meta">%s &middot; %s</p><p>%s</p>'
-            '<p><a class="btn btn-outline" href="%s" rel="sponsored nofollow noopener" data-track="listing_click" data-track-item="%s">Visit the property&rsquo;s site</a></p>'
+    return ('<article class="listing" id="l-%s" data-sponsored data-sponsor="%s" data-sponsor-content="%s" data-sponsor-placement="stay_listing">%s<h3>%s</h3><p class="meta">%s &middot; %s</p><p>%s</p>'
+            '<p><a class="btn btn-outline" href="%s" rel="sponsored nofollow noopener">Visit the property&rsquo;s site</a></p>'
             '<p class="sb-note">Sponsored by %s. Not marked Verified: we have not verified its rates, availability or facilities. '
             '<a href="/editorial-policy/#sponsored">How sponsored listings work</a>.</p></article>'
-            % (esc(l["id"]), aeo.sponsored_label(), esc(l["name"]), esc(AREAS[l["area"]]), esc(TYPES[l["type"]]), esc(l["blurb"]), esc(l["url"]), esc(l["id"]), esc(l["sponsor"])))
+            % (esc(l["id"]), esc(sponsors.slug(l["sponsor"])), esc(l["id"]), aeo.sponsored_label(), esc(l["name"]), esc(AREAS[l["area"]]), esc(TYPES[l["type"]]), esc(l["blurb"]), esc(l["url"]), esc(l["sponsor"])))
 
 
 def render(listings):
