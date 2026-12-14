@@ -30,7 +30,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import aeo, countdown, i18n, lifecycle  # noqa: E402
+from nt import aeo, analytics, countdown, i18n, lifecycle  # noqa: E402
 
 SITE = "https://nashiktourism.com"
 
@@ -491,7 +491,7 @@ def footer_html(page="/"):
           <li><a href="/sources/">Our Sources</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
           <li><a href="/privacy/">Privacy</a></li>
-          <li><a href="/contact/">Contact</a></li>
+%(privacy_choices)s          <li><a href="/contact/">Contact</a></li>
           <li><a href="/press/">Press</a></li>
           <li><a href="/advertise/">Advertise</a></li>
           <li><a href="/sitemap.xml">Sitemap</a></li>
@@ -503,7 +503,8 @@ def footer_html(page="/"):
     <span>&copy; 2026 NashikTourism.com &mdash; an independent travel guide. Not affiliated with any government body or official tourism authority.</span>
     <span>Made with &hearts; for Nashik</span>
   </div>
-</footer>""" % {"dest": dest, "kl": kl, "social": social_html("footer-social"), "wa": aeo.whatsapp_cta("footer-wa", "WhatsApp channel")}
+</footer>""" % {"dest": dest, "kl": kl, "social": social_html("footer-social"), "wa": aeo.whatsapp_cta("footer-wa", "WhatsApp channel"),
+       "privacy_choices": ('          <li><a href="/privacy/#analytics-choices" data-privacy-choices>Privacy choices</a></li>\n' if analytics.enabled() else "")}
 
 
 # The shared behaviour lives in one cached file instead of a copy inlined into
@@ -512,11 +513,4 @@ def footer_html(page="/"):
 # owner sets analytics.sitewide in data/site-config.json).
 SITE_JS = '<script src="/site.js" defer></script>'
 
-GA = """<!-- Deferred third-party: analytics loads last and never blocks rendering -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H04PTE8QL1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-H04PTE8QL1');
-</script>"""
+GA = analytics.snippet()   # one block, defined in nt/analytics.py from data/site-config.json

@@ -355,13 +355,14 @@
 
   /* ─────────────────────────────────────────────────────────────────────────
      ANALYTICS EVENTS — only if the page already carries Google Analytics
-     (window.gtag). No personal data: event names, an item id or path, and the
-     link's domain. Nothing is sent if analytics is absent.
+     (window.NTA, from /analytics.js). Every event goes through that one gate, which scrubs
+     the details and sends nothing without consent. No personal data: event names, an item
+     id or path, and the link's domain. Nothing is sent if analytics is absent.
      ───────────────────────────────────────────────────────────────────────── */
   (function analytics() {
-    function send(name, params) {
-      if (typeof window.gtag !== 'function') return;
-      try { window.gtag('event', name, params || {}); } catch (e) { /* optional */ }
+    function send(name, params, opts) {
+      if (!window.NTA) return;
+      try { window.NTA.track(name, params || {}, opts); } catch (e) { /* optional */ }
     }
     document.addEventListener('click', function (ev) {
       var a = ev.target.closest ? ev.target.closest('a[href]') : null;
@@ -397,10 +398,11 @@
       try { utm = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase(); } catch (e) { /* none */ }
       var hit = '';
       AI.forEach(function (d) { if (!hit && (host === d || host.slice(-d.length - 1) === '.' + d || utm === d)) hit = d; });
-      if (!hit || typeof window.gtag !== 'function') return;
+      if (!hit || !window.NTA) return;
       try {
-        window.gtag('set', 'user_properties', { ai_referrer: hit });
-        send('ai_referral', { ai_source: hit, page_path: location.pathname });
+        // once per browser session (a reload or a second page is not a second AI visit); held until the visitor accepts
+        window.NTA.user({ ai_referrer: hit }, { defer: true });
+        send('ai_referral', { ai_source: hit, page_path: location.pathname }, { once: 'session', key: hit, defer: true });
       } catch (e) { /* optional */ }
     })();
 

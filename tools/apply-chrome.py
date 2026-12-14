@@ -16,9 +16,9 @@ WHAT IT TOUCHES — deliberately narrow:
 
 WHAT IT NEVER TOUCHES:
   * anything inside <main>, the <head>, page-level <style>, or JSON-LD
-  * Google Analytics: pages that carry it keep it, pages that do not stay
-    without it — unless the owner sets analytics.sitewide in data/site-config.json,
-    which adds the existing snippet to the remaining pages.
+  * (analytics) it does own the analytics block: nt/analytics.py's block replaces the old hard-coded
+    GA snippet, and analytics.sitewide in data/site-config.json adds it to the remaining pages,
+    except analytics.excludePaths (the embeddable widget).
 
 Behaviour removed from the inline blocks is carried by /site.js: mobile menu,
 dropdown toggles, Escape-to-close, nav scroll state, hero zoom-in, scroll
@@ -32,16 +32,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
-from nt import store  # noqa: E402
+from nt import analytics, store  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      "..", "nashiktourism"))
 SKIP = {"nav-template.html"}
-try:
-    SITEWIDE_GA = bool(store.load("site-config").get("analytics", {}).get("sitewide"))
-except (FileNotFoundError, SystemExit, KeyError):
-    SITEWIDE_GA = False
-
 HEADER_RE = re.compile(r"<header>.*?</header>", re.S)
 FOOTER_RE = re.compile(r"<footer>.*?</footer>", re.S)
 NAVJS_RE = re.compile(r'[ \t]*<script src="/nav\.js"[^>]*></script>\n?')
@@ -151,12 +146,17 @@ def apply(html, page):
     html = html.replace("</body>", chrome.SITE_JS + "\n</body>", 1)
     notes.append("+site.js")
 
-    # Analytics: left exactly where each page already had it, unless the site owner
-    # has switched on data/site-config.json > analytics.sitewide, in which case the
-    # existing GA4 snippet is added to the pages that lack it (the legacy guides).
-    if SITEWIDE_GA and "G-H04PTE8QL1" not in html:
+    # Analytics (ENG-001): one block, built by nt/analytics.py from data/site-config.json. A page that already carries analytics
+    # (the legacy hard-coded snippet or this block) gets the current block in place of it; with analytics.sitewide on, the
+    # remaining normal pages get it too. Paths in analytics.excludePaths (the embeddable widget) never do.
+    path = page
+    had = analytics.BLOCK_RE.search(html) or analytics.LEGACY_RE.search(html)
+    html = analytics.strip(html)
+    if analytics.excluded(path):
+        notes.append("analytics excluded")
+    elif analytics.enabled() and (had or analytics.config()["sitewide"]):
         html = html.replace("</body>", chrome.GA + "\n</body>", 1)
-        notes.append("+GA (sitewide)")
+        notes.append("+analytics" if had else "+analytics (sitewide)")
 
     # Tidy the blank runs left where inline blocks used to be.
     html = re.sub(r"\n{3,}", "\n\n", html)

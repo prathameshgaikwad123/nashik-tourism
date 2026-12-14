@@ -26,7 +26,8 @@ DEVANAGARI_FONT = ('<link rel="stylesheet" href="https://fonts.googleapis.com/cs
 
 
 def ga_enabled():
-    return True
+    from . import analytics
+    return analytics.enabled()
 
 
 def breadcrumb_html(crumbs, light=False, nav_label="Breadcrumb"):
