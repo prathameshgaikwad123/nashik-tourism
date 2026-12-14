@@ -1,0 +1,34 @@
+{
+  "id": "cand-2026-12-14-maharashtra-police-be96a9b8",
+  "createdAt": "2026-12-14T13:18:38.422661+05:30",
+  "origin": "monitor",
+  "sourceId": "maharashtra-police",
+  "sourceName": "Maharashtra Police",
+  "sourceTier": "official",
+  "sourceUrl": "https://mahapolice.gov.in/",
+  "extracted": {
+    "title": "Change detected on Maharashtra Police",
+    "summary": "सन २०२७ च्या प्रजासत्ताक दिनानिमित्त (दि. २६/०१/२०२७) प्रदान करण्यात येणाऱ्या मा. राष्ट्रपतींचे उल्लेखनीय सेवेचे पदक (PSM) व गुणवत्तापूर्ण सेवेचे पदक (MSM) यांसाठी सुधारित निकषांनुसार शिफारशी सादर करण्याबाबत",
+    "category": "Safety",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "category:Safety"
+    ]
+  },
+  "excerpt": "सन २०२७ च्या प्रजासत्ताक दिनानिमित्त (दि. २६/०१/२०२७) प्रदान करण्यात येणाऱ्या मा. राष्ट्रपतींचे उल्लेखनीय सेवेचे पदक (PSM) व गुणवत्तापूर्ण सेवेचे पदक (MSM) यांसाठी सुधारित निकषांनुसार शिफारशी सादर करण्याबाबत",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

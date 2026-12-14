@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-14-nashik-district-38652403",
+  "createdAt": "2026-12-14T13:18:38.422661+05:30",
+  "origin": "monitor",
+  "sourceId": "nashik-district",
+  "sourceName": "Nashik District Administration",
+  "sourceTier": "official",
+  "sourceUrl": "https://nashik.gov.in/",
+  "extracted": {
+    "title": "Change detected on Nashik District Administration",
+    "summary": "अंतिम निवाडा – नाशिक रिंग रोडसाठी भूसंपादन – मौजे आडगाव",
+    "category": "Government",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "अंतिम निवाडा – नाशिक रिंग रोडसाठी भूसंपादन – मौजे आडगाव\nपुरवणी अंतिम निवाडा चांदशी\nघनकचरा व्यवस्थापन नियम २०२६ – क्षेत्रभेटी आणि जनजागृती फोटो\nघनकचरा व्यवस्थापन नियम २०२६ -वृत्तपत्रातील सुचना",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

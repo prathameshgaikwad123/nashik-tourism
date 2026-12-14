@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-14-maharashtra-gov-4ae407b6",
+  "createdAt": "2026-12-14T13:18:38.422661+05:30",
+  "origin": "monitor",
+  "sourceId": "maharashtra-gov",
+  "sourceName": "Government of Maharashtra",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.maharashtra.gov.in/",
+  "extracted": {
+    "title": "Change detected on Government of Maharashtra",
+    "summary": "वैद्यकीय अधिक्षक, महा-राज्य कामगार विमा सोसायटी,रुग्णालय, मोहननगर, चिंचवड, पुणे -19 येथील Operation Theatre मधील Ophthalmology OT साठी Phacoemulsification Machine भाडेतत्वावर घेण्यासाठी दरपत्रके मागविण्याबाबत....",
+    "category": "Government",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "वैद्यकीय अधिक्षक, महा-राज्य कामगार विमा सोसायटी,रुग्णालय, मोहननगर, चिंचवड, पुणे -19 येथील Operation Theatre मधील Ophthalmology OT साठी Phacoemulsification Machine भाडेतत्वावर घेण्यासाठी दरपत्रके मागविण्याबाबत....\nसहाय्यक संचालक (पुरातत्त्व), रत्नागिरी विभागांतर्गत कातळशिल्प प्रकल्पाच्या कामकाजासाठी भाडेतत्त्वावर वाहन उपलब्ध करून देण्याकरिता दरपत्रके...\nशिपाई पद बाह्यस्रोताद्वारे पुरविण्याबाबतच्या दरपत्रक किंवा...\nनियंत्रक,शासकीय परिवहन सेवा, मुंबई येथे साफसफाई व कॉन्व्हॉय संलग्न साहित्य तसेच कार्यालयीन दैनंदिन स्टेशनरी व संगणक संलग्न साहित्यांची दरपत्रकाद्वारे खरेदी करणे...\nशासकीय सेवेतून गट अ (ग्रेड वेतन रु. ७,६००/- पेक्षा कमी) / गट-ब (राजपत्रित) संवर्गातून सेवानिवृत्त झालेल्या अधिकारी/ कर्मचारी यांच्या सेवा करारपध्दतीने विवक्षित कामांकरिता मानधन तत्वावर कंत्राटी पध्दतीने...\nप्रताप मिल, अमळनेर/वस्त्रोद्योग महामंडळाच्या बंगाली विहिर जमिनीवर कंपाऊंड वॉल बांधण्याकरिता शासन नोंदणीकृत वास्तूविशारद/स्थापत्य अभियंता यांच्याकडून निविदा...",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
