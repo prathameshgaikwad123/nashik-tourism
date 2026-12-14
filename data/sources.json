@@ -1332,6 +1332,96 @@
       "monitor": {
         "type": "manual"
       }
+    },
+    {
+      "id": "hindusthan-samachar",
+      "name": "Hindusthan Samachar (Marathi)",
+      "url": "https://marathi.hindusthansamachar.in/Encyc/2026/7/18/Dugarwadi-waterfall-closed-.php",
+      "category": "news",
+      "reliability": "reliable_news",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A 18 July 2026 Marathi report cited for the Dugarwadi waterfall closure and the reason it gives",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "trivio",
+      "name": "Trivio (Nashik guides)",
+      "url": "https://nashik.sooubh.in/guides/dugarwadi-waterfall-trimbak-complete-guide",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A secondary travel guide cited only for the general location of the Dugarwadi waterfall; never for access",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "asi",
+      "name": "Archaeological Survey of India (ASI)",
+      "url": "https://asi.nic.in/HQ/faq/",
+      "category": "attractions",
+      "reliability": "official",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited for the ASI's published rules on photography and filming at protected monuments",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "gsrtcbus",
+      "name": "GSRTCbus.in (unofficial timetable listing)",
+      "url": "https://www.gsrtcbus.in/surat-to-nashik-bus",
+      "category": "transport",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "An unofficial timetable site cited for example Surat to Nashik services and durations; never for a live schedule",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "etrain",
+      "name": "etrain.info (third-party rail planner)",
+      "url": "https://etrain.info/trains/Surat-ST-to-Nasik-Road-NK-via-Kalyan-Jn-KYN",
+      "category": "transport",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A third-party planner cited for the existence of a Surat to Kalyan to Nasik Road rail route; never for a live schedule",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "distancesfrom",
+      "name": "DistancesFrom (route calculator)",
+      "url": "https://www.distancesfrom.com/in/directions-from-Surat-to-Nashik-via-Saputara/DirectionHistory/124049.aspx",
+      "category": "transport",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A route calculator cited for two differing road distances between Surat and Nashik; never as a measured distance",
+      "monitor": {
+        "type": "manual"
+      }
     }
   ]
 }
