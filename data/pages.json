@@ -1430,6 +1430,99 @@
         "holidify",
         "traveltriangle"
       ]
+    },
+    "/blog/dugarwadi-waterfall-nashik-access-safety/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-14",
+      "sources": [
+        "deshdoot",
+        "hindusthan-samachar",
+        "trivio"
+      ]
+    },
+    "/blog/tringalwadi-fort-igatpuri-trek-history/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "destination",
+      "published": "2026-12-14",
+      "sources": [
+        "incredible-india",
+        "maharashtra-tourism",
+        "pib"
+      ]
+    },
+    "/blog/maharashtrian-thali-nashik-food-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "incredible-india"
+      ]
+    },
+    "/blog/nashik-photography-locations-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "asi",
+        "nashik-district",
+        "maharashtra-tourism"
+      ]
+    },
+    "/blog/romantic-things-to-do-nashik-couples/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "guide",
+      "published": "2026-12-14",
+      "sources": [
+        "maharashtra-tourism",
+        "nashik-district"
+      ]
+    },
+    "/blog/surat-to-nashik-bus-train-road-guide/": {
+      "template": "article",
+      "generated": true,
+      "notice": "claims",
+      "lastReviewed": "2026-12-14",
+      "lastVerified": null,
+      "verificationStatus": "not_verified",
+      "showDates": true,
+      "topic": "transport",
+      "published": "2026-12-14",
+      "sources": [
+        "gsrtcbus",
+        "etrain",
+        "distancesfrom"
+      ]
     }
   }
 }
