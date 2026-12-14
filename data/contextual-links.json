@@ -1,5 +1,5 @@
 {
-  "_about": "In-body contextual links into the three Kumbh target pages (PR E3 item 7), applied by tools/apply-contextual-links.py. Each row: the page, a regex that locates a heading or paragraph, and the sentence inserted as a new paragraph after the first </p> that follows it. Sentences use only claims already on the site.",
+  "_about": "In-body contextual links into the Kumbh hub, where-to-stay, snan-dates, accommodation sub-guides, Ramkund and Trimbakeshwar pages (PR E3 item 7; extended in the Step 01 Search Console follow-up), applied by tools/apply-contextual-links.py. Each row: the page, a regex that locates a heading or paragraph, and the sentence inserted as a new paragraph after the first </p> that follows it. Sentences use only claims already on the site.",
   "links": [
     {
       "page": "/blog/how-to-reach-nashik-for-kumbh-mela/",
@@ -65,6 +65,36 @@
       "page": "/kumbh-mela-2027/stay-directory/",
       "after": "Every property below pays to be listed",
       "html": "Looking for dates and arrangements first? See the <a href=\"/kumbh-mela-2027/\">Kumbh Mela 2027 guide</a> and the <a href=\"/blog/kumbh-mela-2027-all-snan-dates/\">Amrut Snan dates</a>."
+    },
+    {
+      "page": "/kumbh-mela-2027/",
+      "after": "id=\"h-loc\"",
+      "html": "For timings, rules and how to reach the ghat, see our <a href=\"/blog/ramkund-ghat-nashik-guide/\">Ramkund ghat guide</a>."
+    },
+    {
+      "page": "/kumbh-mela-2027/",
+      "after": "id=\"h-stay\"",
+      "html": "Looking for a dharamshala or ashram, or for a stay near Trimbakeshwar? See our guides to <a href=\"/blog/dharamshalas-ashrams-nashik-kumbh-2027/\">dharamshalas and ashrams</a> and to <a href=\"/blog/hotels-near-trimbakeshwar/\">hotels near Trimbakeshwar</a>."
+    },
+    {
+      "page": "/blog/where-to-stay-nashik-kumbh-mela/",
+      "after": "id=\"areas\"",
+      "html": "For timings, rules and how to reach the ghat, see our <a href=\"/blog/ramkund-ghat-nashik-guide/\">Ramkund ghat guide</a>."
+    },
+    {
+      "page": "/blog/pind-daan-nashik-kumbh-mela-2027/",
+      "after": "id=\"where-to-perform-pind-daan-in-nashik\"",
+      "html": "For timings, rules and how to reach the ghat, see our <a href=\"/blog/ramkund-ghat-nashik-guide/\">Ramkund ghat guide</a>."
+    },
+    {
+      "page": "/blog/nashik-2-day-itinerary/",
+      "after": "id=\"day-1-the-sacred-city\"",
+      "html": "For timings, rules and how to reach the ghat, see our <a href=\"/blog/ramkund-ghat-nashik-guide/\">Ramkund ghat guide</a>."
+    },
+    {
+      "page": "/blog/trimbakeshwar-to-nashik-distance-route/",
+      "after": "For dates, passes and the latest notices",
+      "html": "Choosing where to stay? Our guide to <a href=\"/blog/hotels-near-trimbakeshwar/\">hotels near Trimbakeshwar</a> compares staying in the town with staying in Nashik city. Before you set out for the temple, check the <a href=\"/discover-nashik/trimbakeshwar/\">Trimbakeshwar guide</a> and our <a href=\"/updates/\">verified updates</a> for notices that affect a visit."
     }
   ]
 }

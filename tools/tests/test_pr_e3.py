@@ -92,7 +92,9 @@ class DistanceHubSafety(unittest.TestCase):
 class ContextualLinks(unittest.TestCase):
     def test_every_row_is_in_the_built_page_and_targets_are_kumbh_pages(self):
         rows = json.load(open(os.path.join(REPO, "data", "contextual-links.json"), encoding="utf-8"))["links"]
-        targets = ("/kumbh-mela-2027/", "/blog/where-to-stay-nashik-kumbh-mela/", "/blog/kumbh-mela-2027-all-snan-dates/")
+        targets = ("/kumbh-mela-2027/", "/blog/where-to-stay-nashik-kumbh-mela/", "/blog/kumbh-mela-2027-all-snan-dates/",
+                   # Step 01 Search Console follow-up: pages that already discuss these topics link to the guide that covers them
+                   "/blog/ramkund-ghat-nashik-guide/", "/blog/dharamshalas-ashrams-nashik-kumbh-2027/", "/blog/hotels-near-trimbakeshwar/")
         self.assertGreaterEqual(len(rows), 10)
         for r in rows:
             h = read(r["page"])
