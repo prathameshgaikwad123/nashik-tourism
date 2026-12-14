@@ -16,6 +16,9 @@ def page():
 
 
 def article_text(h):
+    # Update cards are <article> elements too, so with a live notice on the page the first "</article>" would be the card's, not the guide's.
+    # Cards carry each notice's real publication time ("2:45 pm IST") and are generated from data/updates.json; this test guards the guide's own copy.
+    h = re.sub(r'<article class="update-card".*?</article>', "", h, flags=re.S)
     m = h[h.index('<article class="dest-body">'):h.index("</article>")]
     m = re.sub(r"<script.*?</script>|<style.*?</style>", "", m, flags=re.S)
     return htmllib.unescape(re.sub(r"<[^>]+>", " ", m))
