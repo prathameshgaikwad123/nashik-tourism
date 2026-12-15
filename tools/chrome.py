@@ -365,6 +365,8 @@ def nav_html(page="/"):
         ("/contact/", "Contact"),
     ])
 
+    advertise_tile = "<a class=\"mm-tile mm-advertise\" href=\"/advertise/\"%(current)s><span class=\"mm-advertise-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m3 10 14-5v14L3 14zM7 15l2 5M20 9v6\"/></svg></span><span class=\"mm-advertise-copy\"><span class=\"mm-t\">Advertise with us</span><span class=\"mm-s\">Advertising &amp; brand partnerships</span></span><span class=\"mm-advertise-arrow\" aria-hidden=\"true\">&rarr;</span></a>" % {"current": ' aria-current="page"' if page == "/advertise/" else ""}
+
     return countdown.strip_html("en") + """
 <nav class="nav solid" id="mainNav" aria-label="Primary">
   <div class="nav-inner">
@@ -387,6 +389,7 @@ def nav_html(page="/"):
   %(toggle_menu)s<ul class="mm-tiles">
     %(tiles)s
   </ul>
+  %(advertise_tile)s
   <p class="mm-heading">More</p>
   <ul class="mm-list">
     %(more)s
@@ -420,7 +423,7 @@ def nav_html(page="/"):
       <li><a href="/search/?q=Nashik+events">Nashik events</a></li>
     </ul>
   </div>
-</dialog>""" % {"items": items, "tiles": tiles, "more": more, "icon": SEARCH_ICON,
+</dialog>""" % {"items": items, "tiles": tiles, "more": more, "icon": SEARCH_ICON, "advertise_tile": advertise_tile,
        "toggle": lang_toggle(page), "toggle_menu": lang_toggle(page, in_menu=True)}
 
 

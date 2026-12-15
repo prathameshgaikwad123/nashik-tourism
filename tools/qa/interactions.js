@@ -110,10 +110,19 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await p.keyboard.press('Escape'); await p.waitForTimeout(350);
    ok('Escape closes menu', await p.$eval('#mobileMenu',e=>!e.classList.contains('open')));
    await p.click('#hamburger'); await p.waitForTimeout(350);
-   const tiles=await p.$$eval('.mm-tile',els=>els.map(e=>Math.round(e.getBoundingClientRect().height)));
-   ok('menu leads with six priority tiles, each >= 44px tall', tiles.length===6 && tiles.every(h=>h>=44), tiles.join(','));
+   const tiles=await p.$$eval('#mobileMenu .mm-tiles .mm-tile',els=>els.map(e=>({href:e.getAttribute('href'),height:Math.round(e.getBoundingClientRect().height)})));
+   const priority=['/discover-nashik/','/plan-your-trip/','/kumbh-mela-2027/','/updates/','/events/','/nashik-now/'];
+   ok('menu leads with six priority travel tiles, each >= 44px tall', tiles.length===priority.length && tiles.every((t,i)=>t.href===priority[i] && t.height>=44), JSON.stringify(tiles));
+   const adTile=p.locator('#mobileMenu > .mm-advertise');
+   ok('advertising is a separate visible mobile tile', await adTile.count()===1 && await adTile.isVisible());
+   ok('advertising tile has a real link and a >=44px touch target', await adTile.getAttribute('href')==='/advertise/' && (await adTile.boundingBox()).height>=44);
+   ok('desktop advertising link is hidden on mobile', await p.locator('.ks-advertise').isHidden());
    await p.keyboard.press('Escape'); await p.waitForTimeout(350);
    ok('body scroll restored', await p.$eval('body',e=>e.style.overflow===''));
+   ok('homepage offers a real advertising link and property listing link', await p.locator('.home-partnership a[href="/advertise/"]').isVisible() && await p.locator('.home-partnership a[href="/advertise/#list-your-property"]').isVisible());
+   await p.click('#hamburger'); await p.waitForTimeout(350);
+   await Promise.all([p.waitForURL('**/advertise/'), adTile.click()]);
+   ok('mobile advertising tile opens the advertising page', await p.locator('main h1').textContent()==='Advertise with NashikTourism.com');
    await c.close(); }
  { const c=await ctx(b); const p=await c.newPage();
    // The desktop bar exists from 1200px, where the design hides the chevrons: dropdowns open on hover and on keyboard
@@ -130,6 +139,12 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    ok('moving focus away closes the dropdown', !(await shown()));
    await p.hover('.nav-menu > li:has(.dropdown) > a'); await p.waitForTimeout(450);
    ok('hover opens the dropdown', await shown());
+   const desktopAd=p.locator('.kumbh-strip .ks-advertise');
+   ok('desktop countdown contains a visible advertising link', await desktopAd.count()===1 && await desktopAd.isVisible() && await desktopAd.getAttribute('href')==='/advertise/');
+   const adBox=await desktopAd.boundingBox(), stripBox=await p.locator('.kumbh-strip').boundingBox();
+   ok('desktop advertising link fits inside countdown strip', !!adBox && !!stripBox && adBox.x>=stripBox.x && adBox.x+adBox.width<=stripBox.x+stripBox.width && adBox.y>=stripBox.y && adBox.y+adBox.height<=stripBox.y+stripBox.height);
+   await Promise.all([p.waitForURL('**/advertise/'), desktopAd.click()]);
+   ok('desktop advertising link opens the advertising page', await p.locator('main h1').textContent()==='Advertise with NashikTourism.com');
    await c.close(); }
 
  // ── Sticky section nav active state

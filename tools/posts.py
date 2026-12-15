@@ -69,6 +69,10 @@ def reading_time(slug):
         return None
     with open(path, encoding="utf-8") as fh:
         html = fh.read()
+    # Promotional navigation is not article prose. Keep legacy reading-time
+    # estimates stable when the advertising links are added to shared chrome.
+    html = re.sub(r'<a\b[^>]*\bclass="(?:ks-advertise|mm-tile mm-advertise)"[^>]*>.*?</a>',
+                  " ", html, flags=re.S | re.I)
     for pattern in (r"<script.*?</script>", r"<style.*?</style>",
                     r"<head.*?</head>", r"<nav.*?</nav>", r"<footer.*?</footer>"):
         html = re.sub(pattern, " ", html, flags=re.S | re.I)
