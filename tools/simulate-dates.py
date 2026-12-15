@@ -38,7 +38,7 @@ def main():
     dates = sorted(set(dates))
     bad = []
     with tempfile.TemporaryDirectory(prefix="nt-sim-") as work:
-        for d in ("data", "tools", "nashiktourism", "docs", ".git"):
+        for d in ("data", "tools", "nashiktourism", "docs", ".github", ".git"):
             shutil.copytree(os.path.join(REPO, d), os.path.join(work, d), ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         shutil.copy(os.path.join(REPO, ".gitignore"), work)    # some tests ask git what is ignored
         for day in dates:
