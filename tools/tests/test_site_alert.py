@@ -106,7 +106,7 @@ class BuiltPages(unittest.TestCase):
     def test_pages_it_was_not_asked_for_do_not_carry_it(self):
         named = set(sitealert.pages())
         for p in ("/discover-nashik/kushavarta-kund/", "/mr/trimbakeshwar-te-nashik-antar/", "/hi/trimbakeshwar-se-nashik-doori/",
-                  "/", "/transport/trimbakeshwar-to-sula-vineyards/"):
+                  "/"):
             with self.subTest(page=p):
                 self.assertNotIn(p, named)
                 self.assertNotIn("NT-SITE-ALERT", page(p))

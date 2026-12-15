@@ -1025,13 +1025,13 @@
       "date": "2026-12-15",
       "path": "/kumbh-mela-2027/",
       "type": "updated",
-      "summary": "Added the Authority's Parvakal Muhurat dates (65 Nashik, 41 Trimbakeshwar; Snan Calendar updated 11 Dec 2026), the Authority's park-and-ride parking page, and the result of re-reading the Authority's portal on 15 Dec 2026 (no visitor pass or registration listed). Reported until an editor signs them off."
+      "summary": "Added the Authority's per-site Parvakal Muhurat lists (65 entries for Nashik, 41 for Trimbakeshwar; Snan Calendar updated 11 Dec 2026), the Authority's park-and-ride parking page, and the result of re-reading the Authority's portal on 15 Dec 2026 (no visitor pass or registration listed). Reported until an editor signs them off."
     },
     {
       "date": "2026-12-15",
       "path": "/blog/kumbh-mela-2027-all-snan-dates/",
       "type": "updated",
-      "summary": "Added the Authority's list of 65 Ramtirth and 41 Kushavarta Tirth Parvakal Muhurat dates (Snan Calendar updated 11 Dec 2026), shown as Reported, and removed the statements that no further bathing days had been announced. The three Amrut Snan dates are unchanged."
+      "summary": "Added the Authority's per-site Parvakal Muhurat lists (65 entries for Ramtirth, 41 for Kushavarta Tirth; Snan Calendar updated 11 Dec 2026), shown as Reported and described as per-site entries, not separate days, and removed the statements that no further bathing days had been announced. The three Amrut Snan dates are unchanged."
     },
     {
       "date": "2026-12-15",
@@ -1044,6 +1044,54 @@
       "path": "/blog/where-to-stay-nashik-kumbh-mela/",
       "type": "updated",
       "summary": "Tips now carry the Authority's advice to book only through official or trusted channels and to arrive the day before an Amrut Snan, and the parking tip matches the Authority's park-and-ride page. No prices or availability added."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/mr/kumbhmela-2027-snan-tarkha/",
+      "type": "updated",
+      "summary": "Marathi draft for native-language review: added the Authority's per-site Parvakal Muhurat lists (65 and 41 entries, Reported) from the same data file as the English page, removed the 'other days not announced' statements, and updated the parking answer. Not yet proofread."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/hi/kumbh-mela-2027-snan-tithiyan/",
+      "type": "updated",
+      "summary": "Hindi draft for native-language review: added the Authority's per-site Parvakal Muhurat lists (65 and 41 entries, Reported) from the same data file as the English page, removed the 'other days not announced' statements, and updated the parking answer. Not yet proofread."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/",
+      "type": "corrected",
+      "summary": "Now separates what the Authority has published (park-and-ride parking by entry road, read 15 Dec 2026) from what is still pending (shuttle timings, final traffic plan, fares) and from press-reported planning figures. Removed the statement that no parking locations had been named."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/blog/nashik-kumbh-mela-for-senior-citizens-2027/",
+      "type": "corrected",
+      "summary": "Parking text now cites the Authority's park-and-ride page; medical text now cites the Authority's list of hospitals and temporary medical camps; the festival-calendar line points to the Authority's Snan Calendar. Senior-specific help desks and ramps are still not announced."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/kumbh-mela-2027/elderly-children-wheelchair-guide/",
+      "type": "updated",
+      "summary": "The snan-calendar sentence now reflects the Authority's published calendar; added a note on how this checklist differs from the senior-citizens planning guide."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/blog/sadhugram-nashik-kumbh-mela-2027-visitor-guide/",
+      "type": "corrected",
+      "summary": "Sadhugram location is now shown as the Authority's proposal (Tapovan, may change) instead of 'not announced'; Sadhugram Field Hospital and the park-and-ride page are cited. Access and rules remain unannounced."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/blog/naga-sadhus-kumbh-mela-nashik-2027/",
+      "type": "corrected",
+      "summary": "Added the Authority's statement on the thirteen recognised akharas and the proposed Sadhugram locations; processions' order and timings remain unannounced."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/transport/trimbakeshwar-to-sula-vineyards/",
+      "type": "updated",
+      "summary": "The Trimbakeshwar temple closure notice now shows on this page."
     }
   ]
 }

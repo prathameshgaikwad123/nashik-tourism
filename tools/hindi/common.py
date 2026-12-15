@@ -173,7 +173,7 @@ def set_sources(path, groups):
 
 
 def build(path, *, title, h1, lede, description, quick_html, body, faq_pairs, side_html, label, verified_note, caveat,
-          eyebrow="हिंदी मार्गदर्शिका", about=None):
+          eyebrow="हिंदी मार्गदर्शिका", about=None, modified=None):
     cr = crumbs(path, label)
     head = pagekit.page_head(h1, lede, crumbs=cr, eyebrow=eyebrow, extra=byline(verified_note), bc_label="ब्रेडक्रम्ब मार्ग")
     article = """<div class="article-wrap">
@@ -188,13 +188,14 @@ def build(path, *, title, h1, lede, description, quick_html, body, faq_pairs, si
   </article>
   %s
 </div>""" % (quick_html, status_help(), official_dates(), body, faq(faq_pairs), sources(_SOURCES[path]), verify(verified_note, caveat) + more_guides(path), side_html)
-    art = aeo.article_ld(path, h1, description, PUBLISHED, MODIFIED, pagekit.OG_DEFAULT, about=about)
+    mod = modified or MODIFIED   # structured-data / sitemap date; the visible byline keeps MODIFIED (the verification date)
+    art = aeo.article_ld(path, h1, description, PUBLISHED, mod, pagekit.OG_DEFAULT, about=about)
     art["inLanguage"] = "hi"
     faq_ld = aeo.faq_ld([(q, aeo.plain(a)) for q, a in faq_pairs], path)
     org = aeo.organization_ld()
     robots = "index, follow, max-image-preview:large" if i18n.hindi_live() else "noindex, follow"
     html = pagekit.render(path, title, description, head + "\n" + article, crumbs=cr, jsonld=[art, faq_ld, org], raw_title=True,
-                          page_type="WebPage", modified=MODIFIED, published=PUBLISHED, lang="hi", robots=robots,
+                          page_type="WebPage", modified=mod, published=PUBLISHED, lang="hi", robots=robots,
                           og_alt="शाम के समय नाशिक में गोदावरी नदी का किनारा")
     html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />', 1)
     pagekit.write(path, html)

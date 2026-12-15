@@ -51,6 +51,7 @@ def body(fig):
 
     <h2 id="misal-in-your-itinerary">How do you fit misal into a Nashik day?</h2>
     <p>Misal works as a breakfast or early lunch. Choose an eatery on the same side of the city as your next stop instead of crossing Nashik for a meal: Shree Ambika is in Panchavati, near the <a href="/discover-nashik/panchavati/">Panchavati and Ramkund</a> area, and Shree Krishna Vijay is on Gangapur Road. Our <a href="/blog/nashik-2-day-itinerary/">two-day Nashik itinerary</a> shows how food stops can sit between the temples, caves and vineyards.</p>
+    <p><strong>Looking for a whole meal, not one dish?</strong> This guide is about misal only. For what a sit-down Maharashtrian meal includes and how to order it, see the <a href="/blog/maharashtrian-thali-nashik-food-guide/">Maharashtrian thali guide</a>; for street snacks, the <a href="/blog/nashik-vada-pav-sweet-sour-chutney/">vada pav guide</a>.</p>
     <p>A fuller food guide would add current bills, original photographs and tasting notes. Until we collect those, treat published recommendations as leads, not definitive rankings.</p>
     """ % {"fig": fig, "parts": parts, "places": places, "rep": REP, "nv": NV}
 
@@ -78,6 +79,6 @@ SPEC = {
         ("The parts of a misal, rassa and tarri, the Bhagwantrao Mithai origin story and rival claimants, the price range, and the three eateries", [II_FOOD]),
         ("Ambika and Shree Krishna Vijay as long-standing local favourites (2014; prices and details out of date)", [TOI]),
     ],
-    "related": [("/discover-nashik/panchavati/", "Panchavati and Ramkund"), ("/blog/nashik-2-day-itinerary/", "Nashik in two days"),
+    "related": [("/blog/maharashtrian-thali-nashik-food-guide/", "Maharashtrian thali: how to order a full meal"), ("/discover-nashik/panchavati/", "Panchavati and Ramkund"), ("/blog/nashik-2-day-itinerary/", "Nashik in two days"),
                 ("/blog/best-time-to-visit-nashik/", "Best time to visit Nashik"), ("/blog/is-nashik-worth-visiting/", "Is Nashik worth visiting?")],
 }

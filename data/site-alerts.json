@@ -3,7 +3,7 @@
   "alerts": [
     {
       "updateId": "2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31",
-      "_pages": "The temple guide and the pages a visitor uses to plan a visit to the temple: the distance hub, every /transport/ route that ends at Trimbakeshwar, the things-to-do and hotels guides, and the 2-day itinerary that sends day 2 to Trimbakeshwar. Not the Marathi and Hindi distance pages: the notice is English and translations need the owner's proofreading. Not Kushavarta Kund (a separate bathing site; no source says it is closed). The two sponsored guides to Trimbakeshwar are included: the notice is the site's own editorial notice, placed above the sponsor's text, and it never changes the sponsored content. Added 15 Dec 2026, for the owner to approve: /transport/trimbakeshwar-to-panchavati-ramkund/ (the route starts at Trimbakeshwar, and its visitors plan a Trimbakeshwar leg) and /discover-nashik/ (the tourist-places hub lists the Trimbakeshwar temple first). Not added, and left for the owner to decide: /transport/trimbakeshwar-to-sula-vineyards/ and /blog/ramkund-ghat-nashik-guide/ (which suggests a day trip to Trimbakeshwar).",
+      "_pages": "The temple guide and the pages a visitor uses to plan a visit to the temple: the distance hub, every /transport/ route that ends at Trimbakeshwar, the things-to-do and hotels guides, and the 2-day itinerary that sends day 2 to Trimbakeshwar. Not the Marathi and Hindi distance pages: the notice is English and translations need the owner's proofreading. Not Kushavarta Kund (a separate bathing site; no source says it is closed). The two sponsored guides to Trimbakeshwar are included: the notice is the site's own editorial notice, placed above the sponsor's text, and it never changes the sponsored content. Added 15 Dec 2026 (approved by the owner on review): /transport/trimbakeshwar-to-panchavati-ramkund/ (the route starts at Trimbakeshwar), /discover-nashik/ (the tourist-places hub lists the Trimbakeshwar temple first), /transport/trimbakeshwar-to-sula-vineyards/ (a route that starts at Trimbakeshwar) and /blog/ramkund-ghat-nashik-guide/ (it suggests combining Ramkund with a day trip to Trimbakeshwar and has a 'from Trimbakeshwar' section).",
       "pages": [
         "/discover-nashik/trimbakeshwar/",
         "/discover-nashik/things-to-do-in-trimbakeshwar/",
@@ -20,7 +20,9 @@
         "/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/",
         "/blog/kaal-sarp-dosh-types-remedies-puja-trimbakeshwar/",
         "/transport/trimbakeshwar-to-panchavati-ramkund/",
-        "/discover-nashik/"
+        "/discover-nashik/",
+        "/transport/trimbakeshwar-to-sula-vineyards/",
+        "/blog/ramkund-ghat-nashik-guide/"
       ]
     }
   ]

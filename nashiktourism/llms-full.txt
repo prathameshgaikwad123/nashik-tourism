@@ -2083,9 +2083,19 @@ Transport
 
 # Trimbakeshwar to Sula Vineyards: About 25–30 km, Bus, Shared Jeep, Cab and Self-Drive Options
 
+!Important notice: Trimbakeshwar temple closed to devotees until 31 January 2027 Read the notice
+
 From the Jyotirlinga to the vineyards: our editor's estimate, what it is and is not, and how to check it.
 
-By the NashikTourism.com Editorial Team · Last updated 7 Dec 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
+
+! Important notice
+
+## Trimbakeshwar temple closed to devotees until 31 January 2027
+
+The Shri Trimbakeshwar Devasthan Trust says that, under an order dated 2 December 2026 by the Collector of Nashik as Chairman of the District Disaster Management Authority, Shri Trimbakeshwar Temple is closed to all devotees from 5 December 2026 to 31 January 2027. Do not plan a darshan visit in this period, and check the Trust's notice before you travel.
+
+Source: Shri Trimbakeshwar Devasthan Trust: notice on its website citing the Nashik Collector's order of 2 December 2026. Checked 14 Dec 2026. We have no information about what happens after the dates above, so check the source before you travel. All verified updates
 
 Quick answer
 
@@ -2220,7 +2230,7 @@ Published
 
 Last updated
 
-7 Dec 2026
+15 Dec 2026
 
 Last verified
 
@@ -2241,6 +2251,8 @@ Sources to check
 Details can change. Confirm before travelling.
 
 Change history
+
+- 15 Dec 2026 — The Trimbakeshwar temple closure notice now shows on this page.
 
 - 7 Dec 2026 — Now shows about 25–30 km, roughly 35–45 minutes by car, labelled the editor's estimate (not a Google Maps measurement, credited to no source), with a link to check live traffic on Google Maps.
 
@@ -2433,7 +2445,7 @@ Kumbh Mela 2027 dates: verified status and the source of each
 
 | Nagar Pradakshina (Nashik) | 29 July 2027 | ✓Verified 22 Nov 2026 | Nashik-Trimbakeshwar Kumbh Mela Authority: official FAQ (page last updated 17 Nov 2026) |
 
-Other bathing days fall between these dates. The Authority’s Snan Calendar (last updated 11 December 2026) lists 65 dates at Ramtirth and 41 at Kushavarta Tirth as Parvakal Muhurat dates ◐Reported by sources; our snan-dates guide shows them by month. Dates also appear as events.
+Other bathing days fall between these dates. The Authority’s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site, 65 entries for Ramtirth and 41 for Kushavarta Tirth ◐Reported by sources. These are per-site entries, not separate days: some dates are in both lists and three Ramtirth entries are the Amrut Snan dates. Our snan-dates guide shows them by month. Dates also appear as events.
 
 ## Two locations: Ramkund and Kushavarta
 
@@ -2905,7 +2917,7 @@ Kumbh information may evolve. Check with the official authority before travellin
 
 Change history
 
-- 15 Dec 2026 — Added the Authority's Parvakal Muhurat dates (65 Nashik, 41 Trimbakeshwar; Snan Calendar updated 11 Dec 2026), the Authority's park-and-ride parking page, and the result of re-reading the Authority's portal on 15 Dec 2026 (no visitor pass or registration listed). Reported until an editor signs them off.
+- 15 Dec 2026 — Added the Authority's per-site Parvakal Muhurat lists (65 entries for Nashik, 41 for Trimbakeshwar; Snan Calendar updated 11 Dec 2026), the Authority's park-and-ride parking page, and the result of re-reading the Authority's portal on 15 Dec 2026 (no visitor pass or registration listed). Reported until an editor signs them off.
 
 - 8 Dec 2026 — Quick answers added with status labels (8 Dec 2026 content sprint).
 
@@ -2941,7 +2953,7 @@ This page has affiliate links. We may earn a commission if you book through them
 
 Quick answer
 
-The official Amrut Snan (also spelled Amrit Snan) dates for Nashik Kumbh Mela 2027 are 2 August, 31 August, 11 September (Ramtirth, Nashik) and 12 September (Kushavarta Tirth, Trimbakeshwar) 2027, verified on 22 November 2026 against the Authority's FAQ. The Authority also lists 65 Ramtirth and 41 Kushavarta Parvakal Muhurat dates (Reported).
+The official Amrut Snan (also spelled Amrit Snan) dates for Nashik Kumbh Mela 2027 are 2 August, 31 August, 11 September (Ramtirth, Nashik) and 12 September (Kushavarta Tirth, Trimbakeshwar) 2027, verified on 22 November 2026 against the Authority's FAQ. Its Snan Calendar also has per-site Parvakal Muhurat lists, 65 entries for Ramtirth and 41 for Kushavarta (Reported).
 
 How current is this guide?
 
@@ -2949,7 +2961,7 @@ This guide was written before the Kumbh Mela’s official arrangements were publ
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
-One common misconception about Kumbh Mela 2027 is that there are only a few important bathing dates. The Simhastha Kumbh Mela runs from 31 October 2026 to 24 July 2028, and devotees traditionally bathe on further auspicious days between the Amrut Snan dates. The Authority’s Snan Calendar now lists them: 65 dates at Ramtirth, Nashik and 41 at Kushavarta Tirth, Trimbakeshwar.
+One common misconception about Kumbh Mela 2027 is that there are only a few important bathing dates. The Simhastha Kumbh Mela runs from 31 October 2026 to 24 July 2028, and devotees traditionally bathe on further auspicious days between the Amrut Snan dates. The Authority’s Snan Calendar has Parvakal Muhurat lists for each site (65 entries for Ramtirth, Nashik and 41 for Kushavarta Tirth, Trimbakeshwar); they are per-site entries, not a count of separate days.
 
 💡 Key Insight
 
@@ -2977,14 +2989,14 @@ Tuesday • Shravan Amavasya • Verified
 
 Ramtirth, Nashik (11 Sep) • Kushavarta Tirth, Trimbakeshwar (12 Sep) • Verified
 
-## Other bathing days the Authority lists (Parvakal Muhurat)
+## Parvakal Muhurat lists in the Authority’s Snan Calendar
 
-Besides the three Amrut Snans, the Authority’s Snan Calendar lists 65 Parvakal Muhurat dates at Ramtirth, Nashik and 41 at Kushavarta Tirth, Trimbakeshwar, between 5 November 2026 and 21 July 2028 ◐Reported by sources. The page was last updated on 11 December 2026 and we copied it on 15 December 2026. It gives a date for each, with no time and no crowd or access arrangements. Its FAQ says the announced schedule counts the days of Ekadashi, Purnima and Amavasya, and of the Vaidhriti and Vyatipat yogas, as parvani and darshan days, and that coming on a day other than an Amrut Snan is the simplest way to avoid the biggest crowds.
+Besides the Amrut Snans, the Authority’s Snan Calendar has a Parvakal Muhurat list for each site: 65 entries for Ramtirth, Nashik and 41 for Kushavarta Tirth, Trimbakeshwar, dated between 5 November 2026 and 21 July 2028 ◐Reported by sources. These are per-site entries, not 106 separate bathing days: 8 dates are in both lists (98 different calendar dates in all), and three of the Ramtirth entries (2 Aug, 31 Aug and 11 Sep 2027) are the Amrut Snan dates themselves. The page was last updated on 11 December 2026 and we copied it on 15 December 2026. It gives a date for each entry, with no time and no crowd or access arrangements. Its FAQ says the announced schedule counts the days of Ekadashi, Purnima and Amavasya, and of the Vaidhriti and Vyatipat yogas, as parvani and darshan days, and that coming on a day other than an Amrut Snan is the simplest way to avoid the biggest crowds.
 
-The days are shown below by month, with the Amrut Snan dates in bold. A Trimbakeshwar date that falls before today is still listed as the Authority has it. We have not compared these dates with a panchang, and an editor has not yet signed them off, so check the Authority’s own Snan Calendar before you plan around one.
+The entries are shown below by month, with the Amrut Snan dates in bold. A Trimbakeshwar date that falls before today is still listed as the Authority has it. We have not compared these dates with a panchang, and an editor has not yet signed them off, so check the Authority’s own Snan Calendar before you plan around one.
 
-Dates the Authority lists as Parvakal Muhurat, by month
-| Month | Ramtirth, Nashik (65 dates) | Kushavarta Tirth, Trimbakeshwar (41 dates)
+Parvakal Muhurat entries in the Authority's Snan Calendar, by month
+| Month | Ramtirth, Nashik (65 entries) | Kushavarta Tirth, Trimbakeshwar (41 entries)
 
 | Nov 2026 | – | 5, 6, 9, 20, 23, 24
 
@@ -3128,11 +3140,11 @@ August 2, August 31, and September 11–12, 2027 (all per the Authority’s offi
 
 ### For a Peaceful Experience — Parva Snan Days
 
-Other auspicious days between the Amrut Snan dates may see smaller crowds than the Amrut Snan days, but there is no crowd forecast. The Authority lists these as Parvakal Muhurat dates (see the list above) and counts Ekadashi, Purnima and Amavasya days among its parvani and darshan days. It publishes no times or crowd arrangements for them yet.
+Other auspicious days between the Amrut Snan dates may see smaller crowds than the Amrut Snan days, but there is no crowd forecast. The Authority’s Parvakal Muhurat entries (see the list above) are its own list of such days, and it counts Ekadashi, Purnima and Amavasya days among its parvani and darshan days. It publishes no times or crowd arrangements for them yet.
 
 ### For Pilgrims Who Cannot Travel in Peak Months
 
-The Mela concludes on 24 July 2028. By tradition, Kartik month (October–November 2027) is regarded as especially sacred for bathing in any tirtha. The Authority’s list of Parvakal Muhurat dates runs on after September 2027, up to 18 July 2028 at Ramtirth and 21 July 2028 at Kushavarta Tirth, but no organised event, time or arrangement for them has been announced, so check the latest notices before planning a visit.
+The Mela concludes on 24 July 2028. By tradition, Kartik month (October–November 2027) is regarded as especially sacred for bathing in any tirtha. The Authority’s Parvakal Muhurat entries run on after September 2027, up to 18 July 2028 at Ramtirth and 21 July 2028 at Kushavarta Tirth, but no organised event, time or arrangement for them has been announced, so check the latest notices before planning a visit.
 
 ### Book Your Stay for Kumbh Mela 2027
 
@@ -3151,15 +3163,15 @@ Source: NashikTourism.com
 
 ### How many bathing dates are there in Nashik Kumbh Mela 2027?
 
-The three Amrut Snans fall on 2 August, 31 August, 11 September (Ramtirth, Nashik) and 12 September (Kushavarta Tirth, Trimbakeshwar) 2027. Besides these, the Authority’s Snan Calendar (last updated 11 December 2026) lists 65 Parvakal Muhurat dates at Ramtirth and 41 at Kushavarta Tirth; they are in our list by month. The Authority gives no times for them.
+The three Amrut Snans fall on 2 August, 31 August, 11 September (Ramtirth, Nashik) and 12 September (Kushavarta Tirth, Trimbakeshwar) 2027. The Authority’s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site: 65 entries for Ramtirth and 41 for Kushavarta Tirth, shown in our list by month. These are per-site entries, not 106 separate days: 8 dates appear in both lists, and three Ramtirth entries are the Amrut Snan dates themselves. The Authority gives no times for them.
 
 ### Can I visit Kumbh Mela 2027 after September 2027?
 
-The Mela concludes on 24 July 2028. Yes, in the sense that the Authority’s Snan Calendar lists Parvakal Muhurat dates after September 2027, up to 18 July 2028 at Ramtirth and 21 July 2028 at Kushavarta Tirth. No organised event, time or arrangement for them has been announced. By tradition, Kartik month (October–November) is regarded as especially sacred for bathing; check the latest notices before planning.
+The Mela concludes on 24 July 2028. Yes, in the sense that the Authority’s Snan Calendar has Parvakal Muhurat entries after September 2027, up to 18 July 2028 at Ramtirth and 21 July 2028 at Kushavarta Tirth. No organised event, time or arrangement for them has been announced. By tradition, Kartik month (October–November) is regarded as especially sacred for bathing; check the latest notices before planning.
 
 ### What is the difference between Amrut Snan and Parva Snan?
 
-Amrut Snan is the Authority’s official term for the major bathing days (often spelled Amrut Snan, and called Shahi Snan in older usage) on which the akharas traditionally bathe in procession. Parva Snan generally refers to bathing on days of Hindu calendar significance such as Purnima, Amavasya, Ekadashi and Sankranti. Many devotees regard both as holy. The Authority’s list of further bathing days is the Parvakal Muhurat list above; it publishes dates only, with no times or crowd arrangements.
+Amrut Snan is the Authority’s official term for the major bathing days (often spelled Amrut Snan, and called Shahi Snan in older usage) on which the akharas traditionally bathe in procession. Parva Snan generally refers to bathing on days of Hindu calendar significance such as Purnima, Amavasya, Ekadashi and Sankranti. Many devotees regard both as holy. The Authority’s own list of such days is the Parvakal Muhurat entries above; it publishes dates only, with no times or crowd arrangements.
 
 ## Travelling between Nashik and Trimbakeshwar
 
@@ -3203,7 +3215,7 @@ Details can change. Confirm before travelling.
 
 Change history
 
-- 15 Dec 2026 — Added the Authority's list of 65 Ramtirth and 41 Kushavarta Tirth Parvakal Muhurat dates (Snan Calendar updated 11 Dec 2026), shown as Reported, and removed the statements that no further bathing days had been announced. The three Amrut Snan dates are unchanged.
+- 15 Dec 2026 — Added the Authority's per-site Parvakal Muhurat lists (65 entries for Ramtirth, 41 for Kushavarta Tirth; Snan Calendar updated 11 Dec 2026), shown as Reported and described as per-site entries, not separate days, and removed the statements that no further bathing days had been announced. The three Amrut Snan dates are unchanged.
 
 - 22 Nov 2026 — Added a short quick answer at the top, a byline crediting the NashikTourism.com Editorial Team and per-page structured data (Article, breadcrumbs, FAQ where the page has one). Body content unchanged.
 
@@ -3213,6 +3225,7 @@ Change history
 
 ###
 
+-
 -
 -
 -
@@ -4230,11 +4243,21 @@ URL: https://nashiktourism.com/blog/ramkund-ghat-nashik-guide/
 
 # Ramkund Nashik: Goda Aarti Time, History and Visitor Guide
 
+!Important notice: Trimbakeshwar temple closed to devotees until 31 January 2027 Read the notice
+
 The sacred bathing ghat on the Godavari river. Heart of Nashik spirituality and Kumbh Mela 2027 site.
 
 Nashik GuidesApril 20267 min read
 
 By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 12 Apr 2026 · Based on the sources listed below
+
+! Important notice
+
+## Trimbakeshwar temple closed to devotees until 31 January 2027
+
+The Shri Trimbakeshwar Devasthan Trust says that, under an order dated 2 December 2026 by the Collector of Nashik as Chairman of the District Disaster Management Authority, Shri Trimbakeshwar Temple is closed to all devotees from 5 December 2026 to 31 January 2027. Do not plan a darshan visit in this period, and check the Trust's notice before you travel.
+
+Source: Shri Trimbakeshwar Devasthan Trust: notice on its website citing the Nashik Collector's order of 2 December 2026. Checked 14 Dec 2026. We have no information about what happens after the dates above, so check the source before you travel. All verified updates
 
 This page has affiliate links. We may earn a commission if you book through them, at no extra cost to you; listings are not paid for and commission never changes ranking or verification status. How this works.
 
@@ -4554,6 +4577,7 @@ Change history
 -
 -
 -
+-
 
 ### Quick Info
 
@@ -4840,7 +4864,7 @@ Trimbakeshwar is one of the two bathing sites of the Nashik–Trimbakeshwar Simh
 
 - Two bathing sites: Reported (official FAQ): two bathing sites, Ramtirth in Nashik and Kushavarta Tirth in Trimbakeshwar, about 28 km apart ◐Reported by sources (NTKMA official FAQ (page read 1 Dec 2026))
 
-- Akhadas: Reported (official FAQ): Vaishnava akhadas bathe at Ramtirth in Nashik, Shaiva akhadas at Kushavarta Tirth in Trimbakeshwar ◐Reported by sources (NTKMA official FAQ (page read 1 Dec 2026))
+- Akhadas: Reported (official FAQ): Vaishnava akhadas bathe at Ramtirth in Nashik, Shaiva akhadas at Kushavarta Tirth in Trimbakeshwar ◐Reported by sources (NTKMA official FAQ (page read 1 Dec and 15 Dec 2026))
 
 - Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported by sources (NTKMA official portal: Directions to Ghats and Parking (read 1 Dec 2026))
 
@@ -4848,7 +4872,7 @@ Trimbakeshwar is one of the two bathing sites of the Nashik–Trimbakeshwar Simh
 
 - Accessibility: Not yet announced: the Authority says arrangements will be announced as confirmed and shown on its facilities map (NTKMA official portal: Accessibility Guidance (read 1 Dec 2026))
 
-- Sadhugram: Reported (official portal): proposed Sadhugram at Tapovan in Nashik and one at Trimbakeshwar; locations may change ◐Reported by sources (NTKMA official portal: Akhada Camp Locations (read 1 Dec 2026))
+- Sadhugram: Reported (official portal): proposed Sadhugram at Tapovan in Nashik and one at Trimbakeshwar; locations may change ◐Reported by sources (NTKMA official portal: Akhada Camp Locations (read 1 Dec 2026; the page returned 'not found' on 15 Dec 2026) and FAQ 'Where will the akhadas and sadhus camp?' (read 15 Dec 2026))
 
 The full calendar, with every status and source, is on the Kumbh Mela 2027 hub and the snan dates guide. For the other half of the Mela, see Panchavati and Ramkund, and for the choice between the two sites on a bathing day, read Ramkund or Trimbakeshwar?.
 
@@ -6932,6 +6956,14 @@ When we find a mistake, we correct it, say so, and keep a record. If you find on
 
 - 15 December 2026The Nashik Road station to Ramkund distance in the 'how to reach' text now matches the distance table (about 14 km on the district site, about 8 km in earlier copy; sources differ). Added what the Authority's ghat register and parking page say about Ramtirth (Ramkund). — Ramkund Ghat Nashik Guide
 
+- 15 December 2026Now separates what the Authority has published (park-and-ride parking by entry road, read 15 Dec 2026) from what is still pending (shuttle timings, final traffic plan, fares) and from press-reported planning figures. Removed the statement that no parking locations had been named. — Nashik Kumbh Mela 2027 Parking Shuttle Bus
+
+- 15 December 2026Parking text now cites the Authority's park-and-ride page; medical text now cites the Authority's list of hospitals and temporary medical camps; the festival-calendar line points to the Authority's Snan Calendar. Senior-specific help desks and ramps are still not announced. — Nashik Kumbh Mela For Senior Citizens 2027
+
+- 15 December 2026Sadhugram location is now shown as the Authority's proposal (Tapovan, may change) instead of 'not announced'; Sadhugram Field Hospital and the park-and-ride page are cited. Access and rules remain unannounced. — Sadhugram Nashik Kumbh Mela 2027 Visitor Guide
+
+- 15 December 2026Added the Authority's statement on the thirteen recognised akharas and the proposed Sadhugram locations; processions' order and timings remain unannounced. — Naga Sadhus Kumbh Mela Nashik 2027
+
 - 11 December 2026Airport distance: the unsourced 'about 25 km' was replaced with two sourced figures that differ (district about 24 km, Wikipedia about 20 km), marked Sources differ. — Transport hub
 
 - 4 October 2026Removed an unsourced government infrastructure figure; each reported development figure is now listed with what it counts and its source. — Kumbh Mela 2027 guide
@@ -7235,7 +7267,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 थोडक्यात उत्तर
 
-नाशिक कुंभमेळा 2027 मधील अधिकृत अमृत स्नानाच्या तारखा 2 ऑगस्ट, 31 ऑगस्ट, 11 सप्टेंबर (रामतीर्थ, नाशिक) आणि 12 सप्टेंबर 2027 (कुशावर्त तीर्थ, त्र्यंबकेश्वर) आहेत. त्या 22 नोव्हेंबर 2026 रोजी प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांशी पडताळल्या. इतर स्नानाचे दिवस अजून जाहीर झालेले नाहीत.
+नाशिक कुंभमेळा 2027 मधील अधिकृत अमृत स्नानाच्या तारखा 2 ऑगस्ट, 31 ऑगस्ट, 11 सप्टेंबर (रामतीर्थ, नाशिक) आणि 12 सप्टेंबर 2027 (कुशावर्त तीर्थ, त्र्यंबकेश्वर) आहेत. त्या 22 नोव्हेंबर 2026 रोजी प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांशी पडताळल्या. प्राधिकरणाच्या स्नान दिनदर्शिकेत प्रत्येक ठिकाणासाठी “पर्वकाल मुहूर्त” याद्याही आहेत (रामतीर्थ 65 नोंदी, कुशावर्त तीर्थ 41 नोंदी; त्या वेगळे स्नानदिवस नव्हेत); त्या संपादकाच्या मंजुरीपर्यंत “नोंदवलेले” आहेत.
 
 आकडे आणि माहिती कशी वाचावी
 
@@ -7245,7 +7277,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ## “फक्त तीन-चार तारखा महत्त्वाच्या” हा गैरसमज
 
-सिंहस्थ कुंभमेळा 31 ऑक्टोबर 2026 ते 24 जुलै 2028 असा चालतो. अमृत स्नानांच्या दरम्यानच्या शुभ दिवशीही भाविक पारंपरिकरीत्या स्नान करतात. स्नानाच्या सर्व दिवसांची संपूर्ण यादी मात्र जाहीर झालेली नाही.
+सिंहस्थ कुंभमेळा 31 ऑक्टोबर 2026 ते 24 जुलै 2028 असा चालतो. अमृत स्नानांच्या दरम्यानच्या शुभ दिवशीही भाविक पारंपरिकरीत्या स्नान करतात. प्राधिकरणाच्या स्नान दिनदर्शिकेत प्रत्येक ठिकाणासाठी “पर्वकाल मुहूर्त” याद्या आहेत (खाली पाहा).
 
 अमृत स्नानाच्याच दिवशी यायला हवे असे नाही. कोणत्याही शुभ दिवशी (पर्वस्नान) स्नान करणे अनेक भाविक पवित्र मानतात. गर्दी नसलेल्या दिवशी प्रवास आणि निवास सोपा पडू शकतो, पण कोणत्याही तारखेसाठी गर्दी, प्रवेश किंवा खर्चाची व्यवस्था अजून जाहीर झालेली नाही.
 
@@ -7270,15 +7302,54 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 | सोमवार, 24 जुलै 2028 | मेळा समाप्त: ध्वजावतरण, दुपारी 3:36 वाजता | समारोप | ✓पडताळले 22 नोव्हेंबर 2026
 
-टीप. तक्त्यातील वार दिनदर्शिकेच्या गणिताने तपासलेले आहेत. फक्त अधिकृत प्रश्नोत्तरांतील दिनांक येथे दिले आहेत. इतर पारंपरिक पर्वांचे दिवस (एकादशी, पौर्णिमा, संक्रांत इत्यादी) मेळ्याचे स्नानाचे दिवस म्हणून जाहीर झाल्याचे आम्हाला आढळले नाही, आणि त्यांच्या तिथी पंचांगाशी पडताळलेल्या नसल्याने आम्ही त्या येथे देत नाही जाण्यापूर्वी तपासा. प्राधिकरण आणखी किंवा बदललेले दिनांक जाहीर करू शकते; भेटीपूर्वी कुंभमेळा मार्गदर्शकावर आणि प्राधिकरणाच्या अधिकृत सूचनांवर पाहा.
+टीप. तक्त्यातील वार दिनदर्शिकेच्या गणिताने तपासलेले आहेत. वरच्या तक्त्यात फक्त अधिकृत प्रश्नोत्तरांतील दिनांक आहेत; पर्वकाल मुहूर्त याद्या खालच्या विभागात आहेत. त्या याद्यांबाहेरील इतर पारंपरिक पर्वांचे दिवस (एकादशी, पौर्णिमा, संक्रांत इत्यादी) आम्ही येथे देत नाही, कारण त्यांच्या तिथी पंचांगाशी पडताळलेल्या नाहीत जाण्यापूर्वी तपासा. प्राधिकरण आणखी किंवा बदललेले दिनांक जाहीर करू शकते; भेटीपूर्वी कुंभमेळा मार्गदर्शकावर आणि प्राधिकरणाच्या अधिकृत सूचनांवर पाहा.
+
+## प्राधिकरणाच्या स्नान दिनदर्शिकेतील पर्वकाल मुहूर्त याद्या
+
+अमृत स्नानांव्यतिरिक्त प्राधिकरणाच्या स्नान दिनदर्शिकेत प्रत्येक ठिकाणासाठी स्वतंत्र “पर्वकाल मुहूर्त” यादी आहे: रामतीर्थ, नाशिकसाठी 65 नोंदी आणि कुशावर्त तीर्थ, त्र्यंबकेश्वरसाठी 41 नोंदी, 5 नोव्हेंबर 2026 ते 21 जुलै 2028 दरम्यान ◐स्रोतांनुसार. या प्रत्येक ठिकाणाच्या नोंदी आहेत; 106 वेगवेगळे स्नानदिवस नव्हेत: 8 तारखा दोन्ही याद्यांत आहेत (एकूण 98 वेगळ्या तारखा), आणि रामतीर्थाच्या तीन नोंदी (2 ऑगस्ट, 31 ऑगस्ट आणि 11 सप्टेंबर 2027) म्हणजे अमृत स्नानाचेच दिनांक आहेत. प्राधिकरणाचे पान 11 डिसेंबर 2026 रोजी अद्यतनित झाले; आम्ही ते 15 डिसेंबर 2026 रोजी पाहिले. प्रत्येक नोंदीला फक्त तारीख आहे; वेळ किंवा गर्दी/प्रवेशाची व्यवस्था दिलेली नाही. प्राधिकरणाच्या प्रश्नोत्तरांनुसार जाहीर वेळापत्रकात एकादशी, पौर्णिमा, अमावस्या आणि वैधृति-व्यतिपात योगांचे दिवस पर्वणी आणि दर्शनाचे दिवस मानले आहेत, आणि अमृत स्नानाव्यतिरिक्त दिवशी येणे हा गर्दी टाळण्याचा सर्वात सोपा मार्ग आहे.
+
+नोंदी महिन्यानुसार खाली दिल्या आहेत; अमृत स्नानाचे दिनांक ठळक. यांपैकी त्र्यंबकेश्वरच्या काही तारखा आजच्या आधीच्या आहेत; प्राधिकरणाने दिल्याप्रमाणेच त्या येथे आहेत. आम्ही या तारखा पंचांगाशी पडताळलेल्या नाहीत आणि संपादकाने अजून मंजुरी दिलेली नाही, म्हणून त्या “नोंदवलेले” म्हणून दाखवल्या आहेत. योजना आखण्यापूर्वी प्राधिकरणाची स्नान दिनदर्शिका तपासा.
+
+तक्ता: प्राधिकरणाच्या स्नान दिनदर्शिकेतील पर्वकाल मुहूर्त नोंदी, महिन्यानुसार
+| महिना | रामतीर्थ, नाशिक (65) | कुशावर्त तीर्थ, त्र्यंबकेश्वर (41)
+
+| नोव्हेंबर 2026 | – | 5, 6, 9, 20, 23, 24
+
+| जानेवारी 2027 | – | 15, 19, 21, 22
+
+| जुलै 2027 | 24, 29 | 3, 4, 14, 18, 31
+
+| ऑगस्ट 2027 | 2, 15, 17, 28, 31 | 6, 9, 12, 16, 17, 23, 24, 28, 30
+
+| सप्टेंबर 2027 | 5, 11, 26, 30 | 5, 15, 27, 29
+
+| ऑक्टोबर 2027 | 11, 15, 25 | 14, 26
+
+| नोव्हेंबर 2027 | 10, 13, 14, 24, 28 | 10, 13
+
+| डिसेंबर 2027 | 9, 27 | –
+
+| जानेवारी 2028 | 26, 27, 28, 29, 30, 31 | –
+
+| फेब्रुवारी 2028 | 1, 2, 3, 4, 5, 6, 7, 8, 10, 20, 21, 25, 27 | –
+
+| मार्च 2028 | 7, 21 | 21, 27
+
+| एप्रिल 2028 | 5, 9, 24 | 3, 7, 29
+
+| मे 2028 | 5, 8, 20, 24, 25, 26, 27, 28, 29, 30, 31 | 1
+
+| जून 2028 | 1, 2, 3, 7, 18, 22 | –
+
+| जुलै 2028 | 2, 6, 18 | 2, 6, 21
 
 ## कोणती तारीख निवडावी?
 
 - सर्वात जास्त आध्यात्मिक महत्त्वासाठी: अमृत स्नानाचे दिवस. 2 ऑगस्ट, 31 ऑगस्ट आणि 11–12 सप्टेंबर 2027. या दिवशी आखाडे परंपरेने मिरवणुकीने स्नान करतात आणि वातावरण अत्यंत भारलेले असते. प्रचंड गर्दी अपेक्षित आहे; आलात तर खूप लवकर पोहोचा. वेळेचे किंवा प्रवेशाचे काही नियम असतील तर ते जाहीर झालेले आम्हाला सापडले नाहीत; प्राधिकरणाच्या सूचना पाहा.
 
-- शांत अनुभवासाठी: इतर शुभ दिवस. अमृत स्नानांच्या मधले शुभ दिवस त्या दिवसांपेक्षा कमी गर्दीचे असू शकतात, पण गर्दीचा कोणताही अंदाज नाही आणि यांपैकी कोणताही दिवस मेळ्याचा स्नान-दिवस म्हणून जाहीर झालेला नाही. पौर्णिमा आणि अमावस्या पारंपरिकरीत्या शुभ मानल्या जातात.
+- शांत अनुभवासाठी: इतर शुभ दिवस. अमृत स्नानांच्या मधले शुभ दिवस त्या दिवसांपेक्षा कमी गर्दीचे असू शकतात, पण गर्दीचा कोणताही अंदाज नाही. प्राधिकरणाच्या पर्वकाल मुहूर्त याद्यांत (वर पाहा) अशा दिवसांच्या तारखा आहेत, पण वेळ किंवा गर्दीची व्यवस्था अजून जाहीर झालेली नाही. पौर्णिमा आणि अमावस्या पारंपरिकरीत्या शुभ मानल्या जातात.
 
-- ज्यांना गर्दीच्या महिन्यांत येता येत नाही त्यांच्यासाठी: मेळा 24 जुलै 2028 रोजी संपतो. परंपरेनुसार कार्तिक महिना (ऑक्टोबर–नोव्हेंबर 2027) कोणत्याही तीर्थात स्नानासाठी विशेष पवित्र मानला जातो. अमृत स्नानांनंतर संघटित स्नान कार्यक्रम असतील का, हे जाहीर झालेले आम्हाला सापडले नाही; योजना आखण्यापूर्वी ताज्या सूचना तपासा.
+- ज्यांना गर्दीच्या महिन्यांत येता येत नाही त्यांच्यासाठी: मेळा 24 जुलै 2028 रोजी संपतो. परंपरेनुसार कार्तिक महिना (ऑक्टोबर–नोव्हेंबर 2027) कोणत्याही तीर्थात स्नानासाठी विशेष पवित्र मानला जातो. प्राधिकरणाच्या पर्वकाल मुहूर्त नोंदी सप्टेंबर 2027 नंतरही आहेत (रामतीर्थ 18 जुलै 2028 पर्यंत, कुशावर्त तीर्थ 21 जुलै 2028 पर्यंत), पण त्यासाठी संघटित कार्यक्रम, वेळ किंवा व्यवस्था जाहीर झालेली नाही; योजना आखण्यापूर्वी ताज्या सूचना तपासा.
 
 ## निवास आधी ठरवा
 
@@ -7288,15 +7359,15 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### नाशिक कुंभमेळा 2027 मध्ये स्नानाचे किती दिवस आहेत?
 
-स्नानाच्या सर्व दिवसांची यादी जाहीर झालेली नाही. अधिकृत अमृत स्नाने 2 ऑगस्ट, 31 ऑगस्ट, 11 सप्टेंबर (रामतीर्थ, नाशिक) आणि 12 सप्टेंबर (कुशावर्त तीर्थ, त्र्यंबकेश्वर) 2027 रोजी आहेत. मधल्या शुभ दिवशीही भाविक स्नान करतात, पण त्या दिवसांची प्रकाशित यादी आम्हाला सापडली नाही.
+अधिकृत अमृत स्नाने 2 ऑगस्ट, 31 ऑगस्ट, 11 सप्टेंबर (रामतीर्थ, नाशिक) आणि 12 सप्टेंबर (कुशावर्त तीर्थ, त्र्यंबकेश्वर) 2027 रोजी आहेत. याशिवाय प्राधिकरणाच्या स्नान दिनदर्शिकेत (11 डिसेंबर 2026 रोजी अद्यतनित) प्रत्येक ठिकाणासाठी पर्वकाल मुहूर्त याद्या आहेत: रामतीर्थासाठी 65 नोंदी आणि कुशावर्त तीर्थासाठी 41. त्या वेगळे 106 स्नानदिवस नव्हेत: 8 तारखा दोन्ही याद्यांत आहेत आणि रामतीर्थाच्या तीन नोंदी अमृत स्नानाचेच दिनांक आहेत. प्राधिकरणाने त्यासाठी वेळ दिलेली नाही.
 
 ### सप्टेंबर 2027 नंतर कुंभमेळ्याला जाता येईल का?
 
-मेळा 24 जुलै 2028 रोजी संपतो. अमृत स्नानांनंतर संघटित स्नान कार्यक्रम असतील का, हे जाहीर झालेले नाही. परंपरेनुसार कार्तिक महिना स्नानासाठी विशेष पवित्र मानला जातो; योजना आखण्यापूर्वी ताज्या सूचना तपासा.
+मेळा 24 जुलै 2028 रोजी संपतो. होय, या अर्थाने की प्राधिकरणाच्या स्नान दिनदर्शिकेत सप्टेंबर 2027 नंतरच्याही पर्वकाल मुहूर्त नोंदी आहेत (रामतीर्थ 18 जुलै 2028 पर्यंत, कुशावर्त तीर्थ 21 जुलै 2028 पर्यंत). त्यासाठी संघटित कार्यक्रम, वेळ किंवा व्यवस्था जाहीर झालेली नाही. परंपरेनुसार कार्तिक महिना स्नानासाठी विशेष पवित्र मानला जातो; योजना आखण्यापूर्वी ताज्या सूचना तपासा.
 
 ### अमृत स्नान आणि पर्वस्नान यांत काय फरक?
 
-अमृत स्नान हा प्राधिकरणाचा प्रमुख स्नानदिवसांसाठीचा अधिकृत शब्द आहे (जुन्या वापरात “शाही स्नान”); त्या दिवशी आखाडे परंपरेने मिरवणुकीने स्नान करतात. पर्वस्नान म्हणजे पौर्णिमा, अमावस्या, एकादशी, संक्रांत अशा हिंदू पंचांगातील महत्त्वाच्या दिवशी केलेले स्नान. अनेक भाविक दोन्ही पवित्र मानतात. या मेळ्यासाठी फक्त अमृत स्नानाचे दिनांक जाहीर झाले आहेत.
+अमृत स्नान हा प्राधिकरणाचा प्रमुख स्नानदिवसांसाठीचा अधिकृत शब्द आहे (जुन्या वापरात “शाही स्नान”); त्या दिवशी आखाडे परंपरेने मिरवणुकीने स्नान करतात. पर्वस्नान म्हणजे पौर्णिमा, अमावस्या, एकादशी, संक्रांत अशा हिंदू पंचांगातील महत्त्वाच्या दिवशी केलेले स्नान. अनेक भाविक दोन्ही पवित्र मानतात. अशा इतर दिवसांची प्राधिकरणाची स्वतःची यादी म्हणजे वरील पर्वकाल मुहूर्त नोंदी; त्यात फक्त तारखा आहेत.
 
 ### तिसरे अमृत स्नान दोन दिवस का?
 
@@ -7304,7 +7375,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### अमृत स्नानाच्या दिवशी प्रवेशाचे नियम काय असतील?
 
-असे नियम जाहीर झालेले आम्हाला सापडले नाहीत. अधिकृत पार्किंग, वाहतूक किंवा प्रवेश-योजना जाहीर झाल्यावर ती प्राधिकरणाच्या माध्यमांवर पाहा; आम्ही ती आमच्या ताज्या माहितीत देऊ.
+प्रवेशाचे नियम जाहीर झालेले आम्हाला सापडले नाहीत. प्राधिकरणाच्या पार्किंग पानानुसार (11 डिसेंबर 2026 रोजी अद्यतनित) स्नानाच्या आणि इतर गर्दीच्या दिवशी वाहने घाटांपासून दूर ठेवली जातील: प्रवेशाच्या रस्त्यावरील बाह्य पार्किंगमध्ये वाहन लावा, अधिकृत शटलने आतील पार्किंगला जा, मग घाटापर्यंत चालत जा. हे प्रकाशित आहे. शटलच्या वेळा आणि अंतिम वाहतूक आराखडा मात्र प्राधिकरण मेळ्याच्या जवळ जाहीर करणार आहे; ते प्राधिकरणाच्या माध्यमांवर पाहा.
 
 जाण्यापूर्वी तपासा
 
@@ -7320,7 +7391,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 अखेरची पडताळणी: 22 नोव्हेंबर 2026, प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांशी
 
-फक्त प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांतील दिनांक येथे आहेत. प्राधिकरण इतर किंवा बदललेले दिनांक जाहीर करू शकते.
+येथील दिनांक प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांतून आणि स्नान दिनदर्शिकेतून आहेत; दिनदर्शिकेतील पर्वकाल मुहूर्त याद्या संपादकाच्या मंजुरीपर्यंत “नोंदवलेले” आहेत. प्राधिकरण इतर किंवा बदललेले दिनांक जाहीर करू शकते.
 
 हे मराठी पान स्वतंत्रपणे मराठी वाचकासाठी लिहिलेले आहे आणि त्याच्या इंग्रजी जोडीदार पानाच्या स्थितीचे अनुसरण करते: इंग्रजी पानावर एखादी माहिती “वृत्तांनुसार” असेल, तर येथेही तीच स्थिती आहे. स्थिती कधीही वरच्या दर्जाची केली जात नाही.
 

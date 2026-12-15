@@ -168,9 +168,9 @@
     {
       "id": "kumbh.snan.parvakal",
       "subject": "Simhastha Kumbh Mela 2026–28",
-      "fact": "Additional bathing days listed by the Authority (Parvakal Muhurat)",
-      "value": "65 dates at Ramtirth (Nashik) and 41 at Kushavarta Tirth (Trimbakeshwar), 24 July 2027 to 21 July 2028 (Nashik) and 5 November 2026 to 21 July 2028 (Trimbakeshwar)",
-      "display": "The Authority lists 65 Parvakal Muhurat dates at Ramtirth, Nashik and 41 at Kushavarta Tirth, Trimbakeshwar (page last updated 11 Dec 2026)",
+      "fact": "Parvakal Muhurat lists in the Authority's Snan Calendar (one per site)",
+      "value": "65 entries for Ramtirth (Nashik, 24 Jul 2027 to 18 Jul 2028) and 41 for Kushavarta Tirth (Trimbakeshwar, 5 Nov 2026 to 21 Jul 2028); 98 different calendar dates",
+      "display": "The Authority's Snan Calendar has Parvakal Muhurat lists of 65 entries for Ramtirth, Nashik and 41 for Kushavarta Tirth, Trimbakeshwar (page last updated 11 Dec 2026); 8 dates are in both lists",
       "status": "reported",
       "source": {
         "sourceId": "ntka-portal",
@@ -186,7 +186,7 @@
       "verifiedBy": null,
       "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
-      "notes": "Copied from the Authority's Snan Calendar page on 15 Dec 2026 and kept in data/kumbh-calendar.json. The page calls the dates 'Parvakal Muhurat' and counts them as Amrut Snan muhurats; the three Amrut Snans (2 Aug, 31 Aug, 11-12 Sep 2027) stay the principal dates. Times are not given. The Authority's FAQ says the announced schedule counts Ekadashi, Purnima, Amavasya and the Vaidhriti and Vyatipat yogas as parvani and darshan days. An editor has not yet signed this off; until then it is shown as Reported.",
+      "notes": "Copied from the Authority's Snan Calendar page on 15 Dec 2026 and kept in data/kumbh-calendar.json. The page calls the entries 'Parvakal Muhurat' and counts them as 'Amrut Snan muhurats'. They are per-site entries, not 106 separate days: 8 dates are in both lists (98 different calendar dates), and three Ramtirth entries are the Amrut Snan dates themselves (2 Aug, 31 Aug, 11 Sep 2027), which stay the principal dates. Times are not given. The Authority's FAQ says the announced schedule counts Ekadashi, Purnima, Amavasya and the Vaidhriti and Vyatipat yogas as parvani and darshan days. An editor has not yet signed this off; until then it is shown as Reported.",
       "appliesTo": [
         "/blog/kumbh-mela-2027-all-snan-dates/",
         "/kumbh-mela-2027/"
@@ -1246,7 +1246,7 @@
       "status": "reported",
       "source": {
         "sourceId": "ntka-portal",
-        "name": "NTKMA official FAQ (page read 1 Dec 2026)",
+        "name": "NTKMA official FAQ (page read 1 Dec and 15 Dec 2026)",
         "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
       },
       "leads": [],
@@ -1256,7 +1256,7 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-12-01",
+      "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
       "notes": "The Authority's FAQ and its 'What is an akhada' page say 13 akhadas recognised by the Akhil Bharatiya Akhada Parishad take part: 10 Shaiva and 3 Vaishnava (Bairagi). Order and timings are decided jointly by the Akhada Parishad and the administration; nothing about the order has been published.",
       "appliesTo": [
@@ -1573,7 +1573,7 @@
       "status": "reported",
       "source": {
         "sourceId": "ntka-portal",
-        "name": "NTKMA official portal: Akhada Camp Locations (read 1 Dec 2026)",
+        "name": "NTKMA official portal: Akhada Camp Locations (read 1 Dec 2026; the page returned 'not found' on 15 Dec 2026) and FAQ 'Where will the akhadas and sadhus camp?' (read 15 Dec 2026)",
         "url": "https://simhasthamahakumbh.maharashtra.gov.in/akhara-camp-locations"
       },
       "leads": [],
@@ -1583,9 +1583,9 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-12-01",
+      "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
-      "notes": "The portal says the locations are proposed from NTKMA planning data and may change, and asks visitors not to enter akhada camps without permission. Whether pilgrims may stay in akhada camps has not been announced.",
+      "notes": "The portal says the locations are proposed from NTKMA planning data and may change, and asks visitors not to enter akhada camps without permission. Whether pilgrims may stay in akhada camps has not been announced. Re-read 15 Dec 2026: the FAQ still gives Tapovan (Nashik) and Trimbakeshwar as proposed, and says final locations will be published on the Akhada Camp Locations page, which was not found that day.",
       "appliesTo": [
         "/blog/dharamshalas-ashrams-nashik-kumbh-2027/"
       ]

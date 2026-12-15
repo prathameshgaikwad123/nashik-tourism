@@ -1,10 +1,10 @@
 # Step 03: GSC-informed SEO/AEO execution, report
 
-Date: 15 Dec 2026 · Base: `main` `63c3d5c` (rechecked, still HEAD) · Branch: `claude/busy-turing-povbme` · Status: **local, uncommitted, not merged, not deployed; waiting for owner approval**
+Date: 15 Dec 2026 · Base: `main` `63c3d5c` (still HEAD) · Branch: `claude/busy-turing-povbme` · Status: **committed and pushed to `origin/claude/busy-turing-povbme` (first commit `34cb2c3`, plus a review-round commit); a review PR is open against `main`; NOT merged, NOT deployed; editorial approval pending (section 9)**
 
 Earlier reports (Step 01, `../step-01/REPORT.md`) are untouched. No GA4 account change, no GSC re-export, no indexing request, no Ads/Keyword Planner step.
 
-**Private files (not committed; they hold query-level Search Console data):** `reports/step-03/` is git-ignored.
+**Private files (never committed; they hold query-level Search Console data):** the five CSVs below are delivered as one ZIP kept outside the repository, `nashik-step03-private-csvs.zip`. `reports/` stays git-ignored and holds nothing from Step 03.
 
 | File | What it holds |
 |---|---|
@@ -51,7 +51,7 @@ Baseline = canonical row, all countries, last 28 days: clicks / impressions / po
 | 5 | `/blog/ramkund-ghat-nashik-guide/` | 1 / 476 / 9.97 | Fixed an internal contradiction (8 km in text, 8-14 km "sources differ" in table); Authority name Ramtirth, ghat register, parking page. | "nashik railway station to ramkund distance" 442 impressions (90d) |
 | 6 | `/discover-nashik/` | 0 / 20 / 15.90 | "Which places go together?" route table (links to existing guides, no distances); **closure notice added** (hub lists the temple first). | No export for this URL |
 | 7 | `/kumbh-mela-2027/` | 0 / 79 / 26.41 | Points to the Authority's further dates; park-and-ride fact first in the parking section; portal/pass facts re-read. | Authority pages |
-| 8 | `/blog/kumbh-mela-2027-all-snan-dates/` | 0 / 254 / 13.01 | **Authority's 65 + 41 Parvakal Muhurat dates**, by month, from `data/kumbh-calendar.json`; removed "other bathing days not announced" (description, body, FAQ). The three Amrut Snan dates are unchanged. | Authority calendar, updated 11 Dec |
+| 8 | `/blog/kumbh-mela-2027-all-snan-dates/` | 0 / 254 / 13.01 | **the Authority's per-site Parvakal Muhurat lists (65 + 41 entries; not 106 separate days)**, by month, from `data/kumbh-calendar.json`; removed "other bathing days not announced" (description, body, FAQ). The three Amrut Snan dates are unchanged. | Authority calendar, updated 11 Dec |
 | 9 | `/blog/nashik-kumbh-mela-e-pass-registration-2027/` | 2 / 94 / 9.88 | Re-read: the Authority's FAQ and calendar describe no visitor pass or registration, and warn against paying for one. No portal claimed. Conclusion unchanged. | Protects 44 clicks / 1,264 impressions (90d) |
 | 10 | `/blog/where-to-stay-nashik-kumbh-mela/` | 2 / 129 / 19.26 | Tips carry the Authority's booking advice; parking tip no longer contradicts the page's own area table. No prices; stay directory not linked (noindex, empty). | Queries "hotels near kumbh mela 2026-28", "accommodation" |
 
@@ -71,7 +71,7 @@ Baseline = canonical row, all countries, last 28 days: clicks / impressions / po
 | Check | Result |
 |---|---|
 | `python3 -m unittest discover -s tools/tests` | **378 pass**, 5 skipped (the same 5 as before) |
-| `tools/seo-check.py` (canonical, robots, links, anchors, JSON-LD) | 0 errors, 30 warnings (same count as baseline, all length warnings) |
+| `tools/seo-check.py` (canonical, robots, links, anchors, JSON-LD) | 0 errors, 30 warnings at the time (baseline count; 29 after the review round) |
 | `check-redirects`, `check-sitemap-links`, `url-inventory --baseline HEAD`, `schema-audit`, `check-event-jsonld` | clean; 146 URLs, none added or removed |
 | `tools/qa/overflow-scan.js` on the ten pages at 320/390/768/1280 | no overflow |
 | `tools/qa/analytics-preview-guard.js` | 18/18 pass |
@@ -82,7 +82,7 @@ Two existing tests pinned `dateModified` to the previous edit date and one pinne
 
 1. **Everything from the Authority's site is Reported, not Verified.** Dates, parking and "no visitor pass" are high-risk (dates, roads, passes): a named editor should read the Authority pages and sign off (`kumbh.snan.parvakal`, `kumbh.portal.status`, `kumbh.pass.general`).
 2. **Closure notice on two more pages** (4 and 6). I did not add it to `/transport/trimbakeshwar-to-sula-vineyards/` or the Ramkund guide (which suggests a Trimbakeshwar day trip); your call.
-3. **Stale statements outside the ten pages**, not changed: the Marathi and Hindi snan pages still say other bathing days are not announced (needs proofreading); `/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/` and `/blog/nashik-kumbh-mela-for-senior-citizens-2027/` still say no official parking plan was located; 7 other pages use "not announced in sources we could locate" wording on topics the Authority may now cover. Next-batch candidate: the parking guide.
+3. ~~Stale statements outside the ten pages~~ Reviewed and corrected in the review round (section 9).
 4. **`/trirashmi-caves` redirect** needs your approval; check that GA4 really showed demand for it.
 5. **Side effects of the changelog entries:** `lastmod` and `dateModified` moved to 15 Dec on the ten pages and `/transport/` (its parking fact was re-read). No other page was touched; the daily countdown text and two date-stamped pages (`/privacy/`, `/nashik-now/`) were put back to HEAD.
 6. Generated pages that list changelog entries (`/about/editorial-team/`, `/editorial-policy/`, the blog index, `llms-full.txt`) changed for that reason too. All of this is in the diff.
@@ -94,3 +94,35 @@ Two existing tests pinned `dateModified` to the previous edit date and one pinne
 * Early regression watch at about day 7: pages 1 and 2 (clicks and position). Also export GSC for `Page contains /transport/nashik-road-station-to-trimbakeshwar/` (missing evidence for overlap O2).
 * Use GA4 only for real engagement, enquiries and sponsor clicks where data exists. No traffic, ranking, citation or revenue claim is made.
 * AEO: the 30 prompts in `docs/aeo-tracking.md` stay the monthly baseline; none added. No claim about ChatGPT demand.
+
+## 9. Review round (after approval of the ten pages)
+
+Scope: only the ten requested corrections. No new mapping, GA4 configuration, GSC export or unrelated audit.
+
+| # | Item | What changed |
+|---|---|---|
+| 1 | Marathi and Hindi snan pages | New Parvakal Muhurat section built from `data/kumbh-calendar.json` (the same data as the English page; helper `tools/nt/kumbhcal.py`); "other days not announced" statements removed; parking answer now states what is published and what is pending. **Drafts for native-language approval**: every new or changed Marathi and Hindi string is listed in `NATIVE-REVIEW.md` next to its English source. Structured `dateModified` moved to 15 Dec; the visible "last verified" date is unchanged. |
+| 2 | Parking guides | `/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/` now separates **published** (the Authority's park-and-ride by entry road, read 15 Dec), **pending** (shuttle timings, final traffic plan, fares, ordinary-day rules) and **press-reported only** (bus and location counts). The senior-citizens guide's parking, medical-camp and festival-calendar lines now match the Authority's pages. The elderly guide's calendar sentence is updated. |
+| 3 | Closure alert | Added to `/transport/trimbakeshwar-to-sula-vineyards/` and `/blog/ramkund-ghat-nashik-guide/`. |
+| 4 | Parvakal wording | Described everywhere as per-site entries: 65 + 41 = 106 entries, **98 different calendar dates** (8 are in both lists), and 3 Ramtirth entries are the Amrut Snan dates themselves. Not "106 additional or unique days". Counts come from the data file; a test checks the numbers and rejects the wrong phrasing. Registration wording unchanged (still "not announced in sources we could locate"; the Authority's FAQ and calendar describe none). |
+| 5 | Paired guides | Both elderly guides and both food guides stay, with no redirect or merge. Intent is separated by links: senior-citizens guide = longer planning guide; elderly/children/wheelchair guide = checklist; misal = one dish; thali = a sit-down meal. |
+| 6 | `/wine-route` | Unchanged (still not redirected; a test asserts it). |
+| 7 | Disputed distances | Unchanged (Nashik Road to Ramkund still "Sources differ"; no new figure). |
+| 8 | Status | `kumbh.snan.parvakal`, `kumbh.portal.status`, `kumbh.parking.official`, `kumbh.sadhugram.locations` remain **Reported**; no `verifiedBy` added. |
+| 9 | This header | Corrected. |
+| 10 | Private CSVs | Re-generated with the corrected wording and packaged outside the repo (see top). |
+
+**The seven remaining potentially stale pages, checked against the Authority's FAQ, calendar, parking, medical and accessibility pages (read 15 Dec):**
+
+| Page | Result |
+|---|---|
+| Sadhugram visitor guide | **Corrected.** Said the location was not announced; the FAQ says its planning data proposes Tapovan (Nashik) and Trimbakeshwar, may change. The "Sadhugram Field Hospital" is on the Authority's medical page. Parking/shuttle line updated. Access and rules remain unannounced. |
+| Naga Sadhus guide | **Corrected.** The thirteen recognised akharas (10 Shaiva, 3 Vaishnava) and the proposed Sadhugram locations are on the FAQ. Order and timings of bathing remain unannounced. |
+| Senior-citizens guide | **Corrected** (see item 2). Senior-specific ramps, help desks and queues remain unannounced (the Authority says "as confirmed"). |
+| Women and solo travellers | No contradiction found; unchanged. (Women-specific areas, posts and help desks are not on the Authority's pages.) |
+| International tourists | No contradiction found (no visitor pass or registration; special trains without timetable); unchanged. |
+| Pind daan guide | The Authority's pages do not cover it; unchanged. |
+| `/blog/` index | Card text follows `posts.json`; updated only for the Sadhugram card. |
+
+**Still open (genuine blockers):** native-language approval of the Marathi and Hindi additions; a named editor to sign off the Reported facts; the owner's decision on merging after those approvals. The Authority's Akhada Camp Locations page returned "not found" on 15 Dec, so Sadhugram locations stay "proposed".
+

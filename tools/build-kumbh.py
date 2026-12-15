@@ -21,7 +21,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import aeo, content, lifecycle, pagekit, render, statuslang, store  # noqa: E402
+from nt import aeo, content, kumbhcal, lifecycle, pagekit, render, statuslang, store  # noqa: E402
 import chrome  # noqa: E402
 
 CSS = """    .k-sec h2 { font-family: var(--font-display); font-size: clamp(1.3rem, 4.6vw, 1.9rem); font-weight: 800; letter-spacing: var(--ls-heading); line-height: var(--lh-heading); color: var(--ink); margin-bottom: var(--s-2); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
@@ -163,9 +163,9 @@ def phase_json():
 
 
 def parva_counts():
-    """'65 dates at Ramtirth and 41 at Kushavarta Tirth', from data/kumbh-calendar.json (the one place those dates live)."""
-    cal = store.load("kumbh-calendar")
-    return "%d dates at Ramtirth and %d at Kushavarta Tirth" % (len(cal["nashik"]), len(cal["trimbakeshwar"]))
+    """'65 entries for Ramtirth and 41 for Kushavarta Tirth', from data/kumbh-calendar.json (the one place those dates live)."""
+    st = kumbhcal.stats()
+    return "%d entries for Ramtirth and %d for Kushavarta Tirth" % (st["n"], st["t"])
 
 
 def hub():
@@ -230,7 +230,7 @@ def hub():
   <table class="key-facts"><caption>Kumbh Mela 2027 dates: verified status and the source of each</caption>
     <thead><tr><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Source</th><th scope="col">Note</th></tr></thead>
     <tbody>%(rows)s</tbody></table></div>
-  <p class="prose" style="margin-top:var(--s-5);">Other bathing days fall between these dates. The Authority&rsquo;s Snan Calendar (last updated 11 December 2026) lists %(parva)s as Parvakal Muhurat dates %(parva_chip)s; our <a href="/blog/kumbh-mela-2027-all-snan-dates/#authority-parvakal-muhurat-dates">snan-dates guide shows them by month</a>. Dates also appear as <a href="/events/">events</a>.</p>
+  <p class="prose" style="margin-top:var(--s-5);">Other bathing days fall between these dates. The Authority&rsquo;s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site, %(parva)s %(parva_chip)s. These are per-site entries, not separate days: some dates are in both lists and three Ramtirth entries are the Amrut Snan dates. Our <a href="/blog/kumbh-mela-2027-all-snan-dates/#authority-parvakal-muhurat-dates">snan-dates guide shows them by month</a>. Dates also appear as <a href="/events/">events</a>.</p>
 </div></section>""" % {"rows": date_rows, "sub": statuslang.dates_sec_sub(), "parva": parva_counts(), "parva_chip": aeo.claim(f_("kumbh.snan.parvakal")["status"], short=True)}
 
     locations = """<section class="sec k-sec" id="locations" aria-labelledby="h-loc"><div class="inner"><span id="two-locations" class="anchor-alias"></span>
