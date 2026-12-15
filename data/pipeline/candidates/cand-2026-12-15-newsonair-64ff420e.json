@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-15-newsonair-64ff420e",
+  "createdAt": "2026-12-15T15:31:44.031922+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "India, US conclude interim trade deal talks; aim to raise bilateral trade to $500 billion by 2030",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "1 hour ago | Business\nIndia, US conclude interim trade deal talks; aim to raise bilateral trade to $500 billion by 2030\nIndia and the United States have announced the successful conclusion of negotiations on an Interim Bilateral Trade Agreement, marking a significant step towards strengthening economic ties between the two countries. The deal aims to take bilateral trade to 500 billion dollars by 2030. It also paves the way for a comprehensive India-US Bilateral Trade Agreement.\nThe pact was signed by Commerce and Industry Minister Piyush Goyal and US Trade Representative Jamieson Greer in the presence of Prime ...\n1 hour ago | National\nPM Modi welcomes conclusion of India-US trade deal negotiations; says pact will create opportunit...\nIndia-US trade deal safeguards farmers’ interests; 10 trade agreements open $60 trillion ma...\nIndustry bodies hail India-US trade deal for boosting exports and business opportunities\n2 hours ago | Regional News\nWest Bengal mine blast: Coal Minister says safe rescue of trapped workers is top priority; assure...\nPresident Murmu to visit Rameswaram and Madurai during Tamil Nadu visit\nIndigenous defence manufacturing a strategic necessity amid global de",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

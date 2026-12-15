@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-15-freepressjournal-771352aa",
+  "createdAt": "2026-12-15T15:31:44.031922+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Double Gold For Beed As Two Brothers Triumph At Maharashtra Boxing Tournament",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Double Gold For Beed As Two Brothers Triumph At Maharashtra Boxing Tournament\nMaharashtra’s 27 Universities To Converge In Chhatrapati Sambhajinagar For Avishkar\nNashik: 840 Companies Removed From Register In Five Years; District Ranks Fifth In State\nWoman Molested & Beaten After Returning Home In Chhatrapati Sambhajinagar\nBJP & AIMIM Corporators Nearly Come To Blows During Standing Committee Meeting In Chhatrapati Sambhajinagar\nBeed Activists Roll On Ground To Protest Delayed Aid To Farmers’ Families\n3 From Katraj Killed As Truck Rams Vehicles On Pune-Satara Highway\nThree people, including a woman, were killed and another person sustained minor injuries after a... Read More\nNashik: FDA Suspends Licences Of Eight Hotels And Restaurants Over Food Safety Violations\nThe inspections were conducted under the guidance of Food Safety Commissioner Tukaram Mundhe and... Read More\nPune: Mother-Son Duo Injured In LPG Cylinder Blast At Happy Colony In Kothrud\nThe injured were identified as Amol Bhagwan Kamble (35) and his mother, Keshar Bhagwan Kamble (65).... Read More\nNashik: Shelter 2026 Property Exhibition To Begin On December 17, Drone Show Among Attractions\nThe exhibition will feature fl",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
