@@ -105,11 +105,12 @@ def strip_html(lang="en"):
                    % (t["date"].isoformat(), days_text(t["days"]), esc(t["label_en"][0].lower() + t["label_en"][1:]), status_chip(t)))
         else:
             mid = '<span class="ks-count">Amrut Snan date not yet confirmed</span>'
+    advertise = "<a class=\"ks-advertise\" href=\"/advertise/\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m3 10 14-5v14L3 14zM7 15l2 5M20 9v6\"/></svg><span>Advertise with us</span></a>" if lang == "en" else ""
     return ('%s<div class="kumbh-strip" id="kumbhStrip" role="region" aria-label="%s">'
             '<div class="ks-inner"><span class="ks-label"><span class="ks-dot" aria-hidden="true"></span>%s</span>%s'
-            '<a class="ks-link" href="%s">%s</a>'
+            '%s<a class="ks-link" href="%s">%s</a>'
             '<button class="ks-close" type="button" id="kumbhStripClose" aria-label="%s"><span aria-hidden="true">&times;</span></button>'
-            '</div></div>' % (boot, region, label, mid, hub, link, close))
+            '</div></div>' % (boot, region, label, mid, advertise, hub, link, close))
 
 
 def module_html(lang="en", cls="kc-count"):
