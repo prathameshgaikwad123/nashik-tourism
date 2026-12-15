@@ -7,6 +7,11 @@ on:
     - cron: "17 */6 * * *"
   workflow_dispatch:
 
+# One monitor at a time: two overlapping runs would both rewrite the candidates branch and the cached state.
+concurrency:
+  group: monitor-sources
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -14,13 +19,14 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
       - name: Restore monitor state (hashes and snapshots)
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/state
           key: monitor-state-${{ github.run_id }}
@@ -30,12 +36,25 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}      # optional: enables AI classification
           NT_CLASSIFIER_MODEL: ${{ vars.NT_CLASSIFIER_MODEL }}      # optional
         run: python3 tools/monitor-sources.py --expire --summary-file monitor-summary.md
+      - name: Say on the PR how to start its checks (a PR opened with the workflow token starts none)
+        env:
+          HAS_PR_TOKEN: ${{ secrets.PR_TOKEN != '' }}
+        run: |
+          if [ "$HAS_PR_TOKEN" != "true" ]; then
+            {
+              echo
+              echo "---"
+              echo "**Checks:** GitHub does not start workflows for a pull request opened with the workflow token, so **CI gate** and **Browser QA**"
+              echo "show as \"expected\". A maintainer who has reviewed the diff (only \`data/pipeline/candidates/*.json\`) starts them by closing and"
+              echo "reopening this PR. Nothing here merges on its own and the required checks are never bypassed."
+            } >> monitor-summary.md
+          fi
       - name: Open a pull request with new candidates
         id: pr
         # Never fail the run over PR creation: the candidates branch is pushed either way,
         # and failing here sends a failure e-mail every 6 hours until the setting below is fixed.
         continue-on-error: true
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03  # v8.1.4
         with:
           # Falls back to the default token. That token can only open PRs when the repo
           # setting "Allow GitHub Actions to create and approve pull requests" is on
@@ -48,12 +67,21 @@ jobs:
           add-paths: |
             data/pipeline/candidates/*.json
           labels: needs-human-review
-      - name: Explain how to enable PR creation
+      - name: PR could not be opened - tell the owner where the candidates are
         if: steps.pr.outcome == 'failure'
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
         run: |
-          echo "::warning title=Could not open the candidates PR::Candidates were pushed to branch monitor/candidates. Enable Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests', or add a PR_TOKEN secret."
+          url="${{ github.server_url }}/${{ github.repository }}/compare/${{ github.event.repository.default_branch }}...monitor/candidates?expand=1"
+          echo "::warning title=Could not open the candidates PR::Candidates are on branch monitor/candidates. Open the PR yourself: $url . To let the monitor do it, enable Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests', or add a PR_TOKEN secret (a fine-grained token limited to this repository: Contents and Pull requests read/write; with it the required checks start by themselves)."
+          python3 tools/notify.py --message "Source monitor: the candidates PR could not be opened. Open it: $url"
       - name: Notify
         if: steps.pr.outputs.pull-request-number != ''
         env:
           NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
         run: python3 tools/notify.py --file monitor-summary.md
+      - name: Tell the owner if the monitor itself broke (the run is also red)
+        if: failure()
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+        run: python3 tools/notify.py --message "Source monitor FAILED. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

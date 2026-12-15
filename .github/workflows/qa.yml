@@ -1,28 +1,54 @@
 name: Browser QA
-# Real-browser checks: horizontal overflow, tap targets, layout shift and keyboard
-# behaviour at the widths the site is designed for (320 to 1920). Manual and weekly.
+# Real-browser checks: horizontal overflow, tap targets, layout shift, keyboard behaviour, analytics and search at the widths the site
+# is designed for (320 to 1920). On every pull request (a layout or search regression is caught before merge, not a week later),
+# weekly, and by hand.
 on:
+  pull_request:
   workflow_dispatch:
   schedule:
     - cron: "0 3 * * 1"
 
+concurrency:
+  group: qa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  PLAYWRIGHT_VERSION: "1.63.0"       # exact: an unpinned install picks up a new browser build on any day and changes layout results
+
 jobs:
   qa:
+    name: Browser QA          # the name branch protection requires; do not rename without updating the ruleset
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: "22"
-      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Install Playwright and Chromium (up to 3 attempts for network trouble; the tests below are never retried)
+        run: |
+          for attempt in 1 2 3; do
+            if npm install --no-save --no-audit --no-fund "playwright@${PLAYWRIGHT_VERSION}" && npx playwright install --with-deps chromium; then exit 0; fi
+            echo "::warning title=Install attempt $attempt failed::retrying"; sleep $((attempt * 15))
+          done
+          echo "::error title=Playwright install failed after 3 attempts::this is a network problem, not a test failure"; exit 1
       - run: python3 tools/build-all.py
-      - name: Serve the site
+      - name: Serve the site and wait until it answers
         run: |
           python3 tools/qa/serve.py 8099 &
-          sleep 2
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://localhost:8099/; then echo "server up"; exit 0; fi
+            sleep 1
+          done
+          echo "::error title=QA server did not start::http://localhost:8099/ never answered"; exit 1
       - name: Viewports
         run: node tools/qa/viewports.js --widths 320,360,375,390,414,768,1024,1280,1440,1920
       - name: Interactions
@@ -37,3 +63,8 @@ jobs:
         run: node tools/qa/analytics-events.js
       - name: Search ranking
         run: node tools/qa/search-test.js
+      - name: Tell the owner (scheduled runs only; the run is also red)
+        if: failure() && github.event_name == 'schedule'
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+        run: python3 tools/notify.py --message "Weekly browser QA FAILED. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

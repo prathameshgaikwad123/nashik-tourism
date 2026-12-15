@@ -37,6 +37,22 @@ def updates():
         return {u["id"]: u for u in json.load(fh)["updates"]}
 
 
+IN_WINDOW = "2026-12-20"     # a day inside the closure notice's live window, for tests of the notice's own logic (never the real clock)
+
+
+def require_live_or_skip(case):
+    """The built-page tests below describe a notice that exists only while its update is live (the closure update expires on 1 Feb 2027).
+    Once it has expired they cannot, and must not, demand it: check the one thing that still holds (a notice a stale build still carries
+    hides itself in the browser at its expiry) and skip loudly. Without this, CI turns red for everyone on the first day after expiry."""
+    if sitealert.live_for(sitealert.pages()[0]):
+        return
+    for p in sitealert.pages():
+        h = page(p)
+        if "NT-SITE-ALERT -->" in h:
+            case.assertIn("data-expires=", h, "a notice left in a not-yet-rebuilt page must carry its expiry: " + p)
+    case.skipTest("the notice's update is no longer live; it is absent or self-expiring on every named page")
+
+
 def text(fragment):
     return htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment))).strip()
 
@@ -57,6 +73,9 @@ class Config(unittest.TestCase):
 
 
 class BuiltPages(unittest.TestCase):
+    def setUp(self):
+        require_live_or_skip(self)
+
     def live_pairs(self):
         for a in sitealert.config():
             for p in a["pages"]:
@@ -120,6 +139,7 @@ class SponsoredPosts(unittest.TestCase):
     the sponsored content itself must not change."""
 
     def test_both_sponsored_guides_carry_the_notice_once(self):
+        require_live_or_skip(self)
         for p in SPONSORED:
             with self.subTest(page=p):
                 self.assertIn(p, sitealert.pages())
@@ -128,6 +148,7 @@ class SponsoredPosts(unittest.TestCase):
                 self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT-CHIP -->"), 1)
 
     def test_the_notice_sits_outside_the_sponsored_disclosure_and_is_not_sponsored_or_verified_content(self):
+        require_live_or_skip(self)
         for p in SPONSORED:
             with self.subTest(page=p):
                 h = page(p)
@@ -157,7 +178,7 @@ class Lifecycle(unittest.TestCase):
     def setUp(self):
         self.apply = load_apply()
         self.path = sitealert.pages()[0]
-        self.u = sitealert.live_for(self.path)[0]
+        self.u = sitealert.live_for(self.path, when=store.parse_dt(IN_WINDOW))[0]
 
     def test_not_live_after_the_expiry_or_when_unpublished(self):
         after = store.parse_dt("2027-02-02")

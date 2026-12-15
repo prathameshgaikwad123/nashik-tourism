@@ -1,28 +1,40 @@
 name: CI
-# Every push and pull request: the data must satisfy the verification policy, the
-# tests must pass, the site must build, and the SEO / link audit must be clean.
+# The gate for every pull request and for main. It runs tools/preflight.py, the same script a session runs locally
+# (unit tests, data validation, generated files in sync with their sources, full build, redirects, SEO/link audit, content health),
+# plus a second job that rebuilds and re-tests the site on future dates (the Kumbh 2027-28 lifecycle).
+# Triggers: pull_request and push to main only. A push to a pull request's branch used to start a second, identical run.
 on:
-  push:
   pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to the same pull request cancels the older run. Runs on main are never cancelled: each commit keeps its own result.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   check:
+    name: check
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: requirements-test.txt
-      - name: Install test dependencies
-        run: python3 -m pip install -r requirements-test.txt
-      - name: Unit tests
-        run: python3 -m unittest discover -s tools/tests -v
-      - name: Validate editorial data
-        run: python3 tools/validate-data.py
-      - name: Build the site
-        run: python3 tools/build-all.py
+      - name: Install test dependencies (pinned; pip retries transient network errors)
+        run: python3 -m pip install --retries 5 --timeout 30 -r requirements-test.txt
+      - name: Preflight (tests, data, generated files, build, redirects, SEO, content health)
+        run: python3 tools/preflight.py
         env:
           NT_MSVALIDATE: ${{ vars.NT_MSVALIDATE }}
           NT_PLAUSIBLE_DOMAIN: ${{ vars.NT_PLAUSIBLE_DOMAIN }}
@@ -34,13 +46,43 @@ jobs:
           NT_AFFILIATE_GOIBIBO: ${{ vars.NT_AFFILIATE_GOIBIBO }}
           NT_AFFILIATE_BOOKING: ${{ vars.NT_AFFILIATE_BOOKING }}
           NT_AFFILIATE_AGODA: ${{ vars.NT_AFFILIATE_AGODA }}
-      - name: Redirects resolve to real pages
-        run: python3 tools/check-redirects.py
-      - name: SEO, structured-data and link audit
-        run: python3 tools/seo-check.py
-      - name: Content health report
-        run: python3 tools/content-health.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
         with:
           name: content-health
           path: reports/
+          if-no-files-found: ignore
+
+  lifecycle:
+    name: lifecycle (future dates)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-test.txt
+      - run: python3 -m pip install --retries 5 --timeout 30 -r requirements-test.txt
+      - name: Build, audit and test as of every Kumbh lifecycle date
+        run: python3 tools/simulate-dates.py
+
+  # One status for branch protection. It fails unless every job succeeded: a cancelled, skipped or failed job can never read as green.
+  gate:
+    name: CI gate
+    if: always()
+    needs: [check, lifecycle]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to have succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" != "success" ]; then echo "::error title=CI failed::at least one required job finished as '$r'"; exit 1; fi
+          done

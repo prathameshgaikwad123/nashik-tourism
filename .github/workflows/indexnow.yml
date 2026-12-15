@@ -1,32 +1,58 @@
 name: IndexNow
 # Tell Bing / Yandex (and, through Bing, ChatGPT search and Copilot) which pages changed.
-# Runs after a push to main, once the host has had time to deploy. Google does not use
-# IndexNow: resubmit sitemap.xml in Search Console instead.
+# Google does not use IndexNow: resubmit sitemap.xml in Search Console instead.
+#
+# Triggers: a push to main that changes the site, "Daily rebuild" (which calls this after its own push, because a GITHUB_TOKEN push triggers
+# nothing), and by hand. All of them run the same reconcile: submit every page changed since the last FULLY submitted commit (the tag
+# "indexnow-submitted"), but only once the host serves the newest tip of main. So a run that was cancelled while queued (GitHub keeps one
+# pending run per group), failed, or lost a race is made up by the next one; nothing unconfirmed is ever announced; the tag moves only
+# after IndexNow accepted everything. Details: tools/indexnow.py.
 on:
   push:
     branches: [main]
     paths: ["nashiktourism/**"]
+  workflow_call:
   workflow_dispatch:
     inputs:
       urls:
-        description: "Space-separated paths to submit (default: pages changed in the last commit)"
+        description: "Space-separated paths to submit right now (skips the state and the deploy check)"
         required: false
+
+permissions:
+  contents: read
 
 jobs:
   ping:
+    permissions:
+      contents: write                # only to move the indexnow-submitted tag; nothing else is written
+    # Queue, never cancel a running submission. A queued run that GitHub replaces by a newer one loses nothing: the newer run covers its pages.
+    concurrency:
+      group: indexnow
+      cancel-in-progress: false
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 2
-      - uses: actions/setup-python@v5
+          ref: ${{ github.event.repository.default_branch || 'main' }}
+          fetch-depth: 0                 # full history and all tags: the range is "since the last submitted commit"
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
-      - name: Wait for the deploy
-        run: sleep 180
-      - name: Submit changed URLs
+      - name: Submit what is pending (waits up to 12 min for the deploy; retries transient failures; fails and keeps it pending otherwise)
         env:
           URLS: ${{ github.event.inputs.urls }}
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$URLS" ]; then python3 tools/indexnow.py --submit --urls $URLS
-          else python3 tools/indexnow.py --submit --since HEAD~1; fi
+          if [ -n "$URLS" ]; then
+            python3 tools/indexnow.py --submit --urls $URLS
+          else
+            python3 tools/indexnow.py --reconcile --wait-minutes 12 --push-state --fallback-since "$BEFORE"
+          fi
+      - name: Tell the owner (the run is also red; the URLs stay pending and the next run retries them)
+        if: failure() && github.event_name != 'workflow_dispatch'
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+        run: python3 tools/notify.py --message "IndexNow could not submit (still pending, the next push or daily rebuild retries). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
