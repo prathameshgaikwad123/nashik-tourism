@@ -9,24 +9,24 @@
     "contact": "/contact/?topic=advertising",
     "formats": [
       {
+        "id": "kumbh-banner",
+        "name": "Display & Kumbh banners",
+        "text": "Prominent labelled placements on selected pages. Discuss seasonal or longer campaigns."
+      },
+      {
         "id": "sponsored-guide",
-        "name": "Sponsored guide",
-        "text": "A clearly labelled guide or section written with your input about a place, service or experience in Nashik. Published with a visible \"Sponsored\" label, a disclosure line, and rel=\"sponsored nofollow\" on every outbound link."
+        "name": "Sponsored guides",
+        "text": "Introduce your experience, service or product through useful, clearly disclosed travel content."
       },
       {
         "id": "featured-listing",
-        "name": "Featured listing",
-        "text": "A labelled listing for a hotel, tour, restaurant or vineyard on a relevant page. Listings are never mixed into editorial rankings or \"best of\" picks."
+        "name": "Featured listings",
+        "text": "Present your business on relevant pages with a description and direct website link."
       },
       {
         "id": "newsletter",
         "name": "Newsletter sponsorship",
-        "text": "A labelled sponsor slot in the Kumbh 2027 updates channel, once that channel has subscribers to report."
-      },
-      {
-        "id": "kumbh-banner",
-        "name": "Kumbh-season banner",
-        "text": "A labelled banner placement on selected Kumbh pages during the peak period."
+        "text": "Future sponsor slots in our Kumbh updates channel, once readership is confirmed."
       }
     ]
   },
