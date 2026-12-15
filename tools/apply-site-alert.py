@@ -17,7 +17,7 @@ from nt.paths import ROOT  # noqa: E402
 
 BLOCK = re.compile(r"[ \t]*" + re.escape(sitealert.B) + r".*?" + re.escape(sitealert.E) + r"\n?", re.S)
 CHIP = re.compile(r"[ \t]*" + re.escape(sitealert.CB) + r".*?" + re.escape(sitealert.CE) + r"\n?", re.S)
-BODY = re.compile(r'<article class="(?:article-body|dest-body)"[^>]*>\n?')     # guides use article-body, destination pages dest-body
+BODY = re.compile(r'<(?:article class="(?:article-body|dest-body)"|div class="places-wrap")[^>]*>\n?')     # guides use article-body, destination pages dest-body, the places hub places-wrap
 
 
 def apply(html, path, updates):

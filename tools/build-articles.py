@@ -18,7 +18,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from articles import (kit, p1_dharamshalas, p2_hotels_trimbak, p3_where_to_stay, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly, p7_things_to_do_trimbak,  # noqa: E402
+from articles import (kit, parvakal, p1_dharamshalas, p2_hotels_trimbak, p3_where_to_stay, p4_ramkund_or_trimbak, p5_kushavarta, p6_elderly, p7_things_to_do_trimbak,  # noqa: E402
                       p8_heritage, p9_misal, p10_pandavleni_history, p11_anjaneri, p12_airport_to_city, p13_grape_harvest,
                       p14_kalpavas, p15_gargoti, p16_chivda, p17_kalaram, p18_nandur, p19_citilinc, p20_ram_rath,
                       p21_nagar_pradakshina, p22_yeola_paithani, p23_lasalgaon, p24_deolali, p25_salher, p26_train, p27_theatre,
@@ -50,6 +50,8 @@ def main():
         print("  built " + m.SPEC["path"])
     p3_where_to_stay.run()
     print("  updated " + p3_where_to_stay.PATH)
+    parvakal.run()
+    print("  updated " + parvakal.PATH + " (the Authority's Parvakal Muhurat dates)")
     for path, img in kit.MISSING:
         print("  MISSING IMAGE %s -> %s (page renders without a hero until the file is added)" % (path, img))
 

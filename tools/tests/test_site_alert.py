@@ -71,7 +71,7 @@ class BuiltPages(unittest.TestCase):
                 h = page(p)
                 self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT -->"), 1)
                 self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT-CHIP -->"), 1)
-                body = re.search(r'<article class="(?:article-body|dest-body)"[^>]*>\n?(.*?)</article>', h, re.S).group(1)
+                body = re.search(r'<(?:article class="(?:article-body|dest-body)"|div class="places-wrap")[^>]*>\n?(.*)', h, re.S).group(1)   # the places hub has places-wrap, not an article
                 self.assertTrue(body.lstrip().startswith("<!-- BEGIN:NT-SITE-ALERT -->"), "the full notice is the first element of the article body")
                 # the chip is directly under the page title, and links to this page's full notice
                 after_title = h[h.index("</h1>") + len("</h1>"):].lstrip()

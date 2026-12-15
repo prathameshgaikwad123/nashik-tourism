@@ -22,6 +22,7 @@ def build():
     %(table)s
     %(measured)s
     <p>Google Maps showed driving routes of 30.3, 30.5 and 31.1 km from Ramkund to Trimbakeshwar Jyotirling Mandir (measured 22 November 2026; times vary with traffic). That is close to the Nashik CBS figure (about %(cbs)s km, also measured). The distance is the same from Ramkund to Trimbakeshwar as from Trimbakeshwar to Ramkund. Tapovan and Kapaleshwar temple are in the same part of the city.</p>
+    <p><strong>Panchavati, Ramkund or Ramtirth?</strong> Panchavati is the old quarter on the Godavari; Ramkund is the bathing ghat in it, and the Authority&rsquo;s own pages call that ghat <strong>Ramtirth</strong> (its Ghat Register, read on 15 December 2026) %(auth)s. We measured to Ramkund, so use the figure above for all three names. If your hotel is elsewhere in Nashik, or you start from the railway station, the <a href="/blog/trimbakeshwar-to-nashik-distance-route/#which-nashik">distance guide compares the starting points</a> and the <a href="/transport/nashik-road-station-to-trimbakeshwar/">station guide</a> covers Nashik Road.</p>
 
     <h2 id="how-do-you-travel-between-ramkund-and-trimbakeshwar">How do you travel between Ramkund and Trimbakeshwar?</h2>
     <ul>
@@ -35,7 +36,7 @@ def build():
     <p>Google Maps showed 1 hr to 1 hr 7 min by road from Ramkund on the late morning of 22 November 2026; times vary with traffic. Plan on more at peak hours, and much more on festival and Amrut Snan (Amrut Snan) days.</p>
 
     <h2 id="what-about-the-two-kumbh-sites">Can you do both Kumbh sites on the same day?</h2>
-    <p>The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and on 12 September 2027 at Kushavarta Tirth, Trimbakeshwar, according to the Authority&rsquo;s official FAQ (press reports describe these as the Vaishnava and Shaiva akharas&rsquo; snans; see the <a href="/kumbh-mela-2027/#dates">dates table on the Kumbh hub</a>). No official traffic, parking or shuttle plan between the two has been located. On a busy date, consider seeing one site per day rather than both, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> first.</p>
+    <p>The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and on 12 September 2027 at Kushavarta Tirth, Trimbakeshwar, according to the Authority&rsquo;s official FAQ (press reports describe these as the Vaishnava and Shaiva akharas&rsquo; snans; see the <a href="/kumbh-mela-2027/#dates">dates table on the Kumbh hub</a>). The Authority puts the two sites about 28 km apart and says the trip takes about an hour on an ordinary day but can take several hours during the Mela, with roads closed and traffic diverted; it advises pilgrims to stay in one place and bathe there (its FAQ and Local Transport Guide, read on 15 December 2026) %(auth)s. It says Nashik&ndash;Trimbakeshwar travel will be part of a transport plan that is not yet published. On a busy date, see one site per day rather than both, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> first.</p>
 
     <h2 id="what-to-see-next">What to see next</h2>
     <ul>
@@ -46,7 +47,7 @@ def build():
       <li><a href="/blog/nashik-2-day-itinerary/">Nashik two-day itinerary</a></li>
     </ul>
 """ % {"table": common.matrix(["ramkund", "cbs", "tapovan", "kapaleshwar"], "Road distance to Trimbakeshwar from Ramkund, Panchavati and nearby"),
-       "measured": common.how_we_measured(), "cbs": h["cbsKm"], "drive": h["ramkundTime"],
+       "measured": common.how_we_measured(), "cbs": h["cbsKm"], "drive": h["ramkundTime"], "auth": aeo.claim("reported", short=True),
        "erail": ext_link("https://erail.in/info/nasik-road-railway-station-NK", "erail", item="erail-nashik-road")}
     body += aeo.source_list([
         ("City distance used as a guide for Ramkund", ["nashik-district"]),

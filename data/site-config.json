@@ -119,7 +119,7 @@
     "formEndpoint": "contact form is handled by the existing Formspree integration on /contact/"
   },
   "analytics": {
-    "_note": "GA4 loader and consent (ENG-001). measurementId is the one property the site reports to. hosts: the only hostnames that may send data; previews (*.pages.dev), localhost and CI never do. consent.mode: 'basic' loads no Google script until the visitor accepts; 'advanced' loads it at once with every storage permission denied (Google receives cookieless pings until the visitor accepts). Which one is acceptable is a decision for the site owner (and legal advice): it ships as 'basic', the stricter. Bump consent.version to ask every visitor again (for example after the privacy notice changes). sitewide=true puts the loader on every page that has a normal layout (the 17 legacy guides, /blog/, /about/, /contact/, /disclaimer/ had none).",
+    "_note": "GA4 loader and consent (ENG-001). measurementId is the one property the site reports to. hosts: the only hostnames that may send data; previews (*.pages.dev), localhost and CI never do. consent.mode: 'basic' loads no Google script until the visitor accepts; 'advanced' loads it at once with every storage permission denied (Google receives cookieless pings until the visitor accepts). Which one is acceptable is a decision for the site owner (and legal advice): it ships as 'basic', the stricter. Bump consent.version to ask every visitor again (for example after the privacy notice changes). sitewide=true puts the loader on every page that has a normal layout (the 17 legacy guides, /blog/, /about/, /contact/, /disclaimer/ had none). excludePaths: paths that never carry analytics, enforced when a page is built (tools/nt/pagekit.py, tools/apply-chrome.py) and again in the browser (the NO_ANALYTICS_PATHS list in nashiktourism/analytics.js, kept equal to this list by a test), because a private preview is served from the production hostname. This is an analytics exclusion, not access control: a preview URL is still reachable by anyone who has it.",
     "enabled": true,
     "measurementId": "G-H04PTE8QL1",
     "hosts": [
@@ -128,7 +128,8 @@
     ],
     "sitewide": true,
     "excludePaths": [
-      "/embed/"
+      "/embed/",
+      "/preview/"
     ],
     "consent": {
       "mode": "basic",

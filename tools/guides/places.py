@@ -18,7 +18,8 @@ DESC = "Places to visit in Nashik: 14 top tourist places with type, time needed 
 QUICK = ("The top places to visit in Nashik are Trimbakeshwar Jyotirlinga, Ramkund and Panchavati with Kalaram Temple and Sita Gufa, "
          "Pandavleni Caves, Sula Vineyards and Someshwar Waterfall. Day trips include Igatpuri, Bhandardara and Saptashrungi. "
          "Opening hours and fees are not verified here; check locally.")
-UPDATED = "2026-11-22"
+UPDATED = "2026-12-15"        # the byline: the day the page was last edited (route table added)
+MEASURED = "2026-11-22"       # the Verified chips: the day the Trimbakeshwar distance was measured. Not the edit date.
 
 TS = "Time needed and best time of day are planning suggestions by our editors, not opening hours."
 
@@ -85,7 +86,7 @@ FAQ = [
 
 
 def _status_chip(status):
-    return aeo.claim(status, date=UPDATED if status == "verified" else None, short=True)
+    return aeo.claim(status, date=MEASURED if status == "verified" else None, short=True)
 
 
 def section_html():
@@ -97,7 +98,7 @@ def section_html():
             '<li id="place-%s"><h3>%s</h3>'
             '<p class="pl-tags"><span class="pl-tag">%s</span><span class="pl-tag">Best for: %s</span><span class="pl-tag">Time: %s</span> %s</p>'
             '<p>%s</p>%s</li>' % (
-                pid, link, esc(kind), esc(best), esc(time), _status_chip(status), text.replace("{V}", aeo.claim("verified", date=UPDATED, short=True)),
+                pid, link, esc(kind), esc(best), esc(time), _status_chip(status), text.replace("{V}", aeo.claim("verified", date=MEASURED, short=True)),
                 ('<p class="pl-src">Sources: %s</p>' % src) if src else
                 ('<p class="pl-src">No source linked yet; see our guide or check locally.</p>' if status == "not_verified" else "")))
     rows = "".join('<tr><th scope="row"><a href="#place-%s">%s</a></th><td>%s</td><td>%s</td><td>%s</td></tr>' % (pid, name, esc(kind), esc(time), esc(tod))
@@ -119,6 +120,8 @@ def section_html():
       <h2 id="places-at-a-glance">Places to visit in Nashik at a glance</h2>
       %(table)s
 
+      %(routes)s
+
       <h2 id="plan-your-days">Plan your days in Nashik</h2>
       <p>Turn this list into a trip with our <a href="/plan-your-trip/#itineraries">1, 2 and 3-day itineraries</a>, the <a href="/blog/nashik-2-day-itinerary/">two-day itinerary</a>, the <a href="/blog/best-time-to-visit-nashik/">best time to visit Nashik</a> and the <a href="/blog/is-nashik-worth-visiting/">15 best places to visit in Nashik</a>. Travelling between sites? See <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance and routes</a> and the <a href="/transport/">transport hub</a>.</p>
 
@@ -127,7 +130,29 @@ def section_html():
     </div>
   </section>
 """ % {"qa": aeo.quick_answer(QUICK), "by": aeo.byline(UPDATED, None, None).replace('class="byline"', 'class="byline byline-light"'),
-       "items": "".join(items), "table": table, "faq": faq}
+       "items": "".join(items), "table": table, "faq": faq, "routes": routes_block()}
+
+
+# Which places go together. Every grouping rests on a statement the place's own entry above already makes (a listing that puts it on the
+# Trimbakeshwar road, a source that puts Sita Gufa near Kalaram Temple), and every link is to a page that exists; no distance is given.
+ROUTES = [
+    ("Panchavati on foot", "Ramkund and Panchavati, Kalaram Temple, Sita Gufa",
+     'Kalaram Temple and Sita Gufa are reported close together and close to Ramkund. See the <a href="/discover-nashik/panchavati/">Panchavati and Ramkund guide</a> and the <a href="/blog/ramkund-ghat-nashik-guide/">Ramkund guide</a> (aarti time, rules, Kumbh 2027).'),
+    ("The Trimbakeshwar road", "Gangapur Dam, Anjaneri Hill, Coin Museum, Trimbakeshwar",
+     'Listings put Gangapur Dam, Anjaneri Hill and the Coin Museum on or near the road to Trimbakeshwar. See the <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance guide</a> (city, station and Ramkund compared), <a href="/blog/anjaneri-hills-trek-guide-nashik/">Anjaneri Hills</a> and the <a href="/blog/coin-museum-anjaneri-money-history/">Coin Museum</a>. The Trimbakeshwar temple is closed to devotees until 31 January 2027: read the notice at the top of this page.'),
+    ("Wine and heritage", "Sula Vineyards, Pandavleni Caves",
+     'Pandavleni is south of the city, on Trirashmi hill, and Sula is a separate trip. See the <a href="/discover-nashik/sula-vineyards/">Sula Vineyards guide</a>, <a href="/transport/trimbakeshwar-to-sula-vineyards/">Trimbakeshwar to Sula</a> if you combine them with the temple, and the <a href="/discover-nashik/pandavleni-caves/">Pandavleni Caves guide</a> (on Trirashmi hill).'),
+    ("Hill country day trips", "Igatpuri, Bhandardara",
+     'Choosing between the two? Read <a href="/blog/igatpuri-vs-bhandardara/">Igatpuri or Bhandardara</a>, then the <a href="/discover-nashik/igatpuri/">Igatpuri</a> and <a href="/discover-nashik/bhandardara/">Bhandardara</a> guides.'),
+]
+
+
+def routes_block():
+    rows = "".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (esc(a), esc(b), c) for a, b, c in ROUTES)
+    return ('<h2 id="places-by-route">Which places go together?</h2>'
+            '<p>Plan by route rather than by list: these groups share a road or a neighbourhood, so you lose less time between them. They are our editors&rsquo; grouping from the entries above, not a measured itinerary.</p>'
+            '<div class="table-scroll" tabindex="0" role="region" aria-label="Table: Places in Nashik grouped by route"><table class="key-facts"><caption>Places in Nashik grouped by route</caption>'
+            '<thead><tr><th scope="col">Route</th><th scope="col">Places</th><th scope="col">Guides</th></tr></thead><tbody>%s</tbody></table></div>' % rows)
 
 
 def extra_ld():

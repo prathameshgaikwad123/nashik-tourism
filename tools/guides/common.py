@@ -84,6 +84,20 @@ def matrix(ids=None, caption="Road distance to Trimbakeshwar from each starting 
             '<tbody>%s</tbody></table></div>' % (esc("Table: " + caption), esc(caption), body))
 
 
+def chooser(ids=("cbs", "station", "ramkund"), caption="Which starting point? Road distance to Trimbakeshwar, compared"):
+    """A compact answer-first table over the same rows as matrix() (one source: data/distances.json): which figure applies to which start."""
+    rows = {r["id"]: r for r in distances()["rows"]}
+    labels = {"cbs": "Nashik city (CBS, the Central Bus Stand)", "station": "Nashik Road railway station", "ramkund": "Panchavati and Ramkund"}
+    def tr(rid):
+        r = rows[rid]
+        return '<tr><th scope="row">%s</th><td>%s</td><td>%s</td><td><a href="%s">Guide: %s</a></td></tr>' % (
+            esc(labels.get(rid, r["origin"])), km_cell(r), time_cell(r), ROW_GUIDES[rid], esc(labels.get(rid, r["origin"]).split(" (")[0]))
+    return ('<div class="table-scroll" tabindex="0" role="region" aria-label="%s">'
+            '<table class="key-facts dist-chooser"><caption>%s</caption><thead><tr><th scope="col">If you start from</th><th scope="col">By road to Trimbakeshwar</th>'
+            '<th scope="col">Typical drive</th><th scope="col">Route guide</th></tr></thead><tbody>%s</tbody></table></div>'
+            % (esc("Table: " + caption), esc(caption), "".join(tr(i) for i in ids)))
+
+
 def how_we_measured():
     return '<p class="matrix-note"><strong>How we measured.</strong> %s Always check the live route on a maps app for your own starting point.</p>' % esc(distances()["method"])
 
