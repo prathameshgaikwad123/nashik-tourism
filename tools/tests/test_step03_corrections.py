@@ -111,6 +111,8 @@ class Parking(unittest.TestCase):
 
 class Alerts(unittest.TestCase):
     def test_closure_notice_reaches_the_sula_route_and_the_ramkund_guide_once(self):
+        from test_site_alert import require_live_or_skip      # the notice exists only while its update is live; see there
+        require_live_or_skip(self)
         for rel in ("transport/trimbakeshwar-to-sula-vineyards", "blog/ramkund-ghat-nashik-guide"):
             h = page(rel)
             self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT -->"), 1, rel)

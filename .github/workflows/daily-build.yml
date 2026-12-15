@@ -1,13 +1,27 @@
 name: Daily rebuild
-# Time-sensitive content has to expire and the Kumbh lifecycle has to advance even
-# when nobody commits. This rebuilds the site every day just after midnight IST and
-# commits only if the output changed (an update expired, a phase flipped, an event
-# moved from upcoming to earlier). If your host rebuilds on its own schedule, set
-# the repository variable DAILY_REBUILD to "false" to turn this off.
+# Time-sensitive content has to expire and the Kumbh lifecycle has to advance even when nobody commits. This rebuilds the site as of
+# the real clock, runs the full gate on the result (tests, data, redirects, SEO/link audit) and commits only if the output changed
+# and the gate passed. If your host rebuilds on its own schedule, set the repository variable DAILY_REBUILD to "false".
+#
+# GitHub's scheduler is best-effort: a run can start hours late or be dropped (Dec 2026: runs started 8 to 15 hours late, one never
+# started). So it is scheduled three times a day; the extra runs are no-ops ("nothing changed") once the day's build is in. The live
+# site's age is checked independently by "Verify live site".
 on:
   schedule:
     - cron: "40 18 * * *"      # 00:10 IST
+    - cron: "10 22 * * *"      # 03:40 IST
+    - cron: "40 2 * * *"       # 08:10 IST
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and run the gate, commit locally, but do not push"
+        type: boolean
+        default: false
+
+# Only one job may write to main at a time; a queued one waits, it is never cancelled mid-push.
+concurrency:
+  group: site-writer
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -16,16 +30,22 @@ jobs:
   rebuild:
     if: ${{ vars.DAILY_REBUILD != 'false' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
-      - name: Build (the generators compute "today" in IST themselves)
-        run: python3 tools/build-all.py
+          cache: pip
+          cache-dependency-path: requirements-test.txt
+      - run: python3 -m pip install --retries 5 --timeout 30 -r requirements-test.txt
+      - name: Rebuild, gate and push (retries from the new tip if main moved)
+        run: bash tools/ci/daily-rebuild.sh
         env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+          DRY_RUN: ${{ inputs.dry_run }}
           NT_MSVALIDATE: ${{ vars.NT_MSVALIDATE }}
           NT_PLAUSIBLE_DOMAIN: ${{ vars.NT_PLAUSIBLE_DOMAIN }}
           NT_CF_BEACON_TOKEN: ${{ vars.NT_CF_BEACON_TOKEN }}
@@ -36,14 +56,9 @@ jobs:
           NT_AFFILIATE_GOIBIBO: ${{ vars.NT_AFFILIATE_GOIBIBO }}
           NT_AFFILIATE_BOOKING: ${{ vars.NT_AFFILIATE_BOOKING }}
           NT_AFFILIATE_AGODA: ${{ vars.NT_AFFILIATE_AGODA }}
-      - name: Commit if anything changed
+      - name: Tell the owner (the run is also red, and GitHub e-mails the failure)
+        if: failure() && github.event_name == 'schedule'
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
         run: |
-          if git diff --quiet; then
-            echo "nothing changed"
-          else
-            git config user.name "nashiktourism-bot"
-            git config user.email "bot@users.noreply.github.com"
-            git add -A
-            git commit -m "chore: daily rebuild (expiry and Kumbh lifecycle)"
-            git push
-          fi
+          python3 tools/notify.py --message "Daily rebuild FAILED, the live site keeps its previous build. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

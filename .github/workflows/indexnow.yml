@@ -1,7 +1,6 @@
 name: IndexNow
 # Tell Bing / Yandex (and, through Bing, ChatGPT search and Copilot) which pages changed.
-# Runs after a push to main, once the host has had time to deploy. Google does not use
-# IndexNow: resubmit sitemap.xml in Search Console instead.
+# Runs after a push to main, once the host has deployed it. Google does not use IndexNow: resubmit sitemap.xml in Search Console instead.
 on:
   push:
     branches: [main]
@@ -9,24 +8,50 @@ on:
   workflow_dispatch:
     inputs:
       urls:
-        description: "Space-separated paths to submit (default: pages changed in the last commit)"
+        description: "Space-separated paths to submit (default: pages changed by the push)"
         required: false
+
+# Runs queue (never cancel): each push's pages must be submitted, and one that is skipped is a page the engines never hear about.
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 2
-      - uses: actions/setup-python@v5
+          fetch-depth: 0                 # the whole push, not just its last commit
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
-      - name: Wait for the deploy
-        run: sleep 180
-      - name: Submit changed URLs
+      - name: Wait until the host serves this commit (bounded)
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          # Compares the live llms-full.txt, sitemap.xml and robots.txt with this checkout. Not converging is not fatal here: the
+          # submission below still goes out, and "Verify live site" reports a deploy that never arrived.
+          python3 - <<'PY' || echo "::warning title=Deploy not confirmed::the live site did not match this commit within 12 minutes; submitting anyway"
+          import importlib.util, sys
+          spec = importlib.util.spec_from_file_location("vl", "tools/verify-live.py"); vl = importlib.util.module_from_spec(spec); spec.loader.exec_module(vl)
+          stale = vl.wait_for_deploy("https://nashiktourism.com", 12)
+          print("deployed" if not stale else "still different: %s" % stale)
+          sys.exit(1 if stale else 0)
+          PY
+      - name: Submit changed URLs (retries transient failures; fails the run if IndexNow still refuses)
         env:
           URLS: ${{ github.event.inputs.urls }}
+          BEFORE: ${{ github.event.before }}
         run: |
           if [ -n "$URLS" ]; then python3 tools/indexnow.py --submit --urls $URLS
-          else python3 tools/indexnow.py --submit --since HEAD~1; fi
+          else
+            since=HEAD~1
+            # every commit of the push; the "before" sha is all zeros for a new branch and missing after a force-push
+            if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then since="$BEFORE"; fi
+            python3 tools/indexnow.py --submit --since "$since"
+          fi

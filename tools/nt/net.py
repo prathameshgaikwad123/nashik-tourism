@@ -17,6 +17,8 @@ UA = "NashikTourismMonitor/1.0 (+https://nashiktourism.com/editorial-policy/)"
 MAX_BYTES = 2_000_000
 TIMEOUT = 20
 MIN_GAP = 2.0
+RETRIES = 2                 # extra attempts for a transient failure (timeout, connection error, HTTP 429/5xx); never for 4xx
+BACKOFF = (3, 8)            # seconds before each retry; the 2 s per-host gap still applies
 
 _last_hit = {}
 _robots = {}
@@ -47,7 +49,17 @@ def allowed(url):
 
 
 def fetch(url):
-    """-> (status_code or None, body_text, error_message or None)"""
+    """-> (status_code or None, body_text, error_message or None). Retries a transient failure a bounded number of times, then reports it."""
+    for attempt in range(RETRIES + 1):
+        status, body, err = _fetch_once(url)
+        transient = err is not None and err != "disallowed by robots.txt" and (status is None or status == 429 or status >= 500) \
+            and not err.startswith("response larger")
+        if not transient or attempt == RETRIES:
+            return status, body, err
+        time.sleep(BACKOFF[min(attempt, len(BACKOFF) - 1)])
+
+
+def _fetch_once(url):
     if not allowed(url):
         return None, "", "disallowed by robots.txt"
     host = urlparse(url).netloc

@@ -37,6 +37,14 @@ def real_fact(fid):
     return next(f for f in json.load(open(os.path.join(REPO, "data", "facts.json"), encoding="utf-8"))["facts"] if f["id"] == fid)
 
 
+def countdown_date():
+    """The date the countdown shows as of the clock the suite runs on: the next Amrut Snan not yet past (tools/nt/countdown.py), or None
+    once the last one has gone. Never a hard-coded snan, or every build after 2 Aug 2027 fails these tests."""
+    from nt import countdown
+    t = countdown.target()
+    return t["date"].isoformat() if t else None
+
+
 def read(path):
     return open(os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 
@@ -96,11 +104,14 @@ class CountdownTarget(unittest.TestCase):
 
 class StripOnEveryPage(unittest.TestCase):
     def test_every_page_has_exactly_one_strip_carrying_the_data_date(self):
-        want = real_fact("kumbh.snan.1")["value"]
+        want = countdown_date()
         for path in all_pages():
             h = read(path)
             self.assertEqual(h.count('id="kumbhStrip"'), 1, path)
-            self.assertIn('data-countdown="%s"' % want, h, path)
+            if want:
+                self.assertIn('data-countdown="%s"' % want, h, path)
+            else:
+                self.assertNotIn('data-countdown="', re.search(r'<div class="kumbh-strip".*?</button></div></div>', h, re.S).group(0), path)
             self.assertLess(h.index('id="kumbhStrip"'), h.index('id="mainNav"'), "strip must sit above the header nav: " + path)
 
     def test_dismissed_state_is_applied_before_the_strip_paints(self):
@@ -188,7 +199,11 @@ class HomepageHero(unittest.TestCase):
         self.assertEqual(self.hero.count('<li><a href="/search/?q='), 4, "still four quick-chips")
 
     def test_hero_countdown_uses_the_data_date(self):
-        self.assertIn('data-countdown="%s"' % real_fact("kumbh.snan.1")["value"], self.hero)
+        want = countdown_date()
+        if want:
+            self.assertIn('data-countdown="%s"' % want, self.hero)
+        else:
+            self.assertNotIn('data-countdown="', self.hero)
 
 
 if __name__ == "__main__":

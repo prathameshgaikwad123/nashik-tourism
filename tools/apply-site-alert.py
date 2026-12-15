@@ -20,10 +20,19 @@ CHIP = re.compile(r"[ \t]*" + re.escape(sitealert.CB) + r".*?" + re.escape(sitea
 BODY = re.compile(r'<(?:article class="(?:article-body|dest-body)"|div class="places-wrap")[^>]*>\n?')     # guides use article-body, destination pages dest-body, the places hub places-wrap
 
 
+TOC_ITEM = re.compile(r'[ \t]*<li><a href="#(sa-h-[^"]+)">[^<]*</a></li>\n?')   # "On this page" entry the article nav made from the notice's heading
+
+
+def drop_dead_toc_links(html):
+    """An expired notice takes its heading with it; its "On this page" entry must go too, or the link points at nothing
+    (seo-check reports a broken anchor and the next release fails)."""
+    return TOC_ITEM.sub(lambda m: m.group(0) if 'id="%s"' % m.group(1) in html else "", html)
+
+
 def apply(html, path, updates):
     html = CHIP.sub("", BLOCK.sub("", html))
     if not updates:
-        return html
+        return drop_dead_toc_links(html)
     m = BODY.search(html)
     h = re.search(r"</h1>\n?", html[html.find("<main"):]) if "<main" in html else None
     if m is None or h is None:

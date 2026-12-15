@@ -1,14 +1,37 @@
 name: Verify live site
-# Post-deploy check against the live site: pages 200, every redirect 301 -> 200, crawler files, IndexNow key.
+# Post-deploy check against the live site: the host serves this commit, pages 200, every redirect 301 -> 200, crawler files, IndexNow key,
+# and the live build is not stale. Runs after every push to main (waiting for the deploy), once a day, and by hand.
 on:
+  push:
+    branches: [main]
+    paths: ["nashiktourism/**"]
+  schedule:
+    - cron: "50 3 * * *"
   workflow_dispatch:
+
+# A newer push supersedes an older check: the older commit may never be live on its own.
+concurrency:
+  group: verify-live
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
-      - run: python3 tools/verify-live.py
+      - name: Verify (waits up to 15 minutes for the deploy; transient network errors are retried, real failures are not)
+        run: python3 tools/verify-live.py --wait-minutes 15
+      - name: Tell the owner (scheduled runs only; the run is also red)
+        if: failure() && github.event_name == 'schedule'
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+        run: python3 tools/notify.py --message "Live site verification FAILED. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

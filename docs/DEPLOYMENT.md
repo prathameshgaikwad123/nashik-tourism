@@ -60,21 +60,26 @@ reads and writes `data/`.
 
 | Workflow | When | What it does |
 |---|---|---|
-| `ci.yml` | every push/PR | tests, data validation, full build, SEO/link audit, content-health artifact |
-| `daily-build.yml` | 00:10 IST daily | rebuilds so expiry and Kumbh phases advance; commits only if output changed |
+| `ci.yml` | pull requests, pushes to `main` | `tools/preflight.py` (unit tests, data validation, generated files in sync with their sources, full build, redirects, SEO/link audit, content health) and a second job that rebuilds and re-tests the site on 15 future dates (`tools/simulate-dates.py`); the **CI gate** job is the single status to require |
+| `daily-build.yml` | 00:10, 03:40 and 08:10 IST | rebuilds as of the real clock, runs the gate, commits only if the output changed and the gate passed; if `main` moved meanwhile it redoes the work from the new tip (`tools/ci/daily-rebuild.sh`). GitHub starts scheduled runs late or drops them, hence three a day; the extra runs are no-ops |
+| `verify-live.yml` | every push to `main` that touches the site, daily 09:20 IST, by hand | waits (max 15 min) until the host serves this commit, then checks pages, redirects, crawler files and that the live build is under 2 days old |
+| `indexnow.yml` | push to `main` | waits for the deploy, then submits every page changed by the push (retried; a refusal fails the run) |
 | `monitor-sources.yml` | every 6 hours | polls due sources, opens a PR with **candidates only** (nothing publishes) |
-| `qa.yml` | weekly / manual | real-browser checks at 320–1920 px |
+| `qa.yml` | pull requests, weekly, by hand | real-browser checks at 320-1920 px, analytics and search ranking |
+
+All actions are pinned to commit SHAs (Dependabot proposes updates weekly), every job has a timeout, workflows that write or submit queue
+behind each other, and a failed scheduled run also posts to `NOTIFY_WEBHOOK_URL` when that secret exists.
 
 Search engines: `sitemap.xml` carries honest `lastmod` (the newest of a page's front-matter dates in `data/pages.json` and its change-log entries) and image entries; submit it once in Search Console.
 `tools/indexnow.py --submit` notifies IndexNow engines of changed URLs (Google does not use IndexNow).
 
 ## Release checklist
 
-1. `python3 tools/build-all.py` (validates data first)
-2. `python3 -m unittest discover -s tools/tests`
-3. `python3 tools/seo-check.py` — zero errors
-4. Browser QA if layouts changed: `node tools/qa/viewports.js` with the server from `tools/qa/serve.py`
-5. Deploy `nashiktourism/`; confirm `/sitemap.xml`, `/robots.txt` and a real 404.
+1. `python3 tools/build-all.py` (validates data first), then commit `nashiktourism/` together with the data or tool change
+2. `python3 tools/preflight.py` — the same gate CI runs; exit 0. If it reports stale generated files: `python3 tools/check-generated.py --fix`
+3. Changed anything time-limited (an expiring update, a phase, a countdown)? `python3 tools/simulate-dates.py <date> ...` for the dates around it
+4. Browser QA if layouts changed: `node tools/qa/viewports.js` with the server from `tools/qa/serve.py` (CI also runs it on every pull request)
+5. After merge `verify-live.yml` confirms the deploy; check it is green.
 
 ## Outside the repo: do these after the pull request merges
 
@@ -84,3 +89,18 @@ Search engines: `sitemap.xml` carries honest `lastmod` (the newest of a page's f
 4. **Set the repository variables** listed above (signup provider, affiliate parameters, analytics) when ready.
 5. **Work through `VERIFY.md`** so figures can move from *Reported* to *Verified*; verifying the Kumbh dates unlocks `Event` rich results.
 6. Add the real social profile URLs to `data/seo.json` when they exist.
+
+## Branch protection and deployment verification (owner actions; nothing here is applied by the repository)
+
+Current state: `main` is unprotected, so a red CI run does not stop a merge and two pull requests can merge into a tree neither built.
+
+1. **Merge this pull request first**, then confirm on `main`: `CI` is green, `Daily rebuild` (run it once with `dry_run` = true) is green, `Verify live site` is green.
+2. **Settings > Rules > Rulesets > New branch ruleset** for `main`, set to **Evaluate** for a week, then **Active**:
+   * require a pull request before merging;
+   * require status check **CI gate** (this one name covers the build, tests and lifecycle simulation; do not list the inner jobs), and **Require branches to be up to date before merging**, which closes the merge race behind the "rebuild after merge" commits;
+   * block force pushes and deletion;
+   * bypass list: the **GitHub Actions** app (the daily rebuild pushes straight to `main`; without this exception it will fail once "require a pull request" is on). If you would rather not allow that, set the repository variable `DAILY_REBUILD` to `false` and let the host rebuild instead.
+   * Leave **Browser QA** optional at first; make it required once it has been green for two weeks.
+3. **Settings > Actions > General**: workflow permissions "Read repository contents" (each workflow asks for what it needs); fork pull-request workflows require approval; keep "Allow GitHub Actions to create and approve pull requests" on only if you use the monitor's candidates PR, otherwise add the `PR_TOKEN` secret.
+4. **Secret `NOTIFY_WEBHOOK_URL`** (Slack/Teams/Discord): scheduled failures (daily rebuild, live verification, weekly QA, monitor) then reach you immediately instead of only as a GitHub e-mail.
+5. **Deployment verification**: after every merge `Verify live site` waits for the host to serve the merged files and fails if it does not within 15 minutes or if the live build is older than 2 days. Rollback is `git revert` of the merge commit (the host redeploys); never edit generated pages in place.

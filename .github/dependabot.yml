@@ -1,0 +1,15 @@
+# Keeps the SHA-pinned Actions and the pinned test dependency current, as reviewable pull requests (CI runs on each).
+# Nothing here merges or deploys by itself.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly

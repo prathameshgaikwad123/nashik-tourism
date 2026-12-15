@@ -73,6 +73,8 @@ def process(html):
 
     def add_id(m):
         attrs, text = m.group("attrs"), m.group("text")
+        if "sa-title" in attrs:
+            return m.group(0)   # the site notice is temporary: never list it in "On this page" (it would dangle once it expires)
         existing = re.search(r'\bid="([^"]+)"', attrs)
         if existing:
             ident = existing.group(1)

@@ -190,11 +190,15 @@ class Rendering(unittest.TestCase):
         self.assertEqual(render.fmt_date("2027-08-31", weekday=True), "Tuesday 31 August 2027")
 
     def test_pinned_clock(self):
+        previous = os.environ.get("NT_NOW")      # restore, never delete: tools/simulate-dates.py runs the suite under a pinned clock
         os.environ["NT_NOW"] = "2027-08-02T09:00:00+05:30"
         try:
             self.assertEqual(store.today().isoformat(), "2027-08-02")
         finally:
-            del os.environ["NT_NOW"]
+            if previous is None:
+                del os.environ["NT_NOW"]
+            else:
+                os.environ["NT_NOW"] = previous
 
 
 if __name__ == "__main__":

@@ -22,6 +22,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -29,6 +30,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt.paths import REPO, ROOT, SITE  # noqa: E402
 
 ENDPOINT = "https://api.indexnow.org/indexnow"
+ATTEMPTS = 4                  # one try plus three retries, for a timeout, a connection error, HTTP 429 or 5xx
+BACKOFF = (5, 15, 45)
 
 
 def default_key():
@@ -81,14 +84,29 @@ def main():
         return 0
     body = json.dumps({"host": "nashiktourism.com", "key": key, "keyLocation": "%s/%s.txt" % (SITE, key), "urlList": urls[:10000]}).encode()
     req = urllib.request.Request(ENDPOINT, data=body, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            print("IndexNow accepted the submission (HTTP %d)" % r.status)
-    except urllib.error.HTTPError as e:
-        print("IndexNow replied HTTP %d" % e.code)
-    except (urllib.error.URLError, OSError) as e:
-        print("IndexNow unreachable: %s" % getattr(e, "reason", e))
-    return 0
+    return submit(req)
+
+
+def submit(req, sleep=time.sleep):
+    """0 = accepted (HTTP 200/202). Anything else is a real failure and exits 1, so the workflow run is red and says why:
+    a rejected key or a dead endpoint must not look like a successful run."""
+    last = "no attempt made"
+    for attempt in range(ATTEMPTS):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                print("IndexNow accepted the submission (HTTP %d)" % r.status)
+                return 0
+        except urllib.error.HTTPError as e:
+            last = "HTTP %d" % e.code
+            if e.code != 429 and e.code < 500:
+                break                                    # 400/403/422: the request itself is wrong; retrying cannot help
+        except (urllib.error.URLError, OSError) as e:
+            last = "unreachable: %s" % getattr(e, "reason", e)
+        print("IndexNow attempt %d/%d failed (%s)" % (attempt + 1, ATTEMPTS, last))
+        if attempt + 1 < ATTEMPTS:
+            sleep(BACKOFF[attempt])
+    print("::error title=IndexNow submission failed::%s" % last)
+    return 1
 
 
 if __name__ == "__main__":

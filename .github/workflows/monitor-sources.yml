@@ -7,6 +7,11 @@ on:
     - cron: "17 */6 * * *"
   workflow_dispatch:
 
+# One monitor at a time: two overlapping runs would both rewrite the candidates branch and the cached state.
+concurrency:
+  group: monitor-sources
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -14,13 +19,14 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
       - name: Restore monitor state (hashes and snapshots)
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/state
           key: monitor-state-${{ github.run_id }}
@@ -35,7 +41,7 @@ jobs:
         # Never fail the run over PR creation: the candidates branch is pushed either way,
         # and failing here sends a failure e-mail every 6 hours until the setting below is fixed.
         continue-on-error: true
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03  # v8.1.4
         with:
           # Falls back to the default token. That token can only open PRs when the repo
           # setting "Allow GitHub Actions to create and approve pull requests" is on
@@ -57,3 +63,8 @@ jobs:
         env:
           NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
         run: python3 tools/notify.py --file monitor-summary.md
+      - name: Tell the owner if the monitor itself broke (the run is also red)
+        if: failure()
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+        run: python3 tools/notify.py --message "Source monitor FAILED. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
