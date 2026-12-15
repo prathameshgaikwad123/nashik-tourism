@@ -31,3 +31,15 @@ stay accurate because the browser reserves space from each image's width/height
 attributes, not from the file. Google Fonts is served from a local cache
 (`fontcache/`, not committed) when present, because font metrics change text
 wrapping; without it the scripts still run using fallback metrics.
+
+## Runtime and coverage
+
+The two width sweeps use two independent Chromium contexts concurrently on GitHub
+Actions, retaining every page, width, wait, probe and failure threshold. Local
+runs remain serial by default. Set `QA_WIDTH_WORKERS=1` for serial diagnostics
+(including isolated LCP/CLS timings), or 2–4 to benchmark bounded concurrency.
+Parallel LCP timings are diagnostic, not an isolated performance benchmark.
+Both sweeps fail on overflow or page-load failures. The required Browser QA job,
+all other tests and workflow permissions are unchanged.
+
+Run the worker regression tests with `node --test tools/qa/width-workers.test.js`.

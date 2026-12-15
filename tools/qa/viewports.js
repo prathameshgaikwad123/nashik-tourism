@@ -12,6 +12,7 @@
  *   - console errors
  */
 const { chromium } = require('playwright');
+const { widthWorkers, mapWidths } = require('./width-workers');
 
 const args = process.argv.slice(2);
 function arg(name, dflt) {
@@ -153,9 +154,12 @@ async function stubExternals(context) {
 
 (async () => {
   const browser = await chromium.launch();
-  const results = [];
-
-  for (const width of WIDTHS) {
+  const workers = widthWorkers();
+  console.log('Viewport QA: ' + WIDTHS.length + ' widths x ' + PAGES.length + ' pages; ' + workers + ' width workers');
+  let results;
+  try {
+    results = (await mapWidths(WIDTHS, workers, async (width) => {
+    const rows = [];
     const mobile = width < 768;
     const context = await browser.newContext({
       viewport: { width, height: mobile ? 800 : 900 },
@@ -164,6 +168,7 @@ async function stubExternals(context) {
       hasTouch: mobile,
       isMobile: mobile,
     });
+    try {
     await context.addInitScript(VITALS_INIT);
     await stubExternals(context);
 
@@ -202,12 +207,15 @@ async function stubExternals(context) {
       } catch (e) {
         row.error = e.message.slice(0, 200);
       }
-      results.push(row);
+      rows.push(row);
       await page.close();
     }
-    await context.close();
-  }
-  await browser.close();
+    console.log('Completed viewport ' + width + 'px (' + rows.length + ' pages)');
+    return rows;
+    } finally { await context.close(); }
+    })).flat();
+  } finally { await browser.close(); }
+  if (results.length !== WIDTHS.length * PAGES.length) throw new Error('Incomplete viewport coverage');
 
   // ── Report
   const fail = [];
@@ -251,5 +259,6 @@ async function stubExternals(context) {
 
   const out = arg('json', null);
   if (out) require('fs').writeFileSync(out, JSON.stringify(results, null, 1));
-  process.exit(0);
+  // A reported overflow or load failure must also fail the workflow.
+  process.exit(fail.length ? 1 : 0);
 })();
