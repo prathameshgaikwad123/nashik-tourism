@@ -81,7 +81,8 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    // Expected counts come from the source data, never hard-coded: every posts.json entry plus each live sponsored
    // post (build-blog.py lists those only here, in the Kumbh Mela group) is one card.
    const posts=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','nashiktourism','posts.json'),'utf8'));
-   const liveSponsored=['beecodes-post1','beecodes-post2'].filter(n=>{ try { return JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','data',n+'.json'),'utf8')).mode==='live'; } catch(e) { return false; } }).length;
+   const dataDir=path.join(__dirname,'..','..','data');
+   const liveSponsored=fs.readdirSync(dataDir).filter(f=>/^beecodes-post\d+\.json$/.test(f)).filter(f=>{ try { return JSON.parse(fs.readFileSync(path.join(dataDir,f),'utf8')).mode==='live'; } catch(e) { return false; } }).length;   // every sponsored post file, not a fixed list
    const wantAll=posts.length+liveSponsored, wantKumbh=posts.filter(x=>x.category==='Kumbh Mela').length+liveSponsored;
    const vis=async()=>p.$$eval('[data-filter-items] [data-tags]',els=>els.filter(e=>!e.hidden).length);
    const total=await p.$$eval('[data-filter-items] [data-tags]',e=>e.length);
