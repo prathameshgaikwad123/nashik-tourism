@@ -25,9 +25,10 @@ OG_ALT = "The Godavari riverfront at Nashik at dusk"
 DEVANAGARI_FONT = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" />')
 
 
-def ga_enabled():
+def ga_enabled(path=None):
+    """Analytics is on, and (when a path is given) the path is not one of analytics.excludePaths (/embed/, /preview/)."""
     from . import analytics
-    return analytics.enabled()
+    return analytics.enabled() and not (path and analytics.excluded(path))
 
 
 def breadcrumb_html(crumbs, light=False, nav_label="Breadcrumb"):
@@ -97,7 +98,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
     font_head = DEVANAGARI_FONT if lang in ("mr", "hi") else ""
     extra_head = "\n  ".join(x for x in (font_head, extra_head, aeo.bing_meta(), aeo.analytics_head()) if x)
     style = "\n  <style>\n%s\n  </style>" % css if css else ""
-    scripts = chrome.SITE_JS + ("\n\n" + chrome.GA if (analytics and ga_enabled()) else "")
+    scripts = chrome.SITE_JS + ("\n\n" + chrome.GA if (analytics and ga_enabled(path)) else "")
     return """<!DOCTYPE html>
 <html lang="%(lang)s">
 <head>

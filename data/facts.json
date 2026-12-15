@@ -166,6 +166,33 @@
       ]
     },
     {
+      "id": "kumbh.snan.parvakal",
+      "subject": "Simhastha Kumbh Mela 2026–28",
+      "fact": "Parvakal Muhurat lists in the Authority's Snan Calendar (one per site)",
+      "value": "65 entries for Ramtirth (Nashik, 24 Jul 2027 to 18 Jul 2028) and 41 for Kushavarta Tirth (Trimbakeshwar, 5 Nov 2026 to 21 Jul 2028); 98 different calendar dates",
+      "display": "The Authority's Snan Calendar has Parvakal Muhurat lists of 65 entries for Ramtirth, Nashik and 41 for Kushavarta Tirth, Trimbakeshwar (page last updated 11 Dec 2026); 8 dates are in both lists",
+      "status": "reported",
+      "source": {
+        "sourceId": "ntka-portal",
+        "name": "Nashik-Trimbakeshwar Kumbh Mela Authority: Snan Calendar (page last updated 11 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/snan-calendar"
+      },
+      "leads": [],
+      "alternatives": [],
+      "verifyWith": [
+        "ntka-portal"
+      ],
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "lastCheckedAt": "2026-12-15",
+      "topic": "kumbh",
+      "notes": "Copied from the Authority's Snan Calendar page on 15 Dec 2026 and kept in data/kumbh-calendar.json. The page calls the entries 'Parvakal Muhurat' and counts them as 'Amrut Snan muhurats'. They are per-site entries, not 106 additional days: 8 dates are in both lists (98 different calendar dates), and three Ramtirth entries are the Amrut Snan dates themselves (2 Aug, 31 Aug, 11 Sep 2027), which stay the principal dates. Times are not given. The Authority's FAQ says the announced schedule counts Ekadashi, Purnima, Amavasya and the Vaidhriti and Vyatipat yogas as parvani and darshan days. An editor has not yet signed this off; until then it is shown as Reported.",
+      "appliesTo": [
+        "/blog/kumbh-mela-2027-all-snan-dates/",
+        "/kumbh-mela-2027/"
+      ]
+    },
+    {
       "id": "kumbh.attendance.estimate",
       "subject": "Simhastha Kumbh Mela 2026–28",
       "fact": "Expected number of visitors",
@@ -369,9 +396,9 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-11-22",
+      "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
-      "notes": "What has been reported: online registration for religious and charitable organisations (QR single-window) and for student volunteers ('Kumbhdoot'), and administrative approval for a web portal and mobile app. A general-pilgrim e-pass has not been announced in any source we could locate. Until the Authority says otherwise, do not tell visitors a pass is required or that none is. Update 22 Nov 2026: the KumbhDoot AI framework is reported to include an optional, consent-based Kumbh Pass in DigiLocker (pilot planned); it is not described as a requirement.",
+      "notes": "What has been reported: online registration for religious and charitable organisations (QR single-window) and for student volunteers ('Kumbhdoot'), and administrative approval for a web portal and mobile app. A general-pilgrim e-pass has not been announced in any source we could locate. Until the Authority says otherwise, do not tell visitors a pass is required or that none is. Update 22 Nov 2026: the KumbhDoot AI framework is reported to include an optional, consent-based Kumbh Pass in DigiLocker (pilot planned); it is not described as a requirement. Re-read 15 Dec 2026: the Authority's FAQ and Snan Calendar (both last updated 11 Dec 2026) describe no general-visitor pass, registration or e-pass; the FAQ warns visitors about calls or messages asking for money for darshan, passes or accommodation. Absence from the Authority's pages on one day is not a promise that none will be introduced.",
       "appliesTo": [
         "/blog/nashik-kumbh-mela-e-pass-registration-2027/"
       ]
@@ -380,15 +407,16 @@
       "id": "kumbh.portal.status",
       "subject": "Kumbh Mela passes and registration",
       "fact": "Official Simhastha web portal and mobile app",
-      "value": "website reported live; app not confirmed",
-      "display": "Official website reported live in early November 2026; mobile app launch not confirmed",
+      "value": "website live; lists no visitor pass or registration; app not listed",
+      "display": "Official website is live (opened 15 Dec 2026) and lists no general-visitor pass or registration; no mobile app is listed there",
       "status": "reported",
       "source": {
-        "sourceId": "freepressjournal",
-        "name": "Free Press Journal (4 Nov 2026) and Punekar News",
-        "url": "https://www.freepressjournal.in/pune/nashik-official-website-for-2027-simhastha-kumbh-goes-live-offers-pilgrim-information"
+        "sourceId": "ntka-portal",
+        "name": "Nashik-Trimbakeshwar Kumbh Mela Authority: official portal, FAQ and Snan Calendar (pages last updated 11 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
       },
       "leads": [
+        "https://www.freepressjournal.in/pune/nashik-official-website-for-2027-simhastha-kumbh-goes-live-offers-pilgrim-information",
         "https://www.punekarnews.in/?p=249172"
       ],
       "alternatives": [],
@@ -398,9 +426,9 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-11-22",
+      "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
-      "notes": "Press reports say the website is live (reported address simhasthamahakumbh.maharashtra.gov.in). An editor should open it, confirm the address against the Authority's own channels, and check whether it lists any pass, registration or app.",
+      "notes": "Opened on 15 Dec 2026 (Authority pages last updated 11 Dec 2026): the address is a maharashtra.gov.in domain and links the Authority's official social handles. Its menu has a 'Subscribe to Alerts' form and a 'Suggestions' form, but no visitor pass, registration or app page, and its FAQ describes none. Press reports (FPJ 4 Nov 2026, Punekar News) said the site was live and that an app had been approved; the app is still not confirmed. An editor has not yet signed this off.",
       "appliesTo": [
         "/kumbh-mela-2027/"
       ]
@@ -1035,9 +1063,9 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-11-25",
+      "lastCheckedAt": "2026-12-15",
       "topic": "transport",
-      "notes": "Press reports (June 2026) of the Authority's planning: outer, outer 1 and inner parking tiers; 46 parking locations in Nashik and 26 in Trimbakeshwar; only outer tiers on Amrut Snan days. Figures are planning estimates. Parking locations and fares not published. No official notice opened by an editor.",
+      "notes": "Press reports (June 2026) of the Authority's planning: outer, outer 1 and inner parking tiers; 46 parking locations in Nashik and 26 in Trimbakeshwar; only outer tiers on Amrut Snan days. Figures are planning estimates. These are press planning figures. The Authority's own Directions to Ghats and Parking page (read 15 Dec 2026) lists the outer and inner parking by entry road but does not repeat these counts, and no fares are published.",
       "appliesTo": [
         "/transport/",
         "/kumbh-mela-2027/",
@@ -1218,7 +1246,7 @@
       "status": "reported",
       "source": {
         "sourceId": "ntka-portal",
-        "name": "NTKMA official FAQ (page read 1 Dec 2026)",
+        "name": "NTKMA official FAQ (page read 1 Dec and 15 Dec 2026)",
         "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
       },
       "leads": [],
@@ -1228,7 +1256,7 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-12-01",
+      "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
       "notes": "The Authority's FAQ and its 'What is an akhada' page say 13 akhadas recognised by the Akhil Bharatiya Akhada Parishad take part: 10 Shaiva and 3 Vaishnava (Bairagi). Order and timings are decided jointly by the Akhada Parishad and the administration; nothing about the order has been published.",
       "appliesTo": [
@@ -1298,7 +1326,7 @@
       "status": "reported",
       "source": {
         "sourceId": "ntka-portal",
-        "name": "NTKMA official FAQ: 'Where can I stay' and 'When should I plan to arrive' (read 1 Dec 2026)",
+        "name": "NTKMA official FAQ: 'Where can I stay' and 'When should I plan to arrive' (read 1 Dec and 15 Dec 2026; page last updated 11 Dec 2026)",
         "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
       },
       "leads": [],
@@ -1308,7 +1336,7 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-12-01",
+      "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
       "notes": "The FAQ also says that at large Kumbhs the government sets up a tent city where one can stay for a fee, and asks readers to watch for official announcements on where it will be at this Simhastha. Nothing about an official tent city has been published.",
       "appliesTo": [
@@ -1326,7 +1354,7 @@
       "status": "not_verified",
       "source": {
         "sourceId": "ntka-portal",
-        "name": "NTKMA official FAQ: 'Where can I stay during the Mela?' (read 1 Dec 2026)",
+        "name": "NTKMA official FAQ: 'Where can I stay during the Mela?' (read 1 Dec and 15 Dec 2026; page last updated 11 Dec 2026)",
         "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
       },
       "leads": [],
@@ -1336,7 +1364,7 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-12-01",
+      "lastCheckedAt": "2026-12-15",
       "topic": "transport",
       "notes": "The portal describes tent cities as a feature of large Kumbhs and says location and facilities will be announced. Press reports of a private tent-city SOP are covered on the where-to-stay guide.",
       "appliesTo": [
@@ -1390,9 +1418,9 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-12-01",
+      "lastCheckedAt": "2026-12-15",
       "topic": "transport",
-      "notes": "The portal lists outer and inner parking locations by entry road for Nashik and Trimbakeshwar; shuttle timings and the final traffic plan are 'to be published closer to the Mela'. It also warns that map apps may not show Mela closures. Press-reported figures sit in kumbh.parking.plan.",
+      "notes": "The portal lists outer and inner parking locations by entry road for Nashik and Trimbakeshwar; shuttle timings and the final traffic plan are 'to be published closer to the Mela'. It also warns that map apps may not show Mela closures. Press-reported figures sit in kumbh.parking.plan. Re-read 15 Dec 2026 (pages last updated 11 Dec 2026): the Directions to Ghats and Parking page lists outer and inner parking for Nashik's entry roads (Mumbai, Pune, Dhule, Chh. Sambhajinagar, Peth, Dindori, Gangapur) and for the Trimbakeshwar roads; for some roads the ghat is 'to be announced'.",
       "appliesTo": [
         "/blog/hotels-near-trimbakeshwar/",
         "/blog/where-to-stay-nashik-kumbh-mela/",
@@ -1545,8 +1573,8 @@
       "status": "reported",
       "source": {
         "sourceId": "ntka-portal",
-        "name": "NTKMA official portal: Akhada Camp Locations (read 1 Dec 2026)",
-        "url": "https://simhasthamahakumbh.maharashtra.gov.in/akhara-camp-locations"
+        "name": "NTKMA official FAQ: 'Where will the akhadas and sadhus camp?' (read 1 Dec and 15 Dec 2026; page last updated 11 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
       },
       "leads": [],
       "alternatives": [],
@@ -1555,9 +1583,9 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-12-01",
+      "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
-      "notes": "The portal says the locations are proposed from NTKMA planning data and may change, and asks visitors not to enter akhada camps without permission. Whether pilgrims may stay in akhada camps has not been announced.",
+      "notes": "The Authority's FAQ says its planning data proposes one Sadhugram at Nashik, in the Tapovan area, and one at Trimbakeshwar; that these locations are proposed and may change; that the final locations will be published on its Akhada Camp Locations page; and asks visitors not to enter akhada camps without permission. That Akhada Camp Locations page, which an earlier reading cited, returned 'not found' on 15 Dec 2026, so the FAQ is the source here and the locations stay proposed. Whether pilgrims may stay in akhada camps has not been announced. An editor has not signed this off.",
       "appliesTo": [
         "/blog/dharamshalas-ashrams-nashik-kumbh-2027/"
       ]
@@ -1687,9 +1715,9 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-12-08",
+      "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
-      "notes": "Press reports describe registration for student volunteers ('Kumbhdoot'). On 8 Dec 2026 the official portal's navigation and FAQ listed no volunteer or registration page that we could find. An editor should ask the Authority before we tell anyone where to sign up.",
+      "notes": "Press reports describe registration for student volunteers ('Kumbhdoot'). On 8 Dec 2026 the official portal's navigation and FAQ listed no volunteer or registration page that we could find. An editor should ask the Authority before we tell anyone where to sign up. Re-checked 15 Dec 2026: the FAQ and menu still list no volunteer registration page.",
       "appliesTo": [
         "/kumbh-mela-2027/",
         "/blog/nashik-kumbh-mela-e-pass-registration-2027/"

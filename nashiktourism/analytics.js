@@ -4,7 +4,7 @@
  * The page carries a small inline block first (tools/nt/analytics.py): the dataLayer, a queue (window.NTA), the
  * configuration (window.NT_ANALYTICS) and Consent Mode v2 defaults with every storage permission DENIED. This file then:
  *
- *   1. decides whether anything may ever be sent from this browser: production hostname only; not automation
+ *   1. decides whether anything may ever be sent from this browser: production hostname only; not a private path (/preview/, /embed/); not automation
  *      (navigator.webdriver); not the owner's own browser (?nt_internal=1 sets it, ?nt_internal=0 clears it);
  *   2. asks for consent (an equal-weight Accept / Decline notice; the choice is kept in localStorage as nt_consent and
  *      can be changed from the footer "Privacy choices" link). A browser sending Global Privacy Control counts as Decline;
@@ -47,8 +47,17 @@
       } catch (e) { /* ignore */ }
     }
   })();
+  // Paths that never report, whatever the host: a private preview (/preview/...) is served from the production hostname, so the
+  // host check alone would let it send. Keep equal to analytics.excludePaths in data/site-config.json (a test checks this).
+  var NO_ANALYTICS_PATHS = ['/embed/', '/preview/'];
+  function excludedPath() {
+    var p = String(location.pathname || '').toLowerCase();
+    for (var i = 0; i < NO_ANALYTICS_PATHS.length; i++) { if (p.indexOf(NO_ANALYTICS_PATHS[i]) === 0) { return true; } }
+    return false;
+  }
   if (sget(LS, INTERNAL) === '1') { state.blocked = 'internal'; }
   else if (C.hosts.indexOf(location.hostname) < 0) { state.blocked = 'host'; }
+  else if (excludedPath()) { state.blocked = 'path'; }
   else if (navigator.webdriver) { state.blocked = 'automation'; }
   if (state.blocked) { window['ga-disable-' + C.id] = true; }
 

@@ -32,6 +32,10 @@ def build():
 
     <h2 id="how-far-is-trimbakeshwar-from-nashik">How far is it from Nashik to Trimbakeshwar, by starting point?</h2>
     <p>The distance depends on where in Nashik you start. Nashik Road railway station is further than the city centre. Every figure below shows its own status: <strong>Verified</strong> means our editor measured it on Google Maps (driving, 22 November 2026; times vary with traffic); <strong>Reported</strong> means the named sources publish it but our editor has not measured it; <strong>Sources differ</strong> means the published figures disagree and we show all of them; <strong>Check before you go</strong> marks a figure we could not confirm.</p>
+    <h3 id="which-nashik">Which &ldquo;Nashik&rdquo; do you mean: the city or the railway station?</h3>
+    <p>Most of the distance is the same road; what changes is where you start. From the city centre (CBS) it is about %(cbs)s km. From <strong>Nashik Road railway station</strong>, which is the station most travellers arrive at and sits further out, it is about %(st)s km. The Kumbh Mela Authority gives a general figure of about 28 km, or 28 to 30 km, between Nashik and Trimbakeshwar without saying where in Nashik it starts (its FAQ and Local Transport Guide, read on 15 December 2026) %(auth)s.</p>
+    %(chooser)s
+    <p>The full table below adds the airport, Mumbai, Pune, Shirdi, Igatpuri and other starting points, with the status and source of every figure.</p>
     %(matrix)s
     %(measured)s
     <p>For nine starting points we have a full guide: <a href="/transport/mumbai-to-trimbakeshwar/">Mumbai to Trimbakeshwar</a>, <a href="/transport/pune-to-trimbakeshwar/">Pune to Trimbakeshwar</a>, <a href="/transport/nashik-cbs-to-trimbakeshwar/">Nashik CBS to Trimbakeshwar</a>, <a href="/transport/igatpuri-to-trimbakeshwar/">Igatpuri to Trimbakeshwar</a>, <a href="/transport/nashik-road-station-to-trimbakeshwar/">Nashik Road railway station to Trimbakeshwar</a>, <a href="/transport/trimbakeshwar-to-panchavati-ramkund/">Trimbakeshwar to Panchavati and Ramkund</a>, <a href="/transport/shirdi-to-trimbakeshwar/">Shirdi to Trimbakeshwar</a>, <a href="/transport/nashik-airport-to-trimbakeshwar/">Nashik airport to Trimbakeshwar</a> and <a href="/transport/trimbakeshwar-to-sula-vineyards/">Trimbakeshwar to Sula Vineyards</a>.</p>
@@ -68,7 +72,7 @@ def build():
     <p>A private cab gives door-to-door travel from anywhere in Nashik, including Nashik Road station and the airport. App-based intercity cabs list a Nashik to Trimbakeshwar route (%(uber)s); availability and fares vary by day and demand, and we publish no fares. Ask your hotel or a local operator, and agree the fare (one way, or for a full day with waiting time) before you travel.</p>
 
     <h3 id="by-road-self-drive">By road (self-drive)</h3>
-    <p>Use a current maps app for the route; from the CBS the drive was roughly 55&ndash;60 minutes on Google Maps in late-morning traffic on 22 November 2026, and it can take much longer on busy days. Traffic and parking arrangements for the Mela have not been announced in sources we could locate, so check notices before you set out, and do not assume you can park close to the temple or the Kushavarta Kund on busy days.</p>
+    <p>Use a current maps app for the route; from the CBS the drive was roughly 55&ndash;60 minutes on Google Maps in late-morning traffic on 22 November 2026, and it can take much longer on busy days. For the Mela, the Authority&rsquo;s own parking page (last updated 11 December 2026) lists park-and-ride parking by entry road and says the final traffic plan and shuttle timings will be published closer to the Mela; it also warns that map apps may not show Mela road closures. Check notices before you set out, and do not assume you can park close to the temple or the Kushavarta Kund on busy days.</p>
 
     <h2 id="is-there-a-train-to-trimbakeshwar">Is there a train to Trimbakeshwar?</h2>
     <p>We have not found a direct rail service to Trimbakeshwar. The nearest major station is <strong>Nashik Road</strong> (about 37&ndash;39 km by road, measured on Google Maps on 22 November 2026; see the table). The usual approach is to reach Nashik, by train to Nashik Road or by road, and continue to Trimbakeshwar by bus, jeep or cab. Confirm services on the railways&rsquo; own systems (<a href="/sources/">Indian Railways, Central Railway and NTES</a>). The full station-to-temple guide is at <a href="/transport/nashik-road-station-to-trimbakeshwar/">Nashik Road station to Trimbakeshwar</a>.</p>
@@ -87,10 +91,10 @@ def build():
     <h2 id="during-kumbh-mela-2027-what-changes">How will Kumbh Mela 2027 affect the journey?</h2>
     <p>Nashik Kumbh Mela 2027 is reported to be held at two sites, Ramkund in Nashik city and Kushavarta Kund in Trimbakeshwar. Arrangements for the route during the Mela have not been announced in any source we could locate. Keep in mind:</p>
     <ul>
-      <li><strong>Traffic restrictions:</strong> no official parking, traffic or vehicle-restriction plan has been located. Restrictions are expected to be set by the police and the Authority and may change from day to day.</li>
-      <li><strong>Shuttles and special services:</strong> no shuttle-bus plan between Nashik and Trimbakeshwar has been found. The Railways say special trains are planned, but no numbers, routes or dates have been published.</li>
-      <li><strong>Journey time:</strong> it may increase a lot on busy days. We have no verified figure, so allow generous extra time.</li>
-      <li><strong>A possible strategy:</strong> consider visiting Trimbakeshwar on a different day from Nashik (Ramkund) rather than trying to do both on a busy date.</li>
+      <li><strong>Traffic restrictions:</strong> the Authority says that on Snan days and other busy days vehicles will be kept away from the ghats under a park-and-ride arrangement (park at the outer parking, take the official shuttle, walk the last stretch), and that the final traffic plan will be published closer to the Mela. Restrictions may change from day to day.</li>
+      <li><strong>Shuttles and special services:</strong> the Authority says travel between Nashik and Trimbakeshwar will be part of its transport plan, to be published on its website; no timetable has been published yet. The Railways say special trains are planned, but no numbers, routes or dates have been published.</li>
+      <li><strong>Journey time:</strong> the Authority says the trip takes about an hour on an ordinary day but can take several hours during the Mela, with roads closed and traffic diverted. It gives no figure, so allow generous extra time.</li>
+      <li><strong>A possible strategy:</strong> the Authority advises pilgrims to stay in one place and bathe there, and to choose a quieter day rather than an Amrut Snan day for darshan at the Trimbakeshwar Jyotirlinga. Visiting Trimbakeshwar on a different day from Nashik (Ramkund) is consistent with that.</li>
     </ul>
     <p>For dates, passes and the latest notices, use the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> and <a href="/kumbh-mela-2027/live-updates/">live updates</a>. See also <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik for Kumbh Mela 2027</a> and <a href="/blog/kumbh-mela-2027-all-snan-dates/">the snan dates</a>.</p>
 
@@ -112,7 +116,8 @@ def build():
       %(hotel)s
     </div>
 """ % {
-        "matrix": common.matrix(), "measured": common.how_we_measured(),
+        "matrix": common.matrix(), "measured": common.how_we_measured(), "chooser": common.chooser(),
+        "auth": aeo.claim("reported", short=True),
         "cbs": h["cbsKm"], "st": h["stationKm"],
         "erail": ext_link("https://erail.in/info/nasik-road-railway-station-NK", "erail", item="erail-nashik-road"),
         "uber": ext_link("https://www.uber.com/in/en/r/intercity/nashik-maharashtra-to-trimbakeshwar-maharashtra/", "Uber Intercity", item="uber-nashik-trimbak"),
@@ -143,7 +148,7 @@ def build():
         ("Is there a train to Trimbakeshwar?",
          "We have not found a direct rail service. The nearest major station is Nashik Road, about 37&ndash;39 km away by road (Google Maps, 22 November 2026). Continue by bus, shared jeep or cab."),
         ("How long will the journey take during Kumbh Mela 2027?",
-         "No verified figure exists. No official traffic or parking plan has been located, and the journey may take much longer than normal on Amrut Snan (Amrut Snan) and other busy days. Allow generous extra time and check the <a href=\"/kumbh-mela-2027/live-updates/\">live updates</a> before you set out."),
+         "No figure has been published. The Authority says the journey, about an hour on an ordinary day, can take several hours during the Mela, and that it will publish its transport plan closer to the Mela. Allow generous extra time and check the <a href=\"/kumbh-mela-2027/live-updates/\">live updates</a> before you set out."),
         ("What is the cheapest way to get from Nashik to Trimbakeshwar?",
          "We have not verified fares for any option. An MSRTC bus from the CBS is the usual low-cost choice (reported); check fares with MSRTC, ask locally for shared vehicles, and agree any cab fare before you travel."),
     ]

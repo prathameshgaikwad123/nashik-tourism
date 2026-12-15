@@ -175,7 +175,7 @@ def crumbs(path, label):
 
 
 def build(path, *, title, h1, lede, description, quick_html, body, faq_pairs, side_html, label, verified_note, caveat,
-          eyebrow="मराठी मार्गदर्शक", about=None):
+          eyebrow="मराठी मार्गदर्शक", about=None, modified=None):
     cr = crumbs(path, label)
     by = byline(verified_note)
     head = pagekit.page_head(h1, lede, crumbs=cr, eyebrow=eyebrow, extra=by, bc_label="ब्रेडक्रम्ब मार्ग")
@@ -191,13 +191,14 @@ def build(path, *, title, h1, lede, description, quick_html, body, faq_pairs, si
   </article>
   %s
 </div>""" % (quick_html, status_help(), official_dates(), body, faq(faq_pairs), sources_block(path), verify(verified_note, caveat) + more_guides(path), side_html)
-    art = aeo.article_ld(path, h1, description, PUBLISHED, MODIFIED, pagekit.OG_DEFAULT, about=about)
+    mod = modified or MODIFIED   # structured-data / sitemap date; the visible byline keeps MODIFIED (the verification date)
+    art = aeo.article_ld(path, h1, description, PUBLISHED, mod, pagekit.OG_DEFAULT, about=about)
     art["inLanguage"] = "mr"
     faq_ld = aeo.faq_ld([(q, aeo.plain(a)) for q, a in faq_pairs], path)
     org = aeo.organization_ld()
     org["name"] = aeo.seo()["organization"]["name"]
     html = pagekit.render(path, title, description, head + "\n" + article, crumbs=cr, jsonld=[art, faq_ld, org], raw_title=True,
-                          page_type="WebPage", modified=MODIFIED, published=PUBLISHED, lang="mr",
+                          page_type="WebPage", modified=mod, published=PUBLISHED, lang="mr",
                           og_alt="संध्याकाळच्या वेळी नाशिकमधील गोदावरी नदीकाठ")
     html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />', 1)
     pagekit.write(path, html)

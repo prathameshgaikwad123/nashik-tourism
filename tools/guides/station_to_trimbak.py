@@ -20,10 +20,15 @@ def build():
     body = """
     <p>Most visitors reach Nashik by train at <strong>Nashik Road</strong>, the city&rsquo;s main railway station, and many want Trimbakeshwar (also written Trimbak, Tryambakeshwar or Trayambakam) the same day. Trimbakeshwar has no direct rail service that we could find, so the last leg is by road. This guide compares the ways to do it. For the other starting points, see the <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance guide</a>.</p>
 
+    <p><strong>Not sure whether you need the city or the station figure?</strong> The <a href="/blog/trimbakeshwar-to-nashik-distance-route/#which-nashik">distance guide compares the city (CBS), Nashik Road station and Ramkund side by side</a>.</p>
+
     <h2 id="how-far-is-nashik-road-station-from-trimbakeshwar">How far is Nashik Road station from Trimbakeshwar?</h2>
     %(table)s
     %(measured)s
     <p>Google Maps showed driving routes of 37.3, 38.0 and 38.8 km, measured on 22 November 2026; other sources give 36 to 40 km depending on the route counted. Because Nashik Road is several kilometres from the city centre, it is further than the CBS (about %(cbs)s km, also measured on Google Maps). Trimbakeshwar to Nashik Road railway station is the same distance in the other direction.</p>
+
+    <h2 id="which-station">Which station do you mean?</h2>
+    <p>Nashik Road (also written Nasik Road) is the main railway station for Nashik, on the main line from Mumbai, and the one this page measures from. The Kumbh Mela Authority names four other stations near Nashik: <strong>Deolali, Odha, Kherwadi and Kasbe Sukene</strong> (its How to Reach and Local Transport Guide pages, last updated 11 December 2026) %(auth)s. We have measured none of these against Trimbakeshwar, so the figure above does not apply if you arrive at one of them. Ask for the right station when you book, and check a maps app for your own start.</p>
 
     <h2 id="which-option-should-you-choose">Which way should you go from the station?</h2>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Table: Options from Nashik Road station to Trimbakeshwar">
@@ -48,7 +53,7 @@ def build():
     <p>Google Maps showed 1 hr 15 min to 1 hr 21 min by road from the station on the late morning of 22 November 2026; times vary with traffic. Add a buffer for the change at the CBS if you go by bus. We have no verified bus timetable. On busy days the time can be much longer.</p>
 
     <h2 id="what-changes-during-kumbh-mela-2027">What changes during Kumbh Mela 2027?</h2>
-    <p>Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located), and no official road-traffic, parking or shuttle plan for the Nashik&ndash;Trimbakeshwar route has been located. Expect crowds at the station and on the road on the Amrut Snan (Amrut Snan) dates, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> and the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> before you travel.</p>
+    <p>Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located). The Authority says how to continue from each station, with pick-up points, buses and shuttles, will be published closer to the Mela, and that Nashik&ndash;Trimbakeshwar travel will be part of its transport plan; none of that is published yet. Expect crowds at the station and on the road on the Amrut Snan (Amrut Snan) dates, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> and the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> before you travel.</p>
 
     <h2 id="plan-the-rest-of-your-trip">Plan the rest of your trip</h2>
     <ul>
@@ -59,7 +64,7 @@ def build():
       <li><a href="/transport/">Transport hub</a></li>
     </ul>
 """ % {"table": common.matrix(["station", "cbs"], "Road distance to Trimbakeshwar: Nashik Road station compared with the CBS"),
-       "measured": common.how_we_measured(), "cbs": h["cbsKm"], "drive": h["cbsTime"],
+       "measured": common.how_we_measured(), "cbs": h["cbsKm"], "drive": h["cbsTime"], "auth": aeo.claim("reported", short=True),
        "erail": ext_link("https://erail.in/info/nasik-road-railway-station-NK", "erail", item="erail-nashik-road")}
     body += aeo.source_list([
         ("Distance from Nashik Road station", ["nashik-district", ("Housing.com", "https://housing.com/news/nearest-railway-station-to-trimbakeshwar-shiva-temple"),

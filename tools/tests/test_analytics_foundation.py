@@ -108,6 +108,53 @@ class BuiltSite(unittest.TestCase):
             self.assertNotIn("may still receive anonymous counts", h)
 
 
+class PrivatePaths(unittest.TestCase):
+    """A private preview (/preview/bc-<id>/) is served from the production hostname, so a host allowlist alone would let it send to GA4
+    (the GA4 report did show views on /preview/bc-8bfb0632bf72/). It is excluded at build time and again in the browser.
+    This is an analytics exclusion, not access control."""
+
+    def test_preview_and_embed_paths_are_excluded_in_the_config(self):
+        self.assertEqual(sorted(analytics.config()["excludePaths"]), ["/embed/", "/preview/"])
+        self.assertTrue(analytics.excluded("/preview/bc-0123456789ab/"))
+        self.assertFalse(analytics.excluded("/blog/previews-of-nashik/"))
+
+    def test_the_loader_refuses_the_same_paths_the_build_excludes(self):
+        m = re.search(r"var NO_ANALYTICS_PATHS = \[([^\]]*)\];", js("analytics.js"))
+        self.assertIsNotNone(m, "analytics.js lost its NO_ANALYTICS_PATHS list")
+        self.assertEqual(sorted(re.findall(r"'([^']+)'", m.group(1))), sorted(analytics.config()["excludePaths"]))
+        self.assertIn("state.blocked = 'path'", js("analytics.js"))
+        self.assertLess(js("analytics.js").index("state.blocked = 'host'"), js("analytics.js").index("state.blocked = 'path'"))
+
+    def test_the_page_renderer_adds_no_analytics_to_a_preview_path(self):
+        from nt import pagekit
+        preview = pagekit.render("/preview/bc-0123456789ab/", "Preview", "A private preview", "<p>x</p>", robots="noindex, nofollow")
+        normal = pagekit.render("/blog/some-guide/", "Guide", "A guide", "<p>x</p>")
+        self.assertNotIn(BEGIN, preview)
+        self.assertNotIn("/analytics.js", preview)
+        self.assertNotIn("G-H04PTE8QL1", preview)
+        self.assertIn(BEGIN, normal, "the control: an ordinary path still gets the block")
+
+    def test_apply_chrome_strips_analytics_from_a_preview_page(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("apply_chrome", os.path.join(REPO, "tools", "apply-chrome.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        from nt import pagekit
+        html = pagekit.render("/blog/some-guide/", "Guide", "A guide", "<p>x</p>")
+        self.assertIn(BEGIN, html)
+        after, notes = mod.apply(html, "/preview/bc-0123456789ab/")
+        self.assertNotIn(BEGIN, after)
+        self.assertNotIn("G-H04PTE8QL1", after)
+        self.assertIn("analytics excluded", notes)
+
+    def test_no_built_preview_page_carries_analytics(self):
+        for path, h in pages():
+            if path.startswith("/preview/"):
+                with self.subTest(page=path):
+                    self.assertNotIn(BEGIN, h)
+                    self.assertNotIn("analytics.js", h)
+
+
 class Loader(unittest.TestCase):
     """Static checks on /analytics.js; its behaviour is exercised in a browser by tools/qa/analytics.js."""
 

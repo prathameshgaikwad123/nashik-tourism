@@ -50,7 +50,7 @@ class Ramkund(unittest.TestCase):
         nodes = [n for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S) for n in json.loads(m).get("@graph", [])]
         faq = next(n for n in nodes if n["@type"] == "FAQPage")
         self.assertTrue(5 <= len(faq["mainEntity"]) <= 10)
-        self.assertEqual(next(n for n in nodes if n["@type"] == "Article")["dateModified"], "2026-12-08")
+        self.assertEqual(next(n for n in nodes if n["@type"] == "Article")["dateModified"], "2026-12-15")
 
 
 if __name__ == "__main__":

@@ -73,7 +73,7 @@ def page(spec):
     %(modes)s
 
     <h2 id="how-long">How long does it really take?</h2>
-    %(long)s
+    %(long)s%(plan)s
 
     <h2 id="kumbh">What changes during Kumbh Mela 2027?</h2>
     %(kumbh)s
@@ -84,7 +84,7 @@ def page(spec):
 
     <h2 id="next">What to see and read next</h2>
     %(next)s
-""" % {"intro": spec["intro"], "h_far": spec["h_far"], "a": spec["a"], "b": spec["b"], "long": spec["long"], "kumbh": spec["kumbh"],
+""" % {"intro": spec["intro"], "h_far": spec["h_far"], "a": spec["a"], "b": spec["b"], "long": spec["long"], "kumbh": spec["kumbh"], "plan": spec.get("plan", ""),
        "table": common.matrix([spec["row"]], spec["caption"]), "measured": common.how_we_measured(), "far_extra": spec["far_extra"],
        "figure": figure(), "modes": mode_list(spec["modes"]), "mr_h": spec["mr_h"], "mr": spec["mr"], "hi_h": spec["hi_h"], "hi": spec["hi"],
        "next": "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a></li>' % x for x in spec["next"])}

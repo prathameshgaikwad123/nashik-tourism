@@ -20,7 +20,7 @@ Distances and transport
 
 How far Trimbakeshwar is from Nashik, by starting point, with bus, jeep, cab and Kumbh 2027 notes. Same road in both directions.
 
-By the NashikTourism.com Editorial Team · Last updated 22 Nov 2026 · Published 12 Apr 2026 · Last verified: Verified 22 Nov 2026
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 12 Apr 2026 · Last verified: Verified 22 Nov 2026
 
 ! Important notice
 
@@ -59,6 +59,21 @@ Nashik to Trimbakeshwar and Trimbakeshwar to Nashik are the same road, so the di
 ## How far is it from Nashik to Trimbakeshwar, by starting point?
 
 The distance depends on where in Nashik you start. Nashik Road railway station is further than the city centre. Every figure below shows its own status: Verified means our editor measured it on Google Maps (driving, 22 November 2026; times vary with traffic); Reported means the named sources publish it but our editor has not measured it; Sources differ means the published figures disagree and we show all of them; Check before you go marks a figure we could not confirm.
+
+### Which “Nashik” do you mean: the city or the railway station?
+
+Most of the distance is the same road; what changes is where you start. From the city centre (CBS) it is about 29–30 km. From Nashik Road railway station, which is the station most travellers arrive at and sits further out, it is about 37–39 km. The Kumbh Mela Authority gives a general figure of about 28 km, or 28 to 30 km, between Nashik and Trimbakeshwar without saying where in Nashik it starts (its FAQ and Local Transport Guide, read on 15 December 2026) ◐Reported by sources.
+
+Which starting point? Road distance to Trimbakeshwar, compared
+| If you start from | By road to Trimbakeshwar | Typical drive | Route guide
+
+| Nashik city (CBS, the Central Bus Stand) | About 29–30 km ✓Verified 22 Nov 2026 | Roughly 55–60 min (late-morning traffic) ✓Verified 22 Nov 2026 | Guide: Nashik city
+
+| Nashik Road railway station | About 37–39 km ✓Verified 22 Nov 2026 | Roughly 1 hr 15 min ✓Verified 22 Nov 2026 | Guide: Nashik Road railway station
+
+| Panchavati and Ramkund | About 30–31 km ✓Verified 22 Nov 2026 | Roughly 1 hr ✓Verified 22 Nov 2026 | Guide: Panchavati and Ramkund
+
+The full table below adds the airport, Mumbai, Pune, Shirdi, Igatpuri and other starting points, with the status and source of every figure.
 
 Road distance to Trimbakeshwar from each starting point
 | Starting point | By road to Trimbakeshwar | Typical drive | Cheapest public option | Notes and sources
@@ -147,7 +162,7 @@ A private cab gives door-to-door travel from anywhere in Nashik, including Nashi
 
 ### By road (self-drive)
 
-Use a current maps app for the route; from the CBS the drive was roughly 55–60 minutes on Google Maps in late-morning traffic on 22 November 2026, and it can take much longer on busy days. Traffic and parking arrangements for the Mela have not been announced in sources we could locate, so check notices before you set out, and do not assume you can park close to the temple or the Kushavarta Kund on busy days.
+Use a current maps app for the route; from the CBS the drive was roughly 55–60 minutes on Google Maps in late-morning traffic on 22 November 2026, and it can take much longer on busy days. For the Mela, the Authority’s own parking page (last updated 11 December 2026) lists park-and-ride parking by entry road and says the final traffic plan and shuttle timings will be published closer to the Mela; it also warns that map apps may not show Mela road closures. Check notices before you set out, and do not assume you can park close to the temple or the Kushavarta Kund on busy days.
 
 ## Is there a train to Trimbakeshwar?
 
@@ -171,13 +186,13 @@ We have not verified distances to these places; check a maps app. For what to do
 
 Nashik Kumbh Mela 2027 is reported to be held at two sites, Ramkund in Nashik city and Kushavarta Kund in Trimbakeshwar. Arrangements for the route during the Mela have not been announced in any source we could locate. Keep in mind:
 
-- Traffic restrictions: no official parking, traffic or vehicle-restriction plan has been located. Restrictions are expected to be set by the police and the Authority and may change from day to day.
+- Traffic restrictions: the Authority says that on Snan days and other busy days vehicles will be kept away from the ghats under a park-and-ride arrangement (park at the outer parking, take the official shuttle, walk the last stretch), and that the final traffic plan will be published closer to the Mela. Restrictions may change from day to day.
 
-- Shuttles and special services: no shuttle-bus plan between Nashik and Trimbakeshwar has been found. The Railways say special trains are planned, but no numbers, routes or dates have been published.
+- Shuttles and special services: the Authority says travel between Nashik and Trimbakeshwar will be part of its transport plan, to be published on its website; no timetable has been published yet. The Railways say special trains are planned, but no numbers, routes or dates have been published.
 
-- Journey time: it may increase a lot on busy days. We have no verified figure, so allow generous extra time.
+- Journey time: the Authority says the trip takes about an hour on an ordinary day but can take several hours during the Mela, with roads closed and traffic diverted. It gives no figure, so allow generous extra time.
 
-- A possible strategy: consider visiting Trimbakeshwar on a different day from Nashik (Ramkund) rather than trying to do both on a busy date.
+- A possible strategy: the Authority advises pilgrims to stay in one place and bathe there, and to choose a quieter day rather than an Amrut Snan day for darshan at the Trimbakeshwar Jyotirlinga. Visiting Trimbakeshwar on a different day from Nashik (Ramkund) is consistent with that.
 
 For dates, passes and the latest notices, use the Kumbh Mela 2027 hub and live updates. See also how to reach Nashik for Kumbh Mela 2027 and the snan dates.
 
@@ -253,7 +268,7 @@ We have not found a direct rail service. The nearest major station is Nashik Roa
 
 ### How long will the journey take during Kumbh Mela 2027?
 
-No verified figure exists. No official traffic or parking plan has been located, and the journey may take much longer than normal on Amrut Snan (Amrut Snan) and other busy days. Allow generous extra time and check the live updates before you set out.
+No figure has been published. The Authority says the journey, about an hour on an ordinary day, can take several hours during the Mela, and that it will publish its transport plan closer to the Mela. Allow generous extra time and check the live updates before you set out.
 
 ### What is the cheapest way to get from Nashik to Trimbakeshwar?
 
@@ -271,7 +286,7 @@ Published
 
 Last updated
 
-22 Nov 2026
+15 Dec 2026
 
 Last verified
 
@@ -300,6 +315,8 @@ Sources to check
 Details can change. Confirm before travelling.
 
 Change history
+
+- 15 Dec 2026 — Added a short comparison of the city (CBS), Nashik Road station and Ramkund starting points, with links to each route guide. Mela-day journey notes now cite the Authority's own transport and parking pages (read 15 Dec 2026). Distances unchanged.
 
 - 22 Nov 2026 — Rebuilt as the Nashik to Trimbakeshwar distance hub: answer-first summary, distance table by starting point with a status and source on every figure, Hindi and Marathi quick answers, expanded FAQ and Kumbh 2027 travel notes. The 28 km and 45–60 minute figures are kept with their status; no figure is marked Verified.
 
@@ -366,7 +383,7 @@ Transport
 
 The last leg from Nashik's main railhead to the Jyotirlinga, compared option by option.
 
-By the NashikTourism.com Editorial Team · Last updated 22 Nov 2026 · Published 22 Nov 2026 · Last verified: Verified 22 Nov 2026
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 22 Nov 2026 · Last verified: Verified 22 Nov 2026
 
 ! Important notice
 
@@ -398,6 +415,8 @@ The Mela and Amrut Snan dates are marked Verified (checked 22 Nov 2026 against t
 
 Most visitors reach Nashik by train at Nashik Road, the city’s main railway station, and many want Trimbakeshwar (also written Trimbak, Tryambakeshwar or Trayambakam) the same day. Trimbakeshwar has no direct rail service that we could find, so the last leg is by road. This guide compares the ways to do it. For the other starting points, see the Nashik to Trimbakeshwar distance guide.
 
+Not sure whether you need the city or the station figure? The distance guide compares the city (CBS), Nashik Road station and Ramkund side by side.
+
 ## How far is Nashik Road station from Trimbakeshwar?
 
 Road distance to Trimbakeshwar: Nashik Road station compared with the CBS
@@ -410,6 +429,10 @@ Road distance to Trimbakeshwar: Nashik Road station compared with the CBS
 How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps driving routes measured on 22 Nov 2026 at about 11:50 AM IST to Trimbakeshwar Jyotirling Mandir; times vary with traffic. Every other row is compiled from the published sources named in it and is not yet measured, with two exceptions: the Shirdi row is a cab operator's published figure (Reported, not a measurement by our editor), and the Sula row is the editor's estimate, credited to no source and not a Google Maps measurement. Always check the live route on a maps app for your own starting point.
 
 Google Maps showed driving routes of 37.3, 38.0 and 38.8 km, measured on 22 November 2026; other sources give 36 to 40 km depending on the route counted. Because Nashik Road is several kilometres from the city centre, it is further than the CBS (about 29–30 km, also measured on Google Maps). Trimbakeshwar to Nashik Road railway station is the same distance in the other direction.
+
+## Which station do you mean?
+
+Nashik Road (also written Nasik Road) is the main railway station for Nashik, on the main line from Mumbai, and the one this page measures from. The Kumbh Mela Authority names four other stations near Nashik: Deolali, Odha, Kherwadi and Kasbe Sukene (its How to Reach and Local Transport Guide pages, last updated 11 December 2026) ◐Reported by sources. We have measured none of these against Trimbakeshwar, so the figure above does not apply if you arrive at one of them. Ask for the right station when you book, and check a maps app for your own start.
 
 ## Which way should you go from the station?
 
@@ -441,7 +464,7 @@ Google Maps showed 1 hr 15 min to 1 hr 21 min by road from the station on the la
 
 ## What changes during Kumbh Mela 2027?
 
-Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located), and no official road-traffic, parking or shuttle plan for the Nashik–Trimbakeshwar route has been located. Expect crowds at the station and on the road on the Amrut Snan (Amrut Snan) dates, and check live updates and the Kumbh Mela 2027 hub before you travel.
+Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located). The Authority says how to continue from each station, with pick-up points, buses and shuttles, will be published closer to the Mela, and that Nashik–Trimbakeshwar travel will be part of its transport plan; none of that is published yet. Expect crowds at the station and on the road on the Amrut Snan (Amrut Snan) dates, and check live updates and the Kumbh Mela 2027 hub before you travel.
 
 ## Plan the rest of your trip
 
@@ -493,7 +516,7 @@ Published
 
 Last updated
 
-22 Nov 2026
+15 Dec 2026
 
 Last verified
 
@@ -518,6 +541,8 @@ Sources to check
 Details can change. Confirm before travelling.
 
 Change history
+
+- 15 Dec 2026 — Added 'Which station do you mean?' (the Authority names four other stations near Nashik) and a link to the starting-point comparison; the Kumbh note now cites the Authority's pages. Distance unchanged.
 
 - 22 Nov 2026 — Guide published: Nashik Road railway station to Trimbakeshwar.
 
@@ -551,9 +576,19 @@ Transport
 
 # Trimbakeshwar to Panchavati and Ramkund: Distance, Bus, Jeep and Cab Options
 
+!Important notice: Trimbakeshwar temple closed to devotees until 31 January 2027 Read the notice
+
 Between the two Kumbh Mela sites: distance, options and what to check.
 
-By the NashikTourism.com Editorial Team · Last updated 22 Nov 2026 · Published 22 Nov 2026 · Last verified: Verified 22 Nov 2026
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 22 Nov 2026 · Last verified: Verified 22 Nov 2026
+
+! Important notice
+
+## Trimbakeshwar temple closed to devotees until 31 January 2027
+
+The Shri Trimbakeshwar Devasthan Trust says that, under an order dated 2 December 2026 by the Collector of Nashik as Chairman of the District Disaster Management Authority, Shri Trimbakeshwar Temple is closed to all devotees from 5 December 2026 to 31 January 2027. Do not plan a darshan visit in this period, and check the Trust's notice before you travel.
+
+Source: Shri Trimbakeshwar Devasthan Trust: notice on its website citing the Nashik Collector's order of 2 December 2026. Checked 14 Dec 2026. We have no information about what happens after the dates above, so check the source before you travel. All verified updates
 
 Quick answer
 
@@ -596,6 +631,8 @@ How we measured. Three rows (CBS, Nashik Road station, Ramkund) are Google Maps 
 
 Google Maps showed driving routes of 30.3, 30.5 and 31.1 km from Ramkund to Trimbakeshwar Jyotirling Mandir (measured 22 November 2026; times vary with traffic). That is close to the Nashik CBS figure (about 29–30 km, also measured). The distance is the same from Ramkund to Trimbakeshwar as from Trimbakeshwar to Ramkund. Tapovan and Kapaleshwar temple are in the same part of the city.
 
+Panchavati, Ramkund or Ramtirth? Panchavati is the old quarter on the Godavari; Ramkund is the bathing ghat in it, and the Authority’s own pages call that ghat Ramtirth (its Ghat Register, read on 15 December 2026) ◐Reported by sources. We measured to Ramkund, so use the figure above for all three names. If your hotel is elsewhere in Nashik, or you start from the railway station, the distance guide compares the starting points and the station guide covers Nashik Road.
+
 ## How do you travel between Ramkund and Trimbakeshwar?
 
 - MSRTC bus: MSRTC buses are reported to run to Trimbakeshwar from the Nashik CBS (erail). Our Ramkund guide and the transport hub note that the Panchavati bus stand is nearer Ramkund; whether Trimbakeshwar buses call there has not been verified. Timings, fares and the last bus back are not verified.
@@ -612,7 +649,7 @@ Google Maps showed 1 hr to 1 hr 7 min by road from Ramkund on the late morning o
 
 ## Can you do both Kumbh sites on the same day?
 
-The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and on 12 September 2027 at Kushavarta Tirth, Trimbakeshwar, according to the Authority’s official FAQ (press reports describe these as the Vaishnava and Shaiva akharas’ snans; see the dates table on the Kumbh hub). No official traffic, parking or shuttle plan between the two has been located. On a busy date, consider seeing one site per day rather than both, and check live updates first.
+The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and on 12 September 2027 at Kushavarta Tirth, Trimbakeshwar, according to the Authority’s official FAQ (press reports describe these as the Vaishnava and Shaiva akharas’ snans; see the dates table on the Kumbh hub). The Authority puts the two sites about 28 km apart and says the trip takes about an hour on an ordinary day but can take several hours during the Mela, with roads closed and traffic diverted; it advises pilgrims to stay in one place and bathe there (its FAQ and Local Transport Guide, read on 15 December 2026) ◐Reported by sources. It says Nashik–Trimbakeshwar travel will be part of a transport plan that is not yet published. On a busy date, see one site per day rather than both, and check live updates first.
 
 ## What to see next
 
@@ -670,7 +707,7 @@ Published
 
 Last updated
 
-22 Nov 2026
+15 Dec 2026
 
 Last verified
 
@@ -691,6 +728,8 @@ Sources to check
 Details can change. Confirm before travelling.
 
 Change history
+
+- 15 Dec 2026 — Added a note on Panchavati, Ramkund and Ramtirth, a link to the starting-point comparison, and the Authority's Mela-day travel guidance; the closure notice for the Trimbakeshwar temple now shows on this page. Distance unchanged.
 
 - 22 Nov 2026 — Guide published: Trimbakeshwar to Panchavati and Ramkund.
 
@@ -726,7 +765,7 @@ Transport
 
 Two of Maharashtra's best-known pilgrimages, about a morning's drive apart: the route, the time, and how to travel.
 
-By the NashikTourism.com Editorial Team · Last updated 7 Dec 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
 
 ! Important notice
 
@@ -789,9 +828,15 @@ Other sites publish different distances for this route, and we have not measured
 
 The cab operator reports about 2.5–3 hours in normal traffic and 3–3.5 hours on weekends or festival days ◐Reported by sources. We have not timed the journey ourselves. Allow more for tolls, the Nashik city stretch, a meal and a darshan queue at Trimbakeshwar, and far more on Amrut Snan days. If you want to be back in Shirdi the same day, do not leave the return to chance: confirm the last bus or agree a return cab first.
 
+## Can you break the journey on the way?
+
+The route reported for this trip runs via Sinnar and Nashik, so Sinnar is the natural place to stop if you want a break. Our guides to Gondeshwar Temple and the Gargoti Museum, both in Sinnar, give the sources’ figures for how far Sinnar is from Nashik city (about 28 to 32 km, reported and not measured by us, and the sources differ). Add the stop to your cab fare and time before you leave.
+
+If you would rather use public transport for the Shirdi–Nashik leg and change at Nashik, see Nashik to Shirdi by bus: it sets out what the Shirdi temple trust and an independent route guide say about the state bus (about 85 km and 2 to 2.5 hours, reported), and what to confirm on the MSRTC portal. The Nashik–Trimbakeshwar leg is in the distance guide.
+
 ## What changes during Kumbh Mela 2027?
 
-The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbakeshwar; the third Amrut Snan is on 11 September 2027 (Nashik) and 12 September 2027 (Trimbakeshwar) per the Authority’s official FAQ (see the dates table). No official road-traffic, parking or shuttle plan for the Shirdi–Nashik–Trimbakeshwar route has been located, so expect long delays on bathing dates and consider travelling on a quieter day. Check live updates first.
+The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbakeshwar; the third Amrut Snan is on 11 September 2027 (Nashik) and 12 September 2027 (Trimbakeshwar) per the Authority’s official FAQ (see the dates table). The Authority’s own pages (read on 15 December 2026) say Nashik–Trimbakeshwar travel can take several hours during the Mela and that its transport plan is still to be published; nothing covers the Shirdi leg, so expect long delays on bathing dates and consider travelling on a quieter day. Check live updates first.
 
 ## Quick answers in Marathi and Hindi
 
@@ -800,6 +845,12 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 शिर्डी से त्र्यंबकेश्वर कितने किलोमीटर? सिन्नर और नाशिक होकर सड़क मार्ग से लगभग 100–110 किमी, सामान्य ट्रैफ़िक में करीब 2.5–3 घंटे (सप्ताहांत या त्योहार के दिन 3–3.5 घंटे), ऐसा एक कैब ऑपरेटर ने बताया है (रिपोर्ट किया गया, अभी सत्यापित नहीं; हमने गूगल मैप्स पर नहीं मापा)। निकलने से पहले मैप ऐप पर जाँच लें।
 
 ## What to see and read next
+
+- Nashik to Shirdi by bus: booking and planning
+
+- Gondeshwar Temple, Sinnar: a stop on the road
+
+- Gargoti Museum, Sinnar: tickets, timings and family guide
 
 - Nashik to Trimbakeshwar distance: the full table
 
@@ -877,7 +928,7 @@ Published
 
 Last updated
 
-7 Dec 2026
+15 Dec 2026
 
 Last verified
 
@@ -899,6 +950,8 @@ Details can change. Confirm before travelling.
 
 Change history
 
+- 15 Dec 2026 — Added a section on breaking the journey at Sinnar and links to the Nashik to Shirdi bus guide; the Kumbh note now cites the Authority's pages. Distance and time unchanged (still Reported).
+
 - 7 Dec 2026 — Lead figure is now about 100–110 km by road via Sinnar and Nashik, 2.5–3 hours (3–3.5 on weekends or festival days), from a cab operator's page dated 4 Oct 2026, marked Reported (editor's choice of source, accessed 7 Dec 2026). The other published figures moved to an 'Other figures you may see' note.
 
 - 30 Nov 2026 — Guide published: Shirdi to Trimbakeshwar. Every distance and time carries its status and source; nothing is marked Verified.
@@ -913,13 +966,13 @@ Change history
 
 ### Related
 
+- Nashik to Shirdi by bus: booking and planning
+
+- Gondeshwar Temple, Sinnar: a stop on the road
+
+- Gargoti Museum, Sinnar: tickets, timings and family guide
+
 - Nashik to Trimbakeshwar distance: the full table
-
-- Nashik Road station to Trimbakeshwar
-
-- Transport hub
-
-- Kumbh Mela 2027 hub
 
 
 ------------------------------------------------------------------------
@@ -2030,9 +2083,19 @@ Transport
 
 # Trimbakeshwar to Sula Vineyards: About 25–30 km, Bus, Shared Jeep, Cab and Self-Drive Options
 
+!Important notice: Trimbakeshwar temple closed to devotees until 31 January 2027 Read the notice
+
 From the Jyotirlinga to the vineyards: our editor's estimate, what it is and is not, and how to check it.
 
-By the NashikTourism.com Editorial Team · Last updated 7 Dec 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 30 Nov 2026 · Last verified: Verified 30 Nov 2026
+
+! Important notice
+
+## Trimbakeshwar temple closed to devotees until 31 January 2027
+
+The Shri Trimbakeshwar Devasthan Trust says that, under an order dated 2 December 2026 by the Collector of Nashik as Chairman of the District Disaster Management Authority, Shri Trimbakeshwar Temple is closed to all devotees from 5 December 2026 to 31 January 2027. Do not plan a darshan visit in this period, and check the Trust's notice before you travel.
+
+Source: Shri Trimbakeshwar Devasthan Trust: notice on its website citing the Nashik Collector's order of 2 December 2026. Checked 14 Dec 2026. We have no information about what happens after the dates above, so check the source before you travel. All verified updates
 
 Quick answer
 
@@ -2167,7 +2230,7 @@ Published
 
 Last updated
 
-7 Dec 2026
+15 Dec 2026
 
 Last verified
 
@@ -2188,6 +2251,8 @@ Sources to check
 Details can change. Confirm before travelling.
 
 Change history
+
+- 15 Dec 2026 — The Trimbakeshwar temple closure notice now shows on this page.
 
 - 7 Dec 2026 — Now shows about 25–30 km, roughly 35–45 minutes by car, labelled the editor's estimate (not a Google Maps measurement, credited to no source), with a link to check live traffic on Google Maps.
 
@@ -2221,13 +2286,13 @@ Kumbh hub
 
 A guide to the Simhastha Kumbh Mela (सिंहस्थ कुंभमेळा / सिंहस्थ कुंभ मेला) at Nashik and Trimbakeshwar. The Mela dates are verified; other arrangements are still being confirmed. Every fact here shows how sure we are and where it comes from.
 
-Facts last checked: 8 December 2026Phase: Mela open
+Facts last checked: 15 December 2026Phase: Mela open
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 21 Nov 2026 · Based on the sources listed below
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 21 Nov 2026 · Based on the sources listed below
 
 Countdown to the Amrut Snan
 
-231 days
+230 days
 
 First Amrut Snan · Monday 2 August 2027
 
@@ -2346,11 +2411,11 @@ Short answers, each with its status. Sources are on the linked pages.
 
 ### Do I need to register or have a pass?
 
-Check before you go No general-visitor pass or registration has been announced in sources we could locate. Passes and registration. Checked 22 Nov 2026
+Check before you go No general-visitor pass or registration has been announced in sources we could locate. Passes and registration. Checked 15 Dec 2026
 
 ### How do I register as a volunteer?
 
-◐Reported by sources Registration for student volunteers (“Kumbhdoot”) is reported in the press; we found no public sign-up page and the official portal lists none. Checked 8 Dec 2026
+◐Reported by sources Registration for student volunteers (“Kumbhdoot”) is reported in the press; we found no public sign-up page and the official portal lists none. Checked 15 Dec 2026
 
 ### Can I book a helicopter?
 
@@ -2380,7 +2445,7 @@ Kumbh Mela 2027 dates: verified status and the source of each
 
 | Nagar Pradakshina (Nashik) | 29 July 2027 | ✓Verified 22 Nov 2026 | Nashik-Trimbakeshwar Kumbh Mela Authority: official FAQ (page last updated 17 Nov 2026) |
 
-Other bathing days (Parva Snan) fall between these dates; our full calendar guide lists them, and it is being re-checked. Dates also appear as events.
+The Authority’s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site, 65 entries for Ramtirth and 41 for Kushavarta Tirth ◐Reported by sources. These are per-site entries, not additional bathing days: some dates are in both lists and three Ramtirth entries are the Amrut Snan dates themselves. Our snan-dates guide shows them by month. Dates also appear as events.
 
 ## Two locations: Ramkund and Kushavarta
 
@@ -2425,7 +2490,7 @@ Check before you go
 
 Not confirmed — no such requirement has been found in official sources
 
-What has been reported: online registration for religious and charitable organisations (QR single-window) and for student volunteers ('Kumbhdoot'), and administrative approval for a web portal and mobile app. A general-pilgrim e-pass has not been announced in any source we could locate. Until the Authority says otherwise, do not tell visitors a pass is required or that none is. Update 22 Nov 2026: the KumbhDoot AI framework is reported to include an optional, consent-based Kumbh Pass in DigiLocker (pilot planned); it is not described as a requirement.
+What has been reported: online registration for religious and charitable organisations (QR single-window) and for student volunteers ('Kumbhdoot'), and administrative approval for a web portal and mobile app. A general-pilgrim e-pass has not been announced in any source we could locate. Until the Authority says otherwise, do not tell visitors a pass is required or that none is. Update 22 Nov 2026: the KumbhDoot AI framework is reported to include an optional, consent-based Kumbh Pass in DigiLocker (pilot planned); it is not described as a requirement. Re-read 15 Dec 2026: the Authority's FAQ and Snan Calendar (both last updated 11 Dec 2026) describe no general-visitor pass, registration or e-pass; the FAQ warns visitors about calls or messages asking for money for darshan, passes or accommodation. Absence from the Authority's pages on one day is not a promise that none will be introduced.
 
 Source
 
@@ -2437,18 +2502,18 @@ Awaiting an editor’s check
 
 Last checked
 
-22 Nov 2026
+15 Dec 2026
 
 Official Simhastha web portal and mobile app
 ◐Reported by sources
 
-Official website reported live in early November 2026; mobile app launch not confirmed
+Official website is live (opened 15 Dec 2026) and lists no general-visitor pass or registration; no mobile app is listed there
 
-Press reports say the website is live (reported address simhasthamahakumbh.maharashtra.gov.in). An editor should open it, confirm the address against the Authority's own channels, and check whether it lists any pass, registration or app.
+Opened on 15 Dec 2026 (Authority pages last updated 11 Dec 2026): the address is a maharashtra.gov.in domain and links the Authority's official social handles. Its menu has a 'Subscribe to Alerts' form and a 'Suggestions' form, but no visitor pass, registration or app page, and its FAQ describes none. Press reports (FPJ 4 Nov 2026, Punekar News) said the site was live and that an app had been approved; the app is still not confirmed. An editor has not yet signed this off.
 
 Source
 
-Free Press Journal (4 Nov 2026) and Punekar News
+Nashik-Trimbakeshwar Kumbh Mela Authority: official portal, FAQ and Snan Calendar (pages last updated 11 Dec 2026)
 
 Verified
 
@@ -2456,7 +2521,7 @@ Awaiting an editor’s check
 
 Last checked
 
-22 Nov 2026
+15 Dec 2026
 
 Charge to attend or bathe at the Mela
 Check before you go
@@ -2477,14 +2542,33 @@ Our e-pass and registration guide was written before any official scheme was ann
 
 ## Parking, roads and traffic
 
-Parking areas, one-way systems and vehicle restrictions will be set by the police and the Authority and may change from day to day.
+Parking areas, one-way systems and vehicle restrictions will be set by the police and the Authority and may change from day to day. The Authority’s own parking page (last updated 11 December 2026) lists park-and-ride parking by entry road; shuttle timings and the final traffic plan are still to be published.
+
+Official park-and-ride rule on Snan days
+◐Reported by sources
+
+Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat
+
+The portal lists outer and inner parking locations by entry road for Nashik and Trimbakeshwar; shuttle timings and the final traffic plan are 'to be published closer to the Mela'. It also warns that map apps may not show Mela closures. Press-reported figures sit in kumbh.parking.plan. Re-read 15 Dec 2026 (pages last updated 11 Dec 2026): the Directions to Ghats and Parking page lists outer and inner parking for Nashik's entry roads (Mumbai, Pune, Dhule, Chh. Sambhajinagar, Peth, Dindori, Gangapur) and for the Trimbakeshwar roads; for some roads the ghat is 'to be announced'.
+
+Source
+
+NTKMA official portal: Directions to Ghats and Parking (read 1 Dec 2026)
+
+Verified
+
+Awaiting an editor’s check
+
+Last checked
+
+15 Dec 2026
 
 Official parking and traffic plan for the Mela
 ◐Reported by sources
 
 Three-tier plan reported: on Amrut Snan days private vehicles stop at outer parking; about 4,500 MSRTC shuttle buses carry pilgrims onward (planning figures)
 
-Press reports (June 2026) of the Authority's planning: outer, outer 1 and inner parking tiers; 46 parking locations in Nashik and 26 in Trimbakeshwar; only outer tiers on Amrut Snan days. Figures are planning estimates. Parking locations and fares not published. No official notice opened by an editor.
+Press reports (June 2026) of the Authority's planning: outer, outer 1 and inner parking tiers; 46 parking locations in Nashik and 26 in Trimbakeshwar; only outer tiers on Amrut Snan days. Figures are planning estimates. These are press planning figures. The Authority's own Directions to Ghats and Parking page (read 15 Dec 2026) lists the outer and inner parking by entry road but does not repeat these counts, and no fares are published.
 
 Source
 
@@ -2496,7 +2580,7 @@ Awaiting an editor’s check
 
 Last checked
 
-25 Nov 2026
+15 Dec 2026
 
 Kumbh parking and shuttle bus guide: what the reported plan says
 
@@ -2807,7 +2891,7 @@ Information status
 
 Last updated
 
-8 Dec 2026
+15 Dec 2026
 
 Last verified
 
@@ -2815,7 +2899,7 @@ Last verified
 
 Last reviewed
 
-8 Dec 2026
+15 Dec 2026
 
 Sources to check
 
@@ -2833,6 +2917,8 @@ Kumbh information may evolve. Check with the official authority before travellin
 
 Change history
 
+- 15 Dec 2026 — Added the Authority's per-site Parvakal Muhurat lists (65 entries for Nashik, 41 for Trimbakeshwar; Snan Calendar updated 11 Dec 2026), the Authority's park-and-ride parking page, and the result of re-reading the Authority's portal on 15 Dec 2026 (no visitor pass or registration listed). Reported until an editor signs them off.
+
 - 8 Dec 2026 — Quick answers added with status labels (8 Dec 2026 content sprint).
 
 - 7 Dec 2026 — The short "Nashik Kumbh Mela 2027 Guide" pointer page in the blog now redirects here (editor-approved, 7 Dec 2026). It held no fact that this page lacks; the dates, links and sources it showed are all on this hub.
@@ -2847,8 +2933,6 @@ Change history
 
 - 4 Oct 2026 — Corrected the weekday of the second Amrit Snan date (31 August 2027 is a Tuesday) and relabelled the dates as 'reported' until the Authority's notice is linked.
 
-- 4 Oct 2026 — Withdrew the unsourced '15–20 crore' visitor estimate; no single official estimate is confirmed.
-
 
 ------------------------------------------------------------------------
 
@@ -2861,7 +2945,7 @@ The official Amrut Snan dates for the Simhastha Kumbh Mela (सिंहस्�
 
 Kumbh MelaApril 202610 min read
 
-By the NashikTourism.com Editorial Team · Last updated 22 Nov 2026 · Published 12 Apr 2026 · Last verified: Verified 22 Nov 2026
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 12 Apr 2026 · Last verified: Verified 22 Nov 2026
 
 The Godavari ghatsNashikRamkundPanchavati, NashikTrimbakeshwarBeside Kushavarta Tirth
 
@@ -2869,7 +2953,7 @@ This page has affiliate links. We may earn a commission if you book through them
 
 Quick answer
 
-The official Amrut Snan (also spelled Amrit Snan) dates for Nashik Kumbh Mela 2027 are 2 August, 31 August, 11 September (Ramtirth, Nashik) and 12 September (Kushavarta Tirth, Trimbakeshwar) 2027, verified on 22 November 2026 against the Authority's official FAQ. Other bathing days have not been announced.
+The official Amrut Snan (also spelled Amrit Snan) dates for Nashik Kumbh Mela 2027 are 2 August, 31 August, 11 September (Ramtirth, Nashik) and 12 September (Kushavarta Tirth, Trimbakeshwar) 2027, verified on 22 November 2026 against the Authority's FAQ. Its Snan Calendar also has per-site Parvakal Muhurat lists, 65 entries for Ramtirth and 41 for Kushavarta (Reported).
 
 How current is this guide?
 
@@ -2877,11 +2961,11 @@ This guide was written before the Kumbh Mela’s official arrangements were publ
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
-One common misconception about Kumbh Mela 2027 is that there are only a few important bathing dates. The Simhastha Kumbh Mela runs from 31 October 2026 to 24 July 2028, and devotees traditionally bathe on further auspicious days between the Amrut Snan dates. The full list of bathing days has not been confirmed.
+One common misconception about Kumbh Mela 2027 is that there are only a few important bathing dates. The Simhastha Kumbh Mela runs from 31 October 2026 to 24 July 2028, and devotees traditionally bathe on further auspicious days between the Amrut Snan dates. The Authority’s Snan Calendar has Parvakal Muhurat lists for each site (65 entries for Ramtirth, Nashik and 41 for Kushavarta Tirth, Trimbakeshwar); they are per-site entries, not a count of additional days.
 
 💡 Key Insight
 
-You do not have to come on Amrut Snan days. Many devotees regard bathing on any auspicious day (a Parva Snan) as holy. A visit on a non-peak date may mean smaller crowds and easier travel and accommodation, but no crowd, access or cost arrangements have been announced for any date.
+You do not have to come on Amrut Snan days. Many devotees regard bathing on any auspicious day (a Parva Snan) as holy. The Authority itself says a day other than an Amrut Snan is the simplest way to avoid the biggest crowds. No crowd, access or cost arrangements have been announced for any date.
 
 ## The 3 Most Important Dates — Amrut Snan
 
@@ -2905,9 +2989,50 @@ Tuesday • Shravan Amavasya • Verified
 
 Ramtirth, Nashik (11 Sep) • Kushavarta Tirth, Trimbakeshwar (12 Sep) • Verified
 
+## Parvakal Muhurat lists in the Authority’s Snan Calendar
+
+The Authority’s Snan Calendar also has a Parvakal Muhurat list for each site: 65 entries for Ramtirth, Nashik and 41 for Kushavarta Tirth, Trimbakeshwar, dated between 5 November 2026 and 21 July 2028 ◐Reported by sources. These are per-site entries, not 106 additional bathing days: 8 dates are in both lists (98 different calendar dates in all), and three of the Ramtirth entries (2 Aug, 31 Aug and 11 Sep 2027) are the Amrut Snan dates themselves, so they are not additional days. The page was last updated on 11 December 2026 and we copied it on 15 December 2026. It gives a date for each entry, with no time and no crowd or access arrangements. Its FAQ says the announced schedule counts the days of Ekadashi, Purnima and Amavasya, and of the Vaidhriti and Vyatipat yogas, as parvani and darshan days, and that coming on a day other than an Amrut Snan is the simplest way to avoid the biggest crowds.
+
+The entries are shown below by month, with the Amrut Snan dates in bold. A Trimbakeshwar date that falls before today is still listed as the Authority has it. We have not compared these dates with a panchang, and an editor has not yet signed them off, so check the Authority’s own Snan Calendar before you plan around one.
+
+Parvakal Muhurat entries in the Authority's Snan Calendar, by month
+| Month | Ramtirth, Nashik (65 entries) | Kushavarta Tirth, Trimbakeshwar (41 entries)
+
+| Nov 2026 | – | 5, 6, 9, 20, 23, 24
+
+| Jan 2027 | – | 15, 19, 21, 22
+
+| Jul 2027 | 24, 29 | 3, 4, 14, 18, 31
+
+| Aug 2027 | 2, 15, 17, 28, 31 | 6, 9, 12, 16, 17, 23, 24, 28, 30
+
+| Sep 2027 | 5, 11, 26, 30 | 5, 15, 27, 29
+
+| Oct 2027 | 11, 15, 25 | 14, 26
+
+| Nov 2027 | 10, 13, 14, 24, 28 | 10, 13
+
+| Dec 2027 | 9, 27 | –
+
+| Jan 2028 | 26, 27, 28, 29, 30, 31 | –
+
+| Feb 2028 | 1, 2, 3, 4, 5, 6, 7, 8, 10, 20, 21, 25, 27 | –
+
+| Mar 2028 | 7, 21 | 21, 27
+
+| Apr 2028 | 5, 9, 24 | 3, 7, 29
+
+| May 2028 | 5, 8, 20, 24, 25, 26, 27, 28, 29, 30, 31 | 1
+
+| Jun 2028 | 1, 2, 3, 7, 18, 22 | –
+
+| Jul 2028 | 2, 6, 18 | 2, 6, 21
+
+Source: Nashik-Trimbakeshwar Kumbh Mela Authority: Snan Calendar (page last updated 11 Dec 2026). Read on 15 December 2026; the full list also sits in our data file, so every date on this page comes from one place.
+
 ## Kumbh Mela 2027 Snan Calendar
 
-Below is a calendar of the Amrut Snan dates, together with other traditional calendar occasions listed for reference. Only the Amrut Snan dates are announced by the Authority; we have not found any source that has announced the other rows as Mela bathing dates. Orange highlighted rows are the Amrut Snan days.
+Below is a calendar of the Amrut Snan dates, together with other traditional calendar occasions listed for reference. The opening and closing dates, the Amrut Snan dates, the major Mela period and the Nagar Pradakshina come from the Authority. The other rows are traditional calendar occasions that we list for reference; a row is a Mela bathing day only if it also appears in the Authority’s list above. Orange highlighted rows are the Amrut Snan days.
 
 Note: Weekdays in this table have been checked by calendar arithmetic. Festival and tithi names have not been verified against a panchang and may be inconsistent; only the Amrut Snan dates (and the opening, closing, major Mela period and Nagar Pradakshina dates) are taken from the Authority’s official FAQ.
 
@@ -3005,7 +3130,7 @@ Note: Weekdays in this table have been checked by calendar arithmetic. Festival 
 
 ⚠️ Note on Dates
 
-The Amrut Snan dates above, and the opening and closing dates, are taken from the Authority’s official FAQ. The other rows are traditional Hindu calendar occasions, not announced Mela bathing dates. The Authority may announce additional or modified dates. Please check the Authority’s own notices before your visit — see dates and sources, live updates and our sources.
+The Amrut Snan dates above, and the opening and closing dates, are taken from the Authority’s official FAQ. The other rows are traditional Hindu calendar occasions that we list for reference, not Mela bathing dates in themselves. The Authority may announce additional or modified dates. Please check the Authority’s own notices before your visit — see dates and sources, live updates and our sources.
 
 ## Which Date Should You Choose?
 
@@ -3015,11 +3140,11 @@ August 2, August 31, and September 11–12, 2027 (all per the Authority’s offi
 
 ### For a Peaceful Experience — Parva Snan Days
 
-Other auspicious days between the Amrut Snan dates may see smaller crowds than the Amrut Snan days, but there is no crowd forecast and none of these days has been announced as a Mela bathing date. Purnima and Amavasya days are traditionally regarded as auspicious.
+Other auspicious days between the Amrut Snan dates may see smaller crowds than the Amrut Snan days, but there is no crowd forecast. The Authority’s Parvakal Muhurat entries (see the list above) include dates of this kind, though they also include some Amrut Snan dates, and it counts Ekadashi, Purnima and Amavasya days among its parvani and darshan days. It publishes no times or crowd arrangements for them yet.
 
 ### For Pilgrims Who Cannot Travel in Peak Months
 
-The Mela concludes on 24 July 2028. By tradition, Kartik month (October–November 2027) is regarded as especially sacred for bathing in any tirtha. Whether any organised bathing events are planned outside the Amrut Snan dates has not been announced in sources we could locate, so check the latest notices before planning a visit.
+The Mela concludes on 24 July 2028. By tradition, Kartik month (October–November 2027) is regarded as especially sacred for bathing in any tirtha. The Authority’s Parvakal Muhurat entries run on after September 2027, up to 18 July 2028 at Ramtirth and 21 July 2028 at Kushavarta Tirth, but no organised event, time or arrangement for them has been announced, so check the latest notices before planning a visit.
 
 ### Book Your Stay for Kumbh Mela 2027
 
@@ -3038,15 +3163,15 @@ Source: NashikTourism.com
 
 ### How many bathing dates are there in Nashik Kumbh Mela 2027?
 
-The full list of bathing dates has not been announced. The official Amrut Snan dates are 2 August, 31 August, 11 September (Ramtirth, Nashik) and 12 September (Kushavarta Tirth, Trimbakeshwar) 2027. Devotees traditionally bathe on further auspicious days between them, but we have not found a published list of those days.
+The three Amrut Snans fall on 2 August, 31 August, 11 September (Ramtirth, Nashik) and 12 September (Kushavarta Tirth, Trimbakeshwar) 2027. The Authority’s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site: 65 entries for Ramtirth and 41 for Kushavarta Tirth, shown in our list by month. These are per-site entries, not 106 additional days: 8 dates appear in both lists, and three Ramtirth entries are the Amrut Snan dates themselves. The Authority gives no times for them.
 
 ### Can I visit Kumbh Mela 2027 after September 2027?
 
-The Mela concludes on 24 July 2028. Whether there will be organised bathing events after the Amrut Snan dates has not been announced in sources we could locate. By tradition, Kartik month (October–November) is regarded as especially sacred for bathing; check the latest notices before planning.
+The Mela concludes on 24 July 2028. Yes, in the sense that the Authority’s Snan Calendar has Parvakal Muhurat entries after September 2027, up to 18 July 2028 at Ramtirth and 21 July 2028 at Kushavarta Tirth. No organised event, time or arrangement for them has been announced. By tradition, Kartik month (October–November) is regarded as especially sacred for bathing; check the latest notices before planning.
 
 ### What is the difference between Amrut Snan and Parva Snan?
 
-Amrut Snan is the Authority’s official term for the major bathing days (often spelled Amrut Snan, and called Shahi Snan in older usage) on which the akharas traditionally bathe in procession. Parva Snan generally refers to bathing on days of Hindu calendar significance such as Purnima, Amavasya, Ekadashi and Sankranti. Many devotees regard both as holy. Only the Amrut Snan dates have been announced for this Mela; we have not found an announced list of Parva Snan dates.
+Amrut Snan is the Authority’s official term for the major bathing days (often spelled Amrut Snan, and called Shahi Snan in older usage) on which the akharas traditionally bathe in procession. Parva Snan generally refers to bathing on days of Hindu calendar significance such as Purnima, Amavasya, Ekadashi and Sankranti. Many devotees regard both as holy. The Authority’s Parvakal Muhurat entries above are dates only, with no times or crowd arrangements, and they include some Amrut Snan dates, so they are not a count of additional days.
 
 ## Travelling between Nashik and Trimbakeshwar
 
@@ -3066,7 +3191,7 @@ Published
 
 Last updated
 
-22 Nov 2026
+15 Dec 2026
 
 Last verified
 
@@ -3090,6 +3215,8 @@ Details can change. Confirm before travelling.
 
 Change history
 
+- 15 Dec 2026 — Added the Authority's per-site Parvakal Muhurat lists (65 entries for Ramtirth, 41 for Kushavarta Tirth; Snan Calendar updated 11 Dec 2026), shown as Reported and described as per-site entries, not additional days, and removed the statements that no further bathing days had been announced. The three Amrut Snan dates are unchanged.
+
 - 22 Nov 2026 — Added a short quick answer at the top, a byline crediting the NashikTourism.com Editorial Team and per-page structured data (Article, breadcrumbs, FAQ where the page has one). Body content unchanged.
 
 - 22 Nov 2026 — Amrut Snan, opening and closing dates verified against the Authority's official FAQ (checked 22 Nov 2026); tithi for the second snan is now Shravan Amavasya; page uses the official term Amrut Snan.
@@ -3098,6 +3225,7 @@ Change history
 
 ###
 
+-
 -
 -
 -
@@ -3150,7 +3278,7 @@ Is registration mandatory? Is there an e-pass? What has been reported so far, wh
 
 Kumbh Mela8 min read
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 26 Apr 2026 · Based on the sources listed below
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 26 Apr 2026 · Based on the sources listed below
 
 The Godavari ghatsNashikRamkundPanchavati, NashikTrimbakeshwarBeside Kushavarta Tirth
 
@@ -3158,17 +3286,17 @@ This page has affiliate links. We may earn a commission if you book through them
 
 Quick answer
 
-No e-pass or mandatory registration for general visitors to Nashik Kumbh Mela 2027 has been announced in the sources we checked on 22 November 2026. Registration so far covers religious organisations and student volunteers. The Authority's official website is reported live; check it, and do not pay anyone for a pass.
+No e-pass or mandatory registration for general visitors to Nashik Kumbh Mela 2027 has been announced in the sources we checked on 15 December 2026, including the Authority's FAQ and Snan Calendar. Registration so far covers religious organisations and student volunteers. The Authority's website is live; check it, and do not pay anyone for a pass.
 
-Official status as of 22 November 2026
+Official status as of 15 December 2026
 
-No general-visitor e-pass or mandatory registration has been announced in the sources we checked on 22 November 2026.
+No general-visitor e-pass or mandatory registration has been announced in the sources we checked on 15 December 2026.
 
-Official website. Free Press Journal (4 Nov 2026) and Punekar News report that the Authority’s official Simhastha website is live and is the place for announcements; the address reported is simhasthamahakumbh.maharashtra.gov.in. Check that any link you are given matches the address on the Authority’s own channels. Sources: Free Press Journal; Punekar News.
+Official website. We opened the Authority’s official Simhastha website, simhasthamahakumbh.maharashtra.gov.in, on 15 December 2026; its FAQ and Snan Calendar pages were last updated on 11 December 2026. It lists no visitor pass, registration or e-pass, and its FAQ warns visitors about calls or messages asking for money for darshan, passes or accommodation. Free Press Journal (4 Nov 2026) and Punekar News had reported the site live. Check that any link you are given matches this address. Sources: the Authority’s FAQ; Free Press Journal; Punekar News.
 
 What has opened. Online registration for religious and charitable organisations (84 had completed it by early September 2026, per Free Press Journal) and student “Kumbhdoot” volunteer registration (Punekar News).
 
-Digital Kumbh Pass. The “KumbhDoot” AI framework is reported to include an optional, consent-based Kumbh Pass stored in DigiLocker, with a pilot planned before wider rollout (Punekar News). It is not described as a requirement to attend. Whether a mobile app is live has not been confirmed.
+Digital Kumbh Pass. The “KumbhDoot” AI framework is reported to include an optional, consent-based Kumbh Pass stored in DigiLocker, with a pilot planned before wider rollout (Punekar News). It is not described as a requirement to attend. No mobile app is listed on the Authority’s website.
 
 No pass or registration scheme has been announced
 
@@ -3198,7 +3326,7 @@ What has been reported so far:
 
 - Registration for student volunteers (“Kumbhdoot”)
 
-- Administrative approval for a Simhastha web portal and Android/iOS mobile app; the website is now reported live, the app’s launch is not confirmed
+- Administrative approval for a Simhastha web portal and Android/iOS mobile app; the website is live (opened 15 December 2026) and lists no pass or registration, and no app is listed on it
 
 None of these is a pass for ordinary visitors. Follow live updates and latest updates for changes.
 
@@ -3216,7 +3344,7 @@ If you belong to one of these groups, or travel by any mode, do not assume eithe
 
 ## If a Pass or Portal Is Announced
 
-The Simhastha website has been reported live (address as reported: simhasthamahakumbh.maharashtra.gov.in), and a mobile app was reported as approved; we have not confirmed the app is live and cannot give you an app name we have verified. If a pass or registration is announced, how to apply will be set by the Authority.
+The Simhastha website is live at simhasthamahakumbh.maharashtra.gov.in (we opened it on 15 December 2026), and press reported a mobile app as approved; the site lists no app, so we cannot give you an app name we have verified. If a pass or registration is announced, how to apply will be set by the Authority.
 
 - Do not rely on an address or app link sent to you in a message, a social-media post or an advertisement.
 
@@ -3226,17 +3354,17 @@ The Simhastha website has been reported live (address as reported: simhasthamaha
 
 ⚠️ Beware of Fake E-Pass Websites
 
-Large events can attract scam websites and messages that claim to sell passes, registrations or special access. Because no general-visitor pass has been announced, we advise you not to pay anyone for a Kumbh Mela “pass” or to enter identity or payment details on a site you reached through a forwarded message or advertisement. Whether any official scheme would carry a fee has not been announced. To check what has actually been announced, use the Authority’s own channels listed on our sources page.
+Large events can attract scam websites and messages that claim to sell passes, registrations or special access. Because no general-visitor pass has been announced, we advise you not to pay anyone for a Kumbh Mela “pass” or to enter identity or payment details on a site you reached through a forwarded message or advertisement. The Authority’s own FAQ gives the same warning: beware of calls or messages asking for money for darshan, passes or accommodation. Whether any official scheme would carry a fee has not been announced. To check what has actually been announced, use the Authority’s own channels listed on our sources page.
 
 ## Vehicle Entry Rules on Amrut Snan Days
 
-The Kumbh Mela Authority’s parking plan was reported in June 2026, but no final official notice has been published that we could locate. What has been reported:
+The Authority’s own parking page (last updated 11 December 2026) now lists park-and-ride parking by entry road: park at the outer parking on the road you arrive by, take the official shuttle to the inner parking, then walk to the ghat. It says the shuttle timings and the final traffic plan will be published closer to the Mela. The earlier press reports (June 2026) add these planning figures, which the Authority’s page does not repeat:
 
 - On Amrut Snan days, private vehicles are to stop at outer parking areas on the edge of Nashik and Trimbakeshwar, with MSRTC shuttle buses carrying pilgrims onward and the ghat and temple areas mainly pedestrian.
 
 - About 4,500 MSRTC buses are planned, including shuttles from five railway stations.
 
-- No vehicle pass for private cars has been announced, and the parking locations and fares have not been published.
+- No vehicle pass for private cars has been announced, and no fares or shuttle timings have been published. The parking locations are on the Authority’s page above.
 
 The practical advice: do not plan on driving close to the ghats on Amrut Snan days. See our Kumbh parking and shuttle bus guide for the details and sources.
 
@@ -3268,7 +3396,7 @@ No registration or pass for general visitors has been announced, and volunteer r
 
 - ◐Reported by sources Official portal: the website is reported live; a mobile app was reported as approved, and its launch is not confirmed.
 
-Last checked 8 December 2026.
+Last checked 15 December 2026.
 
 If you want to volunteer, ask the Authority directly through the channels on our sources page before sharing personal details. See also the Kumbh quick answers.
 
@@ -3284,7 +3412,7 @@ No registration or pass requirement for general visitors has been announced in a
 
 ### Where do I find reliable information about Nashik Kumbh Mela 2027?
 
-An authority to plan and coordinate the Simhastha has been reported as established by the Government of Maharashtra. Our sources page lists the Authority pages we located. The official website has been reported live; a mobile app was reported as approved and its launch has not been confirmed.
+An authority to plan and coordinate the Simhastha has been reported as established by the Government of Maharashtra. Our sources page lists the Authority pages we located. The official website is live and lists no visitor pass or registration (we opened it on 15 December 2026); a mobile app was reported as approved and none is listed on the site.
 
 ### Will there be an e-pass for vehicles during Amrut Snan?
 
@@ -3322,7 +3450,7 @@ Published
 
 Last updated
 
-8 Dec 2026
+15 Dec 2026
 
 Basis
 
@@ -3343,6 +3471,8 @@ Sources to check
 Details can change. Confirm before travelling.
 
 Change history
+
+- 15 Dec 2026 — Re-read the Authority's FAQ and Snan Calendar on 15 Dec 2026: neither describes a visitor pass, registration or e-pass, and the FAQ warns against paying for one. Updated the official-status box and the parking text; the guide's conclusion is unchanged.
 
 - 8 Dec 2026 — Quick answers added with status labels (8 Dec 2026 content sprint).
 
@@ -3743,7 +3873,7 @@ URL: https://nashiktourism.com/blog/where-to-stay-nashik-kumbh-mela/
 Hotels & Stay
 7 min read
 
-By the NashikTourism.com Editorial Team · Last updated 1 Dec 2026 · Published 5 Apr 2026 · Based on the sources listed below
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 5 Apr 2026 · Based on the sources listed below
 
 The Godavari ghatsNashikRamkundPanchavati, NashikTrimbakeshwarBeside Kushavarta Tirth
 
@@ -3932,7 +4062,9 @@ Search on MakeMyTrip → Affiliate link
 
 ## Accommodation Tips for Kumbh Mela 2027
 
-- Book early for the Amrut Snan dates; we cannot say how far ahead rooms will fill
+- Book early for the Amrut Snan dates; we cannot say how far ahead rooms will fill. The Authority’s FAQ (read on 15 December 2026) says rooms near Ramtirth go early, to arrive the day before an Amrut Snan and never on the morning itself
+
+- Book only through official or trusted channels. The Authority warns of fake booking websites and agents, and of calls or messages asking for money for accommodation. The links on this page are affiliate links to booking sites, labelled as such; they are not Authority bookings and carry no pass
 
 - Non-refundable rates may be cheaper but are riskier; consider a refundable booking if your dates are uncertain
 
@@ -3944,7 +4076,7 @@ Search on MakeMyTrip → Affiliate link
 
 - Pack light — storage at budget properties may be limited
 
-- Ask about parking if driving — no official parking or traffic plan has been located, and restrictions near Ramkund may apply on busy days
+- Ask about parking if driving. The Authority’s parking page lists park-and-ride parking by entry road and says vehicles will be kept away from the ghats on Snan days and other busy days, so a hotel “near the ghat” may not mean you can drive to it. Its final traffic plan is still to be published
 
 ## How much should you budget for Kumbh Mela 2027?
 
@@ -4018,7 +4150,7 @@ Published
 
 Last updated
 
-1 Dec 2026
+15 Dec 2026
 
 Basis
 
@@ -4033,6 +4165,8 @@ Sources to check
 Details can change. Confirm before travelling.
 
 Change history
+
+- 15 Dec 2026 — Tips now carry the Authority's advice to book only through official or trusted channels and to arrive the day before an Amrut Snan, and the parking tip matches the Authority's park-and-ride page. No prices or availability added.
 
 - 1 Dec 2026 — Added an area-by-area table (distance status, who it suits, snan-day access) and links to the new dharamshala and Trimbakeshwar hotel guides.
 
@@ -4109,11 +4243,21 @@ URL: https://nashiktourism.com/blog/ramkund-ghat-nashik-guide/
 
 # Ramkund Nashik: Goda Aarti Time, History and Visitor Guide
 
+!Important notice: Trimbakeshwar temple closed to devotees until 31 January 2027 Read the notice
+
 The sacred bathing ghat on the Godavari river. Heart of Nashik spirituality and Kumbh Mela 2027 site.
 
 Nashik GuidesApril 20267 min read
 
-By the NashikTourism.com Editorial Team · Last updated 8 Dec 2026 · Published 12 Apr 2026 · Based on the sources listed below
+By the NashikTourism.com Editorial Team · Last updated 15 Dec 2026 · Published 12 Apr 2026 · Based on the sources listed below
+
+! Important notice
+
+## Trimbakeshwar temple closed to devotees until 31 January 2027
+
+The Shri Trimbakeshwar Devasthan Trust says that, under an order dated 2 December 2026 by the Collector of Nashik as Chairman of the District Disaster Management Authority, Shri Trimbakeshwar Temple is closed to all devotees from 5 December 2026 to 31 January 2027. Do not plan a darshan visit in this period, and check the Trust's notice before you travel.
+
+Source: Shri Trimbakeshwar Devasthan Trust: notice on its website citing the Nashik Collector's order of 2 December 2026. Checked 14 Dec 2026. We have no information about what happens after the dates above, so check the source before you travel. All verified updates
 
 This page has affiliate links. We may earn a commission if you book through them, at no extra cost to you; listings are not paid for and commission never changes ranking or verification status. How this works.
 
@@ -4246,7 +4390,7 @@ The Trimbakeshwar figure was measured on Google Maps (driving) on 22 Nov 2026; t
 
 ### From Nashik Road Railway Station
 
-Nashik Road Railway Station is about 8 km from Ramkund (distance not verified). Auto-rickshaws and taxis are the usual way to cover it; fares and journey times vary, so agree the fare before you set off. Road and parking arrangements near the ghat during the Kumbh Mela have not been announced; expect restrictions and some walking on busy days. See parking and roads and our transport page.
+Sources differ on how far Nashik Road Railway Station is from Ramkund: about 14 km on the district tourism site and about 8 km in our earlier copy, and we have not measured it (see the distance table above). Auto-rickshaws and taxis are the usual way to cover it; fares and journey times vary, so agree the fare before you set off. For the Kumbh Mela, the Authority’s parking page lists park-and-ride parking by entry road, with the last stretch on foot; see the Kumbh section below. See parking and roads and our transport page.
 
 ### From Nashik City Centre (CBS Bus Stand)
 
@@ -4320,9 +4464,9 @@ Search Hotels Near Ramkund Affiliate link
 
 Ramkund is reported to be one of the main bathing sites at Nashik during the Kumbh Mela. Detailed arrangements for the ghat itself have not been announced, so nothing below should be read as confirmed:
 
-- Ghat access hours on Amrut Snan days: not announced
+- Ghat access hours on Amrut Snan days: not announced. The Authority’s Ghat Register lists Ramtirth (Godavari, left bank), its name for this ghat, first among the ghats of Nashik, says its ghat information is still being updated, and tells pilgrims to bathe only at the officially listed ghats
 
-- Road and vehicle restrictions near the ghat: not announced, though restrictions on busy days are to be expected
+- Road and vehicle restrictions near the ghat: the Authority says that on Snan days and other busy days vehicles will be kept away from the ghats (park at the outer parking, take the official shuttle to the inner parking, walk to the ghat), and that the final traffic plan and shuttle timings will follow. Its parking page (last updated 11 December 2026, read on 15 December 2026) names Lakshminarayan, Dasak, Nandur Dasak, Anandvalli and Talkuteshwar ghats for some entry roads and “to be announced” for others; it does not name Ramtirth (Ramkund) as the ghat for any road yet
 
 - Additional bathing ghats and crowd-management arrangements: may be provided; none has been confirmed for Ramkund
 
@@ -4350,7 +4494,7 @@ Ramkund is an open public ghat, and visitors of all backgrounds, including inter
 
 ### Is there parking near Ramkund?
 
-Parking in the Panchavati area can be limited, and arrangements have not been verified. Parking and road arrangements for the Kumbh Mela have not been announced; expect vehicle restrictions and some walking on busy days. See parking and roads.
+Parking in the Panchavati area can be limited, and arrangements have not been verified. For the Kumbh Mela, expect vehicle restrictions and a walk from the inner parking; the Authority’s park-and-ride plan is summarised under parking and roads.
 
 ### What time is the aarti at Ramkund?
 
@@ -4390,7 +4534,7 @@ Published
 
 Last updated
 
-8 Dec 2026
+15 Dec 2026
 
 Basis
 
@@ -4408,6 +4552,8 @@ Details can change. Confirm before travelling.
 
 Change history
 
+- 15 Dec 2026 — The Nashik Road station to Ramkund distance in the 'how to reach' text now matches the distance table (about 14 km on the district site, about 8 km in earlier copy; sources differ). Added what the Authority's ghat register and parking page say about Ramtirth (Ramkund).
+
 - 8 Dec 2026 — Title and H1 now lead with Goda Aarti time; new Goda Aarti timings section and key facts table (Reported, with sources); location, hotels near Ramkund, history and location FAQs; Kumbh dates read from facts.
 
 - 22 Nov 2026 — Added a short quick answer at the top, a byline crediting the NashikTourism.com Editorial Team and per-page structured data (Article, breadcrumbs, FAQ where the page has one). Body content unchanged.
@@ -4416,6 +4562,7 @@ Change history
 
 ###
 
+-
 -
 -
 -
@@ -4697,9 +4844,9 @@ We have not found a direct rail service to Trimbakeshwar. The nearest major stat
 
 Trimbakeshwar is a compact temple town, so staying close saves the queue-and-travel squeeze of a day trip from Nashik, particularly if you are booking a ritual or want to visit before the crowds. The choice is between a room in Trimbakeshwar and a base in Nashik with a long day each way; our hotels near Trimbakeshwar guide sets out the trade-off, the dharamshalas and ashrams guide covers pilgrim stays, and where to stay for the Nashik Kumbh Mela compares areas. We do not track availability or prices.
 
-- Official advice: Reported (official FAQ): book early through official or trusted channels; beware fake booking websites and agents; arrive the day before an Amrut Snan, never on the morning ◐Reported by sources (NTKMA official FAQ: 'Where can I stay' and 'When should I plan to arrive' (read 1 Dec 2026))
+- Official advice: Reported (official FAQ): book early through official or trusted channels; beware fake booking websites and agents; arrive the day before an Amrut Snan, never on the morning ◐Reported by sources (NTKMA official FAQ: 'Where can I stay' and 'When should I plan to arrive' (read 1 Dec and 15 Dec 2026; page last updated 11 Dec 2026))
 
-- Official tent city: Not yet announced: the Authority's FAQ says to watch official announcements for the tent city location and facilities (NTKMA official FAQ: 'Where can I stay during the Mela?' (read 1 Dec 2026))
+- Official tent city: Not yet announced: the Authority's FAQ says to watch official announcements for the tent city location and facilities (NTKMA official FAQ: 'Where can I stay during the Mela?' (read 1 Dec and 15 Dec 2026; page last updated 11 Dec 2026))
 
 - Private tent cities: Reported (press, 29 Sep 2026): an Authority SOP lets approved private operators run tent cities; no approved list, prices or booking site published ◐Reported by sources (Free Press Journal: private tent cities to expand accommodation for Simhastha 2027 pilgrims)
 
@@ -4717,7 +4864,7 @@ Trimbakeshwar is one of the two bathing sites of the Nashik–Trimbakeshwar Simh
 
 - Two bathing sites: Reported (official FAQ): two bathing sites, Ramtirth in Nashik and Kushavarta Tirth in Trimbakeshwar, about 28 km apart ◐Reported by sources (NTKMA official FAQ (page read 1 Dec 2026))
 
-- Akhadas: Reported (official FAQ): Vaishnava akhadas bathe at Ramtirth in Nashik, Shaiva akhadas at Kushavarta Tirth in Trimbakeshwar ◐Reported by sources (NTKMA official FAQ (page read 1 Dec 2026))
+- Akhadas: Reported (official FAQ): Vaishnava akhadas bathe at Ramtirth in Nashik, Shaiva akhadas at Kushavarta Tirth in Trimbakeshwar ◐Reported by sources (NTKMA official FAQ (page read 1 Dec and 15 Dec 2026))
 
 - Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported by sources (NTKMA official portal: Directions to Ghats and Parking (read 1 Dec 2026))
 
@@ -4725,7 +4872,7 @@ Trimbakeshwar is one of the two bathing sites of the Nashik–Trimbakeshwar Simh
 
 - Accessibility: Not yet announced: the Authority says arrangements will be announced as confirmed and shown on its facilities map (NTKMA official portal: Accessibility Guidance (read 1 Dec 2026))
 
-- Sadhugram: Reported (official portal): proposed Sadhugram at Tapovan in Nashik and one at Trimbakeshwar; locations may change ◐Reported by sources (NTKMA official portal: Akhada Camp Locations (read 1 Dec 2026))
+- Sadhugram: Reported (official portal): proposed Sadhugram at Tapovan in Nashik and one at Trimbakeshwar; locations may change ◐Reported by sources (NTKMA official FAQ: 'Where will the akhadas and sadhus camp?' (read 1 Dec and 15 Dec 2026; page last updated 11 Dec 2026))
 
 The full calendar, with every status and source, is on the Kumbh Mela 2027 hub and the snan dates guide. For the other half of the Mela, see Panchavati and Ramkund, and for the choice between the two sites on a bathing day, read Ramkund or Trimbakeshwar?.
 
@@ -6807,6 +6954,16 @@ Updates that are only true for a while carry an expiry date. When it passes, the
 
 When we find a mistake, we correct it, say so, and keep a record. If you find one, please tell us and, if you can, point us to the official source. Corrections we have made:
 
+- 15 December 2026The Nashik Road station to Ramkund distance in the 'how to reach' text now matches the distance table (about 14 km on the district site, about 8 km in earlier copy; sources differ). Added what the Authority's ghat register and parking page say about Ramtirth (Ramkund). — Ramkund Ghat Nashik Guide
+
+- 15 December 2026Now separates what the Authority has published (park-and-ride parking by entry road, read 15 Dec 2026) from what is still pending (shuttle timings, final traffic plan, fares) and from press-reported planning figures. Removed the statement that no parking locations had been named. — Nashik Kumbh Mela 2027 Parking Shuttle Bus
+
+- 15 December 2026Parking text now cites the Authority's park-and-ride page; medical text now cites the Authority's list of hospitals and temporary medical camps; the festival-calendar line points to the Authority's Snan Calendar. Senior-specific help desks and ramps are still not announced. — Nashik Kumbh Mela For Senior Citizens 2027
+
+- 15 December 2026Sadhugram location is now shown as the Authority's proposal (Tapovan, may change) instead of 'not announced'; Sadhugram Field Hospital and the park-and-ride page are cited. Access and rules remain unannounced. — Sadhugram Nashik Kumbh Mela 2027 Visitor Guide
+
+- 15 December 2026Added the Authority's statement on the thirteen recognised akharas and the proposed Sadhugram locations; processions' order and timings remain unannounced. — Naga Sadhus Kumbh Mela Nashik 2027
+
 - 11 December 2026Airport distance: the unsourced 'about 25 km' was replaced with two sourced figures that differ (district about 24 km, Wikipedia about 20 km), marked Sources differ. — Transport hub
 
 - 4 October 2026Removed an unsourced government infrastructure figure; each reported development figure is now listed with what it counts and its source. — Kumbh Mela 2027 guide
@@ -6871,7 +7028,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 पुढील अमृत स्नानापर्यंत
 
-231 दिवस
+230 दिवस
 
 पहिल्या अमृत स्नानाला · सोमवार, 2 ऑगस्ट 2027
 
@@ -7110,7 +7267,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 थोडक्यात उत्तर
 
-नाशिक कुंभमेळा 2027 मधील अधिकृत अमृत स्नानाच्या तारखा 2 ऑगस्ट, 31 ऑगस्ट, 11 सप्टेंबर (रामतीर्थ, नाशिक) आणि 12 सप्टेंबर 2027 (कुशावर्त तीर्थ, त्र्यंबकेश्वर) आहेत. त्या 22 नोव्हेंबर 2026 रोजी प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांशी पडताळल्या. इतर स्नानाचे दिवस अजून जाहीर झालेले नाहीत.
+नाशिक कुंभमेळा 2027 मधील अधिकृत अमृत स्नानाच्या तारखा 2 ऑगस्ट, 31 ऑगस्ट, 11 सप्टेंबर (रामतीर्थ, नाशिक) आणि 12 सप्टेंबर 2027 (कुशावर्त तीर्थ, त्र्यंबकेश्वर) आहेत. त्या 22 नोव्हेंबर 2026 रोजी प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांशी पडताळल्या. प्राधिकरणाच्या स्नानाच्या वेळापत्रकात प्रत्येक ठिकाणासाठी “पर्वकाल मुहूर्त” याद्याही आहेत (रामतीर्थ 65 नोंदी, कुशावर्त तीर्थ 41 नोंदी; त्या वेगळे स्नानदिवस नव्हेत); त्या संपादकाच्या मंजुरीपर्यंत “अधिकृत स्रोतानुसार नोंद” आहेत.
 
 आकडे आणि माहिती कशी वाचावी
 
@@ -7120,7 +7277,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ## “फक्त तीन-चार तारखा महत्त्वाच्या” हा गैरसमज
 
-सिंहस्थ कुंभमेळा 31 ऑक्टोबर 2026 ते 24 जुलै 2028 असा चालतो. अमृत स्नानांच्या दरम्यानच्या शुभ दिवशीही भाविक पारंपरिकरीत्या स्नान करतात. स्नानाच्या सर्व दिवसांची संपूर्ण यादी मात्र जाहीर झालेली नाही.
+सिंहस्थ कुंभमेळा 31 ऑक्टोबर 2026 ते 24 जुलै 2028 असा चालतो. अमृत स्नानांच्या दरम्यानच्या शुभ दिवशीही भाविक पारंपरिकरीत्या स्नान करतात. प्राधिकरणाच्या स्नानाच्या वेळापत्रकात प्रत्येक ठिकाणासाठी “पर्वकाल मुहूर्त” याद्या आहेत (खाली पाहा).
 
 अमृत स्नानाच्याच दिवशी यायला हवे असे नाही. कोणत्याही शुभ दिवशी (पर्वस्नान) स्नान करणे अनेक भाविक पवित्र मानतात. गर्दी नसलेल्या दिवशी प्रवास आणि निवास सोपा पडू शकतो, पण कोणत्याही तारखेसाठी गर्दी, प्रवेश किंवा खर्चाची व्यवस्था अजून जाहीर झालेली नाही.
 
@@ -7145,15 +7302,54 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 | सोमवार, 24 जुलै 2028 | मेळा समाप्त: ध्वजावतरण, दुपारी 3:36 वाजता | समारोप | ✓पडताळले 22 नोव्हेंबर 2026
 
-टीप. तक्त्यातील वार दिनदर्शिकेच्या गणिताने तपासलेले आहेत. फक्त अधिकृत प्रश्नोत्तरांतील दिनांक येथे दिले आहेत. इतर पारंपरिक पर्वांचे दिवस (एकादशी, पौर्णिमा, संक्रांत इत्यादी) मेळ्याचे स्नानाचे दिवस म्हणून जाहीर झाल्याचे आम्हाला आढळले नाही, आणि त्यांच्या तिथी पंचांगाशी पडताळलेल्या नसल्याने आम्ही त्या येथे देत नाही जाण्यापूर्वी तपासा. प्राधिकरण आणखी किंवा बदललेले दिनांक जाहीर करू शकते; भेटीपूर्वी कुंभमेळा मार्गदर्शकावर आणि प्राधिकरणाच्या अधिकृत सूचनांवर पाहा.
+टीप. तक्त्यातील वार दिनदर्शिकेच्या गणिताने तपासलेले आहेत. वरच्या तक्त्यात फक्त अधिकृत प्रश्नोत्तरांतील दिनांक आहेत; पर्वकाल मुहूर्त याद्या खालच्या विभागात आहेत. त्या याद्यांबाहेरील इतर पारंपरिक पर्वांचे दिवस (एकादशी, पौर्णिमा, संक्रांत इत्यादी) आम्ही येथे देत नाही, कारण त्यांच्या तिथी पंचांगाशी पडताळलेल्या नाहीत जाण्यापूर्वी तपासा. प्राधिकरण आणखी किंवा बदललेले दिनांक जाहीर करू शकते; भेटीपूर्वी कुंभमेळा मार्गदर्शकावर आणि प्राधिकरणाच्या अधिकृत सूचनांवर पाहा.
+
+## प्राधिकरणाच्या स्नानाच्या वेळापत्रकातील पर्वकाल मुहूर्त याद्या
+
+प्राधिकरणाच्या स्नानाच्या वेळापत्रकात प्रत्येक ठिकाणासाठी स्वतंत्र “पर्वकाल मुहूर्त” यादी आहे: रामतीर्थ, नाशिकसाठी 65 नोंदी आणि कुशावर्त तीर्थ, त्र्यंबकेश्वरसाठी 41 नोंदी, 5 नोव्हेंबर 2026 ते 21 जुलै 2028 दरम्यान ◐स्रोतांनुसार. या प्रत्येक स्नानस्थळासाठी दिलेल्या नोंदी आहेत; 106 अतिरिक्त स्नानदिवस नव्हेत: 8 तारखा दोन्ही याद्यांत आहेत (एकूण 98 वेगळ्या तारखा), आणि रामतीर्थाच्या तीन नोंदी (2 ऑगस्ट, 31 ऑगस्ट आणि 11 सप्टेंबर 2027) म्हणजे अमृत स्नानाचेच दिनांक आहेत, म्हणून ते अतिरिक्त दिवस नाहीत. प्राधिकरणाचे पान 11 डिसेंबर 2026 रोजी अद्यतनित झाले; आम्ही ते 15 डिसेंबर 2026 रोजी पाहिले. प्रत्येक नोंदीला फक्त तारीख आहे; वेळ किंवा गर्दी/प्रवेशाची व्यवस्था दिलेली नाही. प्राधिकरणाच्या प्रश्नोत्तरांनुसार जाहीर वेळापत्रकात एकादशी, पौर्णिमा, अमावस्या आणि वैधृति-व्यतिपात योगांचे दिवस पर्वणी आणि दर्शनाचे दिवस मानले आहेत, आणि अमृत स्नानाव्यतिरिक्त दिवशी येणे हा गर्दी टाळण्याचा सर्वात सोपा मार्ग आहे.
+
+नोंदी महिन्यानुसार खाली दिल्या आहेत; अमृत स्नानाचे दिनांक ठळक. यांपैकी त्र्यंबकेश्वरच्या काही तारखा यापूर्वी होऊन गेलेल्या आहेत; प्राधिकरणाने दिल्याप्रमाणेच त्या येथे आहेत. आम्ही या तारखा पंचांगाशी पडताळलेल्या नाहीत आणि संपादकाने अजून मंजुरी दिलेली नाही, म्हणून त्या “अधिकृत स्रोतानुसार नोंद” म्हणून दाखवल्या आहेत. योजना आखण्यापूर्वी प्राधिकरणाची स्नानाचे वेळापत्रक तपासा.
+
+तक्ता: प्राधिकरणाच्या स्नानाच्या वेळापत्रकातील पर्वकाल मुहूर्त नोंदी, महिन्यानुसार
+| महिना | रामतीर्थ, नाशिक (65) | कुशावर्त तीर्थ, त्र्यंबकेश्वर (41)
+
+| नोव्हेंबर 2026 | – | 5, 6, 9, 20, 23, 24
+
+| जानेवारी 2027 | – | 15, 19, 21, 22
+
+| जुलै 2027 | 24, 29 | 3, 4, 14, 18, 31
+
+| ऑगस्ट 2027 | 2, 15, 17, 28, 31 | 6, 9, 12, 16, 17, 23, 24, 28, 30
+
+| सप्टेंबर 2027 | 5, 11, 26, 30 | 5, 15, 27, 29
+
+| ऑक्टोबर 2027 | 11, 15, 25 | 14, 26
+
+| नोव्हेंबर 2027 | 10, 13, 14, 24, 28 | 10, 13
+
+| डिसेंबर 2027 | 9, 27 | –
+
+| जानेवारी 2028 | 26, 27, 28, 29, 30, 31 | –
+
+| फेब्रुवारी 2028 | 1, 2, 3, 4, 5, 6, 7, 8, 10, 20, 21, 25, 27 | –
+
+| मार्च 2028 | 7, 21 | 21, 27
+
+| एप्रिल 2028 | 5, 9, 24 | 3, 7, 29
+
+| मे 2028 | 5, 8, 20, 24, 25, 26, 27, 28, 29, 30, 31 | 1
+
+| जून 2028 | 1, 2, 3, 7, 18, 22 | –
+
+| जुलै 2028 | 2, 6, 18 | 2, 6, 21
 
 ## कोणती तारीख निवडावी?
 
 - सर्वात जास्त आध्यात्मिक महत्त्वासाठी: अमृत स्नानाचे दिवस. 2 ऑगस्ट, 31 ऑगस्ट आणि 11–12 सप्टेंबर 2027. या दिवशी आखाडे परंपरेने मिरवणुकीने स्नान करतात आणि वातावरण अत्यंत भारलेले असते. प्रचंड गर्दी अपेक्षित आहे; आलात तर खूप लवकर पोहोचा. वेळेचे किंवा प्रवेशाचे काही नियम असतील तर ते जाहीर झालेले आम्हाला सापडले नाहीत; प्राधिकरणाच्या सूचना पाहा.
 
-- शांत अनुभवासाठी: इतर शुभ दिवस. अमृत स्नानांच्या मधले शुभ दिवस त्या दिवसांपेक्षा कमी गर्दीचे असू शकतात, पण गर्दीचा कोणताही अंदाज नाही आणि यांपैकी कोणताही दिवस मेळ्याचा स्नान-दिवस म्हणून जाहीर झालेला नाही. पौर्णिमा आणि अमावस्या पारंपरिकरीत्या शुभ मानल्या जातात.
+- शांत अनुभवासाठी: इतर शुभ दिवस. अमृत स्नानांच्या मधले शुभ दिवस त्या दिवसांपेक्षा कमी गर्दीचे असू शकतात, पण गर्दीचा कोणताही अंदाज नाही. प्राधिकरणाच्या पर्वकाल मुहूर्त याद्यांत (वर पाहा) अशा प्रकारच्या दिवसांच्या तारखाही आहेत (त्यांत अमृत स्नानाचे काही दिनांकही आहेत), पण वेळ किंवा गर्दीचे नियोजन अजून जाहीर झालेली नाही. पौर्णिमा आणि अमावस्या पारंपरिकरीत्या शुभ मानल्या जातात.
 
-- ज्यांना गर्दीच्या महिन्यांत येता येत नाही त्यांच्यासाठी: मेळा 24 जुलै 2028 रोजी संपतो. परंपरेनुसार कार्तिक महिना (ऑक्टोबर–नोव्हेंबर 2027) कोणत्याही तीर्थात स्नानासाठी विशेष पवित्र मानला जातो. अमृत स्नानांनंतर संघटित स्नान कार्यक्रम असतील का, हे जाहीर झालेले आम्हाला सापडले नाही; योजना आखण्यापूर्वी ताज्या सूचना तपासा.
+- ज्यांना गर्दीच्या महिन्यांत येता येत नाही त्यांच्यासाठी: मेळा 24 जुलै 2028 रोजी संपतो. परंपरेनुसार कार्तिक महिना (ऑक्टोबर–नोव्हेंबर 2027) कोणत्याही तीर्थात स्नानासाठी विशेष पवित्र मानला जातो. प्राधिकरणाच्या पर्वकाल मुहूर्त नोंदी सप्टेंबर 2027 नंतरही आहेत (रामतीर्थ 18 जुलै 2028 पर्यंत, कुशावर्त तीर्थ 21 जुलै 2028 पर्यंत), पण त्यासाठी संघटित कार्यक्रम, वेळ किंवा व्यवस्था जाहीर झालेली नाही; योजना आखण्यापूर्वी ताज्या सूचना तपासा.
 
 ## निवास आधी ठरवा
 
@@ -7163,15 +7359,15 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### नाशिक कुंभमेळा 2027 मध्ये स्नानाचे किती दिवस आहेत?
 
-स्नानाच्या सर्व दिवसांची यादी जाहीर झालेली नाही. अधिकृत अमृत स्नाने 2 ऑगस्ट, 31 ऑगस्ट, 11 सप्टेंबर (रामतीर्थ, नाशिक) आणि 12 सप्टेंबर (कुशावर्त तीर्थ, त्र्यंबकेश्वर) 2027 रोजी आहेत. मधल्या शुभ दिवशीही भाविक स्नान करतात, पण त्या दिवसांची प्रकाशित यादी आम्हाला सापडली नाही.
+अधिकृत अमृत स्नाने 2 ऑगस्ट, 31 ऑगस्ट, 11 सप्टेंबर (रामतीर्थ, नाशिक) आणि 12 सप्टेंबर (कुशावर्त तीर्थ, त्र्यंबकेश्वर) 2027 रोजी आहेत. याशिवाय प्राधिकरणाच्या स्नानाच्या वेळापत्रकात (11 डिसेंबर 2026 रोजी अद्यतनित) प्रत्येक ठिकाणासाठी पर्वकाल मुहूर्त याद्या आहेत: रामतीर्थासाठी 65 नोंदी आणि कुशावर्त तीर्थासाठी 41. त्या 106 अतिरिक्त स्नानदिवस नव्हेत: 8 तारखा दोन्ही याद्यांत आहेत आणि रामतीर्थाच्या तीन नोंदी अमृत स्नानाचेच दिनांक आहेत. प्राधिकरणाने त्यासाठी वेळ दिलेली नाही.
 
 ### सप्टेंबर 2027 नंतर कुंभमेळ्याला जाता येईल का?
 
-मेळा 24 जुलै 2028 रोजी संपतो. अमृत स्नानांनंतर संघटित स्नान कार्यक्रम असतील का, हे जाहीर झालेले नाही. परंपरेनुसार कार्तिक महिना स्नानासाठी विशेष पवित्र मानला जातो; योजना आखण्यापूर्वी ताज्या सूचना तपासा.
+मेळा 24 जुलै 2028 रोजी संपतो. होय, या अर्थाने की प्राधिकरणाच्या स्नानाच्या वेळापत्रकात सप्टेंबर 2027 नंतरच्याही पर्वकाल मुहूर्त नोंदी आहेत (रामतीर्थ 18 जुलै 2028 पर्यंत, कुशावर्त तीर्थ 21 जुलै 2028 पर्यंत). त्यासाठी संघटित कार्यक्रम, वेळ किंवा व्यवस्था जाहीर झालेली नाही. परंपरेनुसार कार्तिक महिना स्नानासाठी विशेष पवित्र मानला जातो; योजना आखण्यापूर्वी ताज्या सूचना तपासा.
 
 ### अमृत स्नान आणि पर्वस्नान यांत काय फरक?
 
-अमृत स्नान हा प्राधिकरणाचा प्रमुख स्नानदिवसांसाठीचा अधिकृत शब्द आहे (जुन्या वापरात “शाही स्नान”); त्या दिवशी आखाडे परंपरेने मिरवणुकीने स्नान करतात. पर्वस्नान म्हणजे पौर्णिमा, अमावस्या, एकादशी, संक्रांत अशा हिंदू पंचांगातील महत्त्वाच्या दिवशी केलेले स्नान. अनेक भाविक दोन्ही पवित्र मानतात. या मेळ्यासाठी फक्त अमृत स्नानाचे दिनांक जाहीर झाले आहेत.
+अमृत स्नान हा प्राधिकरणाचा प्रमुख स्नानदिवसांसाठीचा अधिकृत शब्द आहे (जुन्या वापरात “शाही स्नान”); त्या दिवशी आखाडे परंपरेने मिरवणुकीने स्नान करतात. पर्वस्नान म्हणजे पौर्णिमा, अमावस्या, एकादशी, संक्रांत अशा हिंदू पंचांगातील महत्त्वाच्या दिवशी केलेले स्नान. अनेक भाविक दोन्ही पवित्र मानतात. वरील पर्वकाल मुहूर्त नोंदींत फक्त तारखा आहेत, वेळ किंवा गर्दीचे नियोजन नाही; त्यांत अमृत स्नानाचे काही दिनांकही आहेत, म्हणून त्या अतिरिक्त दिवसांची संख्या नव्हे.
 
 ### तिसरे अमृत स्नान दोन दिवस का?
 
@@ -7179,7 +7375,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 ### अमृत स्नानाच्या दिवशी प्रवेशाचे नियम काय असतील?
 
-असे नियम जाहीर झालेले आम्हाला सापडले नाहीत. अधिकृत पार्किंग, वाहतूक किंवा प्रवेश-योजना जाहीर झाल्यावर ती प्राधिकरणाच्या माध्यमांवर पाहा; आम्ही ती आमच्या ताज्या माहितीत देऊ.
+प्रवेशाचे नियम जाहीर झालेले आम्हाला सापडले नाहीत. प्राधिकरणाच्या पार्किंग पानानुसार (11 डिसेंबर 2026 रोजी अद्यतनित) स्नानाच्या आणि इतर गर्दीच्या दिवशी वाहने घाटांपासून दूर ठेवली जातील: प्रवेशाच्या रस्त्यावरील बाह्य पार्किंगमध्ये वाहन लावा, अधिकृत शटलने आतील पार्किंगला जा, मग घाटापर्यंत चालत जा. हे प्रकाशित आहे. शटलच्या वेळा आणि अंतिम वाहतूक आराखडा मात्र प्राधिकरण मेळ्याच्या जवळ जाहीर करणार आहे; ते प्राधिकरणाच्या माध्यमांवर पाहा.
 
 जाण्यापूर्वी तपासा
 
@@ -7195,7 +7391,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 अखेरची पडताळणी: 22 नोव्हेंबर 2026, प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांशी
 
-फक्त प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांतील दिनांक येथे आहेत. प्राधिकरण इतर किंवा बदललेले दिनांक जाहीर करू शकते.
+येथील दिनांक प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांतून आणि स्नानाच्या वेळापत्रकातून आहेत; दिनदर्शिकेतील पर्वकाल मुहूर्त याद्या संपादकाच्या मंजुरीपर्यंत “अधिकृत स्रोतानुसार नोंद” आहेत. प्राधिकरण इतर किंवा बदललेले दिनांक जाहीर करू शकते.
 
 हे मराठी पान स्वतंत्रपणे मराठी वाचकासाठी लिहिलेले आहे आणि त्याच्या इंग्रजी जोडीदार पानाच्या स्थितीचे अनुसरण करते: इंग्रजी पानावर एखादी माहिती “वृत्तांनुसार” असेल, तर येथेही तीच स्थिती आहे. स्थिती कधीही वरच्या दर्जाची केली जात नाही.
 
