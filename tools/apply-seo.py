@@ -234,6 +234,10 @@ def main():
     if sp2.get("mode") == "live":
         posts[sp2["finalPath"].strip("/").split("/")[-1]] = {"title": "Kaal Sarp Dosh: Types, Remedies & Puja at Trimbakeshwar", "date": sp2["published"],
                                                             "image": SITE + "/img/blog/kaal-sarp-dosh-trimbakeshwar-og.webp"}
+    sp3 = json.load(open(os.path.join(ROOT, "..", "data", "beecodes-post3.json"), encoding="utf-8"))
+    if sp3.get("mode") == "live":
+        posts[sp3["finalPath"].strip("/").split("/")[-1]] = {"title": "Kaal Sarp Dosh Puja at Trimbakeshwar: A Pilgrim's Guide", "date": sp3["published"],
+                                                            "image": SITE + "/img/blog/kaal-sarp-dosh-puja-trimbakeshwar-pilgrim-guide-og.webp"}
     newest = {}
     for e in store.load("changelog")["entries"]:
         p = e["path"].split("#")[0]
