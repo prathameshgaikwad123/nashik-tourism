@@ -10,7 +10,7 @@ Post-deploy check of the live site (run from GitHub Actions or anywhere with int
 
     python3 tools/verify-live.py [--base https://nashiktourism.com] [--wait-minutes N]
 
---wait-minutes N first waits (polling every 30 s, at most N minutes) until the live llms-full.txt, sitemap.xml and robots.txt are byte-identical to
+--wait-minutes N first waits (polling every 30 s, at most N minutes) until the live llms-full.txt, sitemap.xml and robots.txt are identical (bar Cloudflare's injected analytics line) to
 the files in this checkout, i.e. until the host has deployed this commit. The host serves the committed nashiktourism/ unchanged, so
 this is an exact "the deploy finished" test, not a guess; if it never converges the run fails and says what differs.
 Also fails if the live site was last built more than 2 days ago (the daily rebuild has stopped).
@@ -22,61 +22,27 @@ import os
 import re
 import sys
 import time
-import urllib.error
-import urllib.request
 from urllib.parse import urljoin
 from urllib.robotparser import RobotFileParser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt import store  # noqa: E402
+from nt.deploy import DEPLOY_MARKERS, differing, get  # noqa: E402,F401
 from nt.paths import DATA, REPO, ROOT  # noqa: E402
 
-UA = {"User-Agent": "nashiktourism-verify/1.0 (post-deploy check)"}
-
-
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a, **k):
-        return None
-
-
-OPENER = urllib.request.build_opener(NoRedirect)
-
-
-def get(url, attempts=3):
-    """One request; a network error or HTTP 5xx/429 is retried (bounded) so a blip is not reported as an outage. 4xx are real answers."""
-    for n in range(attempts):
-        req = urllib.request.Request(url, headers=UA)
-        try:
-            with OPENER.open(req, timeout=30) as r:
-                return r.status, dict(r.headers), r.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as e:
-            res = e.code, dict(e.headers), e.read().decode("utf-8", "replace") if e.fp else ""
-            if e.code != 429 and e.code < 500:
-                return res
-        except (urllib.error.URLError, OSError) as e:
-            res = 0, {}, str(e)
-        if n + 1 < attempts:
-            time.sleep(3 * (n + 1))
-    return res
-
-
-# Non-HTML files only: Cloudflare injects its analytics beacon into HTML responses, so a page is never byte-identical to its source.
-# llms-full.txt carries every page's text and the countdown, so any content or daily-rebuild change alters it.
-DEPLOY_MARKERS = (("/llms-full.txt", "llms-full.txt"), ("/sitemap.xml", "sitemap.xml"), ("/robots.txt", "robots.txt"))
+# get(), DEPLOY_MARKERS and the Cloudflare-beacon normalisation live in nt/deploy.py (indexnow.py confirms deploys the same way).
 
 
 def wait_for_deploy(base, minutes, sleep=time.sleep, fetch=None):
-    """Poll until the live site serves this checkout's files. Returns the list of paths still different ('' = deployed)."""
+    """Poll until the live site serves this checkout's files. Returns the list of paths still different ([] = deployed)."""
     fetch = fetch or get
+    want = {}
+    for url_path, rel in DEPLOY_MARKERS:
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+            want[url_path] = fh.read()
     deadline = time.time() + minutes * 60
     while True:
-        stale = []
-        for url_path, rel in DEPLOY_MARKERS:
-            with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
-                want = fh.read()
-            st, _h, body = fetch(base + url_path)
-            if st != 200 or body != want:
-                stale.append("%s (HTTP %d)" % (url_path, st))
+        stale = differing(base, want, fetch)
         if not stale or time.time() >= deadline:
             return stale
         print("waiting for the deploy; still different: %s" % ", ".join(stale), flush=True)

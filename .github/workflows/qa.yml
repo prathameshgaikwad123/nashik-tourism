@@ -20,6 +20,7 @@ env:
 
 jobs:
   qa:
+    name: Browser QA          # the name branch protection requires; do not rename without updating the ruleset
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

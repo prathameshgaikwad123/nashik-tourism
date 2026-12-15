@@ -1,57 +1,58 @@
 name: IndexNow
 # Tell Bing / Yandex (and, through Bing, ChatGPT search and Copilot) which pages changed.
-# Runs after a push to main, once the host has deployed it. Google does not use IndexNow: resubmit sitemap.xml in Search Console instead.
+# Google does not use IndexNow: resubmit sitemap.xml in Search Console instead.
+#
+# Triggers: a push to main that changes the site, "Daily rebuild" (which calls this after its own push, because a GITHUB_TOKEN push triggers
+# nothing), and by hand. All of them run the same reconcile: submit every page changed since the last FULLY submitted commit (the tag
+# "indexnow-submitted"), but only once the host serves the newest tip of main. So a run that was cancelled while queued (GitHub keeps one
+# pending run per group), failed, or lost a race is made up by the next one; nothing unconfirmed is ever announced; the tag moves only
+# after IndexNow accepted everything. Details: tools/indexnow.py.
 on:
   push:
     branches: [main]
     paths: ["nashiktourism/**"]
+  workflow_call:
   workflow_dispatch:
     inputs:
       urls:
-        description: "Space-separated paths to submit (default: pages changed by the push)"
+        description: "Space-separated paths to submit right now (skips the state and the deploy check)"
         required: false
-
-# Runs queue (never cancel): each push's pages must be submitted, and one that is skipped is a page the engines never hear about.
-concurrency:
-  group: indexnow
-  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   ping:
+    permissions:
+      contents: write                # only to move the indexnow-submitted tag; nothing else is written
+    # Queue, never cancel a running submission. A queued run that GitHub replaces by a newer one loses nothing: the newer run covers its pages.
+    concurrency:
+      group: indexnow
+      cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 0                 # the whole push, not just its last commit
+          ref: ${{ github.event.repository.default_branch || 'main' }}
+          fetch-depth: 0                 # full history and all tags: the range is "since the last submitted commit"
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
-      - name: Wait until the host serves this commit (bounded)
-        if: ${{ github.event_name == 'push' }}
-        run: |
-          # Compares the live llms-full.txt, sitemap.xml and robots.txt with this checkout. Not converging is not fatal here: the
-          # submission below still goes out, and "Verify live site" reports a deploy that never arrived.
-          python3 - <<'PY' || echo "::warning title=Deploy not confirmed::the live site did not match this commit within 12 minutes; submitting anyway"
-          import importlib.util, sys
-          spec = importlib.util.spec_from_file_location("vl", "tools/verify-live.py"); vl = importlib.util.module_from_spec(spec); spec.loader.exec_module(vl)
-          stale = vl.wait_for_deploy("https://nashiktourism.com", 12)
-          print("deployed" if not stale else "still different: %s" % stale)
-          sys.exit(1 if stale else 0)
-          PY
-      - name: Submit changed URLs (retries transient failures; fails the run if IndexNow still refuses)
+      - name: Submit what is pending (waits up to 12 min for the deploy; retries transient failures; fails and keeps it pending otherwise)
         env:
           URLS: ${{ github.event.inputs.urls }}
           BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$URLS" ]; then python3 tools/indexnow.py --submit --urls $URLS
+          if [ -n "$URLS" ]; then
+            python3 tools/indexnow.py --submit --urls $URLS
           else
-            since=HEAD~1
-            # every commit of the push; the "before" sha is all zeros for a new branch and missing after a force-push
-            if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then since="$BEFORE"; fi
-            python3 tools/indexnow.py --submit --since "$since"
+            python3 tools/indexnow.py --reconcile --wait-minutes 12 --push-state --fallback-since "$BEFORE"
           fi
+      - name: Tell the owner (the run is also red; the URLs stay pending and the next run retries them)
+        if: failure() && github.event_name != 'workflow_dispatch'
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+        run: python3 tools/notify.py --message "IndexNow could not submit (still pending, the next push or daily rebuild retries). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -36,6 +36,19 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}      # optional: enables AI classification
           NT_CLASSIFIER_MODEL: ${{ vars.NT_CLASSIFIER_MODEL }}      # optional
         run: python3 tools/monitor-sources.py --expire --summary-file monitor-summary.md
+      - name: Say on the PR how to start its checks (a PR opened with the workflow token starts none)
+        env:
+          HAS_PR_TOKEN: ${{ secrets.PR_TOKEN != '' }}
+        run: |
+          if [ "$HAS_PR_TOKEN" != "true" ]; then
+            {
+              echo
+              echo "---"
+              echo "**Checks:** GitHub does not start workflows for a pull request opened with the workflow token, so **CI gate** and **Browser QA**"
+              echo "show as \"expected\". A maintainer who has reviewed the diff (only \`data/pipeline/candidates/*.json\`) starts them by closing and"
+              echo "reopening this PR. Nothing here merges on its own and the required checks are never bypassed."
+            } >> monitor-summary.md
+          fi
       - name: Open a pull request with new candidates
         id: pr
         # Never fail the run over PR creation: the candidates branch is pushed either way,
@@ -54,10 +67,14 @@ jobs:
           add-paths: |
             data/pipeline/candidates/*.json
           labels: needs-human-review
-      - name: Explain how to enable PR creation
+      - name: PR could not be opened - tell the owner where the candidates are
         if: steps.pr.outcome == 'failure'
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
         run: |
-          echo "::warning title=Could not open the candidates PR::Candidates were pushed to branch monitor/candidates. Enable Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests', or add a PR_TOKEN secret."
+          url="${{ github.server_url }}/${{ github.repository }}/compare/${{ github.event.repository.default_branch }}...monitor/candidates?expand=1"
+          echo "::warning title=Could not open the candidates PR::Candidates are on branch monitor/candidates. Open the PR yourself: $url . To let the monitor do it, enable Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests', or add a PR_TOKEN secret (a fine-grained token limited to this repository: Contents and Pull requests read/write; with it the required checks start by themselves)."
+          python3 tools/notify.py --message "Source monitor: the candidates PR could not be opened. Open it: $url"
       - name: Notify
         if: steps.pr.outputs.pull-request-number != ''
         env:

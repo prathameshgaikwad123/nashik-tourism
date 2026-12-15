@@ -2,6 +2,7 @@
 deploy waiting and the expired-notice TOC cleanup. No network: sockets and sleeps are replaced."""
 import importlib.util
 import io
+import json
 import os
 import re
 import sys
@@ -34,7 +35,7 @@ def workflows():
 class WorkflowHygiene(unittest.TestCase):
     def test_every_action_is_pinned_to_a_full_commit_sha(self):
         for n, t in workflows():
-            for m in re.finditer(r"^\s*-?\s*uses:\s*(\S+)", t, re.M):
+            for m in re.finditer(r"^\s*-?\s*uses:\s*(?!\./\.github/workflows/)(\S+)", t, re.M):   # a local reusable workflow is this repo's own code
                 with self.subTest(workflow=n, uses=m.group(1)):
                     self.assertRegex(m.group(1), r"@[0-9a-f]{40}$", "a moving tag makes a run depend on whatever the action's owner publishes today")
 
@@ -45,7 +46,8 @@ class WorkflowHygiene(unittest.TestCase):
                 jobs = re.split(r"(?m)^jobs:\n", t)[1]
                 names = re.findall(r"(?m)^  ([\w-]+):\n", jobs)
                 self.assertTrue(names)
-                self.assertEqual(len(re.findall(r"(?m)^    timeout-minutes: \d+", jobs)), len(names), "every job needs timeout-minutes (default is 6 hours)")
+                callers = len(re.findall(r"(?m)^    uses: \./\.github/workflows/", jobs))   # a job that calls a workflow cannot carry a timeout; the called jobs do
+                self.assertEqual(len(re.findall(r"(?m)^    timeout-minutes: \d+", jobs)), len(names) - callers, "every job needs timeout-minutes (default is 6 hours)")
 
     def test_no_workflow_runs_twice_for_one_push(self):
         for n, t in workflows():
@@ -58,7 +60,7 @@ class WorkflowHygiene(unittest.TestCase):
         for n, t in workflows():
             if re.search(r"contents: write", t) or n in ("indexnow.yml", "monitor-sources.yml"):
                 with self.subTest(workflow=n):
-                    self.assertRegex(t, r"(?m)^concurrency:\n  group: \S+\n  cancel-in-progress: false", "writers queue; cancelling one mid-push loses work")
+                    self.assertRegex(t, r"(?m)^\s*concurrency:\n\s+group: \S+\n\s+cancel-in-progress: false", "writers queue; cancelling one mid-push loses work")
 
     def test_ci_runs_the_shared_preflight_and_a_single_gate_job(self):
         t = dict(workflows())["ci.yml"]
@@ -142,3 +144,179 @@ class ExpiredNoticeLeavesNoDanglingLink(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IndexNowReconcile(unittest.TestCase):
+    """The state-tag design: no page is dropped by a cancelled/failed run, nothing is announced before it is live."""
+    BEACON = '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/x"></script>\n'
+
+    def setUp(self):
+        import subprocess
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.repo = self.tmp.name
+        self.m = load("indexnow_r", "indexnow.py")
+        self.m.REPO = self.repo
+        self.n = 0
+        self.g("init", "-q", "-b", "main")
+        self.g("config", "user.email", "t@example.com")
+        self.g("config", "user.name", "t")
+        self.c0 = self.commit({})
+        self.sent = []
+
+    def g(self, *a):
+        import subprocess
+        return subprocess.run(["git", *a], cwd=self.repo, capture_output=True, text=True, check=True).stdout.strip()
+
+    def commit(self, pages):
+        self.n += 1
+        files = {"llms-full.txt": "llms %d" % self.n, "sitemap.xml": "sm %d" % self.n, "robots.txt": "robots"}
+        files.update({k + "/index.html" if k else "index.html": v for k, v in pages.items()})
+        for rel, text in files.items():
+            path = os.path.join(self.repo, "nashiktourism", rel)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(text)
+        self.g("add", "-A")
+        self.g("commit", "-q", "-m", "c%d" % self.n)
+        return self.g("rev-parse", "HEAD")
+
+    def live(self, commit, serve=True):
+        """A fetch() that serves the committed files of `commit`, with Cloudflare's beacon injected into HTML like the real host."""
+        def fetch(url):
+            path = "/" + url.split("//", 1)[1].split("/", 1)[1]
+            rel = "nashiktourism" + (path + "index.html" if path.endswith("/") else path)
+            text = self.m.show(commit, rel) if serve else None
+            if text is None:
+                return 404, {}, ""
+            return 200, {}, text.replace("\n", "\n" + self.BEACON, 1) if rel.endswith(".html") else text
+        return fetch
+
+    def run_reconcile(self, tip, fetch, sender=None, clock=None, tip_fn=None):
+        ticks = iter(range(0, 10 ** 6, 400))
+        with redirect_stdout(io.StringIO()) as out:
+            rc = self.m.reconcile("main", None, 12, False, sleep=lambda s: None, fetch=fetch, tip_fn=tip_fn or (lambda: tip),
+                                  sender=sender or (lambda urls: self.sent.append(urls) or 0), clock=clock or (lambda: next(ticks)))
+        return rc, out.getvalue()
+
+    def test_a_run_makes_up_for_cancelled_ones_and_moves_the_tag_only_after_success(self):
+        c1 = self.commit({"a": "<p>A1</p>\n"})
+        self.g("tag", "indexnow-submitted", self.c0)
+        self.commit({"b": "<p>B</p>\n"})            # the runs for these two pushes were cancelled while queued
+        c3 = self.commit({"c": "<p>C</p>\n", "a": "<p>A2</p>\n"})
+        rc, _ = self.run_reconcile(c3, self.live(c3))
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.sent, [["https://nashiktourism.com/a/", "https://nashiktourism.com/b/", "https://nashiktourism.com/c/"]])
+        self.assertEqual(self.g("rev-parse", "indexnow-submitted^{commit}"), c3)
+        self.assertNotEqual(c1, c3)
+        rc, out = self.run_reconcile(c3, self.live(c3))      # idempotent: nothing is pending now
+        self.assertEqual((rc, len(self.sent)), (0, 1))
+        self.assertIn("nothing pending", out)
+
+    def test_nothing_is_submitted_for_a_deploy_that_is_not_live_and_the_urls_stay_pending(self):
+        self.g("tag", "indexnow-submitted", self.c0)
+        old = self.c0
+        tip = self.commit({"a": "<p>A</p>\n"})
+        rc, out = self.run_reconcile(tip, self.live(old))
+        self.assertEqual(rc, 1)
+        self.assertEqual(self.sent, [])
+        self.assertIn("::error title=IndexNow not sent: deploy not confirmed", out)
+        self.assertEqual(self.g("rev-parse", "indexnow-submitted^{commit}"), self.c0)
+        rc, _ = self.run_reconcile(tip, self.live(tip))        # the next run, once it is live, sends them
+        self.assertEqual((rc, self.sent), (0, [["https://nashiktourism.com/a/"]]))
+
+    def test_a_superseded_deploy_is_not_waited_for(self):
+        self.g("tag", "indexnow-submitted", self.c0)
+        c1 = self.commit({"a": "<p>A</p>\n"})
+        c2 = self.commit({"b": "<p>B</p>\n"})
+        tips = iter([c1, c2, c2, c2])
+        rc, out = self.run_reconcile(c1, self.live(c2), tip_fn=lambda: next(tips))   # host skipped c1 and deployed c2
+        self.assertEqual(rc, 0, out)
+        self.assertIn("superseded", out)
+        self.assertEqual(self.sent, [["https://nashiktourism.com/a/", "https://nashiktourism.com/b/"]])
+        self.assertEqual(self.g("rev-parse", "indexnow-submitted^{commit}"), c2)
+
+    def test_a_refusal_leaves_the_tag_so_the_next_run_retries(self):
+        self.g("tag", "indexnow-submitted", self.c0)
+        tip = self.commit({"a": "<p>A</p>\n"})
+        rc, out = self.run_reconcile(tip, self.live(tip), sender=lambda urls: 1)
+        self.assertEqual(rc, 1)
+        self.assertIn("stay pending", out)
+        self.assertEqual(self.g("rev-parse", "indexnow-submitted^{commit}"), self.c0)
+
+    def test_first_run_without_a_tag_uses_the_fallback_then_the_previous_commit(self):
+        c1 = self.commit({"a": "<p>A</p>\n"})
+        c2 = self.commit({"b": "<p>B</p>\n"})
+        rc, _ = self.run_reconcile(c2, self.live(c2))
+        self.assertEqual(self.sent, [["https://nashiktourism.com/b/"]])
+        self.assertEqual(self.g("rev-parse", "indexnow-submitted^{commit}"), c2)
+        self.assertNotEqual(c1, c2)
+
+    def test_noindex_pages_are_never_announced_but_the_tag_still_moves(self):
+        self.g("tag", "indexnow-submitted", self.c0)
+        tip = self.commit({"hidden": '<meta name="robots" content="noindex">\n'})
+        rc, _ = self.run_reconcile(tip, self.live(tip))
+        self.assertEqual((rc, self.sent), (0, []))
+        self.assertEqual(self.g("rev-parse", "indexnow-submitted^{commit}"), tip)
+
+    def test_more_than_one_batch_is_sent_in_full_never_truncated(self):
+        urls = ["https://nashiktourism.com/p%d/" % i for i in range(5)]
+        calls = []
+        with mock.patch.object(self.m, "BATCH", 2), mock.patch.object(self.m, "default_key", lambda: "k"), \
+                mock.patch.object(self.m, "submit", lambda req: calls.append(json.loads(req.data)["urlList"]) or 0):
+            self.assertEqual(self.m.send(urls), 0)
+        self.assertEqual([u for c in calls for u in c], urls)
+        self.assertEqual(len(calls), 3)
+
+
+class Chaining(unittest.TestCase):
+    """A GITHUB_TOKEN push triggers no workflow, so the daily rebuild must call the post-deploy workflows itself."""
+
+    def test_daily_rebuild_calls_verify_then_indexnow_and_both_are_callable(self):
+        wf = dict(workflows())
+        d = wf["daily-build.yml"]
+        self.assertRegex(d, r"(?s)verify:.*needs: rebuild.*pushed == 'true'.*uses: \./\.github/workflows/verify-live\.yml")
+        self.assertRegex(d, r"(?s)indexnow:.*needs: \[rebuild, verify\].*uses: \./\.github/workflows/indexnow\.yml")
+        self.assertIn("!inputs.dry_run", d)
+        self.assertIn("needs.verify.result == 'success' || needs.verify.result == 'skipped'", d, "a failed live check must stop the announcement")
+        self.assertRegex(d, r"(?m)^permissions:\n  contents: read", "only the rebuild job may write to main")
+        self.assertEqual(len(re.findall(r"contents: write", d)), 2, "rebuild (push) and indexnow (state tag) only")
+        for n in ("verify-live.yml", "indexnow.yml"):
+            self.assertRegex(wf[n], r"(?m)^  workflow_call:", n)
+        for n, t in wf.items():
+            code = "\n".join(l for l in t.splitlines() if not l.lstrip().startswith("#"))
+            self.assertNotRegex(code, r"(?i)repository_dispatch|secrets\.(PAT|GH_PAT|PUSH_TOKEN)", "no PATs or dispatch chains: they re-trigger workflows")
+
+    def test_indexnow_is_state_based_and_only_moves_its_tag(self):
+        t = dict(workflows())["indexnow.yml"]
+        self.assertIn("--reconcile", t)
+        self.assertIn("fetch-depth: 0", t)
+        self.assertRegex(t, r"(?s)jobs:.*permissions:\n      contents: write.*concurrency:\n      group: indexnow\n      cancel-in-progress: false")
+        self.assertNotRegex(t, r"git push|git commit")
+
+    def test_the_required_check_names_are_pinned_in_the_workflows(self):
+        wf = dict(workflows())
+        self.assertRegex(wf["ci.yml"], r"(?m)^    name: CI gate")
+        self.assertRegex(wf["qa.yml"], r"(?m)^    name: Browser QA")
+        for n in ("ci.yml", "qa.yml"):
+            self.assertNotRegex(wf[n].split("jobs:")[0], r"paths(-ignore)?:", "a path filter leaves a required check missing on some pull requests")
+            self.assertRegex(wf[n].split("jobs:")[0], r"(?m)^  pull_request:")
+
+    def test_monitor_pr_handling_never_bypasses_checks(self):
+        t = dict(workflows())["monitor-sources.yml"]
+        self.assertIn("compare/", t, "when the PR cannot be opened the owner gets the link to open it")
+        self.assertIn("reopening this PR", t)
+        self.assertNotRegex(t, r"(?i)auto-merge|--admin|--auto|enable-pull-request-automerge|gh pr review")
+        self.assertIn("add-paths", t)
+
+    def test_daily_rebuild_script_is_parsed_whole_reports_its_result_and_tells_a_refusal_from_a_race(self):
+        sh = open(os.path.join(TOOLS, "ci", "daily-rebuild.sh"), encoding="utf-8").read()
+        self.assertTrue(sh.rstrip().endswith('main "$@"; exit $?'), "a hard reset may replace this file while it runs")
+        for needle in ("output pushed true", 'output sha "$(git rev-parse HEAD)"', "Push refused", "Push rejected"):
+            self.assertIn(needle, sh)
+
+    def test_only_the_known_writers_hold_contents_write(self):
+        writers = {n for n, t in workflows() if "contents: write" in t}
+        self.assertEqual(writers, {"daily-build.yml", "indexnow.yml", "monitor-sources.yml"},
+                         "main is pushed by the daily rebuild only, the state tag by IndexNow only, monitor/candidates by the monitor only")

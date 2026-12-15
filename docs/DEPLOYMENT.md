@@ -61,11 +61,11 @@ reads and writes `data/`.
 | Workflow | When | What it does |
 |---|---|---|
 | `ci.yml` | pull requests, pushes to `main` | `tools/preflight.py` (unit tests, data validation, generated files in sync with their sources, full build, redirects, SEO/link audit, content health) and a second job that rebuilds and re-tests the site on 15 future dates (`tools/simulate-dates.py`); the **CI gate** job is the single status to require |
-| `daily-build.yml` | 00:10, 03:40 and 08:10 IST | rebuilds as of the real clock, runs the gate, commits only if the output changed and the gate passed; if `main` moved meanwhile it redoes the work from the new tip (`tools/ci/daily-rebuild.sh`). GitHub starts scheduled runs late or drops them, hence three a day; the extra runs are no-ops |
-| `verify-live.yml` | every push to `main` that touches the site, daily 09:20 IST, by hand | waits (max 15 min) until the host serves this commit, then checks pages, redirects, crawler files and that the live build is under 2 days old |
-| `indexnow.yml` | push to `main` | waits for the deploy, then submits every page changed by the push (retried; a refusal fails the run) |
-| `monitor-sources.yml` | every 6 hours | polls due sources, opens a PR with **candidates only** (nothing publishes) |
-| `qa.yml` | pull requests, weekly, by hand | real-browser checks at 320-1920 px, analytics and search ranking |
+| `daily-build.yml` | 00:10, 03:40 and 08:10 IST | rebuilds as of the real clock, runs the gate, commits only if the output changed and the gate passed; if `main` moved meanwhile it redoes the work from the new tip (`tools/ci/daily-rebuild.sh`). GitHub starts scheduled runs late or drops them, hence three a day; the extra runs are no-ops. A push made with `GITHUB_TOKEN` triggers no other workflow, so this one **calls** `verify-live.yml` (after a push) and then `indexnow.yml` (unless the live check failed) itself |
+| `verify-live.yml` | after each push to `main` that touches the site, called by `daily-build.yml`, daily 09:20 IST, by hand | waits (max 15 min) until the host serves the newest tip of `main`, then checks pages, redirects, crawler files and that the live build is under 2 days old. A newer push cancels an older check (the newer one verifies the newest tip) |
+| `indexnow.yml` | push to `main`, called by `daily-build.yml`, by hand | submits every page changed since the last **fully submitted** commit (tag `indexnow-submitted`), only after the live site serves the newest tip; if that is not confirmed in 12 min it submits nothing, fails, and the pages stay pending for the next run. The tag moves only after IndexNow accepted everything, so a run GitHub cancelled while queued, a failure or a race loses nothing |
+| `monitor-sources.yml` | every 6 hours | polls due sources, opens a PR with **candidates only** (nothing publishes). A PR opened with the workflow token starts no checks: see "Monitor PRs" below |
+| `qa.yml` | pull requests, weekly, by hand | real-browser checks at 320-1920 px, analytics and search ranking; its job **Browser QA** is a required check |
 
 All actions are pinned to commit SHAs (Dependabot proposes updates weekly), every job has a timeout, workflows that write or submit queue
 behind each other, and a failed scheduled run also posts to `NOTIFY_WEBHOOK_URL` when that secret exists.
@@ -93,14 +93,44 @@ Search engines: `sitemap.xml` carries honest `lastmod` (the newest of a page's f
 ## Branch protection and deployment verification (owner actions; nothing here is applied by the repository)
 
 Current state: `main` is unprotected, so a red CI run does not stop a merge and two pull requests can merge into a tree neither built.
+The two required checks are **CI gate** (`ci.yml`) and **Browser QA** (`qa.yml`); both run on every pull request (no path filters) and their
+names are pinned by `test_ci_hardening.py`. GitHub lists a check in the ruleset picker only after it has run in the last 7 days; both have.
 
-1. **Merge this pull request first**, then confirm on `main`: `CI` is green, `Daily rebuild` (run it once with `dry_run` = true) is green, `Verify live site` is green.
-2. **Settings > Rules > Rulesets > New branch ruleset** for `main`, set to **Evaluate** for a week, then **Active**:
-   * require a pull request before merging;
-   * require status check **CI gate** (this one name covers the build, tests and lifecycle simulation; do not list the inner jobs), and **Require branches to be up to date before merging**, which closes the merge race behind the "rebuild after merge" commits;
-   * block force pushes and deletion;
-   * bypass list: the **GitHub Actions** app (the daily rebuild pushes straight to `main`; without this exception it will fail once "require a pull request" is on). If you would rather not allow that, set the repository variable `DAILY_REBUILD` to `false` and let the host rebuild instead.
-   * Leave **Browser QA** optional at first; make it required once it has been green for two weeks.
-3. **Settings > Actions > General**: workflow permissions "Read repository contents" (each workflow asks for what it needs); fork pull-request workflows require approval; keep "Allow GitHub Actions to create and approve pull requests" on only if you use the monitor's candidates PR, otherwise add the `PR_TOKEN` secret.
-4. **Secret `NOTIFY_WEBHOOK_URL`** (Slack/Teams/Discord): scheduled failures (daily rebuild, live verification, weekly QA, monitor) then reach you immediately instead of only as a GitHub e-mail.
-5. **Deployment verification**: after every merge `Verify live site` waits for the host to serve the merged files and fails if it does not within 15 minutes or if the live build is older than 2 days. Rollback is `git revert` of the merge commit (the host redeploys); never edit generated pages in place.
+**Order.** (1) Merge the pull request while `main` is still unprotected. (2) Run the post-merge verification below. (3) Only then enable the rulesets.
+
+**Two rulesets, so the automation gets the least it needs** (Settings > Rules > Rulesets > New branch ruleset, target: default branch):
+
+| | A: `main-integrity` | B: `main-review-and-checks` |
+|---|---|---|
+| Rules | restrict deletions; block force pushes | require a pull request; require status checks **CI gate** and **Browser QA**; require branches to be up to date |
+| Bypass list | **none** | **GitHub Actions** (app), mode *Always*; nothing else |
+
+Why: the daily rebuild commits straight to `main` after running the same gate itself (`tools/ci/daily-rebuild.sh`), so it needs to skip rule B only. It
+never needs to rewrite history, so rule A has no bypass. Only `daily-build.yml` (the rebuild job pushes `main`), `indexnow.yml` (moves the `indexnow-submitted` tag, so do not add a
+tag rule that blocks it) and `monitor-sources.yml` (pushes `monitor/candidates`) hold `contents: write`; `test_ci_hardening.py` fails if another workflow gains it.
+Owners who prefer not to allow that bypass: set the repository variable `DAILY_REBUILD` to `false` and let the host rebuild; or have the rebuild open
+a pull request with a dedicated GitHub App token (more setup; not done here). Residual risk of the bypass: a workflow run from a branch of this
+repository that declares `contents: write` could push to `main`; it needs write access to the repository, so keep that list short.
+
+**No "Evaluate" mode?** Evaluate (dry-run) enforcement exists only on GitHub Enterprise plans. On Free, Pro and Team, create each ruleset with
+enforcement **Disabled**, check that the rule list and the two check names appear as intended, then switch it to **Active**. Switching back to
+**Disabled** is the instant rollback and needs no code change. Enable A first, wait for one green scheduled rebuild, then enable B, then confirm the
+bypass works: Actions > Daily rebuild > Run workflow (dry run **off**; it pushes only if the site changed, so do it after a day boundary). A rejected
+push fails the run with `Push refused ... did not move, so this is not a race`; fix the bypass entry or disable B, nothing is half-published.
+
+**Monitor PRs.** The monitor never merges anything. A pull request opened with the workflow token starts no workflows, so **CI gate** and **Browser QA** show
+as *Expected*: after reading the diff (only `data/pipeline/candidates/*.json`), close and reopen the PR to start them; it merges like any other PR once both pass.
+If PR creation is switched off in the repository, the run warns, posts to `NOTIFY_WEBHOOK_URL` and links the compare page to open the PR by hand. Setting
+the `PR_TOKEN` secret (fine-grained, this repository only, Contents and Pull requests read/write) makes the checks start by themselves; no check is ever bypassed.
+
+**Other settings.** Settings > Actions > General: workflow permissions "Read repository contents" (each workflow asks for what it needs); fork pull-request workflows
+require approval. Secret `NOTIFY_WEBHOOK_URL` (Slack/Teams/Discord): scheduled failures and pending IndexNow runs reach you immediately instead of only as a GitHub e-mail.
+Rollback of a bad release is `git revert` of the merge commit (the host redeploys); never edit generated pages in place.
+
+**Post-merge verification (in this order)**
+1. `CI` on the merge commit is green (Actions > CI).
+2. Actions > Daily rebuild > Run workflow, `dry_run` = **true**: green; the log ends "dry run: would push this commit"; `verify` and `indexnow` show *skipped*.
+3. Actions > Verify live site > Run workflow: green (pages, redirects, crawler files, build age under 2 days).
+4. Actions > IndexNow > Run workflow with `urls` empty: green; the log says either "nothing pending" or lists the URLs it submitted, and `git ls-remote --tags origin indexnow-submitted` shows the tag at the commit it submitted.
+5. At the next scheduled rebuild that changes the site: the run shows `rebuild`, `verify`, `indexnow` all green in one run and a new `chore: daily rebuild` commit on `main`.
+6. Then enable the rulesets as above, and re-check step 5 once.

@@ -30,7 +30,14 @@ Background: `docs/DEPLOYMENT.md`, `README.md`, `VERIFY.md`.
    and every job `timeout-minutes`. Dependabot proposes updates; do not float tags. `test_ci_hardening.py` enforces this.
 10. One trigger per event: `pull_request` + `push` only on `main`. Never both on every branch (duplicate runs).
 11. Anything that writes to `main` or submits externally uses a `concurrency` group with `cancel-in-progress: false`. A writer never rebases
-    generated files onto changed sources: it rebuilds from the new tip (`tools/ci/daily-rebuild.sh`).
+    generated files onto changed sources: it rebuilds from the new tip (`tools/ci/daily-rebuild.sh`). Only the daily rebuild may push to `main`
+    and only IndexNow may push its state tag (the monitor pushes only `monitor/candidates`); no other workflow gets `contents: write` (a test enforces it).
+11a. A `GITHUB_TOKEN` push triggers no workflow. Anything that must follow it (live check, IndexNow) is **called** from the same workflow with
+    `uses: ./.github/workflows/...`. Never add a PAT, `repository_dispatch` or any trigger that could re-run the writer.
+11b. External submissions are state-based and idempotent: submit what changed since the last *fully accepted* commit, only after the live site
+    serves the newest `main` tip, and move the state only after success (`tools/indexnow.py --reconcile`). Never submit an unconfirmed deploy.
+11c. Required checks are **CI gate** and **Browser QA**; keep both names and run both on every pull request (no path filters, no renames
+    without updating the ruleset).
 12. Retry only transient network trouble (timeout, connection error, 429, 5xx), a bounded number of times with backoff, and print every
     failed attempt. Never retry tests, builds or 4xx. After the bound, **fail the run with `::error`**; never exit 0 on a failure, never
     `continue-on-error` without a visible `::warning` that says what to do.
