@@ -13,6 +13,7 @@
  * other external request is blocked, so the result does not depend on the network. Exit status 1 if any page overflows.
  */
 const { chromium } = require('playwright');
+const { widthWorkers, mapWidths } = require('./width-workers');
 const fs = require('fs');
 const path = require('path');
 const args = process.argv.slice(2);
@@ -29,11 +30,16 @@ const PAGES = arg('pages', null) ? arg('pages').split(',') : sitemapPaths();
 
 (async () => {
   const browser = await chromium.launch();
-  const bad = [];
-  let checked = 0;
-  for (const w of WIDTHS) {
+  const workers = widthWorkers();
+  console.log('Overflow QA: ' + WIDTHS.length + ' widths x ' + PAGES.length + ' pages; ' + workers + ' width workers');
+  let results;
+  try {
+    results = await mapWidths(WIDTHS, workers, async (w) => {
+    const bad = [];
+    let checked = 0;
     const mobile = w < 700;
     const ctx = await browser.newContext({ viewport: { width: w, height: mobile ? 800 : 900 }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1 });
+    try {
     await ctx.route('**/*', r => {
       const u = r.request().url();
       if (u.startsWith(BASE)) return r.continue();
@@ -57,10 +63,14 @@ const PAGES = arg('pages', null) ? arg('pages').split(',') : sitemapPaths();
       });
       if (r) bad.push({ w, p, why: 'scrollWidth ' + r.S + ' > ' + r.W, wide: r.wide });
     }
-    await ctx.close();
-    console.log('width ' + String(w).padEnd(5) + 'pages overflowing so far: ' + new Set(bad.filter(x => x.w === w).map(x => x.p)).size);
-  }
-  await browser.close();
+    console.log('width ' + String(w).padEnd(5) + 'pages overflowing: ' + new Set(bad.map(x => x.p)).size);
+    return { bad, checked };
+    } finally { await ctx.close(); }
+    });
+  } finally { await browser.close(); }
+  const bad = results.flatMap(r => r.bad);
+  const checked = results.reduce((sum, r) => sum + r.checked, 0);
+  if (!bad.length && checked !== WIDTHS.length * PAGES.length) throw new Error('Incomplete overflow coverage');
   console.log('\nchecked ' + checked + ' page loads (' + PAGES.length + ' pages x ' + WIDTHS.length + ' widths)');
   if (!bad.length) { console.log('No horizontal overflow.'); process.exit(0); }
   const byPage = {};
