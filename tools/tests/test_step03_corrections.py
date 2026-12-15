@@ -139,5 +139,22 @@ class PairedGuides(unittest.TestCase):
         self.assertIn("/trirashmi-caves", srcs)
 
 
+class Sources(unittest.TestCase):
+    def test_sadhugram_fact_cites_the_working_faq_and_stays_proposed_and_reported(self):
+        with open(os.path.join(REPO, "data", "facts.json"), encoding="utf-8") as fh:
+            f = {x["id"]: x for x in json.load(fh)["facts"]}["kumbh.sadhugram.locations"]
+        self.assertEqual(f["source"]["url"], "https://simhasthamahakumbh.maharashtra.gov.in/faqs")
+        self.assertEqual(f["status"], "reported")
+        self.assertIn("Proposed", f["value"])
+        self.assertFalse(f.get("verifiedBy"))
+
+    def test_no_page_links_the_unavailable_akhada_camp_locations_url(self):
+        for dp, _d, files in os.walk(ROOT):
+            for n in files:
+                if n.endswith(".html"):
+                    with open(os.path.join(dp, n), encoding="utf-8") as fh:
+                        self.assertNotIn("akhara-camp-locations", fh.read(), os.path.join(dp, n))
+
+
 if __name__ == "__main__":
     unittest.main()

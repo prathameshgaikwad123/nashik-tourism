@@ -1031,7 +1031,7 @@
       "date": "2026-12-15",
       "path": "/blog/kumbh-mela-2027-all-snan-dates/",
       "type": "updated",
-      "summary": "Added the Authority's per-site Parvakal Muhurat lists (65 entries for Ramtirth, 41 for Kushavarta Tirth; Snan Calendar updated 11 Dec 2026), shown as Reported and described as per-site entries, not separate days, and removed the statements that no further bathing days had been announced. The three Amrut Snan dates are unchanged."
+      "summary": "Added the Authority's per-site Parvakal Muhurat lists (65 entries for Ramtirth, 41 for Kushavarta Tirth; Snan Calendar updated 11 Dec 2026), shown as Reported and described as per-site entries, not additional days, and removed the statements that no further bathing days had been announced. The three Amrut Snan dates are unchanged."
     },
     {
       "date": "2026-12-15",
@@ -1092,6 +1092,18 @@
       "path": "/transport/trimbakeshwar-to-sula-vineyards/",
       "type": "updated",
       "summary": "The Trimbakeshwar temple closure notice now shows on this page."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/hi/kumbh-mela-2027-snan-tithiyan/",
+      "type": "updated",
+      "summary": "Hindi wording revised after the editorial language review (calendar, per-site entries, source labels); the 106 entries are not described as additional days. Still awaiting final native-language approval."
+    },
+    {
+      "date": "2026-12-15",
+      "path": "/mr/kumbhmela-2027-snan-tarkha/",
+      "type": "updated",
+      "summary": "Marathi wording revised after the editorial language review (schedule, per-site entries, source labels); the 106 entries are not described as additional days. Still awaiting final native-language approval."
     }
   ]
 }

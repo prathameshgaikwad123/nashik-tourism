@@ -230,7 +230,7 @@ def hub():
   <table class="key-facts"><caption>Kumbh Mela 2027 dates: verified status and the source of each</caption>
     <thead><tr><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Source</th><th scope="col">Note</th></tr></thead>
     <tbody>%(rows)s</tbody></table></div>
-  <p class="prose" style="margin-top:var(--s-5);">Other bathing days fall between these dates. The Authority&rsquo;s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site, %(parva)s %(parva_chip)s. These are per-site entries, not separate days: some dates are in both lists and three Ramtirth entries are the Amrut Snan dates. Our <a href="/blog/kumbh-mela-2027-all-snan-dates/#authority-parvakal-muhurat-dates">snan-dates guide shows them by month</a>. Dates also appear as <a href="/events/">events</a>.</p>
+  <p class="prose" style="margin-top:var(--s-5);">The Authority&rsquo;s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site, %(parva)s %(parva_chip)s. These are per-site entries, not additional bathing days: some dates are in both lists and three Ramtirth entries are the Amrut Snan dates themselves. Our <a href="/blog/kumbh-mela-2027-all-snan-dates/#authority-parvakal-muhurat-dates">snan-dates guide shows them by month</a>. Dates also appear as <a href="/events/">events</a>.</p>
 </div></section>""" % {"rows": date_rows, "sub": statuslang.dates_sec_sub(), "parva": parva_counts(), "parva_chip": aeo.claim(f_("kumbh.snan.parvakal")["status"], short=True)}
 
     locations = """<section class="sec k-sec" id="locations" aria-labelledby="h-loc"><div class="inner"><span id="two-locations" class="anchor-alias"></span>

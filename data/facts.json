@@ -186,7 +186,7 @@
       "verifiedBy": null,
       "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
-      "notes": "Copied from the Authority's Snan Calendar page on 15 Dec 2026 and kept in data/kumbh-calendar.json. The page calls the entries 'Parvakal Muhurat' and counts them as 'Amrut Snan muhurats'. They are per-site entries, not 106 separate days: 8 dates are in both lists (98 different calendar dates), and three Ramtirth entries are the Amrut Snan dates themselves (2 Aug, 31 Aug, 11 Sep 2027), which stay the principal dates. Times are not given. The Authority's FAQ says the announced schedule counts Ekadashi, Purnima, Amavasya and the Vaidhriti and Vyatipat yogas as parvani and darshan days. An editor has not yet signed this off; until then it is shown as Reported.",
+      "notes": "Copied from the Authority's Snan Calendar page on 15 Dec 2026 and kept in data/kumbh-calendar.json. The page calls the entries 'Parvakal Muhurat' and counts them as 'Amrut Snan muhurats'. They are per-site entries, not 106 additional days: 8 dates are in both lists (98 different calendar dates), and three Ramtirth entries are the Amrut Snan dates themselves (2 Aug, 31 Aug, 11 Sep 2027), which stay the principal dates. Times are not given. The Authority's FAQ says the announced schedule counts Ekadashi, Purnima, Amavasya and the Vaidhriti and Vyatipat yogas as parvani and darshan days. An editor has not yet signed this off; until then it is shown as Reported.",
       "appliesTo": [
         "/blog/kumbh-mela-2027-all-snan-dates/",
         "/kumbh-mela-2027/"
@@ -1573,8 +1573,8 @@
       "status": "reported",
       "source": {
         "sourceId": "ntka-portal",
-        "name": "NTKMA official portal: Akhada Camp Locations (read 1 Dec 2026; the page returned 'not found' on 15 Dec 2026) and FAQ 'Where will the akhadas and sadhus camp?' (read 15 Dec 2026)",
-        "url": "https://simhasthamahakumbh.maharashtra.gov.in/akhara-camp-locations"
+        "name": "NTKMA official FAQ: 'Where will the akhadas and sadhus camp?' (read 1 Dec and 15 Dec 2026; page last updated 11 Dec 2026)",
+        "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
       },
       "leads": [],
       "alternatives": [],
@@ -1585,7 +1585,7 @@
       "verifiedBy": null,
       "lastCheckedAt": "2026-12-15",
       "topic": "kumbh",
-      "notes": "The portal says the locations are proposed from NTKMA planning data and may change, and asks visitors not to enter akhada camps without permission. Whether pilgrims may stay in akhada camps has not been announced. Re-read 15 Dec 2026: the FAQ still gives Tapovan (Nashik) and Trimbakeshwar as proposed, and says final locations will be published on the Akhada Camp Locations page, which was not found that day.",
+      "notes": "The Authority's FAQ says its planning data proposes one Sadhugram at Nashik, in the Tapovan area, and one at Trimbakeshwar; that these locations are proposed and may change; that the final locations will be published on its Akhada Camp Locations page; and asks visitors not to enter akhada camps without permission. That Akhada Camp Locations page, which an earlier reading cited, returned 'not found' on 15 Dec 2026, so the FAQ is the source here and the locations stay proposed. Whether pilgrims may stay in akhada camps has not been announced. An editor has not signed this off.",
       "appliesTo": [
         "/blog/dharamshalas-ashrams-nashik-kumbh-2027/"
       ]

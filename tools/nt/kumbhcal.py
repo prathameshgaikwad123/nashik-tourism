@@ -1,7 +1,7 @@
 """The Authority's snan calendar as kept in data/kumbh-calendar.json, and the counts every page quotes from it.
 
 The Authority's Parvakal Muhurat lists are PER SITE: 65 entries for Ramtirth (Nashik) and 41 for Kushavarta Tirth (Trimbakeshwar).
-They are not 106 separate bathing days: some dates are in both lists, and three Ramtirth entries are the Amrut Snan dates themselves.
+They are not 106 additional bathing days: some dates are in both lists, and three Ramtirth entries are the Amrut Snan dates themselves.
 Pages quote these counts from here so the wording cannot drift."""
 import datetime as dt
 

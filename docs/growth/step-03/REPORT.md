@@ -51,7 +51,7 @@ Baseline = canonical row, all countries, last 28 days: clicks / impressions / po
 | 5 | `/blog/ramkund-ghat-nashik-guide/` | 1 / 476 / 9.97 | Fixed an internal contradiction (8 km in text, 8-14 km "sources differ" in table); Authority name Ramtirth, ghat register, parking page. | "nashik railway station to ramkund distance" 442 impressions (90d) |
 | 6 | `/discover-nashik/` | 0 / 20 / 15.90 | "Which places go together?" route table (links to existing guides, no distances); **closure notice added** (hub lists the temple first). | No export for this URL |
 | 7 | `/kumbh-mela-2027/` | 0 / 79 / 26.41 | Points to the Authority's further dates; park-and-ride fact first in the parking section; portal/pass facts re-read. | Authority pages |
-| 8 | `/blog/kumbh-mela-2027-all-snan-dates/` | 0 / 254 / 13.01 | **the Authority's per-site Parvakal Muhurat lists (65 + 41 entries; not 106 separate days)**, by month, from `data/kumbh-calendar.json`; removed "other bathing days not announced" (description, body, FAQ). The three Amrut Snan dates are unchanged. | Authority calendar, updated 11 Dec |
+| 8 | `/blog/kumbh-mela-2027-all-snan-dates/` | 0 / 254 / 13.01 | **the Authority's per-site Parvakal Muhurat lists (65 + 41 entries; not 106 additional days)**, by month, from `data/kumbh-calendar.json`; removed "other bathing days not announced" (description, body, FAQ). The three Amrut Snan dates are unchanged. | Authority calendar, updated 11 Dec |
 | 9 | `/blog/nashik-kumbh-mela-e-pass-registration-2027/` | 2 / 94 / 9.88 | Re-read: the Authority's FAQ and calendar describe no visitor pass or registration, and warn against paying for one. No portal claimed. Conclusion unchanged. | Protects 44 clicks / 1,264 impressions (90d) |
 | 10 | `/blog/where-to-stay-nashik-kumbh-mela/` | 2 / 129 / 19.26 | Tips carry the Authority's booking advice; parking tip no longer contradicts the page's own area table. No prices; stay directory not linked (noindex, empty). | Queries "hotels near kumbh mela 2026-28", "accommodation" |
 
@@ -125,4 +125,11 @@ Scope: only the ten requested corrections. No new mapping, GA4 configuration, GS
 | `/blog/` index | Card text follows `posts.json`; updated only for the Sadhugram card. |
 
 **Still open (genuine blockers):** native-language approval of the Marathi and Hindi additions; a named editor to sign off the Reported facts; the owner's decision on merging after those approvals. The Authority's Akhada Camp Locations page returned "not found" on 15 Dec, so Sadhugram locations stay "proposed".
+
+## 10. Release finalisation
+
+* Marathi and Hindi: the editorial language review (preferred terms for calendar, per-site entries, source label, bold, past dates, crowd planning, official FAQ) is applied; meaning, the shared data file and the counts are unchanged. The sheet `NATIVE-REVIEW.md` shows before/after and the grammar fits. **Final native-language approval is still pending.**
+* The unavailable Akhada Camp Locations URL is no longer a source anywhere: `kumbh.sadhugram.locations` (and the dharamshala guide's source list) now cite the working official FAQ. The locations stay **proposed**; the fact stays **Reported**; no verifier is recorded.
+* Wording that could imply the 106 entries are additional days is corrected in the English, Marathi and Hindi pages, the hub, the data notes and this report ("per-site entries, not 106 additional bathing days"; 98 different dates; 3 entries are the Amrut Snan dates).
+* Merge and deployment are **not done**: they wait for the owner's recorded editorial and language approval.
 

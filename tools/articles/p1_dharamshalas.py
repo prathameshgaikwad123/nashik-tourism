@@ -97,7 +97,7 @@ SPEC = {
     "sources": [
         ("Stay advice, fake-booking warning, arrive-the-day-before and the tent city statement", [kit.NTKMA_FAQ]),
         ("Kalpavas practice", [("NTKMA: Kalpavas and the Practice of Stay", kit.PORTAL + "kalpavas-and-the-practice-of-stay")]),
-        ("Proposed Sadhugram locations; please do not enter akhada camps without permission", [("NTKMA: Akhada Camp Locations", kit.PORTAL + "akhara-camp-locations")]),
+        ("Proposed Sadhugram locations; please do not enter akhada camps without permission", [("NTKMA official FAQ: where will the akhadas and sadhus camp?", kit.PORTAL + "faqs")]),
         ("Amrut Snan dates and the third snan at two sites", [kit.NTKMA_SNAN]),
         ("Park-and-ride on snan days; railway stations near Nashik", [kit.NTKMA_PARKING]),
         ("Private tent cities (press report, 29 September 2026)", [("Free Press Journal: private tent cities for Simhastha 2027", "https://www.freepressjournal.in/pune/nashik-private-tent-cities-to-expand-accommodation-for-simhastha-2027-pilgrims")]),
