@@ -1,3 +1,3 @@
 # Python packages needed only to run the unit tests (tools/tests). The site build itself uses the standard library only.
 # Pinned for reproducible CI runs. CI installs this file before the unit tests (.github/workflows/ci.yml).
-Pillow==12.2.0
+Pillow==13.0.0
