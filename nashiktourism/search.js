@@ -57,6 +57,7 @@
 
   var TYPE_LABEL = { destination: 'Destinations', guide: 'Guides', update: 'Updates', event: 'Events', answer: 'Answers', page: 'Pages' };
   var TYPE_ORDER = ['answer', 'destination', 'update', 'event', 'guide', 'page'];
+  var PHRASE_BOOST = 1.25;
   var TYPE_BOOST = { destination: 1.25, answer: 1.15, update: 1.1, event: 1.05, guide: 1, page: 0.95 };
 
   var state = { docs: null, df: null, loading: null };
@@ -74,7 +75,7 @@
       var tw = words(d.t), kw = words(d.x), sw = words(d.s);
       var seen = {};
       tw.concat(kw, sw).forEach(function (w) { if (!seen[w]) { seen[w] = 1; df[w] = (df[w] || 0) + 1; } });
-      return { d: d, tw: tw, kw: kw, sw: sw, all: seen };
+      return { d: d, tw: tw, kw: kw, sw: sw, all: seen, tj: ' ' + tw.join(' ') + ' ' };
     });
     state.df = df; state.n = docs.length;
     return docs;
@@ -130,6 +131,7 @@
     if (!qw.length) qw = words(query);
     if (!qw.length || !state.docs) return [];
     var groups = qw.map(expand);
+    var qn = norm(query), phrase = qn.indexOf(' ') > 0 ? ' ' + qn + ' ' : '';
     var results = [];
     state.docs.forEach(function (e) {
       var total = 0, ok = true;
@@ -145,6 +147,9 @@
       // contain the same words.
       var lenFactor = 1 / (1 + 0.05 * Math.max(0, e.tw.length - 4));
       var w = (e.d.w || 1) * (TYPE_BOOST[e.d.k] || 1) * lenFactor;
+      // A title that contains the whole query as a phrase ("Nashik to Trimbakeshwar") answers it better than a title that merely
+      // contains the same words somewhere (a Pind Daan guide that mentions both places).
+      if (phrase && e.tj.indexOf(phrase) >= 0) w *= PHRASE_BOOST;
       results.push({ doc: e.d, score: total * w });
     });
     results.sort(function (a, b) { return b.score - a.score; });
