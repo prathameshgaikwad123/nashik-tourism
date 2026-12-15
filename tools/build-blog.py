@@ -199,7 +199,8 @@ def _sponsored_card(module_file, cfg_file):
 def sponsored_cards():
     """The paid BEECODES posts, listed ONLY here, as cards in the Kumbh Mela group, each marked Sponsored (they are not in posts.json, so the homepage,
     search index and every editorial listing leave them out). A card is present only once the editor has confirmed payment (mode 'live')."""
-    cards = [_sponsored_card("build-beecodes-preview.py", "beecodes-post1.json"), _sponsored_card("build-beecodes-post2.py", "beecodes-post2.json")]
+    cards = [_sponsored_card("build-beecodes-preview.py", "beecodes-post1.json"), _sponsored_card("build-beecodes-post2.py", "beecodes-post2.json"),
+             _sponsored_card("build-beecodes-post3.py", "beecodes-post3.json")]
     return [c for c in cards if c]
 
 

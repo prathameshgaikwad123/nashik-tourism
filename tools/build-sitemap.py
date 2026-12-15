@@ -104,7 +104,7 @@ def data_lastmods():
 def _sponsored_pages():
     """Paid partner pages that are not in posts.json: their own dateModified is the lastmod."""
     out = set()
-    for n in ("beecodes-post1.json", "beecodes-post2.json"):
+    for n in ("beecodes-post1.json", "beecodes-post2.json", "beecodes-post3.json"):
         try:
             cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", n), encoding="utf-8"))
         except OSError:
