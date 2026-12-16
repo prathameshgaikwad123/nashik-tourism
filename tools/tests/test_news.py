@@ -110,6 +110,42 @@ class NewsPages(unittest.TestCase):
             self.assertRegex(m.group(1), r"<lastmod>")
 
 
+class DistributionFeeds(unittest.TestCase):
+    def test_feed_modification_dates_match_canonical_update_dates(self):
+        import tempfile
+        import xml.etree.ElementTree as ET
+        from nt import render
+
+        mod = script("build-updates")
+        base = updates()[0]
+        # Date-only verification must not precede a timed publication in the feed.
+        first = dict(base, id="feed-test-a", publishedAt="2026-12-14T14:45:00+05:30",
+                     verifiedAt="2026-12-14", lastCheckedAt="2026-12-14")
+        # A later source check should update the feed consistently with NewsArticle.
+        second = dict(base, id="feed-test-b", publishedAt="2026-12-12",
+                      verifiedAt="2026-12-12", lastCheckedAt="2026-12-15T10:00:00+05:30")
+        records = [first, second]
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "updates"))
+            with mock.patch.object(mod, "ROOT", root), mock.patch.object(mod.content, "live_updates", return_value=records):
+                mod.feeds()
+            with open(os.path.join(root, "updates", "feed.json"), encoding="utf-8") as fh:
+                jf = json.load(fh)
+            atom = ET.parse(os.path.join(root, "updates", "feed.xml")).getroot()
+            ns = {"a": "http://www.w3.org/2005/Atom"}
+            entries = atom.findall("a:entry", ns)
+            self.assertEqual(len(entries), 2)
+            for record, item, entry in zip(records, jf["items"], entries):
+                expected = mod._iso(render.update_modified(record))
+                self.assertEqual(item["date_modified"], expected)
+                self.assertEqual(entry.findtext("a:updated", namespaces=ns), expected)
+                self.assertGreaterEqual(store.parse_dt(expected), store.parse_dt(item["date_published"]))
+            self.assertEqual(atom.findtext("a:updated", namespaces=ns), "2026-12-15T10:00:00+05:30")
+
+    def test_updates_page_offers_google_favorites_deeplink(self):
+        self.assertIn('href="https://www.google.com/preferences/favorites?q=nashiktourism.com"', read("/updates/"))
+
+
 class NewsSitemap(unittest.TestCase):
     def fake(self, *pairs):
         base = updates()[0]

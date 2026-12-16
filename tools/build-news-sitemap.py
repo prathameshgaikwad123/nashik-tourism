@@ -6,7 +6,8 @@ Gated by NEWS_SITEMAP_ENABLED (tools/nt/newsflag.py, default false): when off, n
 When on, the file is written only if it would hold at least one <url> (an empty <urlset> is a Search Console error), and a
 stale file is removed otherwise. robots.txt lists it only while the file exists.
 
-Being listed here does not enrol the site in Google News: that is done in Google Publisher Center (a person, not this script).
+Being listed here does not guarantee Google News inclusion. Eligible content is automatically considered;
+manual Publisher Center submission is not required.
 """
 import datetime as dt
 import os
