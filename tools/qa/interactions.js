@@ -81,6 +81,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    const ad=p.locator('.home-desktop-partnership');
    ok('homepage '+w+'px: desktop-only advertising strip', (await ad.isVisible())===(w>=1024));
    if(w>=1024){const ab=await ad.boundingBox(), mb=await p.locator('.home-more-explore').boundingBox();ok('homepage '+w+'px: ad immediately follows More to Explore',ab.y>=mb.y+mb.height-2 && ab.y-mb.y-mb.height<40 && await ad.locator('a[href="/advertise/"]').count()===1);}
+   if(w>=1024) ok('homepage '+w+'px: reference advertising CTA has white lettering and gold gradient',await ad.locator('.btn').evaluate(e=>{const s=getComputedStyle(e);return s.color==='rgb(255, 255, 255)' && s.backgroundImage.includes('246, 171, 45') && s.backgroundImage.includes('199, 87, 12') && s.borderRadius==='10px';}));
    ok('homepage '+w+'px: original lower advertising remains',await p.locator('.home-partnership a[href="/advertise/"]').count()===1);
    ok('homepage '+w+'px: reference gold gradient',await p.locator('.home-hero .hh-cta .btn-primary').evaluate(e=>getComputedStyle(e).backgroundImage.includes('246, 171, 45') && getComputedStyle(e).backgroundImage.includes('199, 87, 12')));
    await c.close();
