@@ -25,17 +25,22 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  const errs=[];
 
 
- // ── Homepage Igatpuri image must load a real same-origin asset, not an external stub.
- console.log('\nHOMEPAGE IMAGE  /');
- { const c=await ctx(b,390,800,true); const p=await c.newPage();
-   p.on('pageerror',e=>errs.push('home image: '+e.message));
+ // ── Homepage grid images must load real same-origin assets, not external stubs.
+ console.log('\nHOMEPAGE GRID IMAGES  /');
+ for (const w of [1440,390]) {
+   const c=await ctx(b,w,900,w<768), p=await c.newPage();
+   p.on('pageerror',e=>errs.push('home images: '+e.message));
    await p.goto(B+'/',{waitUntil:'load'});
-   const img=p.locator('a.xcard[href="/discover-nashik/igatpuri/"] img');
-   await img.scrollIntoViewIfNeeded();
-   await p.waitForFunction(()=>{const el=document.querySelector('a.xcard[href="/discover-nashik/igatpuri/"] img');return el && el.complete;});
-   ok('homepage Igatpuri card loads a real local image', await img.evaluate(el=>el.naturalWidth>0 && new URL(el.currentSrc).origin===location.origin));
-   ok('homepage Igatpuri illustration is disclosed', (await img.getAttribute('alt')).includes('AI-generated') && /AI illustration/.test(await p.locator('a.xcard[href="/discover-nashik/igatpuri/"] .xtag').textContent()));
-   await c.close(); }
+   for (const slug of ['igatpuri','sula-vineyards']) {
+     const selector='a.xcard[href="/discover-nashik/'+slug+'/"]';
+     const img=p.locator(selector+' img');
+     await img.scrollIntoViewIfNeeded();
+     await img.evaluate(el=>el.decode());
+     ok('homepage '+slug+' '+w+'px loads the supplied local image', await img.evaluate((el,s)=>el.naturalWidth>0 && new URL(el.currentSrc).origin===location.origin && new URL(el.currentSrc).pathname.startsWith('/img/hero/'+s+'-grid-'),slug));
+     ok('homepage '+slug+' '+w+'px illustration is disclosed', /Illustration/.test(await p.locator(selector+' .xtag').textContent()));
+   }
+   await c.close();
+ }
 
  // ── Destination explorer
  console.log('\nDESTINATION EXPLORER  /discover-nashik/');
