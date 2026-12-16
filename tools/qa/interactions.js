@@ -230,6 +230,50 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    ok('weather '+label+' falls back to a sentence with an IMD link', /not available/.test(t) && !/undefined|NaN|null/.test(t) && !!(await p.$('[data-weather] a[href*="imd.gov.in"]')), t.slice(0,80));
    await c.close(); }
 
+
+ // ── Contact layout: same shared width as Advertise, form first on mobile.
+ console.log('\nCONTACT  /contact/');
+ for (const w of [1440,390,320]) {
+   const mobile=w<768, c=await ctx(b,w,900,mobile), p=await c.newPage();
+   p.on('pageerror',e=>errs.push('contact: '+e.message));
+   await p.goto(B+'/advertise/',{waitUntil:'load'});
+   const reference=await p.locator('.ph-inner').boundingBox();
+   await p.goto(B+'/contact/?topic=advertising',{waitUntil:'load'});
+   const hero=await p.locator('.ph-inner').boundingBox();
+   const grid=await p.locator('.contact-wrap').boundingBox();
+   const form=await p.locator('.contact-form-wrap').boundingBox();
+   const info=await p.locator('.contact-info').boundingBox();
+   ok('contact '+w+'px: same width and left edge as Advertise',
+      Math.abs(hero.x-reference.x)<2 && Math.abs(hero.width-reference.width)<2 &&
+      Math.abs(grid.x-reference.x)<2 && Math.abs(grid.width-reference.width)<2);
+   ok('contact '+w+'px: '+(mobile?'form first, single column':'information left, wider form right'),
+      mobile ? form.y+form.height<=info.y+1 && Math.abs(form.width-info.width)<2 :
+      info.x+info.width<=form.x+1 && Math.abs(form.y-info.y)<2 && form.width>info.width);
+   const email=await p.locator('#email').boundingBox(), phone=await p.locator('#phone').boundingBox();
+   ok('contact '+w+'px: personal details '+(mobile?'stack':'two columns'),
+      mobile ? email.y+email.height<=phone.y+1 : Math.abs(email.y-phone.y)<2 && email.x+email.width<=phone.x+1);
+   ok('contact '+w+'px: no horizontal overflow and usable inputs',
+      await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 &&
+        [...document.querySelectorAll('#contactForm input:not([type=hidden]):not([name=_gotcha]), #contactForm select, #contactForm textarea, #contactForm button')].every(e=>e.getBoundingClientRect().height>=44 && e.getBoundingClientRect().right<=document.documentElement.clientWidth+1)));
+   ok('contact '+w+'px: advertising topic preselected',await p.inputValue('#subject')==='advertising');
+   ok('contact '+w+'px: privacy link and all eight topics retained',
+      await p.locator('#contactForm a[href="/privacy/"]').count()===1 && await p.locator('#subject option').count()===9);
+   await c.close();
+ }
+ { const c=await ctx(b,390,800,true), p=await c.newPage();
+   p.on('pageerror',e=>errs.push('contact form: '+e.message));
+   // Exercise the real submission handler without sending a real enquiry.
+   let sent=0;
+   await c.route('https://formspree.io/**',r=>{sent++;return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});});
+   await p.goto(B+'/contact/?topic=business_listing#contact-form',{waitUntil:'load'});
+   ok('contact listing link selects business_listing',await p.inputValue('#subject')==='business_listing');
+   await p.fill('#fname','QA'); await p.fill('#email','qa@example.test'); await p.fill('#message','Mock enquiry');
+   await p.locator('#contactForm button[type=submit]').click();
+   await p.locator('#formSuccess').waitFor({state:'visible'});
+   ok('contact submission keeps success feedback and sends exactly once',sent===1 && await p.locator('#contactForm').isHidden());
+   await c.close();
+ }
+
  // ── Keyboard: skip link is first, focus is visible
  console.log('\nKEYBOARD');
  { const c=await ctx(b,1280,900); const p=await c.newPage();
