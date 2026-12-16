@@ -105,6 +105,7 @@ def updates_page():
       <a href="/kumbh-mela-2027/live-updates/">Kumbh live updates</a>
       <a href="/updates/feed.xml">Atom feed</a>
       <a href="/updates/feed.json">JSON feed</a>
+      <a href="https://www.google.com/preferences/favorites?q=nashiktourism.com" target="_blank" rel="noopener noreferrer">Find us in Google Favorites</a>
     </div>
   </div>
 </section>
@@ -202,11 +203,14 @@ def _iso(value):
 
 def feeds():
     live = content.live_updates()
-    updated = _iso(content.latest_stamp(live, "lastCheckedAt", "verifiedAt", "publishedAt")) or _iso(store.today().isoformat())
+    # Use the same modification date as the canonical NewsArticle. A date-only
+    # verification on publication day must not make an entry older than itself.
+    modified = {u["id"]: _iso(render.update_modified(u)) for u in live}
+    updated = max(modified.values(), key=store.parse_dt) if modified else _iso(store.today().isoformat())
     entries = []
     for u in live:
         link = SITE + render.update_url(u)
-        mod = _iso(u.get("verifiedAt") or u["publishedAt"])
+        mod = modified[u["id"]]
         entries.append("""  <entry>
     <id>tag:nashiktourism.com,2026:update:%(id)s</id>
     <title>%(title)s</title>
@@ -238,7 +242,7 @@ def feeds():
           "home_page_url": SITE + "/updates/", "feed_url": SITE + "/updates/feed.json", "language": "en-IN",
           "items": [{"id": "tag:nashiktourism.com,2026:update:" + u["id"], "url": SITE + render.update_url(u),
                      "title": u["title"], "content_text": u["summary"], "date_published": _iso(u["publishedAt"]),
-                     "date_modified": _iso(u.get("verifiedAt") or u["publishedAt"]), "tags": [u["category"]] + list(u.get("tags") or []),
+                     "date_modified": modified[u["id"]], "tags": [u["category"]] + list(u.get("tags") or []),
                      "_source": {"name": u["sourceName"], "url": u.get("sourceUrl"),
                                  "verified_at": u.get("verifiedAt"), "last_checked_at": u.get("lastCheckedAt"),
                                  "status": render.effective_status(u)}}
