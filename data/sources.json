@@ -472,14 +472,14 @@
     {
       "id": "trimbakeshwar-devasthan",
       "name": "Shri Trimbakeshwar temple trust / Devasthan",
-      "url": null,
+      "url": "https://www.trimbakeshwartrust.com/",
       "category": "attractions",
       "reliability": "official",
       "checkFrequency": "weekly",
-      "active": false,
-      "urlStatus": "to_be_confirmed",
+      "active": true,
+      "urlStatus": "located",
       "scope": "Darshan timings, special-darshan arrangements, festival closures",
-      "notes": "Official URL to be confirmed by an editor before activation."
+      "notes": "Closure notice checked on 16 December 2026. This does not confirm routine darshan hours, queues or reopening."
     },
     {
       "id": "editorial",

@@ -155,8 +155,8 @@ def advertise_page():
         asof = (" As of %s." % esc(fmt_date(stats["asOf"], short=True))) if stats.get("asOf") else ""
         stats_html = '<div class="adv-stats">%s</div><p class="matrix-note">Figures supplied by the site owner from the named source.%s</p>' % (cells, asof)
     else:
-        stats_html = ('<p class="placeholder-note">Audience statistics will be published here once they are confirmed from our analytics and '
-                      'Search Console. We do not quote traffic numbers we have not measured. Ask us for current figures when you enquire.</p>')
+        stats_html = ('<p class="placeholder-note">Tell us which visitors you want to reach and when your campaign will run. Ask for a dated audience report '
+                      'with the latest available GA4 and Google Search Console figures alongside your quote.</p>')
     labels = {"kumbh-banner":"Brand awareness","sponsored-guide":"Brand storytelling","featured-listing":"Business discovery","newsletter":"Subject to launch"}
     fm = "".join('<article class="adv-card"><span class="mini">%s</span><h3>%s</h3><p>%s</p></article>' %
                  (esc(labels.get(f["id"], "Advertising")), esc(f["name"]), esc(f["text"]))

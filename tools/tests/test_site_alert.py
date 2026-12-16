@@ -76,6 +76,17 @@ class BuiltPages(unittest.TestCase):
     def setUp(self):
         require_live_or_skip(self)
 
+    def test_temple_plans_offer_a_fallback_during_closure(self):
+        for path in ("/plan-your-trip/", "/blog/nashik-2-day-itinerary/"):
+            with self.subTest(path=path):
+                html = page(path)
+                self.assertIn("While the temple is closed", html)
+                self.assertIn("Godavari", html)
+                self.assertNotIn("shortest queues", html)
+                self.assertNotIn("6:00 AM — Trimbakeshwar Temple", html)
+                self.assertTrue(any("trimbakeshwar-temple-closed" in u["id"]
+                                    for u in sitealert.live_for(path)))
+
     def live_pairs(self):
         for a in sitealert.config():
             for p in a["pages"]:
@@ -90,7 +101,7 @@ class BuiltPages(unittest.TestCase):
                 h = page(p)
                 self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT -->"), 1)
                 self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT-CHIP -->"), 1)
-                body = re.search(r'<(?:article class="(?:article-body|dest-body)"|div class="places-wrap")[^>]*>\n?(.*)', h, re.S).group(1)   # the places hub has places-wrap, not an article
+                body = re.search(r'<(?:article class="(?:article-body|dest-body)"|section aria-labelledby="q-h"|div class="places-wrap")[^>]*>\n?(.*)', h, re.S).group(1)   # the places hub has places-wrap, not an article
                 self.assertTrue(body.lstrip().startswith("<!-- BEGIN:NT-SITE-ALERT -->"), "the full notice is the first element of the article body")
                 # the chip is directly under the page title, and links to this page's full notice
                 after_title = h[h.index("</h1>") + len("</h1>"):].lstrip()

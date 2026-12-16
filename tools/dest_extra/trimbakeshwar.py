@@ -22,7 +22,7 @@ DESCRIPTION = "Trimbakeshwar temple guide: darshan timings and queue, dress rule
 # Questions added to the FAQ (the visible FAQ and the FAQPage schema both read destinations.json > faqs; these are appended there).
 FAQS = [
     ("What are the Trimbakeshwar temple timings?",
-     "We have not verified the temple's opening hours, aarti times or any special-darshan timings, so we do not publish any. The temple trust's official website is not yet confirmed in our source list. Ask at the temple or check the trust's own notice before you travel, particularly around festival dates."),
+     "We have not verified the temple's opening hours, aarti times or any special-darshan timings, so we do not publish any. Check the temple trust's latest notice before you travel, particularly around festival dates."),
     ("How long is the darshan queue at Trimbakeshwar?",
      "We have no verified queue time. Queues lengthen considerably on auspicious days, so an ordinary weekday is very different from a festival day. If your dates are flexible, avoid festival and Amrut Snan dates."),
     ("Is there a dress code at Trimbakeshwar temple?",
@@ -61,8 +61,8 @@ def rules_table(caption, rows):
 
 
 def checked_note(what):
-    return ('<p class="prose"><strong>Source and last check.</strong> %s The temple trust&rsquo;s official website is not yet confirmed in our source list '
-            '(<a href="/sources/">our sources</a>), so nothing here comes from it. Reviewed %s.</p>' % (what, esc(render.fmt_date(REVIEWED, short=True))))
+    return ('<p class="prose"><strong>Source and last check.</strong> %s See the temple trust in '
+            '<a href="/sources/">our sources</a> for current notices. Reviewed %s.</p>' % (what, esc(render.fmt_date(REVIEWED, short=True))))
 
 
 def after_history():

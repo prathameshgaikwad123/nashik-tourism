@@ -776,8 +776,8 @@ DAY_SACRED = ("The sacred city", "spiritual heritage", [
 
 DAY_WINE = ("Trimbakeshwar and the vineyards", "spiritual wine nature", [
     ("Morning", [
-        ("6:00 AM &middot; Trimbakeshwar Temple", "Spiritual", "Allow the morning",
-         "about 29&ndash;30 km (roughly 55&ndash;60 minutes) out; arrive before 8 AM for the shortest queues. Kushavarta Kund is beside it.",
+        ("Breakfast in Nashik or Trimbakeshwar if open", "Spiritual", "Allow the morning",
+         "While the temple is closed, stay in Nashik for breakfast and a walk along the Godavari. Only plan darshan if the trust confirms access for your date. Allow time for the return trip before lunch.",
          "/discover-nashik/trimbakeshwar/"),
     ]),
     ("Afternoon", [
@@ -808,7 +808,7 @@ PLANS = [
      "days_list": [DAY_SACRED], "source": "/blog/nashik-2-day-itinerary/"},
     {"id": "plan-1-wine", "days": "1", "interests": "wine spiritual nature",
      "title": "One day &mdash; Trimbakeshwar and the vineyards",
-     "note": "Trimbakeshwar and the Panchavati ghats are planned as separate days throughout this site, so this one pairs the Jyotirlinga with the wine country instead of with the city ghats.",
+     "note": "Start by the river in Nashik, then head to the vineyards. Trimbakeshwar is an optional morning trip only when the temple is open.",
      "days_list": [DAY_WINE], "source": "/blog/nashik-2-day-itinerary/"},
     {"id": "plan-2", "days": "2", "interests": "spiritual heritage wine nature",
      "title": "Two days &mdash; the full itinerary",
