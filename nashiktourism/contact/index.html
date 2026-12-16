@@ -29,41 +29,59 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap" />
 <link rel="stylesheet" href="/style.css"/>
   <style>
-    .contact-hero{background:var(--dark);padding:8rem 5vw 4rem}
-    .contact-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--accent-warm);letter-spacing:-.02em;margin-bottom:.6rem}
-    .contact-hero p{color:var(--on-dark-muted);max-width:500px;font-size:1rem}
+    /* Match the shared page-head and section/inner layout used on /advertise/. */
+    #main > .page-head .ph-lede { max-width: 70ch; }
+    .contact-page .sec { padding: var(--s-8) var(--gutter); }
+    .contact-page .sec-title { font-size: clamp(1.35rem, 4vw, 1.8rem); }
+    .contact-page .sec-sub { margin-bottom: var(--s-4); }
+    .contact-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--s-6); align-items: start; }
+    .contact-info { grid-column: 1; grid-row: 1; min-width: 0; }
+    .contact-form-wrap { grid-column: 2; grid-row: 1; min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-6); }
+    .contact-card { display: flex; align-items: flex-start; gap: var(--s-3); margin-bottom: var(--s-3); padding: var(--s-4) var(--s-5); }
+    .contact-card .contact-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: var(--r-md); color: var(--primary); background: rgba(45, 27, 105, .07); }
+    .contact-card > div:last-child { min-width: 0; }
+    .contact-card h3 { font-family: var(--font-display); font-size: .98rem; font-weight: 800; color: var(--primary); line-height: 1.35; margin-bottom: var(--s-1); }
+    .contact-card p { font-size: .92rem; line-height: 1.55; color: var(--body-clr); margin: 0; }
+    .contact-card a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; font-size: .88rem; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+    .contact-response { display: flex; align-items: center; gap: var(--s-2); color: var(--muted); font-size: .88rem; margin-top: var(--s-2); }
+    .contact-response svg { flex-shrink: 0; color: var(--primary); }
+    #contact-form { scroll-margin-top: calc(var(--nav-top) + var(--s-4)); }
 
-    .contact-wrap{max-width:1000px;margin:0 auto;padding:4rem 5vw;display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:start}
+    /* Keep the existing Formspree fields, ids and submission hooks. */
+    .contact-page .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+    .contact-page .form-group { min-width: 0; margin-bottom: var(--s-4); }
+    .contact-page .form-group label { display: block; font-size: .88rem; font-weight: 700; color: var(--ink); margin-bottom: var(--s-1); }
+    .contact-page .form-group label small { color: var(--muted); font-size: .82rem; font-weight: 400; }
+    .contact-page .form-group input, .contact-page .form-group select, .contact-page .form-group textarea {
+      display: block; min-width: 0; min-height: var(--tap); width: 100%; padding: .75rem; border: 1px solid var(--border-strong);
+      border-radius: var(--r-md); font-family: var(--font-body); font-size: 1rem; color: var(--ink); background: var(--white);
+    }
+    .contact-page .form-group input:focus, .contact-page .form-group select:focus, .contact-page .form-group textarea:focus { border-color: var(--primary); }
+    .contact-page .form-group textarea { resize: vertical; min-height: 146px; }
+    .contact-page .form-group select { cursor: pointer; }
+    .contact-page .submit-btn { width: 100%; min-height: 48px; cursor: pointer; border: 0; }
+    .contact-page .submit-btn:disabled { opacity: .65; cursor: wait; }
+    .contact-privacy { color: var(--muted); font-size: .82rem; line-height: 1.6; margin-top: var(--s-2); }
+    .contact-privacy a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+    .form-error { background: rgba(169,70,17,.08); border: 1px solid rgba(169,70,17,.3); color: var(--saffron-deep); border-radius: var(--r-lg); padding: var(--s-3) var(--s-4); margin-top: var(--s-4); font-size: .9rem; }
+    .form-success { text-align: center; padding: var(--s-6); background: rgba(15,105,72,.08); border: 1px solid rgba(15,105,72,.25); border-radius: var(--r-lg); margin-top: var(--s-4); }
+    .form-success h3 { font-family: var(--font-display); color: var(--vine); font-size: 1rem; font-weight: 800; margin-bottom: var(--s-1); }
+    .form-success p { font-size: .875rem; color: var(--muted); margin: 0; }
 
-    /* Left — info cards */
-    .contact-info{display:flex;flex-direction:column;gap:1.25rem}
-    .contact-card{background:white;border:1px solid var(--border);border-radius:10px;padding:1.5rem}
-    .contact-card .icon{font-size:1.5rem;margin-bottom:.75rem}
-    .contact-card h3, .contact-card h2{font-family:var(--font-display);font-size:.85rem;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem}
-    .contact-card p{font-size:.875rem;color:var(--muted);line-height:1.6;margin:0}
-    .contact-card a{color:var(--primary);font-weight:600;text-decoration:none}
-    .contact-card a:hover{color:var(--saffron)}
+    .contact-quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-4); }
+    .contact-quick-grid a { display: block; min-width: 0; color: var(--ink); text-decoration: none; transition: border-color var(--dur-fast); }
+    .contact-quick-grid a:hover { border-color: var(--primary); }
+    .contact-quick-grid h3 { color: var(--primary); }
+    .contact-quick-grid p { color: var(--muted); }
 
-    /* Right — form */
-    .contact-form-wrap{background:white;border:1px solid var(--border);border-radius:10px;padding:2rem}
-    .contact-form-wrap h2{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--ink);margin-bottom:1.5rem}
-    .form-group{margin-bottom:1.25rem}
-    .form-group label{display:block;font-family:var(--font-display);font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
-    .form-group input,.form-group select,.form-group textarea{min-height:var(--tap);width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:6px;font-family:var(--font-body);font-size:.9rem;color:var(--ink);outline:none;transition:border-color .2s;background:white;-webkit-appearance:none}
-    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary)}
-    .form-group textarea{resize:vertical;min-height:120px}
-    .form-group select{cursor:pointer}
-    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-    .submit-btn{width:100%;padding:.9rem;background:var(--primary);color:white;border:none;border-radius:6px;font-family:var(--font-display);font-size:.875rem;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:background .2s,transform .2s}
-    .submit-btn:hover{background:var(--primary-light);transform:translateY(-1px)}
-    .form-error{background:rgba(169,70,17,.08);border:1px solid rgba(169,70,17,.3);color:var(--saffron-deep);border-radius:var(--r-lg);padding:.9rem 1.1rem;margin-bottom:1rem;font-size:.9rem}
-    .form-success{text-align:center;padding:2rem;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:8px;margin-top:1rem}
-    .form-success h3{font-family:var(--font-display);color:var(--vine);font-size:1rem;font-weight:800;margin-bottom:.4rem}
-    .form-success p{font-size:.875rem;color:var(--muted);margin:0}
-
-    @media(max-width:768px){
-      .contact-wrap{grid-template-columns:1fr}
-      .form-row{grid-template-columns:1fr}
+    @media (max-width: 760px) {
+      .contact-page .sec { padding-block: var(--s-6); }
+      .contact-wrap, .contact-page .form-row, .contact-quick-grid { grid-template-columns: minmax(0, 1fr); }
+      .contact-form-wrap { grid-column: 1; grid-row: 1; padding: var(--s-4); }
+      .contact-info { grid-column: 1; grid-row: 2; }
+      .contact-page .form-row { gap: 0; }
+      .contact-page .form-group { margin-bottom: var(--s-3); }
+      .contact-card { padding: var(--s-4); }
     }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nashiktourism.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://nashiktourism.com/contact/"}]}</script>
@@ -219,102 +237,109 @@
 </header>
 
 <main id="main">
-<div class="contact-hero">
-  <div class="breadcrumb"><a href="/">Home</a> <span>&#8250;</span> Contact Us</div>
-  <h1>Contact Us</h1>
-  <p>Questions about Nashik, Kumbh Mela 2027, partnerships or listing your business? We'd love to hear from you.</p>
-</div>
-
-<div class="contact-wrap">
-
-  <!-- Info cards -->
-  <div class="contact-info">
-    <div class="contact-card">
-      <div class="icon">&#9993;&#65039;</div>
-      <h2>General Enquiries</h2>
-      <p>For travel questions, Kumbh Mela 2027 information, or anything about Nashik — use the contact form and we'll respond within 24&ndash;48 hours.</p>
-    </div>
-
-    <div class="contact-card">
-      <div class="icon">&#127968;</div>
-      <h3>List Your Business</h3>
-      <p>Are you a hotel, guest house, dharamshala, tour operator or local business in Nashik? Get featured on NashikTourism.com and reach pilgrims and tourists planning their Kumbh Mela 2027 visit.</p>
-    </div>
-
-    <div class="contact-card">
-      <div class="icon">&#128227;</div>
-      <h3>Advertising &amp; Partnerships</h3>
-      <p>Interested in sponsored content, banner advertising or a travel partnership? Select "Advertising" in the enquiry type and tell us about your brand.</p>
-    </div>
-
-    <div class="contact-card">
-      <div class="icon">&#9989;</div>
-      <h3>Content &amp; Corrections</h3>
-      <p>Spotted an error or have updated information about Nashik or Kumbh Mela 2027? We appreciate corrections and always credit contributors.</p>
-    </div>
+<section class="page-head">
+  <div class="ph-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Contact</span></nav>
+    <p class="ph-eyebrow">Enquiries &amp; partnerships</p>
+    <h1>Contact Us</h1>
+    <p class="ph-lede">Have a question about Nashik or Kumbh Mela 2027? Get in touch for travel enquiries, business listings, advertising partnerships and editorial feedback.</p>
   </div>
+</section>
 
-  <!-- Form -->
-  <div class="contact-form-wrap">
-    <h2>Send Us a Message</h2>
-    <form id="contactForm" action="https://formspree.io/f/mrerqbek" method="POST">
-      <div class="form-row">
-        <div class="form-group">
-          <label for="fname">First Name</label>
-          <input type="text" id="fname" name="first_name" placeholder="First Name" required/>
+<div class="contact-page">
+  <section class="sec">
+    <div class="inner contact-wrap">
+      <!-- Form first in the DOM and on mobile; desktop positions it on the right. -->
+      <div class="contact-form-wrap" id="contact-form">
+        <h2 class="sec-title">Send us a message</h2>
+        <p class="sec-sub">Fill in the form below and our team will get back to you.</p>
+        <form id="contactForm" action="https://formspree.io/f/mrerqbek" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First name *</label>
+              <input type="text" id="fname" name="first_name" autocomplete="given-name" placeholder="First name" required/>
+            </div>
+            <div class="form-group">
+              <label for="lname">Last name <small>(optional)</small></label>
+              <input type="text" id="lname" name="last_name" autocomplete="family-name" placeholder="Last name"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email address *</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required/>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone <small>(optional)</small></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Enquiry type *</label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>Select a topic</option>
+              <option value="travel_query">Travel / Kumbh Mela 2027 Query</option>
+              <option value="business_listing">List My Business</option>
+              <option value="press">Press &amp; Media</option>
+              <option value="advertising">Advertising &amp; Partnership</option>
+              <option value="kumbh_updates">Kumbh 2027 updates sign-up</option>
+              <option value="content">Content / Corrections</option>
+              <option value="privacy">Privacy: delete or correct my details</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+          </div>
+          <!-- Honeypot spam protection -->
+          <input type="text" name="_gotcha" style="display:none" autocomplete="off" tabindex="-1"/>
+          <input type="hidden" name="_subject" value="New message from NashikTourism.com"/>
+          <button type="submit" class="btn btn-purple submit-btn">Send Message &#8594;</button>
+          <p class="contact-privacy">Your information is used to respond to your enquiry. Read our <a href="/privacy/">Privacy Policy</a>.</p>
+        </form>
+        <p class="form-error" id="formError" role="alert" tabindex="-1" hidden></p>
+        <div class="form-success" id="formSuccess" role="status" hidden>
+          <h3>&#10003; Message Sent!</h3>
+          <p>Thank you for reaching out. We aim to respond within 24&ndash;48 hours.</p>
         </div>
-        <div class="form-group">
-          <label for="lname">Last Name</label>
-          <input type="text" id="lname" name="last_name" placeholder="Last Name"/>
-        </div>
       </div>
 
-      <div class="form-group">
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" placeholder="you@email.com" required/>
+      <div class="contact-info">
+        <h2 class="sec-title">How can we help?</h2>
+        <p class="sec-sub">Connect with the team at NashikTourism.com.</p>
+        <article class="adv-card contact-card">
+          <span class="contact-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><h3>General enquiries</h3><p>Travel planning, destinations, transport and Kumbh Mela 2027 information.</p></div>
+        </article>
+        <article class="adv-card contact-card">
+          <span class="contact-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3 10 14-5v14L3 14zM7 15l2 5M20 9v6"/></svg></span>
+          <div><h3>Advertising &amp; partnerships</h3><p>Promote your brand through sponsored guides, banner advertising and long-term partnerships.</p><a href="/advertise/">Explore advertising options &#8594;</a></div>
+        </article>
+        <article class="adv-card contact-card">
+          <span class="contact-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1m-6 4h1m4 0h1m-5 8v-4h4v4"/></svg></span>
+          <div><h3>List your business</h3><p>Hotels, guest houses, dharamshalas, tour operators and local businesses.</p><a href="/contact/?topic=business_listing#contact-form">Enquire about listings &#8594;</a></div>
+        </article>
+        <article class="adv-card contact-card">
+          <span class="contact-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8m-8 4h5"/></svg></span>
+          <div><h3>Press, content &amp; corrections</h3><p>Media enquiries, updated information and suggestions to improve our travel guides.</p></div>
+        </article>
+        <p class="contact-response"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>We aim to respond within 24&ndash;48 hours.</p>
       </div>
-
-      <div class="form-group">
-        <label for="phone">Phone (Optional)</label>
-        <input type="tel" id="phone" name="phone" placeholder="+91 00 0000 0000"/>
-      </div>
-
-      <div class="form-group">
-        <label for="subject">Enquiry Type</label>
-        <select id="subject" name="subject" required>
-          <option value="" disabled selected>Select a topic</option>
-          <option value="travel_query">Travel / Kumbh Mela 2027 Query</option>
-          <option value="business_listing">List My Business</option>
-          <option value="press">Press &amp; Media</option>
-          <option value="advertising">Advertising &amp; Partnership</option>
-          <option value="kumbh_updates">Kumbh 2027 updates sign-up</option>
-          <option value="content">Content / Corrections</option>
-          <option value="privacy">Privacy: delete or correct my details</option>
-          <option value="other">Other</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
-      </div>
-
-      <!-- Honeypot spam protection -->
-      <input type="text" name="_gotcha" style="display:none"/>
-      <input type="hidden" name="_subject" value="New message from NashikTourism.com"/>
-
-      <button type="submit" class="submit-btn">Send Message &#8594;</button>
-    </form>
-
-    <p class="form-error" id="formError" role="alert" tabindex="-1" hidden></p>
-    <div class="form-success" id="formSuccess" hidden>
-      <h3>&#10003; Message Sent!</h3>
-      <p>Thank you for reaching out. We'll get back to you within 24&ndash;48 hours.</p>
     </div>
-  </div>
+  </section>
 
+  <section class="sec sec-alt">
+    <div class="inner">
+      <h2 class="sec-title">Useful links</h2>
+      <div class="contact-quick-grid">
+        <a class="adv-card" href="/kumbh-mela-2027/"><h3>Kumbh Mela 2027 &#8594;</h3><p>Dates, travel information and updates.</p></a>
+        <a class="adv-card" href="/plan-your-trip/"><h3>Plan your trip &#8594;</h3><p>Itineraries, transport and destinations.</p></a>
+        <a class="adv-card" href="/advertise/"><h3>Advertise with us &#8594;</h3><p>Advertising and business opportunities.</p></a>
+      </div>
+    </div>
+  </section>
 </div>
-
 </main>
 
 <footer>
