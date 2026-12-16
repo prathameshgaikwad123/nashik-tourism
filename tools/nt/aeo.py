@@ -189,14 +189,16 @@ def source_list(groups, heading="Sources, by claim", hid="sources-by-claim"):
     return '<section class="source-list" aria-labelledby="%s"><h2 id="%s">%s</h2><ul>%s</ul></section>' % (hid, hid, esc(heading), "".join(items))
 
 
-def byline(updated, verified=None, published=None):
+def byline(updated, verified=None, published=None, *, path=""):
+    # Sponsored posts render their own disclosure instead of this editorial byline.
+    editor = ' &middot; <span class="editor-credit">Editor: Pratham.G</span>' if path.startswith("/blog/") else ""
     a = author()
     ver = ("Last verified: Verified <time datetime=\"%s\">%s</time>" % (esc(verified), esc(fmt_date(verified, short=True)))) if verified \
         else "Based on the sources listed below"
     pub = (' &middot; Published <time datetime="%s">%s</time>' % (esc(published), esc(fmt_date(published, short=True)))) if published else ""
-    return ('<!-- BEGIN:NT-BYLINE -->\n<p class="byline" data-byline>By <a href="%s" rel="author">%s</a>'
+    return ('<!-- BEGIN:NT-BYLINE -->\n<p class="byline" data-byline>By <a href="%s" rel="author">%s</a>%s'
             ' &middot; Last updated <time datetime="%s">%s</time>%s &middot; %s</p>\n<!-- END:NT-BYLINE -->'
-            % (esc(a["path"]), esc(a["byline"]), esc(updated), esc(fmt_date(updated, short=True)), pub, ver))
+            % (esc(a["path"]), esc(a["byline"]), editor, esc(updated), esc(fmt_date(updated, short=True)), pub, ver))
 
 
 def sponsored_label(text="Sponsored"):

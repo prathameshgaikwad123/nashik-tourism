@@ -46,7 +46,7 @@ def build(path, *, title, h1, lede, description, crumbs, body, side="", faq=None
     n = aeo.word_count(quick) if quick else 0
     if quick and not 40 <= n <= 60:
         raise SystemExit("ERROR: %s quick answer is %d words (must be 40-60)" % (path, n))
-    by = aeo.byline(modified, meta.get("lastVerified"), published)
+    by = aeo.byline(modified, meta.get("lastVerified"), published, path=path)
     head = pagekit.page_head(h1, lede, crumbs=crumbs, eyebrow=topic_label, extra=by)
     faq_block = faq_html(faq) if faq else ""
     article = """<div class="article-wrap">
