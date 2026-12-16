@@ -151,6 +151,8 @@
     .home-overview .section-sub a { color: var(--primary); text-decoration: underline; }
     .home-overview .explore-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--s-3); }
     .home-discovery .xcard { grid-column: auto; height: clamp(155px,13vw,205px); min-width: 0; border-radius: 11px; }
+    /* Above-the-fold images must not wait for a reveal animation. */
+    .js .home-discovery .xcard.fade-up { opacity: 1; transform: none; transition: none; }
     .home-discovery .xcard-ov { background: linear-gradient(0deg,#130d16f5,rgba(22,11,26,.55) 42%,transparent 82%); }
     .home-discovery .xcard-body { padding: 10px 12px; }
     .home-discovery .xtag { max-width: 100%; font-size: .57rem; letter-spacing: .035em; padding: 2px 6px; margin-bottom: 5px; background: #201330d9; color: #ffdb96; white-space: normal; }
