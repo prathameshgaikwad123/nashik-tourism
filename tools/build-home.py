@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate the homepage (index.html): utility first, identity second.
+Generate the homepage (index.html): compact discovery layout with verified utilities.
 
     Header
     Search Nashik                 <- hero: the question, a search box, popular searches
@@ -15,10 +15,9 @@ Generate the homepage (index.html): utility first, identity second.
     About / Trust                 <- preserved, plus the river story
     Footer
 
-Nothing decorative sits above the answers: the hero is only as tall as its
-content, and its photograph is applied by CSS at 720px+ so phones never download
-it. Sections that survived from the previous homepage live in
-tools/templates/home/ so their copy and markup are unchanged.
+The discovery band follows the compact hero, with original repository imagery.
+All source-checked modules, phase behavior and existing editorial sections remain.
+Homepage-specific presentation lives in tools/templates/home/.
 """
 import importlib.util
 import json
@@ -148,7 +147,8 @@ def guides_cards():
 
 
 HOME_CSS_EXTRA = """    .home-hero { background-color: var(--dark); }
-    @media (min-width: 720px) { .home-hero { background-image: linear-gradient(to bottom, rgba(15,10,30,0.74) 0%%, rgba(15,10,30,0.82) 55%%, rgba(15,10,30,0.96) 100%%), url('%s'); background-size: cover; background-position: center; } .home-hero::after { display: none; } }
+    .home-hero::before { content: ""; position: absolute; inset: 0 0 0 35%%; background: url('%s') right center/cover no-repeat; z-index: -2; }
+    @media (max-width: 600px) { .home-hero::before { inset: 0 0 auto; height: 220px; background-image: url('%s'); background-position: center 42%%; } }
     .hh-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: 0 0 var(--s-5); }
     .home-hero .kc-count { margin: var(--s-5) 0 0; }
     .home-hero h1 em { font-style: normal; color: var(--accent-warm); }
@@ -171,11 +171,11 @@ def main():
     <p class="hh-eyebrow">Independent &middot; verified &middot; current</p>
     <h1 id="home-h1">The <em>Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</em>: what you need to know, right now.</h1>
     <p class="hh-sub">Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela &mdash; and Nashik beyond it. Every fact with its source and the date we last checked it.</p>
-    <p class="hh-cta"><a class="btn btn-primary" href="/kumbh-mela-2027/">Kumbh Mela 2027 guide</a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance</a></p>
+    <p class="hh-cta"><a class="btn btn-primary" href="/kumbh-mela-2027/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>Kumbh Mela 2027 guide <span aria-hidden="true">&rarr;</span></a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-12A7 7 0 1 0 5 9c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Nashik to Trimbakeshwar distance <span aria-hidden="true">&rarr;</span></a></p>
     <form class="hh-form" role="search" action="/search/" method="get">
       <label class="hh-label" for="hh-q">What are you looking for in Nashik?</label>
       <div class="hh-search">
-        <input id="hh-q" name="q" type="search" placeholder="e.g. Trimbakeshwar timing" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+        <input id="hh-q" name="q" type="search" placeholder="What are you looking for in Nashik? (e.g. Trimbakeshwar timing, Kumbh dates)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
         <button type="submit" aria-label="Search"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span class="hh-btn-label">Search</span></button>
       </div>
     </form>
@@ -223,13 +223,13 @@ def main():
 </section>""", 1)
 
     body = "\n".join([
-        live_band, hero, now_strip(built), k_top, intent, latest_updates_block(),
-        tpl("explore.html"), tpl("plan.html"), tpl("dur.html"), guides_hdr, k_reduced,
+        live_band, hero, tpl("explore.html"), now_strip(built), k_top, intent, latest_updates_block(),
+        tpl("plan.html"), tpl("dur.html"), guides_hdr, k_reduced,
         tpl("about.html"), tpl("split.html"), trust, tpl("partnership.html"),
         '<script type="application/json" id="nt-phases">%s</script>' % json.dumps(lifecycle.client_payload()).replace("</", "<\\/"),
         '<script src="/now.js" defer></script>'])
 
-    css = HOME_CSS_EXTRA % HERO_IMG + "\n" + open(os.path.join(TPL, "home.css"), encoding="utf-8").read()
+    css = HOME_CSS_EXTRA % (HERO_IMG, HERO_IMG.replace("w_1600/", "w_640/")) + "\n" + open(os.path.join(TPL, "home.css"), encoding="utf-8").read()
     ld = [
         aeo.organization_ld(),
         aeo.website_ld(),
