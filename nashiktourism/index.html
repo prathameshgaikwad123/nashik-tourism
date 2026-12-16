@@ -113,7 +113,8 @@
   </script>
   <style>
     .home-hero { background-color: var(--dark); }
-    @media (min-width: 720px) { .home-hero { background-image: linear-gradient(to bottom, rgba(15,10,30,0.74) 0%, rgba(15,10,30,0.82) 55%, rgba(15,10,30,0.96) 100%), url('https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_16:9,w_1600/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg'); background-size: cover; background-position: center; } .home-hero::after { display: none; } }
+    .home-hero::before { content: ""; position: absolute; inset: 0 0 0 35%; background: url('https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_16:9,w_1600/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg') right center/cover no-repeat; z-index: -2; }
+    @media (max-width: 600px) { .home-hero::before { inset: 0 0 auto; height: 220px; background-image: url('https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_16:9,w_640/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg'); background-position: center 42%; } }
     .hh-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: 0 0 var(--s-5); }
     .home-hero .kc-count { margin: var(--s-5) 0 0; }
     .home-hero h1 em { font-style: normal; color: var(--accent-warm); }
@@ -234,6 +235,139 @@
     }
     @media(max-width:560px){
       .dur-picks{grid-template-columns:1fr;}
+    }
+
+    /* Approved compact homepage layout. Scoped to this generated page only. */
+    #main > .home-hero { background: #301244; padding: calc(var(--nav-h) + var(--s-3)) max(var(--gutter), 4vw) var(--s-5); }
+    #main > .home-hero::after { display: block; background: linear-gradient(90deg,#301244 0%,#301244f5 29%,#301244e0 42%,#30124472 62%,#3012440d 90%); }
+    .home-hero .hh-inner { max-width: 1520px; padding-inline: clamp(0px, 2vw, 32px); }
+    .home-hero h1 { max-width: 18.5em; font-size: clamp(2rem,3.2vw,3.45rem); line-height: 1.1; letter-spacing: -.025em; padding-left: 20px; position: relative; margin-bottom: var(--s-3); }
+    .home-hero h1::before { content: ""; position: absolute; left: 0; top: .13em; bottom: .12em; width: 4px; background: var(--accent-warm); border-radius: 4px; }
+    .home-hero .hh-eyebrow { margin-bottom: var(--s-2); }
+    .home-hero .hh-sub { max-width: 70ch; margin: 0 0 var(--s-4) 20px; line-height: 1.5; }
+    .home-hero .hh-cta { margin: 0 0 var(--s-4) 20px; gap: var(--s-3); }
+    .home-hero .hh-cta .btn { border-radius: 9px; padding: .7rem 1.1rem; min-height: 46px; font-size: .89rem; gap: .65rem; }
+    .home-hero .hh-cta svg { flex: none; width: 21px; height: 21px; }
+    .home-gold-btn, .home-hero .hh-search button { background: linear-gradient(135deg,#b9530b,#a94611); color: #fff; }
+    .home-gold-btn:hover, .home-hero .hh-search button:hover { background: var(--saffron-deep-h); color: #fff; }
+    .home-hero .hh-form { margin-left: 14px; max-width: 860px; }
+    .home-hero .hh-label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+    .home-hero .hh-search { max-width: 100%; padding: 4px 5px 4px 8px; align-items: center; border: 1px solid #f4dfbf; border-radius: 40px; }
+    .home-hero .hh-search input { height: 44px; min-width: 0; }
+    .home-hero .hh-search button { min-height: 44px; border-radius: 28px; padding-inline: var(--s-4); }
+    .home-hero .hh-search .hh-btn-label { display: inline; }
+    .home-hero .hh-try { margin: var(--s-2) 0 0 14px; gap: var(--s-2); max-width: 900px; }
+    .home-hero .hh-try a { padding-inline: var(--s-3); font-size: .75rem; }
+    .home-hero .kc-count { margin: var(--s-2) 0 0 14px; max-width: 900px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding: 7px 12px; }
+    .home-hero .kc-count .kc-num { font-size: 1.1rem; }
+    .home-hero .kc-count .kc-title, .home-hero .kc-count .kc-meta, .home-hero .kc-count .kc-status { margin: 0; font-size: .75rem; }
+    .home-hero .hh-social { position: static; justify-content: flex-end; margin-top: var(--s-2); }
+    .home-discovery { background: var(--cream); padding: var(--s-5) max(var(--gutter), 3vw) var(--s-8); }
+    .home-overview, .home-highlights, .home-more-explore { max-width: 1520px; margin-inline: auto; }
+    .home-overview { display: grid; grid-template-columns: minmax(0,2.45fr) minmax(280px,1fr); gap: var(--s-5); align-items: stretch; }
+    .home-overview .explore-sec { padding: 0; min-width: 0; background: transparent; }
+    .home-sectionhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-2); }
+    .home-sectionhead .section-eyebrow { margin: 0 0 2px; font-size: .67rem; }
+    .home-sectionhead h2 { font-family: var(--font-display); font-size: clamp(1.3rem,2vw,1.95rem); line-height: 1.18; letter-spacing: -.025em; margin: 0; color: var(--ink); font-weight: 900; }
+    .home-sectionhead h2 span { color: var(--saffron-deep); }
+    .home-sectionhead > p { flex: 1; min-width: 12rem; font-size: .86rem; color: var(--muted); }
+    .home-more { font-size: .82rem; font-weight: 700; color: var(--primary); display: inline-flex; align-items: center; gap: 5px; min-height: var(--tap); }
+    .home-more:hover { text-decoration: underline; }
+    .home-overview .section-sub { max-width: none; margin: 0 0 var(--s-3); font-size: .85rem; line-height: 1.45; }
+    .home-overview .section-sub a { color: var(--primary); text-decoration: underline; }
+    .home-overview .explore-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--s-3); }
+    .home-discovery .xcard { grid-column: auto; height: clamp(155px,13vw,205px); min-width: 0; border-radius: 11px; }
+    .home-discovery .xcard-ov { background: linear-gradient(0deg,#130d16f5,rgba(22,11,26,.55) 42%,transparent 82%); }
+    .home-discovery .xcard-body { padding: 10px 12px; }
+    .home-discovery .xtag { max-width: 100%; font-size: .57rem; letter-spacing: .035em; padding: 2px 6px; margin-bottom: 5px; background: #201330d9; color: #ffdb96; white-space: normal; }
+    .home-dest-title { display: flex; align-items: center; gap: 8px; }
+    .home-dest-title svg { width: 23px; height: 23px; flex: none; color: #fff; }
+    .home-discovery .home-dest-title h3 { font-size: clamp(.83rem,1.12vw,1.08rem); line-height: 1.18; min-width: 0; color: #fff; margin: 0; overflow-wrap: anywhere; }
+    .home-dest-arrow { display: grid; place-items: center; margin-left: auto; flex: 0 0 27px; height: 27px; border: 1px solid #ffffffa0; background: #ffffff25; border-radius: 50%; font-size: 1.3rem; line-height: 1; }
+    .home-discovery .xcard p, .home-discovery .xcard .xarrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); display: block; }
+    .home-kumbh-quick { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--s-5); background: linear-gradient(110deg,#281044,#4a2057); color: #fff; border-radius: var(--r-xl); }
+    .home-kumbh-quick h2 { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.45rem,2vw,1.9rem); line-height: 1.15; margin-bottom: var(--s-2); }
+    .home-kumbh-quick h2 em { font-style: normal; color: var(--accent-warm); }
+    .home-kumbh-quick svg { color: var(--accent-warm); flex: none; }
+    .home-kumbh-quick > p { color: #f1eaf8; font-size: .87rem; line-height: 1.5; }
+    .home-kumbh-links { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; margin: var(--s-4) 0; }
+    .home-kumbh-links a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; gap: 6px; color: #fff; text-align: center; font-size: .72rem; line-height: 1.15; border-right: 1px solid #ffffff30; }
+    .home-kumbh-links a:last-child { border-right: 0; }
+    .home-kumbh-links a:hover { color: var(--accent-warm); }
+    .home-kumbh-quick .btn { width: 100%; text-align: center; padding: .75rem; font-size: .82rem; }
+    .home-highlights, .home-more-explore { padding: var(--s-5) 0 0; }
+    .home-highlight-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--s-3); }
+    .home-highlight, .home-more-link { display: flex; align-items: center; gap: var(--s-3); min-width: 0; padding: 12px; background: var(--white); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--sh-1); color: var(--ink); }
+    .home-highlight:hover, .home-more-link:hover { border-color: var(--saffron-deep); }
+    .home-highlight-icon { display: grid; place-items: center; flex: 0 0 44px; height: 44px; background: #fff4e7; color: var(--saffron-deep); border-radius: var(--r-lg); }
+    .home-highlight strong, .home-more-link strong { display: block; font-family: var(--font-display); font-size: .85rem; line-height: 1.25; font-weight: 800; }
+    .home-highlight small, .home-more-link small { display: block; font-size: .78rem; line-height: 1.35; color: var(--muted); margin-top: 4px; }
+    .home-highlight-go, .home-more-link > span:last-child { margin-left: auto; flex-shrink: 0; color: var(--primary); }
+    .home-more-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s-3); }
+    .home-more-grid .xcard { height: 145px; }
+    .home-more-link { align-items: center; }
+    #main > .sec, #main > .plan-sec, #main > .dur-sec, #main > .blog-sec, #main > .about-sec, #main > .split-sec, #main > .trust-sec { padding-block: clamp(28px,3vw,48px); }
+    #main > .plan-sec > *, #main > .blog-sec > *, #main > .trust-sec > * { max-width: var(--wrap); margin-inline: auto; }
+    #main > .sec[aria-labelledby="up-h"] .update-list { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+    #main > .sec[aria-labelledby="up-h"] .update-card { min-width: 0; overflow-wrap: anywhere; }
+    #main > .blog-sec .blog-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    #main > .blog-sec .bcard .bcard-img { height: auto; aspect-ratio: 16/10; }
+    #main > .blog-sec .bcard .bcard-body { padding: var(--s-4); }
+    #main > .blog-sec .bcard h3 { font-size: 1rem; }
+    @media (max-width: 1200px) {
+      .home-overview { gap: var(--s-3); grid-template-columns: minmax(0,2.2fr) minmax(260px,1fr); }
+      .home-dest-title svg { display: none; }
+      .home-discovery .xcard-body { padding: 9px; }
+      .home-dest-arrow { flex-basis: 23px; height: 23px; }
+      .home-kumbh-quick { padding: var(--s-4); }
+      .home-highlight { padding: 10px; gap: var(--s-2); }
+      .home-highlight-icon { flex-basis: 38px; height: 38px; }
+    }
+    @media (max-width: 1050px) {
+      .home-overview { grid-template-columns: minmax(0,1fr); }
+      .home-kumbh-quick { padding: var(--s-5); }
+      .home-highlight-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .home-discovery .home-dest-title h3 { font-size: .95rem; }
+      #main > .blog-sec .blog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 600px) {
+      #main > .home-hero { padding: calc(var(--nav-h) + 84px) 16px var(--s-4); }
+      #main > .home-hero::after { background: linear-gradient(180deg,#30124444 0,#301244ab 100px,#301244 220px); }
+      .home-hero .hh-inner { padding: 0; }
+      .home-hero h1 { font-size: clamp(1.75rem,7.5vw,2.2rem); padding-left: 12px; line-height: 1.13; }
+      .home-hero h1::before { width: 3px; }
+      .home-hero .hh-sub { margin: 0 0 var(--s-3) 12px; font-size: .92rem; }
+      .home-hero .hh-cta { margin: 0 0 var(--s-3); display: grid; grid-template-columns: minmax(0,1fr); gap: var(--s-2); }
+      .home-hero .hh-cta .btn { width: 100%; padding: .65rem .7rem; font-size: .82rem; text-align: center; }
+      .home-hero .hh-cta svg { width: 19px; height: 19px; }
+      .home-hero .hh-form, .home-hero .hh-try, .home-hero .kc-count { margin-left: 0; }
+      .home-hero .hh-search { padding-left: 3px; }
+      .home-hero .hh-search input { padding-inline: 10px; font-size: 1rem; }
+      .home-hero .hh-search button { padding-inline: 12px; }
+      .home-hero .hh-try { gap: 5px; }
+      .home-hero .hh-try a { font-size: .7rem; padding-inline: 9px; }
+      .home-hero .kc-count { max-width: 100%; }
+      .home-hero .kc-count .kc-meta { flex-basis: 100%; }
+      .home-discovery { padding: var(--s-4) 16px var(--s-6); }
+      .home-overview .explore-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s-2); }
+      .home-discovery .xcard { height: clamp(140px,39vw,190px); }
+      .home-discovery .home-dest-title h3 { font-size: .84rem; }
+      .home-dest-title { gap: 5px; }
+      .home-dest-arrow { flex-basis: 22px; height: 22px; font-size: 1rem; }
+      .home-sectionhead { align-items: baseline; }
+      .home-sectionhead > p { font-size: .83rem; }
+      .home-kumbh-quick { padding: var(--s-4); }
+      .home-highlight-grid { gap: var(--s-2); }
+      .home-highlight { align-items: flex-start; flex-wrap: wrap; position: relative; padding: 10px; gap: 7px; }
+      .home-highlight > span:nth-child(2) { flex-basis: 100%; }
+      .home-highlight-go { position: absolute; right: 10px; top: 15px; }
+      .home-more-grid { grid-template-columns: minmax(0,1fr); gap: var(--s-2); }
+      .home-more-grid .xcard { height: 180px; }
+      #main > .sec[aria-labelledby="up-h"] .update-list, #main > .blog-sec .blog-grid { grid-template-columns: minmax(0,1fr); }
+    }
+    @media (max-width: 360px) {
+      .home-discovery .home-dest-title h3 { font-size: .78rem; }
+      .home-dest-arrow { flex-basis: 19px; height: 19px; }
     }
 
   </style>
@@ -397,11 +531,11 @@
     <p class="hh-eyebrow">Independent &middot; verified &middot; current</p>
     <h1 id="home-h1">The <em>Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</em>: what you need to know, right now.</h1>
     <p class="hh-sub">Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela &mdash; and Nashik beyond it. Every fact with its source and the date we last checked it.</p>
-    <p class="hh-cta"><a class="btn btn-primary" href="/kumbh-mela-2027/">Kumbh Mela 2027 guide</a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance</a></p>
+    <p class="hh-cta"><a class="btn btn-primary home-gold-btn" href="/kumbh-mela-2027/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>Kumbh Mela 2027 guide <span aria-hidden="true">&rarr;</span></a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-12A7 7 0 1 0 5 9c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Nashik to Trimbakeshwar distance <span aria-hidden="true">&rarr;</span></a></p>
     <form class="hh-form" role="search" action="/search/" method="get">
       <label class="hh-label" for="hh-q">What are you looking for in Nashik?</label>
       <div class="hh-search">
-        <input id="hh-q" name="q" type="search" placeholder="e.g. Trimbakeshwar timing" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+        <input id="hh-q" name="q" type="search" placeholder="What are you looking for in Nashik? (e.g. Trimbakeshwar timing, Kumbh dates)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
         <button type="submit" aria-label="Search"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span class="hh-btn-label">Search</span></button>
       </div>
     </form>
@@ -415,6 +549,115 @@
     <ul class="hh-social" aria-label="Follow Nashik Tourism"><li><a href="https://www.facebook.com/nashiktourismdotcom" target="_blank" rel="noopener noreferrer me" aria-label="Nashik Tourism on Facebook (opens in a new tab)"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8S15.6 3.5 14.3 3.5c-2.7 0-4.4 1.6-4.4 4.5v2.5H7v3.3h2.9V22h3.6Z"/></svg></a></li><li><a href="https://www.instagram.com/nashiktrvl/" target="_blank" rel="noopener noreferrer me" aria-label="Nashik Tourism on Instagram (opens in a new tab)"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></a></li></ul>
   </div>
 </section>
+<div class="home-discovery">
+<div class="home-overview">
+<section class="explore-sec" aria-labelledby="explore-h">
+  <div class="home-sectionhead">
+    <div><p class="section-eyebrow">Where to Go</p><h2 class="section-title" id="explore-h">Explore <span>Nashik Destinations</span></h2></div>
+    <a class="home-more" href="/discover-nashik/">View all destinations <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <p class="section-sub">From sacred ghats to sunlit vineyards &mdash; Nashik is unlike anywhere else in India. <a href="/discover-nashik/">See all places to visit in Nashik</a>.</p>
+  <div class="explore-grid">
+    <a href="/discover-nashik/trimbakeshwar/" class="xcard fade-up">
+      <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_960/v1775379429/steptodown.com223977_zhfdrg.jpg"
+           srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_640/v1775379429/steptodown.com223977_zhfdrg.jpg 640w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_960/v1775379429/steptodown.com223977_zhfdrg.jpg 960w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_1600/v1775379429/steptodown.com223977_zhfdrg.jpg 1600w"
+           sizes="(max-width: 600px) 46vw, (max-width: 1050px) 24vw, 17vw"
+           width="960" height="480" alt="Trimbakeshwar Temple set against the Brahmagiri hills" loading="lazy" decoding="async" />
+      <div class="xcard-ov"></div>
+      <div class="xcard-body">
+        <span class="xtag">Jyotirlinga &middot; Spiritual</span>
+        <div class="home-dest-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v2M9 8h6l-3-4ZM7 12h10l-2-4H9ZM5 17h14l-2-5H7ZM3 21h18M6 17v4m12-4v4m-6-4v4"/></svg><h3>Trimbakeshwar Temple</h3><span class="home-dest-arrow" aria-hidden="true">&rsaquo;</span></div>
+        <p>One of the twelve Jyotirlingas, in the hills near the source of the Godavari.</p>
+        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <a href="/discover-nashik/panchavati/" class="xcard fade-up">
+      <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_640/v1775367941/steptodown.com803697_wj0xe2.jpg"
+           srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_440/v1775367941/steptodown.com803697_wj0xe2.jpg 440w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_640/v1775367941/steptodown.com803697_wj0xe2.jpg 640w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_900/v1775367941/steptodown.com803697_wj0xe2.jpg 900w"
+           sizes="(max-width: 600px) 46vw, (max-width: 1050px) 24vw, 17vw"
+           width="640" height="640" alt="Steps leading down to Ramkund on the Godavari at Panchavati" loading="lazy" decoding="async" />
+      <div class="xcard-ov"></div>
+      <div class="xcard-body">
+        <span class="xtag">Heritage &middot; Ghats</span>
+        <div class="home-dest-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 6c3-4 7 4 10 0s7 4 10 0M2 12c3-4 7 4 10 0s7 4 10 0M2 18c3-4 7 4 10 0s7 4 10 0"/></svg><h3>Panchavati &amp; Ramkund</h3><span class="home-dest-arrow" aria-hidden="true">&rsaquo;</span></div>
+        <p>The old riverside quarter and its bathing ghats on the Godavari.</p>
+        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <a href="/discover-nashik/sula-vineyards/" class="xcard fade-up">
+      <img src="/img/hero/sula-vineyards-grid-640.webp"
+           srcset="/img/hero/sula-vineyards-grid-640.webp 640w, /img/hero/sula-vineyards-grid-1200.webp 1200w"
+           sizes="(max-width: 600px) 46vw, (max-width: 1050px) 24vw, 17vw"
+           width="640" height="360" alt="Illustrative sunset vineyard with rows of vines, a winery building and a sun emblem" loading="lazy" decoding="async" />
+      <div class="xcard-ov"></div>
+      <div class="xcard-body">
+        <span class="xtag">Wine &middot; Leisure &middot; Illustration</span>
+        <div class="home-dest-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V2m0 3c2-3 5-3 7-2-1 2-3 3-7 2"/><circle cx="8" cy="8" r="3"/><circle cx="15" cy="8" r="3"/><circle cx="11" cy="14" r="3"/><circle cx="15" cy="19" r="2.5"/></svg><h3>Sula Vineyards</h3><span class="home-dest-arrow" aria-hidden="true">&rsaquo;</span></div>
+        <p>Tours and tastings in the hills outside the city.</p>
+        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <a href="/discover-nashik/igatpuri/" class="xcard fade-up">
+      <img src="/img/hero/igatpuri-grid-640.webp"
+           srcset="/img/hero/igatpuri-grid-640.webp 640w, /img/hero/igatpuri-grid-1200.webp 1200w"
+           sizes="(max-width: 600px) 46vw, (max-width: 1050px) 24vw, 17vw"
+           width="640" height="480" alt="Illustrative monsoon landscape with misty green hills, waterfalls and a lake" loading="lazy" decoding="async" />
+      <div class="xcard-ov"></div>
+      <div class="xcard-body">
+        <span class="xtag">Nature &middot; Weekend &middot; Illustration</span>
+        <div class="home-dest-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 20 8-13 5 8 3-4 5 9ZM7 12l3 2 2-3"/></svg><h3>Igatpuri</h3><span class="home-dest-arrow" aria-hidden="true">&rsaquo;</span></div>
+        <p>Hill country and reservoirs, greenest through the monsoon.</p>
+        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+<aside class="home-kumbh-quick" aria-labelledby="home-kumbh-quick-h">
+  <h2 id="home-kumbh-quick-h"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>Kumbh <em>2027</em></span></h2>
+  <p>Your complete guide to the Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela.</p>
+  <div class="home-kumbh-links">
+    <a href="/kumbh-mela-2027/#dates"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>Key dates</span></a>
+    <a href="/blog/kumbh-mela-2027-all-snan-dates/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3"/><path d="M6 20v-3a6 6 0 0 1 12 0v3M3 18v-3a4 4 0 0 1 4-4m14 7v-3a4 4 0 0 0-4-4"/></svg><span>Amrut Snan</span></a>
+    <a href="/blog/ramkund-ghat-nashik-guide/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-12A7 7 0 1 0 5 9c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Ghat guide</span></a>
+    <a href="/kumbh-mela-2027/#stay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20V5m0 11h18v4M7 16V8h11a3 3 0 0 1 3 3v5M3 10h4"/></svg><span>Stay &amp; travel</span></a>
+  </div>
+  <a class="btn btn-primary home-gold-btn" href="/kumbh-mela-2027/">Explore the Kumbh 2027 Guide <span aria-hidden="true">&rarr;</span></a>
+</aside>
+</div>
+<section class="home-highlights" aria-labelledby="home-highlights-h">
+  <div class="home-sectionhead">
+    <h2 id="home-highlights-h">Featured <span>Highlights</span></h2>
+    <p>Important updates, helpful guides and top experiences for your Nashik visit.</p>
+  </div>
+  <div class="home-highlight-grid">
+    <a class="home-highlight" href="/kumbh-mela-2027/#dates"><span class="home-highlight-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg></span><span><strong>Kumbh 2027: Key Dates</strong><small>Full schedule, snan dates and more</small></span><span class="home-highlight-go" aria-hidden="true">&rarr;</span></a>
+    <a class="home-highlight" href="/blog/where-to-stay-nashik-kumbh-mela/"><span class="home-highlight-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20V5m0 11h18v4M7 16V8h11a3 3 0 0 1 3 3v5M3 10h4"/></svg></span><span><strong>Stay in Nashik</strong><small>Hotels, dharamshalas and accommodation</small></span><span class="home-highlight-go" aria-hidden="true">&rarr;</span></a>
+    <a class="home-highlight" href="/transport/"><span class="home-highlight-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 3-4 18m14-18 4 18M12 3v3m0 4v4m0 4v3"/></svg></span><span><strong>How to Reach</strong><small>By road, rail and air</small></span><span class="home-highlight-go" aria-hidden="true">&rarr;</span></a>
+    <a class="home-highlight" href="/plan-your-trip/"><span class="home-highlight-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></svg></span><span><strong>Travel Guide</strong><small>Tips, itineraries and essentials</small></span><span class="home-highlight-go" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+<section class="home-more-explore" aria-labelledby="home-more-explore-h">
+  <div class="home-sectionhead"><h2 id="home-more-explore-h">More to <span>Explore</span></h2><a class="home-more" href="/discover-nashik/">See all destinations <span aria-hidden="true">&rarr;</span></a></div>
+  <div class="home-more-grid">
+    <a href="/discover-nashik/pandavleni-caves/" class="xcard fade-up">
+      <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_640/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg"
+           srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_440/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg 440w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_640/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg 640w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_900/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg 900w"
+           sizes="(max-width: 600px) 90vw, 28vw"
+           width="640" height="427" alt="Rock-cut facades of the Pandavleni Caves near Nashik" loading="lazy" decoding="async" />
+      <div class="xcard-ov"></div>
+      <div class="xcard-body">
+        <span class="xtag">History &middot; Heritage</span>
+        <div class="home-dest-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V9l9-6 9 6v12M8 21v-7a4 4 0 0 1 8 0v7M3 21h18"/></svg><h3>Pandavleni Caves</h3><span class="home-dest-arrow" aria-hidden="true">&rsaquo;</span></div>
+        <p>Rock-cut chambers carved into the hillside above the city.</p>
+        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <a class="home-more-link" href="/nashik-now/"><span class="home-highlight-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></svg></span><span><strong>Nashik now</strong><small>Current conditions, official sources and upcoming events.</small></span><span aria-hidden="true">&rarr;</span></a>
+    <a class="home-more-link" href="/updates/"><span class="home-highlight-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg></span><span><strong>Latest verified updates</strong><small>Check official notices before travelling.</small></span><span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+</div>
+
 <section class="sec sec-alt" aria-labelledby="now-h"><div class="inner">
     <h2 class="sec-title" id="now-h">Nashik now</h2>
     <p class="sec-sub">What is happening, with the time each item was last checked.</p>
@@ -460,79 +703,6 @@
 </article></div>
     <p class="link-row"><a class="btn btn-outline" href="/updates/">All updates</a><a class="btn btn-outline" href="/updates/feed.xml">Feed</a></p>
   </div></section>
-<section class="explore-sec" aria-labelledby="explore-h">
-  <p class="section-eyebrow">Where to Go</p>
-  <h2 class="section-title" id="explore-h">Explore Nashik</h2>
-  <p class="section-sub">From sacred ghats to sunlit vineyards &mdash; Nashik is unlike anywhere else in India. <a href="/discover-nashik/">See all places to visit in Nashik</a>.</p>
-  <div class="explore-grid">
-    <a href="/discover-nashik/trimbakeshwar/" class="xcard fade-up">
-      <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_960/v1775379429/steptodown.com223977_zhfdrg.jpg"
-           srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_640/v1775379429/steptodown.com223977_zhfdrg.jpg 640w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_960/v1775379429/steptodown.com223977_zhfdrg.jpg 960w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_1600/v1775379429/steptodown.com223977_zhfdrg.jpg 1600w"
-           sizes="(max-width: 768px) 90vw, (max-width: 1024px) 90vw, 60vw"
-           width="960" height="480" alt="Trimbakeshwar Temple set against the Brahmagiri hills" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">Jyotirlinga &middot; Spiritual</span>
-        <h3>Trimbakeshwar Temple</h3>
-        <p>One of the twelve Jyotirlingas, in the hills near the source of the Godavari.</p>
-        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
-      </div>
-    </a>
-    <a href="/discover-nashik/panchavati/" class="xcard fade-up">
-      <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_640/v1775367941/steptodown.com803697_wj0xe2.jpg"
-           srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_440/v1775367941/steptodown.com803697_wj0xe2.jpg 440w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_640/v1775367941/steptodown.com803697_wj0xe2.jpg 640w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_900/v1775367941/steptodown.com803697_wj0xe2.jpg 900w"
-           sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw"
-           width="640" height="640" alt="Steps leading down to Ramkund on the Godavari at Panchavati" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">Heritage &middot; Ghats</span>
-        <h3>Panchavati &amp; Ramkund</h3>
-        <p>The old riverside quarter and its bathing ghats on the Godavari.</p>
-        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
-      </div>
-    </a>
-    <a href="/discover-nashik/sula-vineyards/" class="xcard fade-up">
-      <img src="/img/hero/sula-vineyards-grid-640.webp"
-           srcset="/img/hero/sula-vineyards-grid-640.webp 640w, /img/hero/sula-vineyards-grid-1200.webp 1200w"
-           sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw"
-           width="640" height="360" alt="Illustrative sunset vineyard with rows of vines, a winery building and a sun emblem" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">Wine &middot; Leisure &middot; Illustration</span>
-        <h3>Sula Vineyards</h3>
-        <p>Tours and tastings in the hills outside the city.</p>
-        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
-      </div>
-    </a>
-    <a href="/discover-nashik/pandavleni-caves/" class="xcard fade-up">
-      <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_640/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg"
-           srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_440/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg 440w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_640/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg 640w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_900/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg 900w"
-           sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw"
-           width="640" height="427" alt="Rock-cut facades of the Pandavleni Caves near Nashik" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">History &middot; Heritage</span>
-        <h3>Pandavleni Caves</h3>
-        <p>Rock-cut chambers carved into the hillside above the city.</p>
-        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
-      </div>
-    </a>
-    <a href="/discover-nashik/igatpuri/" class="xcard fade-up">
-      <img src="/img/hero/igatpuri-grid-640.webp"
-           srcset="/img/hero/igatpuri-grid-640.webp 640w, /img/hero/igatpuri-grid-1200.webp 1200w"
-           sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw"
-           width="640" height="480" alt="Illustrative monsoon landscape with misty green hills, waterfalls and a lake" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">Nature &middot; Weekend &middot; Illustration</span>
-        <h3>Igatpuri</h3>
-        <p>Hill country and reservoirs, greenest through the monsoon.</p>
-        <span class="xarrow">Discover more <span aria-hidden="true">&rarr;</span></span>
-      </div>
-    </a>
-  </div>
-</section>
-
 <section class="plan-sec" aria-labelledby="plan-h">
   <p class="section-eyebrow">Practical Nashik</p>
   <h2 class="section-title" id="plan-h">Plan your trip</h2>

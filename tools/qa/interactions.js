@@ -42,6 +42,30 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
 
+
+ // ── Approved compact homepage layout and intact primary navigation.
+ console.log('\nHOMEPAGE LAYOUT  /');
+ for (const w of [1920,1440,1280,1024,768,430,390,320]) {
+   const c=await ctx(b,w,900,w<=600), p=await c.newPage();
+   p.on('pageerror',e=>errs.push('home layout '+w+': '+e.message));
+   await p.goto(B+'/',{waitUntil:'load'});
+   const hero=await p.locator('.home-hero').boundingBox();
+   const overview=await p.locator('.home-overview').boundingBox();
+   const explore=await p.locator('.home-overview .explore-sec').boundingBox();
+   const panel=await p.locator('.home-kumbh-quick').boundingBox();
+   const highlights=await p.locator('.home-highlights').boundingBox();
+   const cards=await p.locator('.home-overview .xcard').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
+   ok('homepage '+w+'px: four featured destinations and one retained cave card',cards.length===4 && await p.locator('.home-more-grid .xcard[href="/discover-nashik/pandavleni-caves/"]').count()===1);
+   ok('homepage '+w+'px: discovery immediately follows hero',overview.y>=hero.y+hero.height-2 && overview.y-hero.y-hero.height<65);
+   ok('homepage '+w+'px: Kumbh panel '+(w>1050?'alongside grid':'below grid'),
+      w>1050 ? panel.x>=explore.x+explore.width-2 && Math.abs(panel.y-explore.y)<3 : panel.y>=explore.y+explore.height-2);
+   ok('homepage '+w+'px: correct destination grid columns',w<=600 ? Math.abs(cards[0].y-cards[1].y)<3 && cards[2].y>cards[0].y+50 : cards.every(r=>Math.abs(r.y-cards[0].y)<3));
+   ok('homepage '+w+'px: highlights follow overview',highlights.y>=overview.y+overview.height-2 && await p.locator('.home-highlight-grid a').count()===4);
+   ok('homepage '+w+'px: no overflow and search remains functional',await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && document.querySelector('.hh-form').getAttribute('action')==='/search/' && document.querySelector('#hh-q').name==='q'));
+   ok('homepage '+w+'px: original dynamic modules and editorial sections retained',await p.locator('[data-countdown-module]').count()>=1 && await p.locator('[data-weather]').count()===1 && await p.locator('#nt-phases').count()===1 && await p.locator('#up-h,#intent-h,#guides-h,#trust-h,#partnership-h').count()===5);
+   await c.close();
+ }
+
  // ── Destination explorer
  console.log('\nDESTINATION EXPLORER  /discover-nashik/');
  { const c=await ctx(b); const p=await c.newPage();
