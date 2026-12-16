@@ -63,6 +63,26 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    ok('homepage '+w+'px: highlights follow overview',highlights.y>=overview.y+overview.height-2 && await p.locator('.home-highlight-grid a').count()===4);
    ok('homepage '+w+'px: no overflow and search remains functional',await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && document.querySelector('.hh-form').getAttribute('action')==='/search/' && document.querySelector('#hh-q').name==='q'));
    ok('homepage '+w+'px: original dynamic modules and editorial sections retained',await p.locator('[data-countdown-module]').count()>=1 && await p.locator('[data-weather]').count()===1 && await p.locator('#nt-phases').count()===1 && await p.locator('#up-h,#intent-h,#guides-h,#trust-h,#partnership-h').count()===5);
+   const fit = await p.locator('.home-overview .xcard').evaluateAll(els=>els.map(e=>{
+     const h=e.querySelector('h3'), tag=e.querySelector('.xtag'), word=e.querySelector('.home-place-word');
+     const hr=h.getBoundingClientRect(), tr=tag.getBoundingClientRect(), card=e.getBoundingClientRect();
+     const r=document.createRange(); r.selectNodeContents(h); const titleRects=[...r.getClientRects()].filter(x=>x.width>0);
+     const wr=document.createRange(); if(word) wr.selectNodeContents(word);
+     return {fits:titleRects.every(x=>x.left>=hr.left-1 && x.right<=hr.right+1 && x.bottom<=card.bottom+1),wordFits:!word||[...wr.getClientRects()].every(x=>x.right<=hr.right+1),tagTop:tr.top,tagBottom:tr.bottom,tagFits:tr.left>=card.left && tr.right<=card.right+1,tagHeight:tr.height,cardTop:card.top};
+   }));
+   ok('homepage '+w+'px: titles and tags stay within their cards, including Trimbakeshwar', fit.every(x=>x.fits&&x.wordFits&&x.tagFits));
+   if(w<=600) ok('homepage '+w+'px: mobile capsule rows line up',Math.abs(fit[0].tagTop-fit[1].tagTop)<2 && Math.abs(fit[2].tagTop-fit[3].tagTop)<2 && fit.every(x=>Math.abs(x.tagHeight-28)<2));
+   const moreCards=p.locator('.home-more-grid .home-more-link');
+   ok('homepage '+w+'px: both utility cards have disclosed images', await moreCards.count()===2 && await moreCards.locator('.home-more-illustration').count()===2);
+   for(const img of await moreCards.locator('img').all()){
+     await img.scrollIntoViewIfNeeded(); await img.evaluate(e=>e.decode());
+     ok('homepage '+w+'px: utility card image loads',await img.evaluate(e=>e.naturalWidth>0 && new URL(e.currentSrc).origin===location.origin));
+   }
+   const ad=p.locator('.home-desktop-partnership');
+   ok('homepage '+w+'px: desktop-only advertising strip', (await ad.isVisible())===(w>=1024));
+   if(w>=1024){const ab=await ad.boundingBox(), mb=await p.locator('.home-more-explore').boundingBox();ok('homepage '+w+'px: ad immediately follows More to Explore',ab.y>=mb.y+mb.height-2 && ab.y-mb.y-mb.height<40 && await ad.locator('a[href="/advertise/"]').count()===1);}
+   ok('homepage '+w+'px: original lower advertising remains',await p.locator('.home-partnership a[href="/advertise/"]').count()===1);
+   ok('homepage '+w+'px: reference gold gradient',await p.locator('.home-hero .hh-cta .btn-primary').evaluate(e=>getComputedStyle(e).backgroundImage.includes('246, 171, 45') && getComputedStyle(e).backgroundImage.includes('199, 87, 12')));
    await c.close();
  }
 
