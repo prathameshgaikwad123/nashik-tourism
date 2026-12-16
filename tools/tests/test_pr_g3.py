@@ -42,10 +42,13 @@ class Panchavati(unittest.TestCase):
         self.assertNotRegex(sec, r"\b\d{1,2}[:.]\d{2}\s?(am|pm|AM|PM)\b")
         self.assertIn("check locally", sec.lower())
 
-    def test_tapovan_is_not_invented(self):
-        sec = body()
-        i = sec.index("Tapovan", sec.index("Places to see in Panchavati") + 600)
-        self.assertIn("no sourced description", sec[i:i + 400])
+    def test_tapovan_is_source_linked_and_does_not_invent_access_details(self):
+        h = page()
+        sec = h[h.index("<h3>6. Tapovan</h3>"):h.index('id="panchavati-walking-map"')]
+        self.assertIn("https://nashik.gov.in/en/tourist-place/all-religion-temple-tapovan/", sec)
+        self.assertIn("All-religion Temple", sec)
+        self.assertIn("Opening hours, fees and walking distances have not been confirmed", sec)
+        self.assertIn("Tapovan has an All-religion Temple", h)
 
     def test_old_ids_kept(self):
         ids = re.findall(r'<section id="([^"]+)"', page())

@@ -1104,6 +1104,24 @@
       "path": "/mr/kumbhmela-2027-snan-tarkha/",
       "type": "updated",
       "summary": "Marathi wording revised after the editorial language review (schedule, per-site entries, source labels); the 106 entries are not described as additional days. Still awaiting final native-language approval."
+    },
+    {
+      "date": "2026-12-16",
+      "path": "/blog/is-nashik-worth-visiting/",
+      "type": "updated",
+      "summary": "Added the existing source-linked Trimbakeshwar closure notice and links to the Panchavati walking guide and Kumbh accommodation guide; original title, URL and fifteen places retained."
+    },
+    {
+      "date": "2026-12-16",
+      "path": "/blog/nashik-2-day-itinerary/",
+      "type": "updated",
+      "summary": "Linked the existing Panchavati walking-order guide from day one, without inventing timings or routes."
+    },
+    {
+      "date": "2026-12-16",
+      "path": "/discover-nashik/panchavati/",
+      "type": "updated",
+      "summary": "Added a district administration source and description for Tapovan and updated the matching FAQ; opening hours, fees and walking distances remain unconfirmed."
     }
   ]
 }
