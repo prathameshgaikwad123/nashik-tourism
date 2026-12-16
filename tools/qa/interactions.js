@@ -337,6 +337,43 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
 
+
+ // ── Shared editorial typography, casing and conversion CTA consistency.
+ console.log('\nEDITORIAL UI POLISH /');
+ const polishPages=[
+   ['/', ['.hh-eyebrow','.xtag','.home-overview .home-dest-title h3'], ['.home-hero .hh-cta .btn-primary','.home-partnership a.btn-white[href="/advertise/"]']],
+   ['/blog/', ['.gmeta','.rlink','.chip'], []],
+   ['/discover-nashik/', ['.dest-card .dc-kicker','.dest-card .rlink','.qa-label'], []],
+   ['/kumbh-mela-2027/', ['.ph-eyebrow','.answer .a-q','.kc-title'], ['#main .btn-primary']],
+   ['/blog/harihar-fort-nashik-trek-safety/', ['.ph-eyebrow','.qa-label'], []],
+   ['/nashik-now/', ['.ph-eyebrow'], []],
+   ['/advertise/', ['.ph-eyebrow','.advertise-page .mini'], ['.page-head .signup-row .btn-white[href="/contact/?topic=advertising"]']],
+   ['/contact/', ['.ph-eyebrow'], ['#contactForm .submit-btn']]
+ ];
+ for(const w of [1440,390]){
+   const c=await ctx(b,w,900,w<768),p=await c.newPage();
+   p.on('pageerror',e=>errs.push('editorial polish '+w+': '+e.message));
+   for(const [url,labels,buttons] of polishPages){
+     await p.goto(B+url,{waitUntil:'load'});
+     for(const sel of labels){
+       const el=p.locator(sel).first();
+       ok('editorial '+w+'px '+url+' '+sel+': natural casing',await el.count()>0 && await el.evaluate(e=>getComputedStyle(e).textTransform==='none'));
+     }
+     for(const sel of buttons){
+       const el=p.locator(sel).first();
+       ok('editorial '+w+'px '+url+' '+sel+': consistent primary gold CTA',await el.count()>0 && await el.evaluate(e=>{const s=getComputedStyle(e);return s.color==='rgb(255, 255, 255)' && s.backgroundImage.includes('246, 171, 45') && s.backgroundImage.includes('199, 87, 12') && s.textShadow!=='none';}));
+     }
+     ok('editorial '+w+'px '+url+': normal navigation and no horizontal overflow',
+       await p.evaluate(()=>getComputedStyle(document.querySelector('.nav-menu > li > a')).textTransform==='none' && document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+   }
+   await p.goto(B+'/blog/',{waitUntil:'load'});
+   const disclosure=p.locator('.sponsored-label').first();
+   ok('editorial '+w+'px: sponsored disclosure styling retained',await disclosure.count()>0 && await disclosure.evaluate(e=>getComputedStyle(e).textTransform==='uppercase'));
+   await p.goto(B+'/',{waitUntil:'load'});
+   ok('editorial '+w+'px: only duplicate homepage eyebrow hidden',await p.locator('.home-overview .section-eyebrow').isHidden() && await p.locator('#explore-h').isVisible() && await p.locator('#guides-h').isVisible());
+   await c.close();
+ }
+
  // ── Keyboard: skip link is first, focus is visible
  console.log('\nKEYBOARD');
  { const c=await ctx(b,1280,900); const p=await c.newPage();
