@@ -89,12 +89,17 @@
     {
       "page": "/blog/nashik-2-day-itinerary/",
       "after": "id=\"day-1-the-sacred-city\"",
-      "html": "For timings, rules and how to reach the ghat, see our <a href=\"/blog/ramkund-ghat-nashik-guide/\">Ramkund ghat guide</a>."
+      "html": "For timings, rules and how to reach the ghat, see our <a href=\"/blog/ramkund-ghat-nashik-guide/\">Ramkund ghat guide</a>. For the other temples nearby, follow our <a href=\"/discover-nashik/panchavati/\">Panchavati walking-order guide</a> and check access locally."
     },
     {
       "page": "/blog/trimbakeshwar-to-nashik-distance-route/",
       "after": "For dates, passes and the latest notices",
       "html": "Choosing where to stay? Our guide to <a href=\"/blog/hotels-near-trimbakeshwar/\">hotels near Trimbakeshwar</a> compares staying in the town with staying in Nashik city. Before you set out for the temple, check the <a href=\"/discover-nashik/trimbakeshwar/\">Trimbakeshwar guide</a> and our <a href=\"/updates/\">verified updates</a> for notices that affect a visit."
+    },
+    {
+      "page": "/blog/is-nashik-worth-visiting/",
+      "after": "<p class=\"places-link\">Looking for the full list",
+      "html": "For the riverside temples, use our <a href=\"/discover-nashik/panchavati/\">Panchavati places-to-visit and walking-order guide</a>. If you are planning a pilgrimage during Simhastha, compare <a href=\"/blog/where-to-stay-nashik-kumbh-mela/\">where to stay for the Nashik Kumbh Mela</a> before choosing your accommodation."
     }
   ]
 }
