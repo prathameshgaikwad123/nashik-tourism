@@ -1639,6 +1639,7 @@ html:lang(en) :is(.xtag, .xarrow, .view-all, .bmeta, .rlink, .trust-item h3,
 }
 /* Less shouty secondary text, without reducing the hierarchy of page titles. */
 html:lang(en) :is(.section-eyebrow, .hh-eyebrow, .ph-eyebrow) {
+  text-transform: none;
   letter-spacing: .015em;
   font-size: .78rem;
 }

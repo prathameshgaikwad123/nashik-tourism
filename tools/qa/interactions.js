@@ -341,7 +341,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  // ── Shared editorial typography, casing and conversion CTA consistency.
  console.log('\nEDITORIAL UI POLISH /');
  const polishPages=[
-   ['/', ['.hh-eyebrow','.xtag','.home-overview .home-dest-title h3'], ['.home-hero .hh-cta .btn-primary','.home-partnership a.btn-white[href="/advertise/"]']],
+   ['/', ['.hh-eyebrow','.xtag','.home-overview .home-dest-title h3','.plan-sec .section-eyebrow'], ['.home-hero .hh-cta .btn-primary','.home-partnership a.btn-white[href="/advertise/"]']],
    ['/blog/', ['.gmeta','.rlink','.chip'], []],
    ['/discover-nashik/', ['.dest-card .dc-kicker','.dest-card .rlink','.qa-label'], []],
    ['/kumbh-mela-2027/', ['.ph-eyebrow','.answer .a-q','.kc-title'], ['#main .btn-primary']],
