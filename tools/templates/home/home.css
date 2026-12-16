@@ -122,8 +122,8 @@
     .home-hero .hh-cta { margin: 0 0 var(--s-4) 20px; gap: var(--s-3); }
     .home-hero .hh-cta .btn { border-radius: 9px; padding: .7rem 1.1rem; min-height: 46px; font-size: .89rem; gap: .65rem; }
     .home-hero .hh-cta svg { flex: none; width: 21px; height: 21px; }
-    .home-gold-btn, .home-hero .hh-search button { background: linear-gradient(135deg,#b9530b,#a94611); color: #fff; }
-    .home-gold-btn:hover, .home-hero .hh-search button:hover { background: var(--saffron-deep-h); color: #fff; }
+    .home-hero .hh-cta .btn-primary, .home-gold-btn, .home-hero .hh-search button { background: linear-gradient(135deg,#b9530b,#a94611); color: #fff; }
+    .home-hero .hh-cta .btn-primary:hover, .home-gold-btn:hover, .home-hero .hh-search button:hover { background: var(--saffron-deep-h); color: #fff; }
     .home-hero .hh-form { margin-left: 14px; max-width: 860px; }
     .home-hero .hh-label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
     .home-hero .hh-search { max-width: 100%; padding: 4px 5px 4px 8px; align-items: center; border: 1px solid #f4dfbf; border-radius: 40px; }
