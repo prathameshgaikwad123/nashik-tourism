@@ -24,6 +24,19 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  const b=await chromium.launch();
  const errs=[];
 
+
+ // ── Homepage Igatpuri image must load a real same-origin asset, not an external stub.
+ console.log('\nHOMEPAGE IMAGE  /');
+ { const c=await ctx(b,390,800,true); const p=await c.newPage();
+   p.on('pageerror',e=>errs.push('home image: '+e.message));
+   await p.goto(B+'/',{waitUntil:'load'});
+   const img=p.locator('a.xcard[href="/discover-nashik/igatpuri/"] img');
+   await img.scrollIntoViewIfNeeded();
+   await p.waitForFunction(()=>{const el=document.querySelector('a.xcard[href="/discover-nashik/igatpuri/"] img');return el && el.complete;});
+   ok('homepage Igatpuri card loads a real local image', await img.evaluate(el=>el.naturalWidth>0 && new URL(el.currentSrc).origin===location.origin));
+   ok('homepage Igatpuri illustration is disclosed', (await img.getAttribute('alt')).includes('AI-generated') && /AI illustration/.test(await p.locator('a.xcard[href="/discover-nashik/igatpuri/"] .xtag').textContent()));
+   await c.close(); }
+
  // ── Destination explorer
  console.log('\nDESTINATION EXPLORER  /discover-nashik/');
  { const c=await ctx(b); const p=await c.newPage();
