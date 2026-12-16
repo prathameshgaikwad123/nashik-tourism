@@ -24,6 +24,24 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  const b=await chromium.launch();
  const errs=[];
 
+
+ // ── Homepage grid images must load real same-origin assets, not external stubs.
+ console.log('\nHOMEPAGE GRID IMAGES  /');
+ for (const w of [1440,390]) {
+   const c=await ctx(b,w,900,w<768), p=await c.newPage();
+   p.on('pageerror',e=>errs.push('home images: '+e.message));
+   await p.goto(B+'/',{waitUntil:'load'});
+   for (const slug of ['igatpuri','sula-vineyards']) {
+     const selector='a.xcard[href="/discover-nashik/'+slug+'/"]';
+     const img=p.locator(selector+' img');
+     await img.scrollIntoViewIfNeeded();
+     await img.evaluate(el=>el.decode());
+     ok('homepage '+slug+' '+w+'px loads the supplied local image', await img.evaluate((el,s)=>el.naturalWidth>0 && new URL(el.currentSrc).origin===location.origin && new URL(el.currentSrc).pathname.startsWith('/img/hero/'+s+'-grid-'),slug));
+     ok('homepage '+slug+' '+w+'px illustration is disclosed', /Illustration/.test(await p.locator(selector+' .xtag').textContent()));
+   }
+   await c.close();
+ }
+
  // ── Destination explorer
  console.log('\nDESTINATION EXPLORER  /discover-nashik/');
  { const c=await ctx(b); const p=await c.newPage();
