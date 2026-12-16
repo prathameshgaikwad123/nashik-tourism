@@ -138,7 +138,7 @@ def apply(html, path, meta):
     hb = head_block()
     html = html.replace("</head>", "  %s\n%s</head>" % (head, ("  %s\n" % hb) if hb else ""), 1)
     # byline right after the hero's meta strip
-    by = aeo.byline(aeo.modified_for(path, meta), meta.get("lastVerified"), meta.get("published"))
+    by = aeo.byline(aeo.modified_for(path, meta), meta.get("lastVerified"), meta.get("published"), path=path)
     html, n = re.subn(r'(<div class="(?:page-meta|article-meta)">.*?</div>)', lambda m: m.group(1) + "\n    " + by, html, count=1, flags=re.S)
     if n != 1:
         raise SystemExit("ERROR: %s has no .page-meta strip for the byline" % path)
