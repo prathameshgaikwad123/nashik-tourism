@@ -128,6 +128,13 @@ class Handlers(unittest.TestCase):
         self.assertIn("_gotcha", js)
         self.assertIn("topic === 'privacy'", js)
 
+    def test_a_lead_before_the_consent_answer_is_held_not_dropped(self):
+        # A visitor who submits before answering the notice and then accepts must still count once (live test, 17 Dec 2026).
+        js = read(ROOT, "site.js")
+        call = re.search(r"NTA\.track\('generate_lead',[^;]*\);", js).group(0)
+        self.assertIn("defer: true", call)
+        self.assertIn("once: 'page'", call)
+
     def test_no_event_reads_a_form_field_other_than_the_fixed_topic(self):
         js = read(ROOT, "site.js")
         body = js[js.index("function leadEvent"):js.index("(function contactForm()")]

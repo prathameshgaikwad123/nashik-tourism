@@ -759,13 +759,16 @@
      announced in a live region rather than an alert().
      ───────────────────────────────────────────────────────────────────────── */
   /* generate_lead: sent ONLY when the server has accepted the form (res.ok), never on click or submit. Carries the kind of lead and,
-     for the contact form, the topic from a fixed list; never a name, address, phone number, message or any other field. */
+     for the contact form, the topic from a fixed list; never a name, address, phone number, message or any other field.
+     defer: a visitor who has not answered the consent notice yet (most first-time visitors) is held, and the lead is sent only if they
+     then choose Accept on the same page; Decline or leaving the page discards it. Without this, every lead from a visitor who had not
+     yet answered the notice was lost even when they accepted right after submitting (found in a live test, 17 Dec 2026). */
   var LEAD_TOPICS = { travel_query: 1, business_listing: 1, press: 1, advertising: 1, kumbh_updates: 1, content: 1, other: 1 };
   function leadEvent(kind, topic) {
     if (kind === 'contact' && topic === 'privacy') return;     // a privacy request is not a lead and is not recorded
     var p = { lead_type: kind, page_path: location.pathname };
     if (kind === 'contact') p.topic = LEAD_TOPICS[topic] ? topic : 'other';
-    if (window.NTA) { try { window.NTA.track('generate_lead', p, { once: 'page', key: kind }); } catch (e) { /* optional */ } }
+    if (window.NTA) { try { window.NTA.track('generate_lead', p, { once: 'page', key: kind, defer: true }); } catch (e) { /* optional */ } }
   }
   (function contactForm() {
     var form = $('#contactForm');
