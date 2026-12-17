@@ -73,7 +73,7 @@ The `ai_referral` event and the `ai_referrer` user property give you a second, i
 ## 5a. Counting every visit and every lead (consent stays `basic`)
 
 GA4 sees only visitors who accept. For totals that do not depend on consent:
-* **Visits:** Cloudflare dashboard → Workers & Pages → the Pages project → **Metrics → Web Analytics → Enable** (automatic setup). Cloudflare injects its own cookieless beacon; `tools/nt/deploy.py` already ignores that line when comparing deploys. Do **not** also set `NT_CF_BEACON_TOKEN` (that would load the beacon twice).
+* **Visits:** Cloudflare Web Analytics has been on since about April 2026 (Web Analytics → nashiktourism.com → *Enable, excluding visitor data in the EU*; automatic setup). Cloudflare injects its own cookieless beacon into compressed HTML responses; `tools/nt/deploy.py` already ignores that line when comparing deploys. Keep the filter *Exclude bots = Yes* when reading it. Do **not** also set `NT_CF_BEACON_TOKEN` (that would load the beacon twice).
 * **Leads:** the Formspree inbox is the complete count. `generate_lead` in GA4 is the consented subset.
 
 ## 6. Campaign links (UTM)
