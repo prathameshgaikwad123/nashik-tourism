@@ -33,6 +33,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nt import event_schema  # noqa: E402
 from nt.paths import ROOT, SITE, REPORTS  # noqa: E402
 
 SKIP_FILES = {"nav-template.html"}
@@ -256,6 +257,7 @@ def crawl_and_identity_checks(pages, raw_pages, indexable, err):
 
 
 def main():
+    event_records = event_schema.source_events()
     pages, errors, warnings, page_text, raw_pages = {}, [], [], {}, {}
     for dirpath, _d, files in os.walk(ROOT):
         for n in files:
@@ -337,7 +339,8 @@ def main():
                 # Structured data must never claim more than the page shows: no invented
                 # prices, availability, ratings or reviews.
                 if typ in ("Offer", "AggregateOffer", "AggregateRating", "Review", "Rating") or any(
-                        k in node for k in ("offers", "aggregateRating", "review", "priceRange", "isAccessibleForFree")):
+                        k in node for k in ("offers", "aggregateRating", "review", "priceRange", "isAccessibleForFree")
+                        if k != "offers" or typ != "Event"):
                     err(path, "structured data carries %s — never publish prices, ratings, reviews or availability we have not verified" % (typ or "an offer/rating property"))
                 if typ == "FAQPage":
                     for q in node.get("mainEntity", []):
@@ -365,11 +368,8 @@ def main():
                     if not any(n.get("@type") == "BreadcrumbList" for n in graph):
                         err(path, "Article page has no BreadcrumbList")
                 if typ == "Event":
-                    for k in ("name", "startDate", "location", "eventStatus", "eventAttendanceMode"):
-                        if not node.get(k):
-                            err(path, "Event structured data missing %s" % k)
-                    if not (node.get("location") or {}).get("address"):
-                        err(path, "Event location needs an address")
+                    for problem in event_schema.problems(node, SITE + path, event_records):
+                        err(path, "Event: " + problem)
                 if node.get("@type") == "BreadcrumbList":
                     items = node.get("itemListElement", [])
                     if [i["position"] for i in items] != list(range(1, len(items) + 1)):

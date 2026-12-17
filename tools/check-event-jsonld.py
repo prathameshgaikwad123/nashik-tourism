@@ -1,81 +1,98 @@
 #!/usr/bin/env python3
-"""
-Check the Event structured data in the BUILT HTML (what Googlebot receives, no JavaScript needed).
+"""Parse every built HTML page's JSON-LD and check every Event node.
 
-  * every <script type="application/ld+json"> block on every page parses as JSON
-  * every Event has Google's required fields (name, startDate, location with a nested address)
-    plus the two this site also requires (eventStatus, eventAttendanceMode)
-  * reports the recommended fields that are absent (endDate, organizer, offers, performer, ...)
-    so an editor can supply them if a verified source exists. Missing recommended fields never fail the run.
-
-    python3 tools/check-event-jsonld.py            # exit 1 on any missing required field
+    python3 tools/check-event-jsonld.py
     python3 tools/check-event-jsonld.py --page /events/
 
-This is a structural check against Google's documented Event requirements, not a replacement for
-Google's Rich Results Test (https://search.google.com/test/rich-results), which needs a browser.
+This verifies schema structure and matching editorial records, not eligibility
+for Google's event rich results (which requires dedicated single-event pages).
 """
 import json
 import os
-import re
 import sys
+from html.parser import HTMLParser
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt.paths import ROOT  # noqa: E402
-
-LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
-REQUIRED = ["name", "startDate", "location", "eventStatus", "eventAttendanceMode"]
-RECOMMENDED = ["endDate", "description", "image", "offers", "organizer", "performer", "url"]
-ISO = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)?)?$")
+from nt import event_schema  # noqa: E402
+from nt.paths import ROOT, SITE  # noqa: E402
 
 
-def nodes(block):
-    return block.get("@graph") if isinstance(block, dict) and "@graph" in block else [block]
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.blocks = []
+        self.current = None
+        self.canonical = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "link" and "canonical" in (a.get("rel") or "").split():
+            self.canonical = a.get("href")
+        if tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
+            self.current = []
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.current is not None:
+            self.blocks.append("".join(self.current))
+            self.current = None
+
+
+def nodes(value):
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from nodes(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from nodes(child)
 
 
 def main():
     only = sys.argv[sys.argv.index("--page") + 1] if "--page" in sys.argv else None
-    errors, blocks, events = [], 0, 0
-    for d, _dirs, files in os.walk(ROOT):
-        if "index.html" not in files and "404.html" not in files:
-            continue
-        rel = os.path.relpath(d, ROOT)
-        path = "/" if rel == "." else "/" + rel.replace(os.sep, "/") + "/"
+    errors, pages, blocks, events = [], 0, 0, 0
+    records = event_schema.source_events()
+    for file in sorted(Path(ROOT).rglob("*.html")):
+        relative = file.relative_to(ROOT).as_posix()
+        path = "/" + (relative[:-len("index.html")] if file.name == "index.html" else relative)
         if only and path != only:
             continue
-        for fn in ("index.html", "404.html"):
-            f = os.path.join(d, fn)
-            if not os.path.isfile(f):
+        pages += 1
+        page = Page()
+        page.feed(file.read_text(encoding="utf-8"))
+        page.close()
+        if page.current is not None:
+            errors.append("%s: unclosed JSON-LD script" % path)
+        for raw in page.blocks:
+            blocks += 1
+            try:
+                data = json.loads(raw)
+            except ValueError as exc:
+                errors.append("%s: JSON-LD does not parse: %s" % (path, exc))
                 continue
-            for raw in LD.findall(open(f, encoding="utf-8").read()):
-                blocks += 1
-                try:
-                    data = json.loads(raw)
-                except ValueError as e:
-                    errors.append("%s: JSON-LD does not parse: %s" % (path, e))
+            for node in nodes(data):
+                typ = node.get("@type")
+                if typ != "Event" and not (isinstance(typ, list) and "Event" in typ):
                     continue
-                for n in nodes(data):
-                    if not isinstance(n, dict) or n.get("@type") != "Event":
-                        continue
-                    events += 1
-                    label = "%s Event %r" % (path, n.get("name"))
-                    miss = [k for k in REQUIRED if not n.get(k)]
-                    loc = n.get("location") or {}
-                    if loc and not (isinstance(loc, dict) and loc.get("name") and isinstance(loc.get("address"), dict)
-                                    and loc["address"].get("addressLocality")):
-                        miss.append("location.name/address.addressLocality")
-                    if n.get("startDate") and not ISO.match(str(n["startDate"])):
-                        miss.append("startDate (not ISO 8601)")
-                    absent = [k for k in RECOMMENDED if not n.get(k)]
-                    print("%-4s %s: %s" % ("FAIL" if miss else "ok", label, ("missing required: " + ", ".join(miss)) if miss else "all required fields present"))
-                    if absent:
-                        print("       recommended fields absent: %s" % ", ".join(absent))
-                    if n.get("url") and not str(n["url"]).startswith("https://nashiktourism.com"):
-                        print("       note: url points off-site (%s); Google expects the page that describes the event" % n["url"])
-                    if miss:
-                        errors.append(label)
-    print("\n%d JSON-LD block(s) parsed, %d Event item(s), %d problem(s)" % (blocks, events, len(errors)))
-    for e in errors:
-        print("  " + e)
+                events += 1
+                label = "%s Event %r" % (path, node.get("name"))
+                problems = event_schema.problems(node, page.canonical or SITE + path, records)
+                if not page.canonical:
+                    problems.append("missing canonical URL")
+                print("%-4s %s: %s" % ("FAIL" if problems else "ok", label,
+                                          "; ".join(problems) if problems else "required fields valid; " +
+                                          ("verified free offer" if "offers" in node else "offers omitted")))
+                errors.extend("%s: %s" % (label, p) for p in problems)
+    if only and not pages:
+        errors.append("page not found: " + only)
+    print("\n%d HTML file(s) checked, %d JSON-LD block(s) parsed, %d Event item(s), %d problem(s)" %
+          (pages, blocks, events, len(errors)))
+    for error in errors:
+        print("  " + error)
     return 1 if errors else 0
 
 

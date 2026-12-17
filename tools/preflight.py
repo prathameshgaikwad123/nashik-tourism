@@ -29,6 +29,7 @@ STEPS = [
     ("build", [PY, "tools/build-all.py"]),
     ("redirects", [PY, "tools/check-redirects.py"]),
     ("seo and links", [PY, "tools/seo-check.py"]),
+    ("event JSON-LD", [PY, "tools/check-event-jsonld.py"]),
     ("content health", [PY, "tools/content-health.py"]),
 ]
 

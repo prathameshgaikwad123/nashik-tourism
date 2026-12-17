@@ -1,5 +1,5 @@
 {
-  "_about": "Events behind /events/. Rule: no event is published without a credible, named source. verificationStatus 'verified' needs sourceUrl + lastVerified and is the only state that produces Event structured data; 'reported' is shown with a visible 'awaiting official confirmation' flag and produces no structured data. price: null means not confirmed (never assume free).",
+  "_about": "Events behind /events/. Rule: no event is published without a credible, named source. verificationStatus 'verified' needs sourceUrl + lastVerified and is the only state that produces Event structured data; 'reported' is shown with a visible 'awaiting official confirmation' flag and produces no structured data. price: null means not confirmed (never assume free). schemaLocations records actual named venues and their addresses. Free offers require separate verified price evidence; see data/README.md.",
   "events": [
     {
       "id": "simhastha-opening-2026-10-31",
@@ -9,6 +9,26 @@
       "startTime": "12:02",
       "endTime": null,
       "location": "Ramtirth (Ramkund), Nashik and Kushavarta Tirth, Trimbakeshwar",
+      "schemaLocations": [
+        {
+          "name": "Ramtirth (Ramkund)",
+          "address": {
+            "streetAddress": "Ramkund, Godavari riverfront",
+            "addressLocality": "Nashik",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "name": "Kushavarta Tirth",
+          "address": {
+            "streetAddress": "Kushavarta Tirth, near Trimbakeshwar Jyotirlinga temple",
+            "addressLocality": "Trimbakeshwar",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        }
+      ],
       "category": "Kumbh",
       "price": null,
       "description": "The Authority's official FAQ gives the Dhwajarohan (flag-hoisting) as 31 October 2026 at 12:02 PM. Press reports describe simultaneous ceremonies at Ramkund and Kushavarta Tirtha.",
@@ -36,6 +56,26 @@
       "startTime": null,
       "endTime": null,
       "location": "Ramkund, Nashik and Kushavarta, Trimbakeshwar",
+      "schemaLocations": [
+        {
+          "name": "Ramtirth (Ramkund)",
+          "address": {
+            "streetAddress": "Ramkund, Godavari riverfront",
+            "addressLocality": "Nashik",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "name": "Kushavarta Tirth",
+          "address": {
+            "streetAddress": "Kushavarta Tirth, near Trimbakeshwar Jyotirlinga temple",
+            "addressLocality": "Trimbakeshwar",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        }
+      ],
       "category": "Kumbh",
       "price": null,
       "description": "First of the three main Amrut Snan dates (Somvati Amavasya), as given in the Authority's official FAQ. Akhara procession timings and public bathing arrangements have not been announced.",
@@ -63,6 +103,26 @@
       "startTime": null,
       "endTime": null,
       "location": "Ramkund, Nashik and Kushavarta, Trimbakeshwar",
+      "schemaLocations": [
+        {
+          "name": "Ramtirth (Ramkund)",
+          "address": {
+            "streetAddress": "Ramkund, Godavari riverfront",
+            "addressLocality": "Nashik",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "name": "Kushavarta Tirth",
+          "address": {
+            "streetAddress": "Kushavarta Tirth, near Trimbakeshwar Jyotirlinga temple",
+            "addressLocality": "Trimbakeshwar",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        }
+      ],
       "category": "Kumbh",
       "price": null,
       "description": "Second Amrut Snan (Shravan Amavasya), as given in the Authority's official FAQ. Arrangements have not been announced.",
@@ -90,6 +150,17 @@
       "startTime": null,
       "endTime": null,
       "location": "Ramtirth (Ramkund), Nashik",
+      "schemaLocations": [
+        {
+          "name": "Ramtirth (Ramkund)",
+          "address": {
+            "streetAddress": "Ramkund, Godavari riverfront",
+            "addressLocality": "Nashik",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        }
+      ],
       "category": "Kumbh",
       "price": null,
       "description": "Third Amrut Snan at Ramtirth (Ramkund), Nashik, as given in the Authority's official FAQ. Press reports describe it as the Vaishnava akharas' snan. Arrangements have not been announced.",
@@ -117,6 +188,17 @@
       "startTime": null,
       "endTime": null,
       "location": "Kushavarta Tirth, Trimbakeshwar",
+      "schemaLocations": [
+        {
+          "name": "Kushavarta Tirth",
+          "address": {
+            "streetAddress": "Kushavarta Tirth, near Trimbakeshwar Jyotirlinga temple",
+            "addressLocality": "Trimbakeshwar",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        }
+      ],
       "category": "Kumbh",
       "price": null,
       "description": "Third Amrut Snan at Kushavarta Tirth, Trimbakeshwar, as given in the Authority's official FAQ. Press reports describe it as the Shaiva akharas' snan. Arrangements have not been announced.",
@@ -144,6 +226,26 @@
       "startTime": "15:36",
       "endTime": null,
       "location": "Ramkund, Nashik and Kushavarta Tirtha, Trimbakeshwar",
+      "schemaLocations": [
+        {
+          "name": "Ramtirth (Ramkund)",
+          "address": {
+            "streetAddress": "Ramkund, Godavari riverfront",
+            "addressLocality": "Nashik",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "name": "Kushavarta Tirth",
+          "address": {
+            "streetAddress": "Kushavarta Tirth, near Trimbakeshwar Jyotirlinga temple",
+            "addressLocality": "Trimbakeshwar",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        }
+      ],
       "category": "Kumbh",
       "price": null,
       "description": "The Authority's official FAQ gives the Dhwajavatarana (flag-lowering) as 24 July 2028 at 3:36 PM.",
