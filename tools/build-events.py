@@ -15,7 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import content, enums, pagekit, render, store  # noqa: E402
+from nt import content, enums, event_schema, pagekit, render, store  # noqa: E402
 from nt.paths import SITE  # noqa: E402
 
 CSS = """    .group-h { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--ink); margin: var(--s-8) 0 var(--s-3); }
@@ -27,13 +27,17 @@ def event_ld(e):
     """schema.org Event — verified events only."""
     if e.get("verificationStatus") != "verified" or not e.get("sourceUrl"):
         return None
-    ld = {"@type": "Event", "name": e["title"], "startDate": e["date"] + ("T" + e["startTime"] + ":00+05:30" if e.get("startTime") else ""),
-          "eventStatus": {"cancelled": "https://schema.org/EventCancelled", "postponed": "https://schema.org/EventPostponed",
-                          "rescheduled": "https://schema.org/EventRescheduled"}.get(e["status"], "https://schema.org/EventScheduled"),
-          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "location": {"@type": "Place", "name": e["location"], "address": {"@type": "PostalAddress", "addressLocality": "Nashik", "addressRegion": "Maharashtra", "addressCountry": "IN"}},
-          "description": e["description"], "url": e["sourceUrl"],
-          "image": [pagekit.OG_DEFAULT], "@id": SITE + "/events/#" + e["id"]}
+    canonical = SITE + "/events/"
+    anchor = canonical + "#e-" + e["id"]
+    ld = {"@type": "Event", "name": e["title"], "startDate": event_schema.start_date(e),
+          "eventStatus": event_schema.STATUS[e["status"]],
+          "eventAttendanceMode": event_schema.ATTENDANCE,
+          "location": event_schema.places(e),
+          "description": e["description"], "url": anchor,
+          "image": [pagekit.OG_DEFAULT], "@id": anchor}
+    offer = event_schema.free_offer(e, canonical)
+    if offer is not None:
+        ld["offers"] = offer
     # Single-day dates: endDate = startDate, as the editor asked. Organizer is the Authority named by the
     # official source these dates were verified against (data/sources.json, ntka-portal).
     ld["endDate"] = e.get("endDate") or ld["startDate"]

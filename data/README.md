@@ -37,3 +37,18 @@ the build otherwise. `pipeline.autoPublishLowRisk` ships `false`.
 1. Open the official source and read it.
 2. `python3 tools/cms.py fact verify <fact-id> --verified-by "Your Name" --source-url <url> [--display "…"]`
 3. `python3 tools/cms.py build` — every page that shows the fact updates.
+
+## Event structured data
+
+Verified event records carry `schemaLocations`: an array of real named venues and
+postal-address components. Keep each venue in its actual town; don't invent a street
+number. Date-times use IST (+05:30) when a start time is known; all-day or untimed
+events use a date only.
+
+`price: null` means unconfirmed, not free. To emit a zero-price Offer, an editor
+must independently confirm free general admission and set
+`price: {"free": true, "currency": "INR", "sourceUrl": "<official HTTPS source>",
+"publishedAt": "YYYY-MM-DD", "verifiedAt": "YYYY-MM-DD"}`. Use the actual
+publication date of the free-admission information, not the build date or the
+date the event was verified. Paid, unconfirmed, postponed and cancelled events
+do not emit offers. Do not invent performers.

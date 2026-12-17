@@ -208,6 +208,15 @@ def check_events(r, data, sources, facts):
                 r.err(w, "a verified event needs sourceUrl")
             if not e.get("lastVerified"):
                 r.err(w, "a verified event needs lastVerified")
+            venues = e.get("schemaLocations")
+            if not isinstance(venues, list) or not venues:
+                r.err(w, "a verified event needs schemaLocations with named venues and addresses")
+            else:
+                for venue in venues:
+                    address = venue.get("address") if isinstance(venue, dict) else None
+                    if not (isinstance(venue, dict) and venue.get("name") and isinstance(address, dict)
+                            and all(address.get(k) for k in ("addressLocality", "addressRegion", "addressCountry"))):
+                        r.err(w, "each schemaLocations venue needs a name and locality, region, country")
     return {e["id"]: e for e in items}
 
 
