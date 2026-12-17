@@ -64,9 +64,17 @@ Leave everything else unmarked. (`whatsapp_click` and `phone_click` will not app
 
 ## 5. AI assistants as a channel
 
+> **17 Dec 2026:** GA4's Default Channel Group now has its own **AI Assistant** channel (e.g. `chatgpt.com / ai-assistant`). The custom group below is **not needed**; the `ai_referral` event and `ai_referrer` property still give the second view.
+
 **Admin → Data display → Channel groups → Create new channel group** "Default + AI assistants": add a channel **AI assistants** with condition *Source matches regex*
 `chatgpt\.com|chat\.openai\.com|perplexity|gemini\.google|claude\.ai|copilot\.microsoft|deepseek|you\.com`, and drag it **above** *Referral*.
 The `ai_referral` event and the `ai_referrer` user property give you a second, independent view (once per session).
+
+## 5a. Counting every visit and every lead (consent stays `basic`)
+
+GA4 sees only visitors who accept. For totals that do not depend on consent:
+* **Visits:** Cloudflare dashboard → Workers & Pages → the Pages project → **Metrics → Web Analytics → Enable** (automatic setup). Cloudflare injects its own cookieless beacon; `tools/nt/deploy.py` already ignores that line when comparing deploys. Do **not** also set `NT_CF_BEACON_TOKEN` (that would load the beacon twice).
+* **Leads:** the Formspree inbox is the complete count. `generate_lead` in GA4 is the consented subset.
 
 ## 6. Campaign links (UTM)
 

@@ -175,6 +175,28 @@ const allEvents = async page => (await dl(page)).filter(e => e[0] === 'event' &&
     await ctx.close();
   }
 
+  console.log('\n[5b] trip enquiry before the consent answer: held, sent once only if the visitor then accepts');
+  for (const [label, choice, want] of [['then accepts', 'accept', 1], ['then declines', 'decline', 0]]) {
+    const { ctx, page } = await open(browser, null);
+    await page.goto(PROD + '/kumbh-mela-2027/plan-my-trip/', { waitUntil: 'load' }); await page.waitForSelector('#nt-consent');
+    await page.evaluate(() => {
+      const f = document.querySelector('#enquiryForm');
+      const set = (n, v) => { const el = f.querySelector('[name="' + n + '"]'); if (el) el.value = v; };
+      set('name', 'Asha Kulkarni'); set('phone', '+91 98765 43210');
+      f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      f.hidden = false; f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));   // a double submit is still one lead
+    });
+    await page.waitForTimeout(600);
+    ok((await ev(page, 'generate_lead')).length === 0, label + ': nothing sent before the answer');
+    await page.locator('#nt-consent [data-nt-consent=' + choice + ']').click();
+    await page.waitForTimeout(400);
+    const gl = await ev(page, 'generate_lead');
+    ok(gl.length === want, label + ': ' + want + ' generate_lead', gl);
+    if (want) ok(gl[0].lead_type === 'trip_enquiry' && Object.keys(gl[0]).sort().join() === 'lead_type,page_path', 'only lead_type and page_path', gl[0]);
+    ok(!/Asha|98765|Kulkarni/.test(JSON.stringify(await dl(page))), label + ': no form value anywhere in the dataLayer');
+    await ctx.close();
+  }
+
   console.log('\n[6] contact form: topic from a fixed list; privacy requests are not recorded');
   for (const [topic, status, want] of [['advertising', 200, 'advertising'], ['business_listing', 200, 'business_listing'], ['privacy', 200, null], ['advertising', 500, null]]) {
     const { ctx, page } = await open(browser, true, { formStatus: status });

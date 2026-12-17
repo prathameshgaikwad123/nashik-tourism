@@ -124,6 +124,7 @@ PRIVACY = """
     <li><strong>Your choice:</strong> on your first visit a notice asks you to accept or decline. %(declined)s If you accept, Google Analytics may set the cookies <code>_ga</code> and <code>_ga_&hellip;</code> in your browser. We remember your answer in your browser (not on our servers) so we do not keep asking, and we ask again if this notice materially changes. A browser that sends the Global Privacy Control signal is treated as having declined.</li>
     <li><strong>Changing your mind:</strong> use &ldquo;Privacy choices&rdquo; in the footer of any page, or the button below, to accept or decline again. Declining removes the analytics cookies on this site.</li>
     <li><strong>Sponsored posts and advertisers:</strong> a sponsored post is labelled as such. If we report results to a sponsor, the figures are totals (for example, how many people opened the post). They never identify a visitor.</li>
+    <li><strong>Hosting and total visit counts:</strong> the site is hosted by Cloudflare, which handles your network address to deliver pages and protect the site from abuse. We use Cloudflare Web Analytics to count page views in total. It sets no cookies, stores nothing in your browser and does not identify you, so it is not covered by the Google Analytics choice above.</li>
     <li><strong>Other storage:</strong> a browser setting remembers, for the session, that you dismissed the Kumbh bar.</li>
   </ul>
   <p id="analytics-choices"><button type="button" class="btn btn-outline" data-privacy-choices>Change my analytics choice</button></p>
