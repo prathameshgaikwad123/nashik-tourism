@@ -135,8 +135,17 @@ def main():
     st2 = get(loc)[0] if loc else 0
     check(st == 301 and loc == base + "/discover-nashik/" and st2 == 200, "/blog/best-places-to-visit-in-nashik/", "[%d -> %s -> %d]" % (st, loc or "no Location", st2))
 
+    print("\n-- legacy URLs that now 301 to the page that covers them, then 200 --")
+    for src, dest in (("/sita-guha", "/blog/sita-gufa-nashik-ramayana-visitor-guide/"),
+                      ("/sita-guha/", "/blog/sita-gufa-nashik-ramayana-visitor-guide/"),
+                      ("/blog/nashik-wine-capital-of-india/", "/blog/why-nashik-wine-capital-india/")):
+        st, h, _b = get(base + src)
+        loc = urljoin(base + src, h.get("Location") or h.get("location") or "")
+        st2 = get(loc)[0] if loc else 0
+        check(st == 301 and loc == base + dest and st2 == 200, src, "[%d -> %s -> %d]" % (st, loc or "no Location", st2))
+
     print("\n-- deliberate 404s (no page covers them) --")
-    for gone in ("/sita-guha", "/buddha-vihar", "/radha-nikunj", "/gayatri-mata-mandir"):
+    for gone in ("/buddha-vihar", "/radha-nikunj", "/gayatri-mata-mandir"):
         st, _h, _b = get(base + gone)
         check(st == 404, gone, "HTTP %d" % st)
         st, h, _b = get(www + gone)

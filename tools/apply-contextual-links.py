@@ -6,6 +6,7 @@ and the Trimbakeshwar pages where a page already discusses them. Marker based an
 
 Usage:  python3 tools/apply-contextual-links.py [--check]
 """
+import importlib.util
 import json
 import os
 import re
@@ -32,9 +33,20 @@ def apply(html, rows):
     return html
 
 
+def stay_directory_indexable():
+    """True once data/listings.json holds enough listings for the directory to be indexable (same rule as build-stay-directory.py)."""
+    spec = importlib.util.spec_from_file_location("stay_directory", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-stay-directory.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return len(mod.load()) >= mod.MIN_INDEXABLE
+
+
 def main():
     check = "--check" in sys.argv
-    rows = json.load(open(os.path.join(DATA, "contextual-links.json"), encoding="utf-8"))["links"]
+    data = json.load(open(os.path.join(DATA, "contextual-links.json"), encoding="utf-8"))
+    rows = list(data["links"])
+    if stay_directory_indexable():   # a link to a noindex page is a dead end; add them only when the directory is live
+        rows += data["stayDirectoryLinks"]
     by = {}
     for r in rows:
         by.setdefault(r["page"], []).append(r)

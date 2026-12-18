@@ -1,5 +1,5 @@
 {
-  "_about": "In-body contextual links into the Kumbh hub, where-to-stay, snan-dates, accommodation sub-guides, Ramkund and Trimbakeshwar pages (PR E3 item 7; extended in the Step 01 Search Console follow-up), applied by tools/apply-contextual-links.py. Each row: the page, a regex that locates a heading or paragraph, and the sentence inserted as a new paragraph after the first </p> that follows it. Sentences use only claims already on the site.",
+  "_about": "stayDirectoryLinks are applied only while the stay directory is indexable (at least 5 genuine listings in data/listings.json); below that no page links to it. In-body contextual links into the Kumbh hub, where-to-stay, snan-dates, accommodation sub-guides, Ramkund and Trimbakeshwar pages (PR E3 item 7; extended in the Step 01 Search Console follow-up), applied by tools/apply-contextual-links.py. Each row: the page, a regex that locates a heading or paragraph, and the sentence inserted as a new paragraph after the first </p> that follows it. Sentences use only claims already on the site.",
   "links": [
     {
       "page": "/blog/how-to-reach-nashik-for-kumbh-mela/",
@@ -100,6 +100,28 @@
       "page": "/blog/is-nashik-worth-visiting/",
       "after": "<p class=\"places-link\">Looking for the full list",
       "html": "For the riverside temples, use our <a href=\"/discover-nashik/panchavati/\">Panchavati places-to-visit and walking-order guide</a>. If you are planning a pilgrimage during Simhastha, compare <a href=\"/blog/where-to-stay-nashik-kumbh-mela/\">where to stay for the Nashik Kumbh Mela</a> before choosing your accommodation."
+    }
+  ],
+  "stayDirectoryLinks": [
+    {
+      "page": "/kumbh-mela-2027/",
+      "after": "id=\"h-stay\"",
+      "html": "Some properties also pay to be listed in our <a href=\"/kumbh-mela-2027/stay-directory/\">sponsored Kumbh stay directory</a>. Those listings are labelled as sponsored and are not verified by us."
+    },
+    {
+      "page": "/blog/where-to-stay-nashik-kumbh-mela/",
+      "after": "id=\"areas\"",
+      "html": "Properties that pay to be featured are listed, clearly labelled as sponsored, in our <a href=\"/kumbh-mela-2027/stay-directory/\">Kumbh Mela 2027 stay directory</a>. They are not part of this independent guide."
+    },
+    {
+      "page": "/blog/hotels-near-trimbakeshwar/",
+      "after": "id=\"when-to-book\"",
+      "html": "Sponsored properties, each labelled as such and not verified by us, are listed in the <a href=\"/kumbh-mela-2027/stay-directory/\">Kumbh Mela 2027 stay directory</a>."
+    },
+    {
+      "page": "/blog/dharamshalas-ashrams-nashik-kumbh-2027/",
+      "after": "id=\"booking\"",
+      "html": "Some stays pay to be listed in the <a href=\"/kumbh-mela-2027/stay-directory/\">sponsored Kumbh stay directory</a>; each is labelled as sponsored and is not verified by us."
     }
   ]
 }

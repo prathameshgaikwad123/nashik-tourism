@@ -97,6 +97,21 @@
       "why": "URL reported by Search Console; the destinations hub is the closest page"
     },
     {
+      "from": "/sita-guha",
+      "to": "/blog/sita-gufa-nashik-ramayana-visitor-guide/",
+      "why": "Guha and Gufa are alternate transliterations of the same word (cave); the legacy URL named Sita Gufa at Panchavati, which this guide covers. Replaces the earlier deliberate 404 (Growth Sprint 01)"
+    },
+    {
+      "from": "/sita-guha/",
+      "to": "/blog/sita-gufa-nashik-ramayana-visitor-guide/",
+      "why": "trailing-slash variant of /sita-guha"
+    },
+    {
+      "from": "/blog/nashik-wine-capital-of-india/",
+      "to": "/blog/why-nashik-wine-capital-india/",
+      "why": "slug variant of the same topic (Nashik, wine capital of India); the target is the only page on it (Growth Sprint 01)"
+    },
+    {
       "from": "/trirashmi-caves",
       "to": "/discover-nashik/pandavleni-caves/",
       "why": "legacy URL seen in the GA4 report; Trirashmi is the hill the Pandavleni Caves are cut into (the guide's own location line), so the target covers the same subject. Proposed 15 Dec 2026, for the owner to approve; /wine-route is not redirected (no equivalent page)"
@@ -107,5 +122,5 @@
       "why": "trailing-slash form of the row above"
     }
   ],
-  "_noRedirect": "Deliberately left as 404 (no page covers them): /sita-guha, /buddha-vihar, /radha-nikunj, /gayatri-mata-mandir. A redirect to a page that does not cover the subject is a soft 404, and that signal would attach to the redirect target (/discover-nashik/ is the main AEO page). tools/tests/test_seo.py, tools/check-redirects.py and tools/verify-live.py fail if any of them gains a redirect or a page. Add a dedicated page first, then a redirect."
+  "_noRedirect": "Deliberately left as 404 (no page covers them): /buddha-vihar, /radha-nikunj, /gayatri-mata-mandir. A redirect to a page that does not cover the subject is a soft 404, and that signal would attach to the redirect target (/discover-nashik/ is the main AEO page). tools/tests/test_seo.py, tools/check-redirects.py and tools/verify-live.py fail if any of them gains a redirect or a page. Add a dedicated page first, then a redirect."
 }
