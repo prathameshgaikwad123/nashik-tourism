@@ -2447,6 +2447,10 @@ Kumbh Mela 2027 dates: verified status and the source of each
 
 The Authority’s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site, 65 entries for Ramtirth and 41 for Kushavarta Tirth ◐Reported by sources. These are per-site entries, not additional bathing days: some dates are in both lists and three Ramtirth entries are the Amrut Snan dates themselves. Our snan-dates guide shows them by month. Dates also appear as events.
 
+Download Amrut Snan dates (.ics)
+
+Import 4 verified principal date entries into your calendar. This is a saved copy, not a live subscription; it excludes other calendar occasions and does not update automatically. Recheck dates and arrangements with the Authority before travelling.
+
 ## Two locations: Ramkund and Kushavarta
 
 Unlike other Kumbh Melas, the Nashik Kumbh spans two sites about 30–31 km by road (Google Maps, 22 Nov 2026) apart. See the Nashik to Trimbakeshwar distance and routes for the table by starting point.
@@ -2988,6 +2992,10 @@ Tuesday • Shravan Amavasya • Verified
 11–12 Sep 2027
 
 Ramtirth, Nashik (11 Sep) • Kushavarta Tirth, Trimbakeshwar (12 Sep) • Verified
+
+Download Amrut Snan dates (.ics)
+
+Import 4 verified principal date entries into your calendar. This is a saved copy, not a live subscription; it excludes other calendar occasions and does not update automatically. Recheck dates and arrangements with the Authority before travelling.
 
 ## Parvakal Muhurat lists in the Authority’s Snan Calendar
 
@@ -3944,6 +3952,12 @@ Where to stay by area: distance, who it suits and snan-day access
 
 Distances shown as Verified are Google Maps road routes measured on 22 November 2026. Where a figure is not yet confirmed we show none and never add or subtract one figure to get another. For more on each stay type, read our guides to dharamshalas and ashrams and hotels near Trimbakeshwar, and see Ramkund or Trimbakeshwar to decide where to bathe.
 
+## Planning a Kumbh trip?
+
+Tell us your dates, group size and budget. With your consent, a verified travel partner may contact you. This is an enquiry, not a booking, and not a pass.
+
+Plan my Kumbh trip
+
 ## Types of Accommodation
 
 We do not give price ranges here. Rates change, especially around the Kumbh, and we have no verified figures. Check the total price, taxes and cancellation terms directly with each property or booking site.
@@ -4099,12 +4113,6 @@ Cost lines for a Kumbh Mela 2027 trip and how to estimate each
 | Offerings, puja items, buffer | Your own choice; set aside a buffer for medicines, snacks and surprises. | n/a
 
 We give no totals for the three common styles of trip, because the prices behind them are not verified: a budget pilgrim trip (sleeper train, dharamshala, dhabas, local autos), a mid-range trip (AC train, 2-star hotel, restaurants, private taxis) and a comfortable stay (AC train, 3–4 star hotel, private cab, good restaurants). A shorter stay may reduce accommodation costs, for example arriving the evening before and travelling back the next day; whether it changes train or bus prices depends on the operators’ own fare rules, which we have not verified.
-
-## Planning a Kumbh trip?
-
-Tell us your dates, group size and budget. With your consent, a verified travel partner may contact you. This is an enquiry, not a booking, and not a pass.
-
-Plan my Kumbh trip
 
 Check before you go
 

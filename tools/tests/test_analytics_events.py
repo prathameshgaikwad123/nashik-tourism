@@ -41,6 +41,10 @@ class Dictionary(unittest.TestCase):
         for f in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
             for tag in re.findall(r"<a\b[^>]*\bdata-track=\"([a-z_0-9]+)\"", read(f)):
                 names.add(tag)
+        # The calendar link is generated only when at least one verified fact
+        # exists. Count its explicit generator declaration; test_snan_download
+        # independently checks the rendered link against the approved facts.
+        names |= set(re.findall(r'data-track="([a-z_0-9]+)"', read(REPO, "tools", "apply-snan-download.py")))
         return names - {"x", "t1", "t2", "t3", "held_event"}
 
     def test_every_event_in_the_code_is_documented_and_every_documented_event_exists(self):

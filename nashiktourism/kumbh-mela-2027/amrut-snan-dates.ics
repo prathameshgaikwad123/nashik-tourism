@@ -1,0 +1,72 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NashikTourism.com//Amrut Snan dates//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kumbh.snan.1@nashiktourism.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Nashik Kumbh Mela: First Amrut Snan
+DESCRIPTION:Monday 2 August 2027 (Somvati Amavasya). Verified by NashikTour
+ ism.com on 2026-11-22. Source: Nashik-Trimbakeshwar Kumbh Mela Authority: 
+ official FAQ (page last updated 17 Nov 2026) — https://simhasthamahakumb
+ h.maharashtra.gov.in/faqs. This all-day reminder is not a bathing time\, b
+ ooking or pass. Arrangements can change\; check the Authority's current no
+ tices before travel. Saved calendar imports do not update automatically. F
+ ull guide: https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/
+URL:https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kumbh.snan.2@nashiktourism.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Nashik Kumbh Mela: Second Amrut Snan
+DESCRIPTION:Tuesday 31 August 2027 (Shravan Amavasya). Verified by NashikTo
+ urism.com on 2026-11-22. Source: Nashik-Trimbakeshwar Kumbh Mela Authority
+ : official FAQ (page last updated 17 Nov 2026) — https://simhasthamahaku
+ mbh.maharashtra.gov.in/faqs. This all-day reminder is not a bathing time\,
+  booking or pass. Arrangements can change\; check the Authority's current 
+ notices before travel. Saved calendar imports do not update automatically.
+  Full guide: https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates
+ /
+URL:https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kumbh.snan.3.nashik@nashiktourism.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Nashik Kumbh Mela: Third Amrut Snan: Nashik (Ramtirth\, also called
+  Ramkund)
+DESCRIPTION:Saturday 11 September 2027. Verified by NashikTourism.com on 20
+ 26-11-22. Source: Nashik-Trimbakeshwar Kumbh Mela Authority: official FAQ 
+ (page last updated 17 Nov 2026) — https://simhasthamahakumbh.maharashtra
+ .gov.in/faqs. This all-day reminder is not a bathing time\, booking or pas
+ s. Arrangements can change\; check the Authority's current notices before 
+ travel. Saved calendar imports do not update automatically. Full guide: ht
+ tps://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/
+URL:https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kumbh.snan.3.trimbak@nashiktourism.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:Nashik Kumbh Mela: Third Amrut Snan: Trimbakeshwar (Kushavarta Tirt
+ h)
+DESCRIPTION:Sunday 12 September 2027. Verified by NashikTourism.com on 2026
+ -11-22. Source: Nashik-Trimbakeshwar Kumbh Mela Authority: official FAQ (p
+ age last updated 17 Nov 2026) — https://simhasthamahakumbh.maharashtra.g
+ ov.in/faqs. This all-day reminder is not a bathing time\, booking or pass.
+  Arrangements can change\; check the Authority's current notices before tr
+ avel. Saved calendar imports do not update automatically. Full guide: http
+ s://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/
+URL:https://nashiktourism.com/blog/kumbh-mela-2027-all-snan-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
