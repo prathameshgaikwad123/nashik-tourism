@@ -18,7 +18,7 @@ JSON-LD builders return plain dicts for pagekit.render(jsonld=[...]).
 import json
 import os
 import re
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlencode, parse_qs
 
 from . import store
 from .paths import DATA, SITE
@@ -233,6 +233,28 @@ def affiliate_link(url, text, cls="", track="accommodation_click"):
     if cls:
         attrs += ' class="%s"' % esc(cls)
     return "<a%s>%s</a>" % (attrs, text)
+
+
+
+# Verified Booking.com APAC deep-link creator: advertiser 7854081, property 101939821.
+# These public tracking URLs are already attributed; never append direct Booking.com env parameters.
+BOOKING_CJ_PATH = "/click-101939821-17293139"
+BOOKING_CJ_HOSTS = {"Nashik": "www.tkqlhce.com", "Trimbakeshwar": "www.dpbolvw.net"}
+
+
+def is_booking_cj(url):
+    parsed = urlparse(url.replace("&amp;", "&"))
+    destination = parse_qs(parsed.query).get("url", [""])[0]
+    return (parsed.scheme == "https" and parsed.hostname in BOOKING_CJ_HOSTS.values()
+            and parsed.path == BOOKING_CJ_PATH and urlparse(destination).hostname == "www.booking.com")
+
+
+def booking_cj_link(destination, sid, label, cls=""):
+    url = ("https://" + BOOKING_CJ_HOSTS[destination] + BOOKING_CJ_PATH + "?" +
+           urlencode({"sid": sid, "url": "https://www.booking.com/searchresults.html?ss=" + destination}))
+    link = affiliate_link(url, esc(label), cls)
+    return link.replace(' data-track="accommodation_click"',
+                        ' data-track="accommodation_click" data-track-domain="booking.com" data-track-item="%s"' % esc(sid), 1)
 
 
 def whatsapp_url():
