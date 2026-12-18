@@ -27,6 +27,7 @@ strings and fragments; emails and phone-shaped numbers are replaced; strings are
 | `official_source_click` | click on an official-source link | `item_id`, `link_domain`, `page_path` | no | |
 | `kumbh_block_enquiry` | click on the Kumbh enquiry block | `item_id`, `link_domain`, `page_path` | no | a click, not a lead |
 | `enquiry_cta` | click on an enquiry call-to-action | `item_id`, `link_domain`, `page_path` | no | a click, not a lead |
+| `trip_budget_calculated` | valid visitor-entered trip budget calculation | `page_path` only | no | once per page; no rates, amounts, group size or inputs sent |
 | `snan_calendar_download` | click on the verified Amrut Snan calendar download | `item_id`, `link_domain`, `page_path` | no | a click, not proof of a successful import or a lead |
 | `signup_contact` | click on a signup/contact link | `item_id`, `link_domain`, `page_path` | no | |
 | `section_engaged` | 30 s visible on a section page | `section`, `seconds`, `page_path` | no | |

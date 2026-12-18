@@ -13,7 +13,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import aeo, analytics, pagekit, statuslang, store  # noqa: E402
+from nt import aeo, analytics, pagekit, statuslang, store, trip_budget  # noqa: E402
 from nt.render import esc, fmt_date  # noqa: E402
 
 PATH = "/kumbh-mela-2027/plan-my-trip/"
@@ -95,16 +95,19 @@ def form_html(action=None):
 def enquiry_page():
     pf = statuslang.facts(["kumbh.pass.general"])[0]
     facts_note = "A general-visitor Kumbh pass: %s." % esc(statuslang.label(pf["status"], pf.get("verifiedAt")))
-    body = pagekit.page_head("Plan my Kumbh trip", "Tell us roughly when and how you want to come. We read every enquiry; with your consent, a verified travel partner may contact you.",
+    body = pagekit.page_head("Plan my Kumbh trip", "Estimate your trip with your own quotes, or tell us when and how you want to come. With your consent, a verified travel partner may contact you.",
                              crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", None)], eyebrow="Kumbh Mela 2027") + """
 <section class="sec"><div class="inner">
+  <p><a class="btn btn-outline" href="#trip-enquiry">Skip to trip enquiry</a></p>
+%(calculator)s
+  <h2 id="trip-enquiry">Send a trip enquiry</h2>
   <div class="status-notice" role="note"><p class="sn-title">Before you send</p>
   <p>%(note)s This form is not a booking and not a pass. See <a href="/kumbh-mela-2027/#passes">passes and registration</a>. Anyone who asks you to pay for a Kumbh &ldquo;pass&rdquo; is not acting for the Authority.</p></div>
   %(form)s
 </div></section>
-""" % {"note": facts_note, "form": form_html()}
+""" % {"note": facts_note, "form": form_html(), "calculator": trip_budget.HTML.strip()}
     html = pagekit.render(PATH, "Plan my Kumbh trip: enquiry form", "Send a short Kumbh Mela 2027 trip enquiry: dates, group size, budget and stay type. With your consent, a verified travel partner may contact you.",
-                          body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", PATH)], css=CSS, raw_title=True)
+                          body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", PATH)], css=CSS + trip_budget.CSS, extra_head='<script src="/trip-budget.js" defer></script>', raw_title=True)
     pagekit.write(PATH, html)
 
 

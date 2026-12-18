@@ -22,7 +22,7 @@ PAGES = {  # path -> anchor to insert BEFORE (first match); article pages fall b
     "/kumbh-mela-2027/stay-directory/": r'<section class="sec"><div class="inner">',
 }
 CTA = (B + '\n<aside class="trip-cta" aria-labelledby="trip-cta-h"><h2 id="trip-cta-h">Planning a Kumbh trip?</h2>'
-       '<p>Tell us your dates, group size and budget. With your consent, a verified travel partner may contact you. This is an enquiry, not a booking, and not a pass.</p>'
+       '<p>Estimate your trip budget using your own quotes, or tell us your dates and group size. With your consent, a verified travel partner may contact you. This is an enquiry, not a booking, and not a pass.</p>'
        '<p><a class="btn btn-primary" href="/kumbh-mela-2027/plan-my-trip/" data-track="enquiry_cta">Plan my Kumbh trip</a></p></aside>\n' + E + "\n")
 
 

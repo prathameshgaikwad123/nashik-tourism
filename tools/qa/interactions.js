@@ -374,6 +374,46 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
 
+
+ // ── Quote-based trip budget calculator: no price defaults or live submissions.
+ console.log('\nKUMBH TRIP BUDGET');
+ for (const w of [1440, 390, 320]) {
+   const c = await ctx(b,w,900,w<768), p = await c.newPage();
+   p.on('pageerror',e=>errs.push('trip budget '+w+': '+e.message));
+   let submissions=0;
+   await c.route('https://formspree.io/**',r=>{submissions++; return r.fulfill({status:200,body:'{}'});});
+   await p.goto(B+'/kumbh-mela-2027/plan-my-trip/',{waitUntil:'load'});
+   const decline=p.locator('[data-nt-consent=decline]');
+   if(await decline.isVisible()) await decline.click();
+   await p.evaluate(()=>{ window.__budgetCalls=[]; window.NTA={track:(...args)=>window.__budgetCalls.push(args)}; });
+   const calc=p.locator('#tripBudgetForm button[type=submit]');
+   ok('budget '+w+'px: price inputs are blank',await p.inputValue('#tb-stay')==='' && await p.inputValue('#tb-food')==='' && await p.inputValue('#tb-transport')==='');
+   await calc.click();
+   ok('budget '+w+'px: unknown rates cannot silently become zero',await p.locator('#tb-breakdown').isHidden());
+   await p.fill('#tb-people','4'); await p.fill('#tb-days','3'); await p.fill('#tb-nights','2'); await p.fill('#tb-rooms','2');
+   await p.fill('#tb-stay','2000'); await p.fill('#tb-food','500'); await p.fill('#tb-transport','1500'); await p.fill('#tb-extras','500');
+   await calc.click();
+   ok('budget '+w+'px: group total and per-person math',await p.locator('#tb-total').textContent()==='₹16,000' && await p.locator('#tb-per-person').textContent()==='₹4,000');
+   ok('budget '+w+'px: analytics contains only page path, no amounts or personal inputs',await p.evaluate(()=>{const calls=window.__budgetCalls.filter(a=>a[0]==='trip_budget_calculated'); return calls.length===1 && JSON.stringify(calls[0][1])===JSON.stringify({page_path:location.pathname}) && calls[0][2].once==='page';}));
+   ok('budget '+w+'px: no horizontal overflow or clipped fields',await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && [...document.querySelectorAll('#tripBudgetForm input')].every(e=>e.getBoundingClientRect().height>=44 && e.getBoundingClientRect().right<=document.documentElement.clientWidth+1)));
+   await p.locator('#tb-use').click();
+   ok('budget '+w+'px: transfer only existing group size and budget band, never submit',await p.inputValue('#group')==='4' && await p.inputValue('#budget')==='Under ₹10,000' && submissions===0);
+   await p.fill('#tb-nights','4'); await calc.click();
+   ok('budget '+w+'px: impossible nights rejected and old estimate hidden',await p.locator('#tb-error').isVisible() && await p.locator('#tb-breakdown').isHidden());
+   await p.fill('#tb-nights','0'); await p.fill('#tb-extras',''); await calc.click();
+   ok('budget '+w+'px: day-only trip ignores lodging and blank optional extras',await p.locator('#tb-stay').isDisabled() && await p.locator('#tb-total').textContent()==='₹7,500');
+   await p.fill('#tb-food','0');
+   ok('budget '+w+'px: stale estimate cannot be transferred',await p.locator('#tb-use').isHidden());
+   await p.locator('#tripBudgetForm button[type=reset]').click();
+   ok('budget '+w+'px: reset clears quotes and re-enables overnight fields',await p.inputValue('#tb-stay')==='' && await p.locator('#tb-stay').isEnabled() && await p.locator('#tb-breakdown').isHidden());
+   await c.close();
+ }
+ { const c=await b.newContext({javaScriptEnabled:false}), p=await c.newPage();
+   await p.goto(B+'/kumbh-mela-2027/plan-my-trip/',{waitUntil:'domcontentloaded'});
+   ok('budget without JavaScript: calculator hidden but existing enquiry remains accessible',await p.locator('#trip-budget').isHidden() && await p.locator('#enquiryForm').isVisible());
+   await c.close();
+ }
+
  // ── Keyboard: skip link is first, focus is visible
  console.log('\nKEYBOARD');
  { const c=await ctx(b,1280,900); const p=await c.newPage();
