@@ -1701,3 +1701,65 @@ html:lang(en) .bcard:hover { transform: translateY(-1px); box-shadow: var(--sh-1
     box-shadow: none; outline: 1px solid ButtonText;
   }
 }
+
+/* Booking.com search card: editorial photo + action, without a display ad or third-party widget. */
+.booking-stay-card {
+  display: grid; grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+  align-items: stretch; isolation: isolate; overflow: hidden;
+  border: 1px solid #d8c9af; border-radius: 16px;
+  background: linear-gradient(125deg, #fffaf0, #fff 72%); box-shadow: 0 8px 24px rgba(45, 27, 105, .08);
+  margin: 1.5rem 0; scroll-margin-top: calc(var(--nav-top) + 76px);
+}
+.booking-stay-card .booking-stay-visual {
+  position: relative; min-width: 0; min-height: 200px; margin: 0; overflow: hidden; background: #e7dac5;
+}
+.booking-stay-card .booking-stay-visual img {
+  display: block; width: 100%; height: 100%; position: absolute; inset: 0;
+  object-fit: cover; object-position: 50% 51%; margin: 0; border-radius: 0;
+}
+.booking-stay-card .booking-stay-visual figcaption {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 12px 7px;
+  background: linear-gradient(transparent, rgba(26, 15, 28, .8));
+  color: #fff; font: 500 .69rem/1.4 var(--font-body); margin: 0;
+}
+.booking-stay-card .booking-stay-copy {
+  min-width: 0; padding: clamp(1.1rem, 2.7vw, 1.8rem); display: flex;
+  flex-direction: column; align-items: flex-start; justify-content: center;
+}
+.booking-stay-card .booking-stay-title {
+  color: var(--primary-dark); font: 800 clamp(1.2rem, 2.1vw, 1.8rem)/1.22 var(--font-display);
+  letter-spacing: -.025em; margin: 0 0 .45rem; max-width: none;
+}
+.booking-stay-card .booking-stay-description {
+  color: var(--stone-ink); font: 400 .94rem/1.5 var(--font-body); margin: 0 0 1rem; max-width: 36rem;
+}
+.booking-stay-card .booking-stay-actions {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .7rem; width: 100%; align-items: start;
+}
+.booking-stay-card .booking-stay-action { min-width: 0; display: grid; gap: .22rem; }
+.booking-stay-card a.booking-stay-button {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 48px;
+  padding: .7rem .9rem; color: white; background: var(--primary);
+  border: 1px solid var(--primary); border-radius: 9px;
+  font: 700 .87rem/1.3 var(--font-display); text-decoration: none; transition: background-color .18s ease;
+}
+.booking-stay-card a.booking-stay-button::after { content: "↗"; font-size: 1.05em; flex: none; }
+.booking-stay-card a.booking-stay-button:hover { background: var(--primary-light); color: #fff; }
+.booking-stay-card a.booking-stay-button:focus-visible { outline: 3px solid var(--saffron-deep); outline-offset: 3px; }
+.booking-stay-card .aff-mark {
+  display: block; margin: 0; padding: 0 2px; background: none; border: 0; border-radius: 0;
+  font: 500 .73rem/1.5 var(--font-body); color: var(--stone-ink); white-space: normal;
+}
+.booking-stay-card--compact { grid-template-columns: minmax(0, 1fr); margin: 0 0 1.25rem; }
+.booking-stay-card--compact .booking-stay-copy { padding: 1.1rem; }
+.booking-stay-card--compact .booking-stay-title { font-size: 1.08rem; }
+.booking-stay-card--compact .booking-stay-description { font-size: .85rem; }
+@media (max-width: 600px) {
+  .booking-stay-card { grid-template-columns: minmax(0, 1fr); margin: 1rem 0; border-radius: 13px; }
+  .booking-stay-card .booking-stay-visual { min-height: 130px; aspect-ratio: 2.6 / 1; }
+  .booking-stay-card .booking-stay-copy { padding: 1.1rem; }
+  .booking-stay-card .booking-stay-actions { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+}
+.booking-stay-jump { margin: 1rem 0 0; }
+.booking-stay-jump .btn { min-height: 48px; max-width: 100%; text-align: center; white-space: normal; }

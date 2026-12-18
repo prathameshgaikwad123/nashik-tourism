@@ -186,11 +186,13 @@ def hub():
         crumbs=[("Home", "/"), ("Kumbh Mela 2027", None)], eyebrow="Kumbh hub",
         extra='<p class="ph-stamp"><span>Facts last checked: <strong>%s</strong></span><span>Phase: <strong>%s</strong></span></p>' % (
             render.esc(render.fmt_date(stamp) if stamp else "not recorded"), render.esc(prof["label"]))
-        + aeo.byline((stamp or HUB_PUBLISHED)[:10], None, HUB_PUBLISHED))
+        + aeo.byline((stamp or HUB_PUBLISHED)[:10], None, HUB_PUBLISHED)
+        + '<p class="booking-stay-jump"><a class="btn btn-gold" href="#find-a-stay">Find hotels for Kumbh 2027</a></p>')
 
     qa = aeo.quick_answer(QUICK_ANSWER)
     glance = """<section class="sec k-sec" id="at-a-glance" aria-labelledby="h-glance"><div class="inner">
   %(qa)s
+  %(booking)s
   <div class="status-notice" role="note"><p class="sn-title">What is confirmed, and what is not</p>
   <p>%(notice)s Other figures, such as attendance and spending, have not been verified. Items marked <strong>Reported</strong> come from credible reporting or an official page we have located but not yet re-read; items marked <strong>Sources differ</strong> show every figure with what it counts. The Authority&rsquo;s own announcements are the source of truth &mdash; see <a href="/sources/">our sources</a>.</p></div>
   <h2 id="h-glance">The Kumbh at a glance</h2>
@@ -207,7 +209,14 @@ def hub():
         "dist": "about 30&ndash;31 km (Google Maps, 22 Nov 2026)",
         "open": render.fact_inline("kumbh.mela.opening", facts, flag=False),
         "close": render.fact_inline("kumbh.mela.closing", facts, flag=False),
-        "notice": statuslang.hub_notice(), "qa": qa, "recent": (('<a href="/updates/#u-%s">%s</a> (%s).' % (render.esc(kumbh_live[0]["id"]), render.esc(kumbh_live[0]["title"]), render.esc(render.fmt_date(kumbh_live[0]["publishedAt"], short=True))))
+        "notice": statuslang.hub_notice(), "qa": qa,
+        "booking": aeo.booking_stay_card(
+            "Find your stay for Kumbh 2027",
+            "Compare hotels, room prices and availability on Booking.com. Choose the area where you plan to stay.",
+            [("Nashik", "kumbh-hub-nashik", "Search Nashik hotels"),
+             ("Trimbakeshwar", "kumbh-hub-trimbak", "Search Trimbakeshwar hotels")],
+            anchor="find-a-stay"),
+        "recent": (('<a href="/updates/#u-%s">%s</a> (%s).' % (render.esc(kumbh_live[0]["id"]), render.esc(kumbh_live[0]["title"]), render.esc(render.fmt_date(kumbh_live[0]["publishedAt"], short=True))))
                    if kumbh_live else "Nothing new is published. See <a href=\"/kumbh-mela-2027/live-updates/\">live updates</a>.")}
 
     def date_tr(label, fid, note=""):
@@ -270,10 +279,9 @@ def hub():
     stay = """<section class="sec k-sec" id="stay" aria-labelledby="h-stay"><div class="inner"><span id="where-to-stay" class="anchor-alias"></span>
   <h2 id="h-stay">Where to stay</h2>
   <p class="prose">Rooms near Ramkund and Trimbakeshwar are likely to be in demand around the main bathing dates, so decisions about where to stay are best made early. Our <a href="/blog/where-to-stay-nashik-kumbh-mela/">where-to-stay guide</a> covers areas and options. We do not track availability or prices &mdash; check the hotel or booking site directly. Official accommodation (such as Mela camps) has not been announced in a form we could verify.</p>
-  <p class="link-row">%(nashik)s %(trimbak)s</p>
-  <p class="sec-sub" style="margin:var(--s-3) 0 0;">External booking site; links may earn us a commission at no cost to you. We do not take bookings or handle payments.</p>
-</div></section>""" % {"nashik": aeo.booking_cj_link("Nashik", "kumbh-hub-nashik", "Check Nashik hotels on Booking.com", "btn btn-outline"),
-                      "trimbak": aeo.booking_cj_link("Trimbakeshwar", "kumbh-hub-trimbak", "Check Trimbakeshwar hotels on Booking.com", "btn btn-outline")}
+  <p><a class="btn btn-outline" href="#find-a-stay">Find hotels and check availability</a></p>
+  <p class="sec-sub" style="margin:var(--s-3) 0 0;">We do not take bookings or handle payments.</p>
+</div></section>"""
 
     e112 = f_("safety.emergency.number")
     safety = """<section class="sec sec-alt k-sec" id="safety" aria-labelledby="h-safe"><div class="inner">

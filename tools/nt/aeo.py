@@ -257,6 +257,29 @@ def booking_cj_link(destination, sid, label, cls=""):
                         ' data-track="accommodation_click" data-track-domain="booking.com" data-track-item="%s"' % esc(sid), 1)
 
 
+def booking_stay_card(title, description, links, compact=False, anchor=""):
+    """Editorial accommodation CTA, never a listing or an embedded ad.
+    The affiliate pass adds the disclosure marker after each tracked link."""
+    actions = "".join(
+        '<div class="booking-stay-action">%s</div>' % booking_cj_link(
+            destination, sid, label, "booking-stay-button")
+        for destination, sid, label in links
+    )
+    visual = "" if compact else (
+        '<figure class="booking-stay-visual"><img src="/img/kumbh/stay-search-room.webp" '
+        'width="1600" height="900" loading="lazy" decoding="async" '
+        'alt="Illustrative guest room with a view of green hills" />'
+        '<figcaption>AI-generated illustration</figcaption></figure>'
+    )
+    return ('<div class="booking-stay-card%s"%s role="group" aria-label="%s">%s'
+            '<div class="booking-stay-copy"><p class="booking-stay-title">%s</p>'
+            '<p class="booking-stay-description">%s</p>'
+            '<div class="booking-stay-actions">%s</div></div></div>') % (
+        " booking-stay-card--compact" if compact else "",
+        ' id="%s"' % esc(anchor) if anchor else "", esc(title), visual, esc(title), esc(description), actions
+    )
+
+
 def whatsapp_url():
     """The WhatsApp channel URL from configuration (env NT_WHATSAPP_CHANNEL_URL, else data/monetization.json signup.whatsappChannelUrl).
     Empty, or not https, means no channel."""
