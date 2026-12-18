@@ -83,3 +83,45 @@ class RamkundAlias(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StayDirectoryLinks(unittest.TestCase):
+    """The stay directory is noindex until it holds MIN_INDEXABLE genuine listings. Before that no page may link to it (a dead end);
+    from that point the relevant stay pages must. Asserts the live behaviour for whichever state data/listings.json is in."""
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("stay_directory", os.path.join(REPO, "tools", "build-stay-directory.py"))
+        cls.stay = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.stay)
+        spec = importlib.util.spec_from_file_location("apply_ctx", os.path.join(REPO, "tools", "apply-contextual-links.py"))
+        cls.apply_ctx = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.apply_ctx)
+        with open(os.path.join(REPO, "data", "contextual-links.json"), encoding="utf-8") as fh:
+            cls.rows = json.load(fh)["stayDirectoryLinks"]
+
+    def test_rows_target_the_directory_from_relevant_pages_and_are_disclosed(self):
+        pages = {r["page"] for r in self.rows}
+        self.assertTrue({"/kumbh-mela-2027/", "/blog/where-to-stay-nashik-kumbh-mela/"} <= pages)
+        for r in self.rows:
+            self.assertEqual(re.findall(r'href="([^"]+)"', r["html"]), ["/kumbh-mela-2027/stay-directory/"])
+            self.assertIn("sponsored", r["html"].lower(), "a link to paid listings must say so")
+            self.assertNotIn("verified by us", r["html"].replace("not verified by us", ""))
+
+    def test_rows_apply_to_the_built_pages_without_a_missing_anchor(self):
+        for r in self.rows:
+            with self.subTest(page=r["page"]):
+                out = self.apply_ctx.apply(page(r["page"]), [r])
+                self.assertIn(r["html"], out)
+
+    def test_pages_link_to_the_directory_exactly_when_it_is_indexable(self):
+        live = len(self.stay.load()) >= self.stay.MIN_INDEXABLE
+        for r in self.rows:
+            with self.subTest(page=r["page"]):
+                main = re.search(r"<main.*?</main>", page(r["page"]), re.S).group(0)
+                self.assertEqual("/kumbh-mela-2027/stay-directory/" in main, live)
+        robots = re.search(r'<meta name="robots" content="([^"]*)"', page("/kumbh-mela-2027/stay-directory/")).group(1)
+        self.assertEqual("noindex" not in robots, live)
+        with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as fh:
+            self.assertEqual("/kumbh-mela-2027/stay-directory/" in fh.read(), live)

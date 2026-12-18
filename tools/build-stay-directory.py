@@ -4,7 +4,8 @@
 
 Every entry carries a visible Sponsored badge and rel="sponsored nofollow noopener", is never marked Verified, and shows no price
 (a listing may not carry one). The page is noindex until it has at least MIN_INDEXABLE entries; while it is noindex it is also
-left out of the sitemap by tools/build-sitemap.py, and nothing links to it.
+left out of the sitemap by tools/build-sitemap.py, and nothing links to it. From MIN_INDEXABLE entries it is indexable, enters the sitemap and
+receives the in-body links in data/contextual-links.json "stayDirectoryLinks" (tools/apply-contextual-links.py).
 """
 import json
 import os

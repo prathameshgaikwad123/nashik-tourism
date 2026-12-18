@@ -28,12 +28,16 @@ def main():
         rules.append((src, dst, code))
     srcs = {s for s, _d, _c in rules}
     bad = []
-    for gone in ("/sita-guha", "/buddha-vihar", "/radha-nikunj", "/gayatri-mata-mandir"):   # deliberately 404: no page covers them
+    for gone in ("/buddha-vihar", "/radha-nikunj", "/gayatri-mata-mandir"):   # deliberately 404: no page covers them
         for variant in (gone, gone + "/"):
             if variant in srcs:
                 bad.append("%s must stay a 404 (no page covers it) but has a redirect" % variant)
             if exists(variant if variant.endswith("/") else variant + "/"):
                 bad.append("%s must stay a 404 but a page exists" % variant)
+    sita = "/blog/sita-gufa-nashik-ramayana-visitor-guide/"
+    for variant in ("/sita-guha", "/sita-guha/"):
+        if (variant, sita, "301") not in rules:
+            bad.append("%s must 301 to %s" % (variant, sita))
     for src, dst, code in rules:
         if code != "301":
             bad.append("%s: status %s, expected 301" % (src, code))

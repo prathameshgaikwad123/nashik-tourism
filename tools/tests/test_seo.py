@@ -107,9 +107,25 @@ class DeliberateNotFounds(unittest.TestCase):
     def test_pages_with_no_equivalent_stay_404(self):
         rows = json.load(open(os.path.join(REPO, "data", "redirects.json"), encoding="utf-8"))["redirects"]
         srcs = {r["from"].rstrip("/") for r in rows}
-        for gone in ("/sita-guha", "/buddha-vihar", "/radha-nikunj", "/gayatri-mata-mandir"):
+        for gone in ("/buddha-vihar", "/radha-nikunj", "/gayatri-mata-mandir"):
             self.assertNotIn(gone, srcs)
             self.assertFalse(os.path.isfile(os.path.join(REPO, "nashiktourism", gone.strip("/"), "index.html")))
+
+    def test_sita_guha_redirects_to_the_sita_gufa_guide(self):
+        rows = {r["from"]: r["to"] for r in json.load(open(os.path.join(REPO, "data", "redirects.json"), encoding="utf-8"))["redirects"]}
+        target = "/blog/sita-gufa-nashik-ramayana-visitor-guide/"
+        redirects = open(os.path.join(REPO, "nashiktourism", "_redirects"), encoding="utf-8").read()
+        for src in ("/sita-guha", "/sita-guha/"):
+            self.assertEqual(rows[src], target)
+            self.assertIn("%s %s 301" % (src, target), redirects)
+        self.assertFalse(os.path.isfile(os.path.join(REPO, "nashiktourism", "sita-guha", "index.html")))
+        self.assertTrue(os.path.isfile(os.path.join(REPO, "nashiktourism", target.strip("/"), "index.html")))
+
+    def test_wine_capital_slug_variant_redirects(self):
+        rows = {r["from"]: r["to"] for r in json.load(open(os.path.join(REPO, "data", "redirects.json"), encoding="utf-8"))["redirects"]}
+        self.assertEqual(rows["/blog/nashik-wine-capital-of-india/"], "/blog/why-nashik-wine-capital-india/")
+        self.assertIn("/blog/nashik-wine-capital-of-india/ /blog/why-nashik-wine-capital-india/ 301",
+                      open(os.path.join(REPO, "nashiktourism", "_redirects"), encoding="utf-8").read())
 
     def test_requested_search_console_redirects_exist(self):
         rows = {r["from"]: r["to"] for r in json.load(open(os.path.join(REPO, "data", "redirects.json"), encoding="utf-8"))["redirects"]}
