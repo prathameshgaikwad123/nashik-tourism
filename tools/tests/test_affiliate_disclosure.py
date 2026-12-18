@@ -83,6 +83,33 @@ class AffiliateDisclosure(unittest.TestCase):
                 self.assertEqual(set(q), {"sid", "url"})
             self.assertEqual(found, expected.get(os.path.relpath(f, ROOT), {}), f)
 
+    def test_visual_booking_cards_are_early_and_disclosed(self):
+        from PIL import Image
+        asset = os.path.join(ROOT, "img/kumbh/stay-search-room.webp")
+        with Image.open(asset) as image:
+            self.assertEqual(image.size, (1600, 900))
+        self.assertLess(os.path.getsize(asset), 140_000, "booking image should stay lightweight")
+        pages_and_sections = {
+            "kumbh-mela-2027/index.html": 'id="h-glance"',
+            "blog/where-to-stay-nashik-kumbh-mela/index.html": 'id="areas"',
+            "blog/hotels-near-trimbakeshwar/index.html": 'id="town-or-city"',
+        }
+        for page, next_heading in pages_and_sections.items():
+            with open(os.path.join(ROOT, page), encoding="utf-8") as fh:
+                h = fh.read()
+            self.assertEqual(h.count('id="find-a-stay"'), 1, page)
+            self.assertEqual(h.count('src="/img/kumbh/stay-search-room.webp"'), 1, page)
+            self.assertIn("AI-generated illustration", h)
+            self.assertLess(h.index("BEGIN:NT-AFF-DISCLOSURE"), h.index('id="find-a-stay"'), page)
+            self.assertLess(h.index('id="find-a-stay"'), h.index(next_heading), page)
+            self.assertTrue(all('class="booking-stay-button"' in tag
+                                for _, tag in booking_links(h) if aff.aeo.is_booking_cj(
+                                    re.search(r'href="([^"]+)"', tag).group(1))), page)
+        with open(os.path.join(ROOT, "kumbh-mela-2027/index.html"), encoding="utf-8") as fh:
+            hub = fh.read()
+        self.assertIn('class="booking-stay-jump"><a class="btn btn-gold" href="#find-a-stay"', hub)
+        self.assertLess(hub.index('data-track-item="kumbh-hub-trimbak"'), hub.index('id="stay"'))
+
     def test_cj_links_do_not_receive_direct_booking_parameters(self):
         from unittest.mock import patch
         link = aff.aeo.booking_cj_link("Nashik", "test", "Hotels")
