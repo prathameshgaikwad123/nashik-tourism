@@ -270,9 +270,10 @@ def hub():
     stay = """<section class="sec k-sec" id="stay" aria-labelledby="h-stay"><div class="inner"><span id="where-to-stay" class="anchor-alias"></span>
   <h2 id="h-stay">Where to stay</h2>
   <p class="prose">Rooms near Ramkund and Trimbakeshwar are likely to be in demand around the main bathing dates, so decisions about where to stay are best made early. Our <a href="/blog/where-to-stay-nashik-kumbh-mela/">where-to-stay guide</a> covers areas and options. We do not track availability or prices &mdash; check the hotel or booking site directly. Official accommodation (such as Mela camps) has not been announced in a form we could verify.</p>
-  <p class="link-row"><a class="btn btn-outline" href="https://www.makemytrip.com/hotels/nashik-hotels.html" target="_blank" rel="noopener sponsored" data-track="accommodation_click">Search on MakeMyTrip (external)</a><a class="btn btn-outline" href="https://www.goibibo.com/hotels/hotels-in-nashik/" target="_blank" rel="noopener sponsored" data-track="accommodation_click">Search on Goibibo (external)</a></p>
-  <p class="sec-sub" style="margin:var(--s-3) 0 0;">External booking sites; links may earn us a commission at no cost to you. We do not take bookings or handle payments.</p>
-</div></section>"""
+  <p class="link-row">%(nashik)s %(trimbak)s</p>
+  <p class="sec-sub" style="margin:var(--s-3) 0 0;">External booking site; links may earn us a commission at no cost to you. We do not take bookings or handle payments.</p>
+</div></section>""" % {"nashik": aeo.booking_cj_link("Nashik", "kumbh-hub-nashik", "Check Nashik hotels on Booking.com", "btn btn-outline"),
+                      "trimbak": aeo.booking_cj_link("Trimbakeshwar", "kumbh-hub-trimbak", "Check Trimbakeshwar hotels on Booking.com", "btn btn-outline")}
 
     e112 = f_("safety.emergency.number")
     safety = """<section class="sec sec-alt k-sec" id="safety" aria-labelledby="h-safe"><div class="inner">

@@ -44,6 +44,8 @@ def body(fig):
     <h2 id="when-to-book">When should you book?</h2>
     <p>The Authority says rooms near Ramtirth and transport for the Mela season go early, and advises booking months ahead and arriving the day before an Amrut Snan %(c_adv)s. It gives no figure for how far ahead rooms will fill in Trimbakeshwar, and neither can we. Book as early as you can, ideally with free cancellation, and keep the confirmation in writing.</p>
 
+    <p>%(booking)s</p>
+
     <h2 id="check">What should you check before you pay?</h2>
     <ul>
       <li><strong>Where it really is.</strong> Enter the hotel name and &ldquo;Trimbakeshwar Jyotirling Mandir&rdquo; in your own maps app and read the walking route.</li>
@@ -54,7 +56,7 @@ def body(fig):
     </ul>
     <p>If you would rather stay in a trust-run place, read our guide to <a href="/blog/dharamshalas-ashrams-nashik-kumbh-2027/">dharamshalas and ashrams</a>. For help comparing options for your dates, use our <a href="/kumbh-mela-2027/plan-my-trip/">trip enquiry form</a>; it is an enquiry, not a booking.</p>
     %(slot)s
-    """ % {"fig": fig, "trade": trade, "routes": routes, "slot": slot, "c_two": chip("kumbh.sites.two"), "c_d": chip("kumbh.snan.3.trimbak"),
+    """ % {"booking": aeo.booking_cj_link("Trimbakeshwar", "trimbak-stay", "Check hotel availability on Booking.com", "btn btn-outline"), "fig": fig, "trade": trade, "routes": routes, "slot": slot, "c_two": chip("kumbh.sites.two"), "c_d": chip("kumbh.snan.3.trimbak"),
            "c_park": chip("kumbh.parking.official"), "c_plan": chip("kumbh.parking.plan"), "c_adv": chip("kumbh.stay.official-advice"),
            "d3": kit.snan_date("kumbh.snan.3.nashik"), "d4": kit.snan_date("kumbh.snan.3.trimbak")}
 

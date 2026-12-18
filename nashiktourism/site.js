@@ -395,7 +395,7 @@
         send('partner_click', { sponsor_id: sp.sponsor_id, content_id: sp.content_id, placement: placement(a), link_domain: host,
                                 item_id: a.pathname, page_path: location.pathname });
       } else if (explicit) {
-        send(explicit, { item_id: a.getAttribute('data-track-item') || href, link_domain: host, page_path: location.pathname });
+        send(explicit, { item_id: a.getAttribute('data-track-item') || href, link_domain: explicit === 'accommodation_click' && a.getAttribute('data-track-domain') === 'booking.com' ? 'booking.com' : host, page_path: location.pathname });
       } else if (paid) {
         send('accommodation_click', { link_domain: host, page_path: location.pathname });   // affiliate hotel-search links only
       } else if (/^\/discover-nashik\/[a-z-]+\/?(#.*)?$/.test(href)) {

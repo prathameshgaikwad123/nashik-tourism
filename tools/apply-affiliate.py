@@ -29,6 +29,8 @@ A_TAG = re.compile(r"<a\s[^>]*>", re.S)
 
 
 def partner_for(href):
+    if aeo.is_booking_cj(href):
+        return aeo.money()["affiliates"]["partners"]["booking"]
     host = (urlparse(href).hostname or "").replace("www.", "")
     for h, p in PARTNER_HOSTS.items():
         if host == h or host.endswith("." + h):
@@ -47,7 +49,7 @@ def fix_tag(tag):
     if not partner and not OTHER.search(base_url):
         return tag
     new_href, new = base_url, tag
-    params = os.environ.get(partner["env"], "").strip().lstrip("?&") if partner else ""
+    params = os.environ.get(partner["env"], "").strip().lstrip("?&") if partner and not aeo.is_booking_cj(base_url) else ""
     if params:
         new_href = base_url + ("&" if "?" in base_url else "?") + params
     new = re.sub(r'\bhref="[^"]*"', lambda _m: 'href="%s"' % new_href, new, count=1)

@@ -58,6 +58,39 @@ class AffiliateDisclosure(unittest.TestCase):
                 # before the first booking link
                 self.assertLess(h.index("BEGIN:NT-AFF-DISCLOSURE"), h.index('class="aff-mark"'), f)
 
+    def test_booking_cj_placements_and_tracking(self):
+        from html import unescape
+        from urllib.parse import parse_qs
+        expected = {
+            "kumbh-mela-2027/index.html": {"kumbh-hub-nashik": "Nashik", "kumbh-hub-trimbak": "Trimbakeshwar"},
+            "blog/where-to-stay-nashik-kumbh-mela/index.html": {"kumbh-stay": "Nashik", "kumbh-stay-sidebar": "Nashik"},
+            "blog/hotels-near-trimbakeshwar/index.html": {"trimbak-stay": "Trimbakeshwar"},
+        }
+        for f in pages():
+            h = open(f, encoding="utf-8").read()
+            found = {}
+            for _, tag in booking_links(h):
+                href = unescape(re.search(r'href="([^"]+)"', tag).group(1))
+                if not aff.aeo.is_booking_cj(href):
+                    continue
+                q = parse_qs(urlparse(href).query)
+                sid = q["sid"][0]
+                self.assertNotIn(sid, found, f)
+                found[sid] = parse_qs(urlparse(q["url"][0]).query)["ss"][0]
+                self.assertIn('data-track="accommodation_click"', tag)
+                self.assertIn('data-track-domain="booking.com"', tag)
+                self.assertIn('data-track-item="%s"' % sid, tag)
+                self.assertEqual(set(q), {"sid", "url"})
+            self.assertEqual(found, expected.get(os.path.relpath(f, ROOT), {}), f)
+
+    def test_cj_links_do_not_receive_direct_booking_parameters(self):
+        from unittest.mock import patch
+        link = aff.aeo.booking_cj_link("Nashik", "test", "Hotels")
+        tag = re.match(r"<a[^>]+>", link).group(0)
+        with patch.dict(os.environ, {"NT_AFFILIATE_BOOKING": "aid=123"}):
+            self.assertNotIn("aid=123", aff.fix_tag(tag))
+            self.assertEqual(aff.fix_tag(aff.fix_tag(tag)), aff.fix_tag(tag))
+
     def test_editorial_policy_has_the_affiliate_section(self):
         h = open(os.path.join(ROOT, "editorial-policy", "index.html"), encoding="utf-8").read()
         self.assertIn('id="affiliate"', h)

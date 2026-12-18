@@ -27,7 +27,7 @@ async function open(browser, consent, o) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.route(/googletagmanager\.com\/gtag\/js/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '/* stub */' }));
   await ctx.route(/res\.cloudinary\.com|images\.unsplash\.com|fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
-  await ctx.route(/trimbakpurohit\.com|trimbakeshwarpandit\.org|example-partner\.test|wa\.me|makemytrip|goibibo/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>external</p>' }));
+  await ctx.route(/trimbakpurohit\.com|trimbakeshwarpandit\.org|example-partner\.test|wa\.me|makemytrip|goibibo|tkqlhce\.com|dpbolvw\.net/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>external</p>' }));
   await ctx.route(/formspree\.io/, r => r.fulfill({ status: o.formStatus || 200, contentType: 'application/json', body: '{"ok":true}' }));
   await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
   if (consent !== null) {
@@ -143,7 +143,7 @@ const allEvents = async page => (await dl(page)).filter(e => e[0] === 'event' &&
     if (await a.count()) {
       await a.click();
       const ac = await ev(page, 'accommodation_click');
-      ok(ac.length === 1 && !('sponsor_id' in ac[0]), 'one accommodation_click', ac);
+      ok(ac.length === 1 && !('sponsor_id' in ac[0]) && ac[0].link_domain === 'booking.com' && ac[0].item_id === 'kumbh-hub-nashik', 'one tracked Booking.com accommodation_click', ac);
       ok((await ev(page, 'partner_click')).length === 0, 'no partner_click');
     } else { console.log('  skip  no affiliate link on this page'); }
     await ctx.close();
