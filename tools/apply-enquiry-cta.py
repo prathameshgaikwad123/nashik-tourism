@@ -16,7 +16,8 @@ B, E = "<!-- BEGIN:NT-ENQUIRY-CTA -->", "<!-- END:NT-ENQUIRY-CTA -->"
 BLOCK = re.compile(r"[ \t]*" + re.escape(B) + r".*?" + re.escape(E) + r"\n?", re.S)
 PAGES = {  # path -> anchor to insert BEFORE (first match); article pages fall back to the end of the article
     "/kumbh-mela-2027/": r'<section class="sec k-sec" id="updates-signup">',
-    "/blog/where-to-stay-nashik-kumbh-mela/": r'<h2 id="[^"]*">\s*Frequently [Aa]sked [Qq]uestions\s*</h2>|<h2[^>]*>Frequently [Aa]sked [Qq]uestions</h2>',
+    # After visitors compare the stay areas, put the existing single enquiry CTA before accommodation types.
+    "/blog/where-to-stay-nashik-kumbh-mela/": r'(?m)^[ \t]*<h2 id="budget">',
     "/blog/how-to-reach-nashik-for-kumbh-mela/": r'<h2 id="[^"]*">\s*Frequently [Aa]sked [Qq]uestions\s*</h2>|<h2[^>]*>Frequently [Aa]sked [Qq]uestions</h2>|<h2[^>]*>\s*FAQs?\s*</h2>',
     "/kumbh-mela-2027/stay-directory/": r'<section class="sec"><div class="inner">',
 }

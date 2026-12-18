@@ -6,3 +6,8 @@
 # A host-level 301 to nashiktourism.com cannot be written in _redirects; add it as a Cloudflare Redirect Rule if wanted.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+
+/kumbh-mela-2027/amrut-snan-dates.ics
+  Content-Type: text/calendar; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache
