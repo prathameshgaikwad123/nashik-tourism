@@ -62,6 +62,8 @@ class AffiliateDisclosure(unittest.TestCase):
         from html import unescape
         from urllib.parse import parse_qs
         expected = {
+            "discover-nashik/bhandardara/index.html": {"bhandardara-guide": "Bhandardara"},
+            "blog/trimbakeshwar-to-nashik-distance-route/index.html": {"distance-trimbak": "Trimbakeshwar"},
             "kumbh-mela-2027/index.html": {"kumbh-hub-nashik": "Nashik", "kumbh-hub-trimbak": "Trimbakeshwar"},
             "blog/where-to-stay-nashik-kumbh-mela/index.html": {"kumbh-stay": "Nashik", "kumbh-stay-sidebar": "Nashik"},
             "blog/hotels-near-trimbakeshwar/index.html": {"trimbak-stay": "Trimbakeshwar"},

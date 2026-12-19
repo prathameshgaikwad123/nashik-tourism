@@ -35,7 +35,9 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt import classify, enums, net, risk, store  # noqa: E402
@@ -103,6 +105,32 @@ def existing_candidate_ids():
     if not os.path.isdir(CAND_DIR):
         return set()
     return {n[:-5] for n in os.listdir(CAND_DIR) if n.endswith(".json")}
+
+
+def restore_pending(repo, ref="refs/heads/monitor/candidates"):
+    """Carry forward only missing pending JSON records. Never check out branch code."""
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=repo)
+
+    if not git("ls-remote", "--heads", "origin", ref).strip():
+        return []
+    git("fetch", "--no-tags", "--depth=1", "origin", ref)
+    directory = "data/pipeline/candidates"
+    carried = []
+    for path in git("ls-tree", "-r", "--name-only", "FETCH_HEAD", directory).decode().splitlines():
+        if not re.fullmatch(directory + r"/cand-[a-zA-Z0-9_-]+[.]json", path):
+            continue
+        target = Path(repo) / path
+        if target.exists():
+            continue  # decisions on main always win
+        raw = git("show", "FETCH_HEAD:" + path)
+        record = json.loads(raw)
+        if record["id"] != target.stem:
+            raise ValueError("Candidate ID does not match its filename")
+        if record["review"]["state"] == "pending":
+            target.write_bytes(raw)
+            carried.append(record["id"])
+    return carried
 
 
 def make_candidate(src, tier, url, added, now, h):
@@ -210,6 +238,10 @@ def main():
         if not sources:
             sys.exit("no active monitorable source %r" % a.source)
     os.makedirs(CAND_DIR, exist_ok=True)
+    carried = []
+    if (os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_WORKFLOW") == "Monitor sources"
+            and a.summary_file and not (a.dry_run or a.fixtures or a.source)):
+        carried = restore_pending(Path(DATA).parent)
     known = existing_candidate_ids()
     new_cands, failures, lines = [], [], []
     for src in sources:
@@ -221,6 +253,9 @@ def main():
         lines.append("  %-26s %s" % (src["id"], msg))
         if msg.startswith("FAILED"):
             failures.append(src["id"])
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                print("::warning title=Source unavailable::%s failed %d consecutive check(s)" %
+                      (src["id"], st["failures"]))
         if cand and cand["id"] not in known:
             new_cands.append(cand)
             if not a.dry_run:
@@ -239,8 +274,15 @@ def main():
             md.append("- `%s` — %s (%s, confidence %.2f%s)  \n  %s" % (
                 c["id"], c["extracted"]["title"], c["sourceName"], c["confidence"],
                 ", **high-risk: needs a named approver**" if c["risk"]["high_risk"] else "", c["sourceUrl"]))
+        if carried:
+            md += ["", "Carried forward from the previous review branch (expiry rules still apply):"]
+            md.extend("- `%s`" % cid for cid in carried)
         if failures:
             md += ["", "Sources that failed this run: " + ", ".join("`%s`" % f for f in failures)]
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
+                report.write("Checked %d sources. New: %d. Carried: %d. Failed: %s\n" %
+                             (len(lines), len(new_cands), len(carried), ", ".join(failures) or "none"))
         with open(a.summary_file, "w", encoding="utf-8") as fh:
             fh.write("\n".join(md) + "\n")
     return 0

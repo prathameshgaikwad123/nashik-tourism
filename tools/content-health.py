@@ -75,6 +75,9 @@ def main():
         by_status[f["status"]] += 1
         limit = fresh["factStaleAfterDays"].get(f.get("topic"), fresh["factStaleAfterDays"]["default"])
         last = f.get("verifiedAt") or f.get("lastCheckedAt")
+        calendar = f.get("calendarCheck") or {}
+        if calendar.get("result") == "matched" and calendar.get("url") and store.is_date(calendar.get("date")):
+            last = max(last or "", calendar["date"])
         age = days_since(last, today) if last else None
         if age is None:
             never.append({"id": f["id"], "status": f["status"], "topic": f.get("topic")})
@@ -94,6 +97,8 @@ def main():
                            "reason": "never verified" if age is None else "last verified %d days ago (limit %d)" % (age, limit)})
     for d in dests:
         path = "/discover-nashik/%s/" % d["slug"]
+        if path in pages_meta:
+            continue  # already counted by canonical path
         age = days_since(d.get("lastVerified"), today) if d.get("lastVerified") else None
         if d.get("verificationStatus") == "verified" and age is not None and age <= review_days["destination"]:
             verified_pages += 1

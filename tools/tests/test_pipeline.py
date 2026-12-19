@@ -83,5 +83,32 @@ class ChangeDetection(unittest.TestCase):
         self.assertEqual(t, "Alpha beta")
 
 
+class MonitorQueue(unittest.TestCase):
+    def test_recovers_pending_only_and_keeps_main_decisions(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "data/pipeline/candidates"
+            folder.mkdir(parents=True)
+            (folder / "cand-existing.json").write_text("reviewed")
+            files = {"cand-new": "pending", "cand-old": "superseded", "cand-existing": "pending"}
+
+            def git(args, cwd):
+                if args[1] == "ls-tree":
+                    return ("\n".join("data/pipeline/candidates/%s.json" % k for k in files)
+                            + "\ntools/untrusted.py").encode()
+                if args[1] == "show":
+                    cid = Path(args[2]).stem
+                    return json.dumps({"id": cid, "review": {"state": files[cid]}}).encode()
+                return b"ref"
+
+            with patch.object(monitor.subprocess, "check_output", side_effect=git):
+                self.assertEqual(monitor.restore_pending(tmp), ["cand-new"])
+                self.assertEqual(monitor.restore_pending(tmp), [])
+            self.assertEqual((folder / "cand-existing.json").read_text(), "reviewed")
+            self.assertFalse((folder / "cand-old.json").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

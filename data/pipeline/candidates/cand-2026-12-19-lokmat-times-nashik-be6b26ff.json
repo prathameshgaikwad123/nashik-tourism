@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-19-lokmat-times-nashik-be6b26ff",
+  "createdAt": "2026-12-19T03:25:11.070873+05:30",
+  "origin": "monitor",
+  "sourceId": "lokmat-times-nashik",
+  "sourceName": "Lokmat Times — Nashik",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.lokmattimes.com/nashik/",
+  "extracted": {
+    "title": "Change detected on Lokmat Times — Nashik",
+    "summary": "Nashik : Police constable gets 3-year jail term in bribery case",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Nashik : Police constable gets 3-year jail term in bribery case\nNashik, December 17 A police constable attached to Mhasrul police station in Nashik city has been sentenced to three ... ...\nNashik :Maha Mudra, Maha Mantra to shape tourism identity\nLOKMAT NEWS NETWORK Nashik, Dec 17 The Directorate of Tourism has announced the ‘Maha Mudra’ logo design competition and ... ...\nNashik :PRASHAD project on water plant land faces opposition\nLOKMAT NEWS NETWORK Nashik, Dec 17 Plans are reportedly under way at senior levels to undertake development works at ... ...\nNashik :Nashik Crime: 39-Year-Old Man Killed In Attack Over Children's Quarrel, Third Murder In 10 Days",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
