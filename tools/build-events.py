@@ -75,7 +75,7 @@ def main():
 
     head = pagekit.page_head(
         "Events in Nashik",
-        "What is on, and when &mdash; with the source for every date. The Kumbh Mela dates were verified against the Authority&rsquo;s official FAQ on 22 November 2026.",
+        "What is on, and when &mdash; with the source for every date. The six Kumbh dates below match the <a href=\"https://simhasthamahakumbh.maharashtra.gov.in/snan-calendar\">Authority&rsquo;s Snan Calendar</a> checked on 19 December 2026.",
         crumbs=[("Home", "/"), ("Events", None)], eyebrow="Events",
         extra='<p class="ph-stamp"><span>Last checked: <strong>%s</strong></span><span>%d upcoming</span></p>'
               % (render.esc(render.fmt_dt(stamp) if stamp else "not yet"), len(upcoming)))
@@ -87,7 +87,7 @@ def main():
       <p>An event appears here only with a named source. A date marked <strong>Reported</strong> comes from credible reporting but has not yet been confirmed against the organiser&rsquo;s or the Authority&rsquo;s own notice. Prices and booking links are shown only when the organiser publishes them &mdash; &ldquo;Not yet confirmed&rdquo; means we do not know, not that it is free.</p>
     </div>
     <h2 class="sec-title">Upcoming</h2>
-    <p class="sec-sub">In date order. Times and arrangements for Kumbh dates have not been announced.</p>
+    <p class="sec-sub">The calendar lists the Amrut Snans as all-day events. Check official notices for public bathing slots and access arrangements.</p>
     %(up)s
     %(earlier)s
     <p class="link-row"><a class="btn btn-outline" href="/kumbh-mela-2027/#dates">Kumbh dates in context</a><a class="btn btn-outline" href="/updates/">Latest updates</a></p>

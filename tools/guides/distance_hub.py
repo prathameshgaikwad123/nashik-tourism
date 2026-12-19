@@ -121,7 +121,7 @@ def build():
         "cbs": h["cbsKm"], "st": h["stationKm"],
         "erail": ext_link("https://erail.in/info/nasik-road-railway-station-NK", "erail", item="erail-nashik-road"),
         "uber": ext_link("https://www.uber.com/in/en/r/intercity/nashik-maharashtra-to-trimbakeshwar-maharashtra/", "Uber Intercity", item="uber-nashik-trimbak"),
-        "hotel": aeo.affiliate_link("https://www.makemytrip.com/hotels/nashik-hotels.html", "Search hotels", cls="btn btn-gold"),
+        "hotel": aeo.booking_cj_link("Trimbakeshwar", "distance-trimbak", "Search Trimbakeshwar hotels", cls="btn btn-gold"),
     }
     body += aeo.signup_block("distance-hub")
     body += aeo.source_list([

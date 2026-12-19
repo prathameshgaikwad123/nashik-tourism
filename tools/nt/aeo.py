@@ -239,7 +239,7 @@ def affiliate_link(url, text, cls="", track="accommodation_click"):
 # Verified Booking.com APAC deep-link creator: advertiser 7854081, property 101939821.
 # These public tracking URLs are already attributed; never append direct Booking.com env parameters.
 BOOKING_CJ_PATH = "/click-101939821-17293139"
-BOOKING_CJ_HOSTS = {"Nashik": "www.tkqlhce.com", "Trimbakeshwar": "www.dpbolvw.net"}
+BOOKING_CJ_HOSTS = {"Nashik": "www.tkqlhce.com", "Trimbakeshwar": "www.dpbolvw.net", "Bhandardara": "www.tkqlhce.com"}
 
 
 def is_booking_cj(url):

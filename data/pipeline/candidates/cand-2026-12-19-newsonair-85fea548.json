@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-19-newsonair-85fea548",
+  "createdAt": "2026-12-19T03:25:11.070873+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "PM Modi & his Israeli counterpart Gadi Eisenkot reaffirm commitment to further strengthen In...",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "PM Modi & his Israeli counterpart Gadi Eisenkot reaffirm commitment to further strengthen In...\nPrime Minister Narendra Modi and Prime Minister of Israel, Gadi Eisenkot, have reaffirmed their commitment to further strengthening the India-Israel Special Strategic Partnership. Mr Modi received a telephone call today from the Prime Minister of Israel. Prime Minister Modi congratulated him on his election as the Prime Minister of Israel and wished him success in his new responsibilities. The two leaders discussed ways to deepen bilateral cooperation in diverse areas, including trade and invest...\nUnion Minister Piyush Goyal describes three landmark FTAs with US, Canada and EU as “hat-trick”; ...\n6 hours ago | Regional News\nCoal Ministry forms High-Level Committee to inquire into underground explosion at Chinakuri No.3 ...\nIndia launches first International Commercial flight powered with indigenous Sustainable Aviation...\nIMD forecasts dense fog over Delhi, UP, Uttarakhand, Punjab, Odisha & north-eastern states t...\nFM Nirmala Sitharaman receives ₹1,245 crore interim dividend cheque from IRFC\nIndia and Nepal review defence and security cooperation at 17th bilateral meeting\nIndian Navy i",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

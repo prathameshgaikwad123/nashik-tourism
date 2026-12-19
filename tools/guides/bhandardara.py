@@ -129,7 +129,7 @@ def build():
       <li><a href="/blog/best-time-to-visit-nashik/">Best time to visit Nashik</a> and the <a href="/blog/nashik-2-day-itinerary/">two-day itinerary</a></li>
     </ul>
 """ % {"facts": facts, "c": chip(), "compare": compare, "monga": L(MONGA, "Mongabay India"), "h": chip(),
-       "hotel": aeo.affiliate_link("https://www.makemytrip.com/hotels/nashik-hotels.html", "search Nashik-area hotels")}
+       "hotel": aeo.booking_cj_link("Bhandardara", "bhandardara-guide", "Search Bhandardara hotels")}
     body += aeo.source_list([
         ("Arthur Lake, Wilson Dam, Randha and Umbrella Falls", [MT, TRAWELL, WIKI]),
         ("Distances and the nearest station", [MT, TRAWELL, HOLIDIFY]),
