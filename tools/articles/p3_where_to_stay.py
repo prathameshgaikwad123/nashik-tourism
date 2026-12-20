@@ -4,6 +4,7 @@ import os
 import re
 
 from nt.paths import ROOT
+from nt import stay_finder
 from . import kit
 from .kit import chip, table, dist_cell
 
@@ -41,6 +42,13 @@ def block():
 
 def apply(html):
     html = BLOCK.sub("", html)
+    html = re.sub(r'<!-- NT-FINDER -->.*?<!-- /NT-FINDER -->\n', '', html, flags=re.S)
+    anchor = '<h2 id="areas">'
+    if html.count(anchor) != 1:
+        raise ValueError("Stay guide anchor changed")
+    html = html.replace(anchor, '<!-- NT-FINDER -->' + stay_finder.render() + '<!-- /NT-FINDER -->\n' + anchor)
+    if '/stay-finder.js' not in html:
+        html = html.replace('</head>', '<link rel="stylesheet" href="/stay-finder.css" />\n<script defer src="/stay-finder.js"></script>\n</head>', 1)
     if ANCHOR not in html:
         raise SystemExit("ERROR: %s lost its '%s' anchor" % (PATH, ANCHOR))
     html = html.replace(ANCHOR, block() + "    " + ANCHOR, 1)

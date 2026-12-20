@@ -23,6 +23,39 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
 (async()=>{
  const b=await chromium.launch();
  const errs=[];
+ const stayPath='/blog/where-to-stay-nashik-kumbh-mela/#stay-finder';
+ for(const width of [320,1280]){
+   const c=await ctx(b,width,850,width<768), p=await c.newPage();
+   p.on('pageerror',e=>errs.push('stay finder: '+e.message));
+   await p.goto(B+stayPath,{waitUntil:'load'});
+   const rows=p.locator('.sf-row:visible');
+   ok('finder shows four stays '+width,await rows.count()===4);
+   await p.selectOption('#sf-area',{label:'Trimbakeshwar'});
+   await p.selectOption('#sf-kind',{label:'Hotel'});
+   await p.fill('#sf-search','Dhruv');
+   ok('combined stay filters '+width,await rows.count()===1);
+   await rows.locator('input').evaluate(e=>e.click());
+   await p.locator('#sf-reset').evaluate(e=>e.click());
+   await p.locator('#sf-saved').evaluate(e=>e.click());
+   ok('saved stay survives filter reset '+width,await rows.count()===1 && (await rows.first().innerText()).includes('Dhruv'));
+   await p.locator('#sf-saved').evaluate(e=>e.click());
+   await p.locator('#sf-more').evaluate(e=>e.click());
+   ok('show more stays '+width,await rows.count()===10);
+   await p.fill('#sf-search','zzzzzzz');
+   ok('no matching stays '+width,await rows.count()===0 && await p.isHidden('#sf-more'));
+   await p.fill('#sf-search','');
+   await p.locator('#sf-controls input[value=Lift]').evaluate(e=>e.click());
+   ok('lift filter '+width,await rows.count()>0 && await rows.evaluateAll(rs=>rs.every(r=>r.dataset.tags.includes('Lift'))));
+   await c.close();
+ }
+ {
+   const c=await b.newContext({javaScriptEnabled:false}),p=await c.newPage();
+   await p.goto(B+stayPath,{waitUntil:'domcontentloaded'});
+   await p.locator('#sf-list summary').click();
+   ok('browse stays without scripts',await p.locator('.sf-row:visible').count()>=20);
+   await c.close();
+ }
+
 
 
  // ── Homepage grid images must load real same-origin assets, not external stubs.
