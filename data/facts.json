@@ -1409,12 +1409,12 @@
       "id": "kumbh.parking.official",
       "subject": "Kumbh roads, traffic and parking",
       "fact": "Official park-and-ride rule on Snan days",
-      "value": "Park at outer parking, take the official shuttle to inner parking, walk to the ghat; timings and final plan to be published",
-      "display": "Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat",
+      "value": "Parking by arrival road; generally outer parking, shuttle to inner parking, then walk; Trimbakeshwar Road into Nashik has only inner parking; timings and final plan pending",
+      "display": "Reported (official directions): on designated busy days, parking by entry road; generally outer parking, shuttle to inner parking, then walk. Trimbakeshwar Road into Nashik has only inner parking",
       "status": "reported",
       "source": {
         "sourceId": "ntka-portal",
-        "name": "NTKMA official portal: Directions to Ghats and Parking (read 1 Dec 2026)",
+        "name": "NTKMA official portal: Directions to Ghats and Parking (re-read 20 Dec 2026)",
         "url": "https://simhasthamahakumbh.maharashtra.gov.in/directions-to-ghats-and-parking"
       },
       "leads": [],
@@ -1424,9 +1424,9 @@
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-12-15",
+      "lastCheckedAt": "2026-12-20",
       "topic": "transport",
-      "notes": "The portal lists outer and inner parking locations by entry road for Nashik and Trimbakeshwar; shuttle timings and the final traffic plan are 'to be published closer to the Mela'. It also warns that map apps may not show Mela closures. Press-reported figures sit in kumbh.parking.plan. Re-read 15 Dec 2026 (pages last updated 11 Dec 2026): the Directions to Ghats and Parking page lists outer and inner parking for Nashik's entry roads (Mumbai, Pune, Dhule, Chh. Sambhajinagar, Peth, Dindori, Gangapur) and for the Trimbakeshwar roads; for some roads the ghat is 'to be announced'.",
+      "notes": "The official directions describe eight Nashik arrival roads and four Trimbakeshwar approach routes, checked 20 Dec 2026. Trimbakeshwar Road into Nashik has only inner parking at Idgah Maidan. Some Nashik roads and all four Trimbakeshwar routes have no assigned ghat yet. Shuttle times and final traffic arrangements are pending; map apps may not reflect restrictions. See the route finder in the parking guide. Press-reported planning figures remain separate in kumbh.parking.plan.",
       "appliesTo": [
         "/blog/hotels-near-trimbakeshwar/",
         "/blog/where-to-stay-nashik-kumbh-mela/",

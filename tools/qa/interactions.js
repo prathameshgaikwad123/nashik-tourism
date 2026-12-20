@@ -75,6 +75,37 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
 
 
 
+ // ── Kumbh parking route finder: the static table stays readable without scripts.
+ const parkingPath='/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder';
+ for(const width of [320,1280]){
+   const c=await ctx(b,width,850,width<768), p=await c.newPage();
+   p.on('pageerror',e=>errs.push('parking finder: '+e.message));
+   await p.goto(B+parkingPath,{waitUntil:'load'});
+   const f=p.locator('[data-filter-group="kumbh-parking"]'), rows=f.locator('tbody tr:visible');
+   ok('parking finder shows all 12 routes '+width,await rows.count()===12);
+   await f.locator('[data-filter="nashik"]').click();
+   ok('parking finder Nashik filter '+width,await rows.count()===8);
+   await f.locator('[data-filter="trimbakeshwar"]').click();
+   ok('parking finder Trimbakeshwar filter '+width,await rows.count()===4);
+   await f.locator('[data-filter-search]').fill('Khambale');
+   await p.waitForFunction(()=>document.querySelector('[data-filter-group="kumbh-parking"] [data-filter-count]').textContent==='1 of 12');
+   ok('parking finder combined route search '+width,await rows.count()===1 && (await rows.first().textContent()).includes('Khambale'));
+   await f.locator('[data-filter-search]').fill('not-a-matching-road');
+   await p.waitForFunction(()=>!document.querySelector('[data-filter-group="kumbh-parking"] [data-filter-empty]').hidden);
+   ok('parking finder empty search '+width,await rows.count()===0);
+   await f.locator('[data-filter-search]').fill('');
+   await f.locator('[data-filter="all"]').click();
+   await p.waitForFunction(()=>document.querySelector('[data-filter-group="kumbh-parking"] [data-filter-count]').textContent==='12');
+   ok('parking finder reset and no page overflow '+width,await rows.count()===12 && await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+   await c.close();
+ }
+ {
+   const c=await ctx(b,390,850,true,{javaScriptEnabled:false}),p=await c.newPage();
+   await p.goto(B+parkingPath,{waitUntil:'load'});
+   ok('parking finder without scripts: all routes readable and controls hidden',await p.locator('.parking-route-table tbody tr:visible').count()===12 && await p.locator('.parking-filter-controls').isHidden());
+   await c.close();
+ }
+
  // ── Homepage grid images must load real same-origin assets, not external stubs.
  console.log('\nHOMEPAGE GRID IMAGES  /');
  for (const w of [1440,390]) {

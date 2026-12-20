@@ -1763,3 +1763,15 @@ html:lang(en) .bcard:hover { transform: translateY(-1px); box-shadow: var(--sh-1
 }
 .booking-stay-jump { margin: 1rem 0 0; }
 .booking-stay-jump .btn { min-height: 48px; max-width: 100%; text-align: center; white-space: normal; }
+
+/* Kumbh parking finder: all rows are present without JavaScript. */
+.parking-filter-controls { display: none; }
+.js .parking-filter-controls { display: grid; gap: var(--s-2); margin: var(--s-4) 0; }
+.parking-filter-controls .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.parking-filter-controls label { font-weight: 700; }
+.parking-filter-controls input { width: 100%; min-height: 44px; padding: 0 var(--s-3); border: 1px solid var(--border-strong); border-radius: var(--r-md); color: var(--ink); background: var(--white); font: inherit; }
+.parking-filter-controls input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.parking-route-table caption { padding: var(--s-2); text-align: left; color: var(--stone-ink); font-size: .87rem; }
+.parking-finder .table-scroll > table { width: 100%; min-width: 640px; }
+.parking-route-table th[scope="row"] { text-align: left; background: var(--stone); color: var(--ink); border-bottom: 1px solid var(--border); }
+.parking-route-table th[scope="row"] small { display: block; font-weight: 400; }

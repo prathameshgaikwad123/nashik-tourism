@@ -99,6 +99,7 @@ def enquiry_page():
                              crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", None)], eyebrow="Kumbh Mela 2027") + """
 <section class="sec"><div class="inner">
   <p><a class="btn btn-outline" href="#trip-enquiry">Skip to trip enquiry</a></p>
+  <p>Travelling by road? <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">Find the published parking arrangement for your arrival route</a> before estimating your trip.</p>
 %(calculator)s
   <h2 id="trip-enquiry">Send a trip enquiry</h2>
   <div class="status-notice" role="note"><p class="sn-title">Before you send</p>
