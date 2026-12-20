@@ -6,14 +6,16 @@ from nt.render import ext_link
 from . import common
 
 PATH = "/transport/nashik-road-station-to-trimbakeshwar/"
-TITLE = "Nashik Road Station to Trimbakeshwar: Distance and Options"
+TITLE_TPL = "Nashik Road Station to Trimbakeshwar Distance: %s km"
 H1 = "Nashik Road Railway Station to Trimbakeshwar: Distance, Bus, Auto and Cab Options"
-DESC = "Nashik Road railway station is about 37–39 km (roughly 1 hr 15 min) from Trimbakeshwar by road. Google Maps, 22 Nov 2026. Cab, bus via CBS and Kumbh notes."
+DESC_TPL = "Nashik Road railway station to Trimbakeshwar: about %s km by road. Compare a direct cab with bus via CBS, driving times, transfers and return plans."
 
 
 def build():
     h = common.distances()["headline"]
     st = common.row("station")
+    title = TITLE_TPL % h["stationKm"]
+    desc = DESC_TPL % h["stationKm"]
     quick = ("Nashik Road railway station is about %s km from Trimbakeshwar by road, roughly %s on Google Maps (22 November 2026), "
              "further than the city centre. The usual choices are a taxi direct, or a bus or auto to the CBS and then an MSRTC bus. "
              "We have no verified fare or last-bus time." % (h["stationKm"], h["stationTime"]))
@@ -53,7 +55,7 @@ def build():
     <p>Google Maps showed 1 hr 15 min to 1 hr 21 min by road from the station on the late morning of 22 November 2026; times vary with traffic. Add a buffer for the change at the CBS if you go by bus. We have no verified bus timetable. On busy days the time can be much longer.</p>
 
     <h2 id="what-changes-during-kumbh-mela-2027">What changes during Kumbh Mela 2027?</h2>
-    <p>Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located). The Authority says how to continue from each station, with pick-up points, buses and shuttles, will be published closer to the Mela, and that Nashik&ndash;Trimbakeshwar travel will be part of its transport plan; none of that is published yet. Expect crowds at the station and on the road on the Amrut Snan (Amrut Snan) dates, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> and the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> before you travel.</p>
+    <p>Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located). The Authority says how to continue from each station, with pick-up points, buses and shuttles, will be published closer to the Mela, and that Nashik&ndash;Trimbakeshwar travel will be part of its transport plan; none of that is published yet. Expect crowds at the station and on the road on the Amrut Snan (Amrut Snan) dates, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> and the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> before you travel. If arranging a private car, check the <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">listed parking and approach roads</a>; a station pickup does not guarantee ghat access.</p>
 
     <h2 id="plan-the-rest-of-your-trip">Plan the rest of your trip</h2>
     <ul>
@@ -61,6 +63,7 @@ def build():
       <li><a href="/discover-nashik/things-to-do-in-trimbakeshwar/">Things to do in Trimbakeshwar</a></li>
       <li><a href="/discover-nashik/panchavati/">Panchavati and Ramkund</a>, and <a href="/transport/trimbakeshwar-to-panchavati-ramkund/">how to travel between Trimbakeshwar and Ramkund</a></li>
       <li><a href="/blog/how-to-reach-nashik-for-kumbh-mela/">How to reach Nashik for Kumbh Mela 2027</a></li>
+      <li><a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">Compare places to stay by area</a> if your train arrives late or you are visiting over several days.</li>
       <li><a href="/transport/">Transport hub</a></li>
     </ul>
 """ % {"table": common.matrix(["station", "cbs"], "Road distance to Trimbakeshwar: Nashik Road station compared with the CBS"),
@@ -88,8 +91,8 @@ def build():
                                           ("/transport/trimbakeshwar-to-panchavati-ramkund/", "Trimbakeshwar to Ramkund"),
                                           ("/discover-nashik/trimbakeshwar/", "Trimbakeshwar Temple"),
                                           ("/transport/", "Transport hub")]))
-    articlekit.build(PATH, title=TITLE, h1=H1,
+    articlekit.build(PATH, title=title, h1=H1,
                      lede="The last leg from Nashik's main railhead to the Jyotirlinga, compared option by option.",
-                     description=DESC, crumbs=articlekit.crumbs_for("Nashik Road station to Trimbakeshwar", ("Transport", "/transport/")),
+                     description=desc, crumbs=articlekit.crumbs_for("Nashik Road station to Trimbakeshwar", ("Transport", "/transport/")),
                      body=body, side=side, faq=faq, quick=quick, published="2026-11-22", topic_label="Transport",
                      about={"@type": "TouristAttraction", "name": "Trimbakeshwar Shiva Temple", "url": "https://nashiktourism.com/discover-nashik/trimbakeshwar/"})

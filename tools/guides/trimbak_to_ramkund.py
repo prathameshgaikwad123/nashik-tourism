@@ -5,13 +5,15 @@ from nt.render import ext_link
 from . import common
 
 PATH = "/transport/trimbakeshwar-to-panchavati-ramkund/"
-TITLE = "Trimbakeshwar to Panchavati and Ramkund: Distance and Options"
+TITLE_TPL = "Trimbakeshwar to Panchavati & Ramkund: %s km"
 H1 = "Trimbakeshwar to Panchavati and Ramkund: Distance, Bus, Jeep and Cab Options"
-DESC = "Trimbakeshwar to Ramkund and Panchavati is about 30–31 km (roughly 1 hr) by road. Google Maps, 22 Nov 2026. Bus, jeep and cab options and Kumbh 2027 notes."
+DESC_TPL = "Trimbakeshwar to Ramkund in Panchavati: about %s km by road. Compare bus, jeep and cab options, driving time and Kumbh snan-day access."
 
 
 def build():
     h = common.distances()["headline"]
+    title = TITLE_TPL % h["ramkundKm"]
+    desc = DESC_TPL % h["ramkundKm"]
     quick = ("Trimbakeshwar is about %s km from Ramkund in Panchavati by road, roughly %s on Google Maps (22 November 2026). "
              "Go by MSRTC bus via the CBS, shared jeep or cab. We have no verified fare or last-bus time; on Kumbh days allow far longer."
              % (h["ramkundKm"], h["ramkundTime"]))
@@ -36,7 +38,7 @@ def build():
     <p>Google Maps showed 1 hr to 1 hr 7 min by road from Ramkund on the late morning of 22 November 2026; times vary with traffic. Plan on more at peak hours, and much more on festival and Amrut Snan (Amrut Snan) days.</p>
 
     <h2 id="what-about-the-two-kumbh-sites">Can you do both Kumbh sites on the same day?</h2>
-    <p>The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and on 12 September 2027 at Kushavarta Tirth, Trimbakeshwar, according to the Authority&rsquo;s official FAQ (press reports describe these as the Vaishnava and Shaiva akharas&rsquo; snans; see the <a href="/kumbh-mela-2027/#dates">dates table on the Kumbh hub</a>). The Authority puts the two sites about 28 km apart and says the trip takes about an hour on an ordinary day but can take several hours during the Mela, with roads closed and traffic diverted; it advises pilgrims to stay in one place and bathe there (its FAQ and Local Transport Guide, read on 15 December 2026) %(auth)s. It says Nashik&ndash;Trimbakeshwar travel will be part of a transport plan that is not yet published. On a busy date, see one site per day rather than both, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> first.</p>
+    <p>The third Amrut Snan is on 11 September 2027 at Ramtirth (Ramkund), Nashik, and on 12 September 2027 at Kushavarta Tirth, Trimbakeshwar, according to the Authority&rsquo;s official FAQ (press reports describe these as the Vaishnava and Shaiva akharas&rsquo; snans; see the <a href="/kumbh-mela-2027/#dates">dates table on the Kumbh hub</a>). The Authority puts the two sites about 28 km apart and says the trip takes about an hour on an ordinary day but can take several hours during the Mela, with roads closed and traffic diverted; it advises pilgrims to stay in one place and bathe there (its FAQ and Local Transport Guide, read on 15 December 2026) %(auth)s. It says Nashik&ndash;Trimbakeshwar travel will be part of a transport plan that is not yet published. On a busy date, see one site per day rather than both, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> first. Compare the <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">listed parking routes for Nashik and Trimbakeshwar</a> before deciding how to travel, then <a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">compare stays by area</a> near the site you choose.</p>
 
     <h2 id="what-to-see-next">What to see next</h2>
     <ul>
@@ -71,8 +73,8 @@ def build():
                                           ("/transport/nashik-road-station-to-trimbakeshwar/", "Nashik Road station to Trimbakeshwar"),
                                           ("/discover-nashik/panchavati/", "Panchavati and Ramkund"),
                                           ("/kumbh-mela-2027/", "Kumbh Mela 2027 hub")]))
-    articlekit.build(PATH, title=TITLE, h1=H1,
+    articlekit.build(PATH, title=title, h1=H1,
                      lede="Between the two Kumbh Mela sites: distance, options and what to check.",
-                     description=DESC, crumbs=articlekit.crumbs_for("Trimbakeshwar to Panchavati and Ramkund", ("Transport", "/transport/")),
+                     description=desc, crumbs=articlekit.crumbs_for("Trimbakeshwar to Panchavati and Ramkund", ("Transport", "/transport/")),
                      body=body, side=side, faq=faq, quick=quick, published="2026-11-22", topic_label="Transport",
                      about={"@type": "TouristAttraction", "name": "Ramkund, Panchavati", "url": "https://nashiktourism.com/discover-nashik/panchavati/"})
