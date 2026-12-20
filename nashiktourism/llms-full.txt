@@ -3909,7 +3909,7 @@ Hotel names, rates, availability and booking advice here have not been verified 
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
-Compare hotels and pilgrim stays by area and facilities, or estimate your Kumbh trip budget using your own quotes.
+Compare hotels, dharamshalas and resorts by area, facilities and source type, or estimate your Kumbh trip budget using your own quotes.
 
 AI-generated illustration
 
@@ -3925,18 +3925,21 @@ Looking for hotels near Kumbh Mela 2027 in Nashik? Finding accommodation may be 
 
 For the Amrut Snan dates (2 Aug, 31 Aug and 11–12 Sep 2027), rooms close to Ramkund may be limited. We cannot say how far ahead they will fill, so booking early is sensible, ideally with a refundable option.
 
-## Compare stays for Nashik Kumbh
+## Compare 36 hotels, dharamshalas and resorts for Nashik Kumbh 2027
 
-For Ramkund, start with Panchavati. For Kushavarta, choose Trimbakeshwar.
+For Ramkund, start with Panchavati. For Kushavarta, choose Trimbakeshwar. Consider Nashik Road if arriving by train, or Gangapur Road and Igatpuri only if you can arrange onward transport. Igatpuri is an overflow option, not a ghat-side stay.
 
-AreaAll areasPanchavatiTrimbakeshwarNashik city
-Stay typeAll staysHotelPilgrim stay
+Stays by area: Panchavati (8), Trimbakeshwar (10), Nashik city (10), Nashik Road (2), Gangapur Road (3), Igatpuri (3). 15 with property/operator websites, 6 with individual booking listings and 15 with area-directory sources.
+
+AreaAll areasPanchavatiTrimbakeshwarNashik cityNashik RoadGangapur RoadIgatpuri
+Stay typeAll staysHotelPilgrim stayResort
+Information sourceAll sourcesProperty/operator websiteYatraDham property listingYatraDham area directory
 Property or locality
 
 Parking Food Lift
 
-Finder sources checked 20 December 2026 (separate from the article update date). These are online listings, not directly contacted properties. Area directory links are not individual property pages. Confirm room rates, availability, eligibility, distance and access directly for your dates. Facilities are as listed online; a lift alone does not confirm step-free access.
-Browse 24 stays
+Online sources checked 20 December 2026 (separate from the article update date). These are online listings, not directly contacted properties or confirmed Kumbh bookings. Listing links are third-party booking pages; area-directory links are not individual property pages. Facilities are as listed online, not guaranteed on Snan days; a lift alone does not confirm step-free access. This comparison is independent of our paid listings.
+Browse 36 stays
 
 Panchavati · Pilgrim stayAdvani Dharamshala
 Ambika Chowk · Attached toilet
@@ -3944,6 +3947,22 @@ Ambika Chowk · Attached toilet
 ParkingFood
 
 YatraDham area directory ↗
+Save
+
+Gangapur Road · ResortAria Resort & Spa
+Gangapur Dam area · Vegetarian restaurant
+
+Food
+
+Property/operator website ↗
+Save
+
+Gangapur Road · ResortBeyond by Sula
+Gangapur hills · Three- and four-bedroom villas; breakfast listed
+
+Food
+
+Property/operator website ↗
 Save
 
 Panchavati · Pilgrim stayBhagwati Yatri Niwas
@@ -3962,12 +3981,28 @@ Ask about facilities
 YatraDham area directory ↗
 Save
 
+Nashik city · HotelCourtyard by Marriott Nashik
+Mumbai Naka · Elevators and on-site dining listed
+
+ParkingFoodLift
+
+Property/operator website ↗
+Save
+
 Panchavati · Pilgrim stayDada Jethanand Pagarani Dharamshala
 Panchavati · Extra mattress listed
 
 ParkingFood
 
-YatraDham area directory ↗
+YatraDham property listing ↗
+Save
+
+Nashik city · HotelExpress Inn Nashik
+Pathardi Phata, Ambad · Rooms and suites
+
+Ask about facilities
+
+Property/operator website ↗
 Save
 
 Nashik city · HotelHotel City Pride
@@ -3975,7 +4010,7 @@ Sharanpur Road · Vegetarian restaurant
 
 ParkingFood
 
-Hotel website ↗
+Property/operator website ↗
 Save
 
 Trimbakeshwar · HotelHotel Dhruv Palace
@@ -3983,7 +4018,23 @@ Six-bed family room
 
 ParkingFood
 
-Hotel website ↗
+Property/operator website ↗
+Save
+
+Nashik Road · HotelHotel Kewal
+Nehru Nagar · Triple occupancy options; vegetarian restaurant
+
+Food
+
+Property/operator website ↗
+Save
+
+Nashik Road · HotelHotel O Nashik Road (formerly The Address Hotel)
+Nashik-Pune Highway · Company-serviced OYO property
+
+Ask about facilities
+
+Property/operator website ↗
 Save
 
 Nashik city · HotelHotel Panchavati Express
@@ -3999,7 +4050,7 @@ Vakilwadi · Family and triple rooms
 
 ParkingFood
 
-Hotel website ↗
+Property/operator website ↗
 Save
 
 Trimbakeshwar · HotelHotel Sahyadri
@@ -4053,9 +4104,9 @@ Save
 Panchavati · Pilgrim stayJalaram Bhavan
 Panchavati · Extra mattress listed
 
-Parking
+ParkingLift
 
-YatraDham area directory ↗
+YatraDham property listing ↗
 Save
 
 Trimbakeshwar · Pilgrim stayKalyan Bhavan
@@ -4063,7 +4114,7 @@ Three- and four-bed non-AC rooms
 
 Parking
 
-YatraDham area directory ↗
+YatraDham property listing ↗
 Save
 
 Panchavati · Pilgrim stayKhandve Sabhagruh
@@ -4098,12 +4149,20 @@ Ask about facilities
 YatraDham area directory ↗
 Save
 
+Igatpuri · ResortManas Lifestyle Resort
+Cottages and suites; on-site dining
+
+Food
+
+Property/operator website ↗
+Save
+
 Panchavati · Pilgrim stayMonghibai Bhagwandas Moolchand Trust
 Panchavati · Garden
 
 ParkingFood
 
-YatraDham area directory ↗
+YatraDham property listing ↗
 Save
 
 Trimbakeshwar · Pilgrim stayNiranjani Akhada Bhaktnivas
@@ -4114,12 +4173,20 @@ ParkingFood
 YatraDham area directory ↗
 Save
 
+Nashik city · HotelRadisson Blu Hotel & Spa, Nashik
+Pandav Caves area · Twin rooms and suites
+
+ParkingFood
+
+Property/operator website ↗
+Save
+
 Trimbakeshwar · Pilgrim stayShiv Prasad Bhakt Niwas
 Jawar Road · Larger AC rooms
 
-Parking
+ParkingLift
 
-YatraDham area directory ↗
+YatraDham property listing ↗
 Save
 
 Trimbakeshwar · Pilgrim stayShri Maheshwari Bhakt Niwas
@@ -4127,9 +4194,44 @@ Main Road · Eight-bed family hall
 
 Parking
 
-YatraDham area directory ↗
+YatraDham property listing ↗
 Save
 
+Gangapur Road · HotelThe SSK Solitaire Boutique Hotel & Spa
+Anandvalli · Suites for up to four guests
+
+Ask about facilities
+
+Property/operator website ↗
+Save
+
+Igatpuri · ResortTouchwood Bliss Nature Retreat
+Vegetarian meals; Jain meals on request
+
+Food
+
+Property/operator website ↗
+Save
+
+Igatpuri · ResortTropical Retreat by Zuper
+Guest rooms and on-site restaurants
+
+Food
+
+Property/operator website ↗
+Save
+
+Nashik city · Hotelibis Nashik
+Satpur MIDC · A reduced-mobility room listed
+
+ParkingFood
+
+Property/operator website ↗
+Save
+
+Before paying: Get a written quote for your exact dates and group size, confirm taxes, cancellation, guest eligibility, walking access and parking restrictions. Verify payment details through the provider’s own contact channel.
+
+Check official-source parking and approach routes →
 Estimate your trip budget →
 Enquire about a Kumbh stay →
 Your shortlist clears on reload. Enquiries do not include saved stays.
@@ -4211,51 +4313,19 @@ Hotel prices may be higher than usual around the Amrut Snan dates, but we cannot
 
 ## Example Hotels in Nashik
 
-The hotels below are listed only as examples of places to look at. We have not verified their ratings, facilities, exact locations, rates or availability; check directly with each hotel.
+These hotels have provider websites for checking their room types and facilities. They are examples, not ranked recommendations or confirmed Kumbh bookings.
 
-Nashik City
+- Radisson Blu Hotel & Spa, Nashik — Pandav Caves area · Twin rooms and suites.
 
-### Radisson Blu Hotel Nashik
+- Express Inn Nashik — Pathardi Phata, Ambad · Rooms and suites.
 
-📍 Nashik — check the distance to Ramkund on a maps app
+- ibis Nashik — Satpur MIDC · A reduced-mobility room listed.
 
-Listed as an example only; check facilities, location and rates with the hotel.
-
-Search Nashik hotels → Affiliate link
-
-Nashik City
-
-### Express Inn Nashik
-
-📍 Nashik — check the distance to Panchavati on a maps app
-
-Listed as an example only; check facilities, location and rates with the hotel.
-
-Search Nashik hotels → Affiliate link
-
-Nashik
-
-### ibis Nashik
-
-📍 Nashik — check the exact location on a maps app
-
-Listed as an example only; check facilities, location and rates with the hotel.
-
-Search Nashik hotels → Affiliate link
+Compare these with other options in the Stay Finder above. Confirm transport and the rate for your exact dates before booking.
 
 ## Hotels Near Ramkund (Panchavati)
 
-The Panchavati area is the closest part of Nashik to the Ramkund ghat, so stays here may be convenient on Snan days. We have not verified prices or availability for any property.
-
-Panchavati Area
-
-### Hotels in Panchavati Area
-
-📍 Panchavati — near Ramkund
-
-A practical approach is to search a booking site filtered by the Panchavati neighbourhood, sort by distance to the ghat, and confirm each location on a maps app.
-
-Search Nashik hotels → Affiliate link
+Start with Panchavati if bathing at Ramkund. The finder includes hotels and pilgrim stays around the area, including Advani Dharamshala, Dada Jethanand Pagarani Dharamshala and Jalaram Bhavan. Filter by Panchavati to find their source links. No room rate, availability, distance or Snan-day vehicle access is guaranteed.
 
 ## Dharamshalas & Ashrams
 

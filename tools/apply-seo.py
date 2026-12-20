@@ -156,7 +156,10 @@ def fix_links(html):
         rel = re.search(r'rel="([^"]*)"', tag)
         rels = set(rel.group(1).split()) if rel else set()
         want = set(rels)
-        if AFFILIATE.search(href.group(1)):
+        editorial = (re.search(r"\sdata-editorial-source(?=\s|>)", tag)
+                     and not re.search(r'\s(?:data-track|data-aff-base)=', tag)
+                     and "sponsored" not in rels)
+        if AFFILIATE.search(href.group(1)) and not editorial:
             want |= {"noopener", "sponsored"}
         if 'target="_blank"' in tag:
             want |= {"noopener"}

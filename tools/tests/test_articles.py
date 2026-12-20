@@ -166,7 +166,7 @@ class WhereToStay(unittest.TestCase):
         h = read(STAY)
         self.assertEqual(h.count("<!-- BEGIN:NT-AREA-TABLE -->"), 1)
         self.assertEqual(h.count('id="area-by-area"'), 1)
-        for needle in ('id="areas"', 'id="tent-cities"', 'id="dharamshalas"', 'id="trimbakeshwar"', 'id="faq"', "Radisson Blu Hotel Nashik"):
+        for needle in ('id="areas"', 'id="tent-cities"', 'id="dharamshalas"', 'id="trimbakeshwar"', 'id="faq"', "Radisson Blu Hotel &amp; Spa, Nashik"):
             self.assertIn(needle, h)
         blk = re.search(r"<!-- BEGIN:NT-AREA-TABLE -->.*?<!-- END:NT-AREA-TABLE -->", h, re.S).group(0)
         for area in ("Panchavati", "Trimbakeshwar", "Nashik Road", "Gangapur Road", "Igatpuri"):

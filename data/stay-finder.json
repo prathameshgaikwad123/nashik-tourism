@@ -5,7 +5,25 @@
     "trimbak": "https://yatradham.org/yatradham-destinations/maharashtra/trimbakeshwar.html",
     "dhruv": "https://hoteldhruvpalace.com/",
     "pride": "https://hotelcitypride.com/index.php",
-    "yatri": "https://hotelpanchavatiyatri.co.in/"
+    "yatri": "https://hotelpanchavatiyatri.co.in/",
+    "dada": "https://yatradham.org/nashik-dada-jethanand-pagarani-dharmshala.html",
+    "jalaram": "https://yatradham.org/jalaram-bhavan-nashik.html",
+    "monghibai": "https://yatradham.org/nashik-bhagwandas-moolchand-trust.html",
+    "maheshwari": "https://yatradham.org/trimbakeshwar-shri-maheshwari-bhakt-nivas.html",
+    "shiv-prasad": "https://yatradham.org/trimbakeshwar-shiv-prasad-bhakt-niwas.html",
+    "kalyan": "https://yatradham.org/trimbakeshwar-kalyan-bhavan.html",
+    "kewal": "https://hotelkewalnashik.com/",
+    "oyo-address": "https://www.oyorooms.com/51489/",
+    "ssk-gangapur": "https://www.thessksolitaire.com/boutique-hotel-spa-nashik/accommodations.html",
+    "aria": "https://ariaresortandspa.com/",
+    "beyond": "https://sulavineyards.com/stay-with-us-beyond.php",
+    "manas-lifestyle": "https://manaslifestyleresort.in/",
+    "tropical": "https://tropicalretreat.in/",
+    "touchwood": "https://touchwoodbliss.com/faqs",
+    "radisson": "https://www.radissonhotels.com/en-us/hotels/radisson-blu-spa-nashik",
+    "courtyard": "https://www.marriott.com/en-us/hotels/iskcn-courtyard-nashik/overview/",
+    "ibis": "https://all.accor.com/hotel/7347/index.en.shtml?stayplus=false",
+    "express": "https://www.expressinnhotels.com/express-inn-nashik/"
   },
   "stays": [
     {
@@ -38,7 +56,7 @@
         "Parking",
         "Food"
       ],
-      "source": "nashik"
+      "source": "dada"
     },
     {
       "name": "Jalaram Bhavan",
@@ -46,9 +64,10 @@
       "type": "Pilgrim stay",
       "note": "Panchavati · Extra mattress listed",
       "features": [
-        "Parking"
+        "Parking",
+        "Lift"
       ],
-      "source": "nashik"
+      "source": "jalaram"
     },
     {
       "name": "Hotel Triton",
@@ -81,7 +100,7 @@
         "Parking",
         "Food"
       ],
-      "source": "nashik"
+      "source": "monghibai"
     },
     {
       "name": "Leuva Patidar Samaj Dharamshala",
@@ -137,7 +156,7 @@
       "features": [
         "Parking"
       ],
-      "source": "trimbak"
+      "source": "maheshwari"
     },
     {
       "name": "Hotel Sahyadri",
@@ -166,9 +185,10 @@
       "type": "Pilgrim stay",
       "note": "Jawar Road · Larger AC rooms",
       "features": [
-        "Parking"
+        "Parking",
+        "Lift"
       ],
-      "source": "trimbak"
+      "source": "shiv-prasad"
     },
     {
       "name": "Mama Shree Palace",
@@ -186,7 +206,7 @@
       "features": [
         "Parking"
       ],
-      "source": "trimbak"
+      "source": "kalyan"
     },
     {
       "name": "Hotel Tulsi Inn",
@@ -251,6 +271,124 @@
         "Food"
       ],
       "source": "pride"
+    },
+    {
+      "name": "Hotel Kewal",
+      "area": "Nashik Road",
+      "type": "Hotel",
+      "note": "Nehru Nagar · Triple occupancy options; vegetarian restaurant",
+      "features": [
+        "Food"
+      ],
+      "source": "kewal"
+    },
+    {
+      "name": "Hotel O Nashik Road (formerly The Address Hotel)",
+      "area": "Nashik Road",
+      "type": "Hotel",
+      "note": "Nashik-Pune Highway · Company-serviced OYO property",
+      "features": [],
+      "source": "oyo-address"
+    },
+    {
+      "name": "The SSK Solitaire Boutique Hotel & Spa",
+      "area": "Gangapur Road",
+      "type": "Hotel",
+      "note": "Anandvalli · Suites for up to four guests",
+      "features": [],
+      "source": "ssk-gangapur"
+    },
+    {
+      "name": "Aria Resort & Spa",
+      "area": "Gangapur Road",
+      "type": "Resort",
+      "note": "Gangapur Dam area · Vegetarian restaurant",
+      "features": [
+        "Food"
+      ],
+      "source": "aria"
+    },
+    {
+      "name": "Beyond by Sula",
+      "area": "Gangapur Road",
+      "type": "Resort",
+      "note": "Gangapur hills · Three- and four-bedroom villas; breakfast listed",
+      "features": [
+        "Food"
+      ],
+      "source": "beyond"
+    },
+    {
+      "name": "Manas Lifestyle Resort",
+      "area": "Igatpuri",
+      "type": "Resort",
+      "note": "Cottages and suites; on-site dining",
+      "features": [
+        "Food"
+      ],
+      "source": "manas-lifestyle"
+    },
+    {
+      "name": "Tropical Retreat by Zuper",
+      "area": "Igatpuri",
+      "type": "Resort",
+      "note": "Guest rooms and on-site restaurants",
+      "features": [
+        "Food"
+      ],
+      "source": "tropical"
+    },
+    {
+      "name": "Touchwood Bliss Nature Retreat",
+      "area": "Igatpuri",
+      "type": "Resort",
+      "note": "Vegetarian meals; Jain meals on request",
+      "features": [
+        "Food"
+      ],
+      "source": "touchwood"
+    },
+    {
+      "name": "Radisson Blu Hotel & Spa, Nashik",
+      "area": "Nashik city",
+      "type": "Hotel",
+      "note": "Pandav Caves area · Twin rooms and suites",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "radisson"
+    },
+    {
+      "name": "Courtyard by Marriott Nashik",
+      "area": "Nashik city",
+      "type": "Hotel",
+      "note": "Mumbai Naka · Elevators and on-site dining listed",
+      "features": [
+        "Parking",
+        "Food",
+        "Lift"
+      ],
+      "source": "courtyard"
+    },
+    {
+      "name": "ibis Nashik",
+      "area": "Nashik city",
+      "type": "Hotel",
+      "note": "Satpur MIDC · A reduced-mobility room listed",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "ibis"
+    },
+    {
+      "name": "Express Inn Nashik",
+      "area": "Nashik city",
+      "type": "Hotel",
+      "note": "Pathardi Phata, Ambad · Rooms and suites",
+      "features": [],
+      "source": "express"
     }
   ]
 }
