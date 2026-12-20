@@ -22,3 +22,5 @@
 #stay-finder .sf-row a{width:auto;flex:1 1 55%}
 .sf-foot{margin-top:14px;border-top:1px solid #ded7ed;padding-top:8px}
 @media(max-width:600px){.sf-row>div:first-child,.sf-tags{flex-basis:100%}}
+#stay-finder .sf-summary{margin:0 0 1rem;font-size:.95rem}
+#stay-finder .sf-foot p{margin:.5rem 0}

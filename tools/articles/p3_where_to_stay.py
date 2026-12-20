@@ -4,7 +4,7 @@ import os
 import re
 
 from nt.paths import ROOT
-from nt import stay_finder
+from nt import stay_finder, store
 from . import kit
 from .kit import chip, table, dist_cell
 
@@ -13,7 +13,7 @@ B, E = "<!-- BEGIN:NT-AREA-TABLE -->", "<!-- END:NT-AREA-TABLE -->"
 BLOCK = re.compile(r"[ \t]*" + re.escape(B) + r".*?" + re.escape(E) + r"\n?", re.S)
 ANCHOR = "<!-- BUDGET TABLE -->"
 FINDER_ITEM = '<li><a href="#stay-finder">Compare stays</a></li>'
-SUMMARY = ('<!-- NT-STAY-TOOLS -->\n<p><a href="#stay-finder">Compare hotels and pilgrim stays</a> by area and facilities, '
+SUMMARY = ('<!-- NT-STAY-TOOLS -->\n<p><a href="#stay-finder">Compare hotels, dharamshalas and resorts</a> by area, facilities and source type, '
            'or <a href="/kumbh-mela-2027/plan-my-trip/#trip-budget">estimate your Kumbh trip budget</a> using your own quotes.</p>\n'
            '<!-- /NT-STAY-TOOLS -->\n')
 TOC_ITEM = '<li><a href="#area-by-area">Area by area</a></li>'
@@ -62,6 +62,25 @@ def apply(html):
                   'href="https://www.makemytrip.com/hotels/nashik-hotels.html"', html)
     html = html.replace('>Check Availability →</a>', '>Search Nashik hotels →</a>')
     html = html.replace('>Search Panchavati Hotels →</a>', '>Search Nashik hotels →</a>')
+    # Replace the legacy stock-photo examples and identical city-search links
+    # with sourced descriptions. Preserve both established section anchors.
+    data = store.load("stay-finder")
+    examples = {row["source"]: row for row in data["stays"]}
+    city_examples = []
+    for key in ("radisson", "express", "ibis"):
+        row = examples[key]
+        city_examples.append(f'<li><a href="{kit.esc(data["sources"][key])}" target="_blank" rel="noopener" data-editorial-source>{kit.esc(row["name"])}</a> — {kit.esc(row["note"])}.</li>')
+    hotels = (
+        '<h2 id="luxury">Example Hotels in Nashik</h2>\n'
+        '<p>These hotels have provider websites for checking their room types and facilities. They are examples, not ranked recommendations or confirmed Kumbh bookings.</p>\n'
+        '<ul>' + "".join(city_examples) + '</ul>\n'
+        '<p>Compare these with other options in the Stay Finder above. Confirm transport and the rate for your exact dates before booking.</p>\n'
+        '<h2 id="midrange">Hotels Near Ramkund (Panchavati)</h2>\n'
+        '<p>Start with Panchavati if bathing at Ramkund. The finder includes hotels and pilgrim stays around the area, including Advani Dharamshala, Dada Jethanand Pagarani Dharamshala and Jalaram Bhavan. Filter by Panchavati to find their source links. No room rate, availability, distance or Snan-day vehicle access is guaranteed.</p>\n'
+        '    ')
+    html, n = re.subn(r'<h2 id="luxury">.*?(?=<h2 id="dharamshalas">)', lambda _: hotels, html, flags=re.S)
+    if n != 1:
+        raise ValueError("Stay guide hotel examples anchor changed")
     html = html.replace(anchor, '<!-- NT-FINDER -->' + stay_finder.render() + '<!-- /NT-FINDER -->\n' + anchor)
     if '/stay-finder.js' not in html:
         html = html.replace('</head>', '<link rel="stylesheet" href="/stay-finder.css" />\n<script defer src="/stay-finder.js"></script>\n</head>', 1)

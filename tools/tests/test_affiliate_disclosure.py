@@ -30,7 +30,7 @@ def booking_links(html):
     for m in LINK.finditer(html):
         tag = re.match(r"<a\s[^>]*>", m.group(0)).group(0)
         href = (re.search(r'data-aff-base="([^"]*)"', tag) or re.search(r'href="([^"]*)"', tag))
-        if href and (aff.partner_for(href.group(1)) or aff.OTHER.search(urlparse(href.group(1)).hostname or "")):
+        if href and not aff.is_editorial_source(tag) and (aff.partner_for(href.group(1)) or aff.OTHER.search(urlparse(href.group(1)).hostname or "")):
             yield m.group(0), tag
 
 
@@ -46,6 +46,27 @@ class AffiliateDisclosure(unittest.TestCase):
                 self.assertTrue({"sponsored", "nofollow"} <= rels, "%s: booking link without rel=sponsored nofollow: %s" % (f, tag[:120]))
                 self.assertTrue(full.endswith('<span class="aff-mark">Affiliate link</span>'), "%s: booking link without the visible marker: %s" % (f, tag[:120]))
         self.assertGreater(total, 30, "expected the existing hotel links to be found")
+
+    def test_explicit_editorial_sources_are_only_unpaid_stay_evidence(self):
+        from html import unescape
+        from nt import store
+        evidence = set(store.load("stay-finder")["sources"].values())
+        total = 0
+        for f in pages():
+            h = open(f, encoding="utf-8").read()
+            for m in LINK.finditer(h):
+                tag = re.match(r"<a\s[^>]*>", m.group(0)).group(0)
+                if not re.search(r"\sdata-editorial-source(?=\s|>)", tag):
+                    continue
+                total += 1
+                self.assertEqual(os.path.relpath(f, ROOT), "blog/where-to-stay-nashik-kumbh-mela/index.html")
+                href = unescape(re.search(r'href="([^"]+)"', tag).group(1))
+                self.assertIn(href, evidence, "an exemption must be backed by the stay evidence dataset")
+                self.assertIsNone(aff.partner_for(href), "no affiliate partner can be exempted")
+                self.assertTrue(aff.is_editorial_source(tag))
+                self.assertNotRegex(tag, r'data-track=|data-aff-base=|rel="[^"]*sponsored')
+                self.assertNotIn('class="aff-mark"', m.group(0))
+        self.assertGreaterEqual(total, 36)
 
     def test_pages_with_booking_links_open_with_the_disclosure(self):
         for f in pages():

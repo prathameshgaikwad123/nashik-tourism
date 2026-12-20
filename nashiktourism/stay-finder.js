@@ -14,12 +14,14 @@
     const query = get('search').value.trim().toLowerCase();
     const area = get('area').value;
     const kind = get('kind').value;
+    const source = get('source').value;
     let total = 0, count = 0;
     rows.forEach(row => {
       const chosen = row.querySelector('input').checked;
       if (chosen) count++;
       const match = onlySaved ? chosen :
         (!area || area === row.dataset.area) && (!kind || kind === row.dataset.kind)
+        && (!source || source === row.dataset.source)
         && row.firstElementChild.textContent.toLowerCase().includes(query)
         && filters.every(f => !f.checked || row.dataset.tags.split(' ').includes(f.value));
       if (match) total++;
@@ -41,7 +43,7 @@
   list.addEventListener('change', () => { update(); used(); });
   get('reset').onclick = () => {
     filters.forEach(f => { f.checked = false; });
-    get('area').value = get('kind').value = get('search').value = '';
+    get('area').value = get('kind').value = get('source').value = get('search').value = '';
     filter();
   };
   saved.onclick = () => { onlySaved = !onlySaved; update(); used(); };

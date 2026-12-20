@@ -96,6 +96,39 @@ class StayToolDiscovery(unittest.TestCase):
                 self.assertIn('href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder"', h)
                 self.assertIn('href="/kumbh-mela-2027/plan-my-trip/#trip-budget"', h)
 
+    def test_stay_evidence_is_complete_and_independent(self):
+        from nt import stay_finder
+        data = json.load(open(os.path.join(REPO, "data", "stay-finder.json"), encoding="utf-8"))
+        h = read("/blog/where-to-stay-nashik-kumbh-mela/")
+        section = re.search(r'<section id="stay-finder".*?</section>', h, re.S).group()
+        self.assertGreaterEqual(len(data["stays"]), 36)
+        self.assertEqual(section.count('data-stay-source'), len(data["stays"]))
+        self.assertEqual(section.count('data-editorial-source'), len(data["stays"]))
+        self.assertNotIn('Affiliate link', section)
+        for area in stay_finder.AREAS:
+            self.assertIn(f'data-area="{area}"', section)
+            self.assertIn(f'<option>{area}</option>', section)
+        for kind, minimum in (("provider", 15), ("listing", 6), ("directory", 0)):
+            expected_count = sum(stay_finder.source_kind(data["sources"][row["source"]]) == kind for row in data["stays"])
+            self.assertGreaterEqual(expected_count, minimum)
+            self.assertEqual(section.count(f'data-source="{kind}"'), expected_count)
+        for row in data["stays"]:
+            self.assertIn(stay_finder.escape(data["sources"][row["source"]]), section)
+        self.assertIn('not directly contacted properties or confirmed Kumbh bookings', section)
+        self.assertIn('/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder', section)
+        self.assertIn('data-track-domain="booking.com"', h)
+        self.assertIn('Affiliate link', h)
+        self.assertNotIn('alt="Radisson Blu Nashik"', h)
+
+    def test_editorial_evidence_never_changes_actual_booking_ctas(self):
+        for source in ("https://www.oyorooms.com/51489/", "https://www.expressinnhotels.com/express-inn-nashik/"):
+            plain = f'<a href="{source}" target="_blank" rel="noopener" data-editorial-source>Source</a>'
+            paid = f'<a href="{source}" target="_blank" rel="noopener" data-track="accommodation_click" data-editorial-source>Book</a>'
+            for mod in (script("apply-seo").fix_links, script("apply-affiliate").process):
+                self.assertEqual(mod(plain), plain)
+            self.assertIn('Affiliate link', script("apply-affiliate").process(paid))
+            self.assertIn('sponsored', script("apply-affiliate").process(paid))
+
 
 class Privacy(unittest.TestCase):
     def test_privacy_covers_partner_sharing_and_deletion(self):

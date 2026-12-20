@@ -46,6 +46,18 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await p.fill('#sf-search','');
    await p.locator('#sf-controls input[value=Lift]').evaluate(e=>e.click());
    ok('lift filter '+width,await rows.count()>0 && await rows.evaluateAll(rs=>rs.every(r=>r.dataset.tags.includes('Lift'))));
+   await p.locator('#sf-reset').evaluate(e=>e.click());
+   await p.selectOption('#sf-area',{label:'Gangapur Road'});
+   await p.selectOption('#sf-kind',{label:'Resort'});
+   await p.selectOption('#sf-source',{label:'Property/operator website'});
+   ok('area, resort and provider filters '+width,await rows.count()>=2 && await rows.evaluateAll(rs=>rs.every(r=>r.dataset.area==='Gangapur Road' && r.dataset.kind==='Resort' && r.dataset.source==='provider')));
+   await p.locator('#sf-reset').evaluate(e=>e.click());
+   await p.selectOption('#sf-source',{label:'YatraDham property listing'});
+   ok('individual property evidence filter '+width,await rows.count()===4 && await rows.evaluateAll(rs=>rs.every(r=>r.dataset.source==='listing')));
+   await p.locator('#sf-more').evaluate(e=>e.click());
+   ok('more individual sources reachable '+width,await rows.count()>=6);
+   await p.locator('#sf-reset').evaluate(e=>e.click());
+   ok('source reset and no viewport overflow '+width,await p.locator('#sf-source').inputValue()==='' && await rows.count()===4 && await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
    await c.close();
  }
  {
