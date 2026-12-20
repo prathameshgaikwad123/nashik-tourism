@@ -34,7 +34,7 @@ def dictionary():
 class Dictionary(unittest.TestCase):
     def code_events(self):
         names = set()
-        for f in ("site.js", "search.js", "analytics.js", "trip-budget.js"):
+        for f in ("site.js", "search.js", "analytics.js", "trip-budget.js", "stay-finder.js"):
             src = read(ROOT, f)
             names |= set(re.findall(r"(?:send|track)\('([a-z_0-9]+)'", src))
             names |= set(re.findall(r"gtag\('event', '([a-z_0-9]+)'", src))

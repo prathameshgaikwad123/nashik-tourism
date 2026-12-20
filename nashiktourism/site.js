@@ -394,6 +394,8 @@
         // a link from sponsored content out to the sponsor's own website
         send('partner_click', { sponsor_id: sp.sponsor_id, content_id: sp.content_id, placement: placement(a), link_domain: host,
                                 item_id: a.pathname, page_path: location.pathname });
+      } else if (a.hasAttribute('data-stay-source') && a.closest('#stay-finder')) {
+        send('stay_source_click', { page_path: location.pathname }); // no property names, source URLs or visitor inputs
       } else if (explicit) {
         send(explicit, { item_id: a.getAttribute('data-track-item') || href, link_domain: explicit === 'accommodation_click' && a.getAttribute('data-track-domain') === 'booking.com' ? 'booking.com' : host, page_path: location.pathname });
       } else if (paid) {

@@ -12,6 +12,10 @@ PATH = "/blog/where-to-stay-nashik-kumbh-mela/"
 B, E = "<!-- BEGIN:NT-AREA-TABLE -->", "<!-- END:NT-AREA-TABLE -->"
 BLOCK = re.compile(r"[ \t]*" + re.escape(B) + r".*?" + re.escape(E) + r"\n?", re.S)
 ANCHOR = "<!-- BUDGET TABLE -->"
+FINDER_ITEM = '<li><a href="#stay-finder">Compare stays</a></li>'
+SUMMARY = ('<!-- NT-STAY-TOOLS -->\n<p><a href="#stay-finder">Compare hotels and pilgrim stays</a> by area and facilities, '
+           'or <a href="/kumbh-mela-2027/plan-my-trip/#trip-budget">estimate your Kumbh trip budget</a> using your own quotes.</p>\n'
+           '<!-- /NT-STAY-TOOLS -->\n')
 TOC_ITEM = '<li><a href="#area-by-area">Area by area</a></li>'
 
 
@@ -46,12 +50,28 @@ def apply(html):
     anchor = '<h2 id="areas">'
     if html.count(anchor) != 1:
         raise ValueError("Stay guide anchor changed")
+    # Above the commercial booking card, make the independent tools discoverable.
+    html = re.sub(r'<!-- NT-STAY-TOOLS -->.*?<!-- /NT-STAY-TOOLS -->\n', '', html, flags=re.S)
+    qa_end = '<!-- END:NT-STATUS -->'
+    if html.count(qa_end) != 1:
+        raise ValueError("Stay guide status marker changed")
+    html = re.sub(re.escape(qa_end) + r"\n+", lambda _: qa_end + "\n\n" + SUMMARY + "\n", html, count=1)
+    # These legacy cards were not verified property deep links. Keep one clearly
+    # labelled city search destination, without preset travel dates or availability claims.
+    html = re.sub(r'href="https://www\.makemytrip\.com/hotels/hotel-details/\?[^"]+"',
+                  'href="https://www.makemytrip.com/hotels/nashik-hotels.html"', html)
+    html = html.replace('>Check Availability →</a>', '>Search Nashik hotels →</a>')
+    html = html.replace('>Search Panchavati Hotels →</a>', '>Search Nashik hotels →</a>')
     html = html.replace(anchor, '<!-- NT-FINDER -->' + stay_finder.render() + '<!-- /NT-FINDER -->\n' + anchor)
     if '/stay-finder.js' not in html:
         html = html.replace('</head>', '<link rel="stylesheet" href="/stay-finder.css" />\n<script defer src="/stay-finder.js"></script>\n</head>', 1)
     if ANCHOR not in html:
         raise SystemExit("ERROR: %s lost its '%s' anchor" % (PATH, ANCHOR))
     html = html.replace(ANCHOR, block() + "    " + ANCHOR, 1)
+    # Both the article and sidebar TOCs get the stable finder link, once.
+    html = re.sub(r'[ \t]*' + re.escape(FINDER_ITEM) + r'\n?', '', html)
+    html = re.sub(r'(?m)^([ \t]*)(<li><a href="#areas">[^<]*</a></li>)',
+                  lambda m: m.group(1) + FINDER_ITEM + "\n" + m.group(1) + m.group(2), html)
     # contents lists: one extra link, added once
     if 'href="#area-by-area"' not in re.sub(BLOCK, "", html):
         html = re.sub(r'(<li><a href="#areas">[^<]*</a></li>)', lambda m: m.group(1) + "\n          " + TOC_ITEM, html)

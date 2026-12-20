@@ -9,7 +9,7 @@ const B='http://127.0.0.1:8099';
 let pass=0, fail=0;
 function ok(name,cond,extra){ if(cond){pass++;console.log('  PASS  '+name);} else {fail++;console.log('  FAIL  '+name+(extra?'  ['+extra+']':''));} }
 async function ctx(b,w=1280,h=900,mobile=false,opts={}){
-  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile});
+  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile,javaScriptEnabled:opts.javaScriptEnabled!==false});
   ctx.weather=opts.weather||null;
   await c.route('**/*',async r=>{const u=r.request().url();
     if(u.startsWith('https://fonts.googleapis.com/'))return r.fulfill({status:200,contentType:'text/css',body:FONT_CSS});
@@ -24,7 +24,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  const b=await chromium.launch();
  const errs=[];
  const stayPath='/blog/where-to-stay-nashik-kumbh-mela/#stay-finder';
- for(const width of [320,1280]){
+ for(const width of [320,390,1280]){
    const c=await ctx(b,width,850,width<768), p=await c.newPage();
    p.on('pageerror',e=>errs.push('stay finder: '+e.message));
    await p.goto(B+stayPath,{waitUntil:'load'});
@@ -49,10 +49,27 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
  {
-   const c=await b.newContext({javaScriptEnabled:false}),p=await c.newPage();
-   await p.goto(B+stayPath,{waitUntil:'domcontentloaded'});
-   await p.locator('#sf-list summary').click();
-   ok('browse stays without scripts',await p.locator('.sf-row:visible').count()>=20);
+   const c=await ctx(b,1280,900,false,{javaScriptEnabled:false}),p=await c.newPage();
+   await p.goto(B+stayPath,{waitUntil:'load'});
+   const list=p.locator('#sf-list'), summary=list.locator('summary');
+   ok('without scripts finder controls stay hidden and native list starts closed',await p.locator('#sf-controls').isHidden() && await list.getAttribute('open')===null);
+   // Real keyboard and pointer activation of the native disclosure. With JS
+   // disabled, Playwright's locator.click() animation-frame stability check
+   // times out even on this visible, stationary summary. Do not force a click
+   // or mutate the open attribute: verify the target by hit-testing instead.
+   await summary.press('Enter');
+   const total=await list.locator('.sf-row').count();
+   ok('keyboard opens all stays without scripts',await list.getAttribute('open')!==null && total>=20 && await list.locator('.sf-row:visible').count()===total);
+   await summary.press('Space');
+   ok('keyboard closes native stay list',await list.getAttribute('open')===null);
+   const target=await summary.evaluate(el=>{
+     el.scrollIntoView({block:'center',behavior:'instant'});
+     const r=el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+     return {x,y,hit:el.contains(document.elementFromPoint(x,y))};
+   });
+   ok('native stay summary is visible and receives pointer input',target.hit);
+   if(target.hit) await p.mouse.click(target.x,target.y);
+   ok('pointer opens all stays without scripts',await list.getAttribute('open')!==null && total>=20 && await list.locator('.sf-row:visible').count()===total);
    await c.close();
  }
 
@@ -441,8 +458,8 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    ok('budget '+w+'px: reset clears quotes and re-enables overnight fields',await p.inputValue('#tb-stay')==='' && await p.locator('#tb-stay').isEnabled() && await p.locator('#tb-breakdown').isHidden());
    await c.close();
  }
- { const c=await b.newContext({javaScriptEnabled:false}), p=await c.newPage();
-   await p.goto(B+'/kumbh-mela-2027/plan-my-trip/',{waitUntil:'domcontentloaded'});
+ { const c=await ctx(b,1280,900,false,{javaScriptEnabled:false}), p=await c.newPage();
+   await p.goto(B+'/kumbh-mela-2027/plan-my-trip/',{waitUntil:'load'});
    ok('budget without JavaScript: calculator hidden but existing enquiry remains accessible',await p.locator('#trip-budget').isHidden() && await p.locator('#enquiryForm').isVisible());
    await c.close();
  }
