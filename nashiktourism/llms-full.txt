@@ -1061,7 +1061,7 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 - Nashik to Trimbakeshwar: Reported (official FAQ): about 28 km, about an hour on an ordinary day, several hours during the Mela with roads closed and diversions ◐Reported by sources
 
-- Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported by sources
+- Parking: Reported (official directions): on designated busy days, parking by entry road; generally outer parking, shuttle to inner parking, then walk. Trimbakeshwar Road into Nashik has only inner parking ◐Reported by sources
 
 - Rail: Planned (long-distance specials and short-distance MEMU services); no timetable or routes located ◐Reported by sources
 
@@ -1284,7 +1284,7 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 - Nashik to Trimbakeshwar: Reported (official FAQ): about 28 km, about an hour on an ordinary day, several hours during the Mela with roads closed and diversions ◐Reported by sources
 
-- Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported by sources
+- Parking: Reported (official directions): on designated busy days, parking by entry road; generally outer parking, shuttle to inner parking, then walk. Trimbakeshwar Road into Nashik has only inner parking ◐Reported by sources
 
 - Rail: Planned (long-distance specials and short-distance MEMU services); no timetable or routes located ◐Reported by sources
 
@@ -1511,7 +1511,7 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 - Nashik to Trimbakeshwar: Reported (official FAQ): about 28 km, about an hour on an ordinary day, several hours during the Mela with roads closed and diversions ◐Reported by sources
 
-- Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported by sources
+- Parking: Reported (official directions): on designated busy days, parking by entry road; generally outer parking, shuttle to inner parking, then walk. Trimbakeshwar Road into Nashik has only inner parking ◐Reported by sources
 
 - Rail: Planned (long-distance specials and short-distance MEMU services); no timetable or routes located ◐Reported by sources
 
@@ -1734,7 +1734,7 @@ The Simhastha Kumbh Mela is at Ramkund in Nashik and Kushavarta Tirth in Trimbak
 
 - Nashik to Trimbakeshwar: Reported (official FAQ): about 28 km, about an hour on an ordinary day, several hours during the Mela with roads closed and diversions ◐Reported by sources
 
-- Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported by sources
+- Parking: Reported (official directions): on designated busy days, parking by entry road; generally outer parking, shuttle to inner parking, then walk. Trimbakeshwar Road into Nashik has only inner parking ◐Reported by sources
 
 - Rail: Planned (long-distance specials and short-distance MEMU services); no timetable or routes located ◐Reported by sources
 
@@ -2286,9 +2286,9 @@ Kumbh hub
 
 A guide to the Simhastha Kumbh Mela (सिंहस्थ कुंभमेळा / सिंहस्थ कुंभ मेला) at Nashik and Trimbakeshwar. The Mela dates are verified; other arrangements are still being confirmed. Every fact here shows how sure we are and where it comes from.
 
-Facts last checked: 19 December 2026Phase: Mela open
+Facts last checked: 20 December 2026Phase: Mela open
 
-By the NashikTourism.com Editorial Team · Last updated 19 Dec 2026 · Published 21 Nov 2026 · Based on the sources listed below
+By the NashikTourism.com Editorial Team · Last updated 20 Dec 2026 · Published 21 Nov 2026 · Based on the sources listed below
 
 Find hotels for Kumbh 2027
 
@@ -2563,13 +2563,13 @@ Parking areas, one-way systems and vehicle restrictions will be set by the polic
 Official park-and-ride rule on Snan days
 ◐Reported by sources
 
-Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat
+Reported (official directions): on designated busy days, parking by entry road; generally outer parking, shuttle to inner parking, then walk. Trimbakeshwar Road into Nashik has only inner parking
 
-The portal lists outer and inner parking locations by entry road for Nashik and Trimbakeshwar; shuttle timings and the final traffic plan are 'to be published closer to the Mela'. It also warns that map apps may not show Mela closures. Press-reported figures sit in kumbh.parking.plan. Re-read 15 Dec 2026 (pages last updated 11 Dec 2026): the Directions to Ghats and Parking page lists outer and inner parking for Nashik's entry roads (Mumbai, Pune, Dhule, Chh. Sambhajinagar, Peth, Dindori, Gangapur) and for the Trimbakeshwar roads; for some roads the ghat is 'to be announced'.
+The official directions describe eight Nashik arrival roads and four Trimbakeshwar approach routes, checked 20 Dec 2026. Trimbakeshwar Road into Nashik has only inner parking at Idgah Maidan. Some Nashik roads and all four Trimbakeshwar routes have no assigned ghat yet. Shuttle times and final traffic arrangements are pending; map apps may not reflect restrictions. See the route finder in the parking guide. Press-reported planning figures remain separate in kumbh.parking.plan.
 
 Source
 
-NTKMA official portal: Directions to Ghats and Parking (read 1 Dec 2026)
+NTKMA official portal: Directions to Ghats and Parking (re-read 20 Dec 2026)
 
 Verified
 
@@ -2577,7 +2577,7 @@ Awaiting an editor’s check
 
 Last checked
 
-15 Dec 2026
+20 Dec 2026
 
 Official parking and traffic plan for the Mela
 ◐Reported by sources
@@ -2598,7 +2598,7 @@ Last checked
 
 15 Dec 2026
 
-Kumbh parking and shuttle bus guide: what the reported plan says
+Find parking by arrival road Read the full parking and shuttle guide
 
 ### Latest road and transport notices
 
@@ -2907,7 +2907,7 @@ Information status
 
 Last updated
 
-19 Dec 2026
+20 Dec 2026
 
 Last verified
 
@@ -2915,7 +2915,7 @@ Last verified
 
 Last reviewed
 
-19 Dec 2026
+20 Dec 2026
 
 Sources to check
 
@@ -5101,7 +5101,7 @@ Trimbakeshwar is one of the two bathing sites of the Nashik–Trimbakeshwar Simh
 
 - Akhadas: Reported (official FAQ): Vaishnava akhadas bathe at Ramtirth in Nashik, Shaiva akhadas at Kushavarta Tirth in Trimbakeshwar ◐Reported by sources (NTKMA official FAQ (page read 1 Dec and 15 Dec 2026))
 
-- Parking: Reported (official FAQ): on Snan days and other busy days, park at the outer parking, take the official shuttle to inner parking, then walk to the ghat ◐Reported by sources (NTKMA official portal: Directions to Ghats and Parking (read 1 Dec 2026))
+- Parking: Reported (official directions): on designated busy days, parking by entry road; generally outer parking, shuttle to inner parking, then walk. Trimbakeshwar Road into Nashik has only inner parking ◐Reported by sources (NTKMA official portal: Directions to Ghats and Parking (re-read 20 Dec 2026))
 
 - Crowds: Reported (official portal): avoid the Amrut Snan days, travel with a companion who stays with you, choose quieter days and cooler hours ◐Reported by sources (NTKMA official portal: Accessibility Guidance (read 1 Dec 2026))
 

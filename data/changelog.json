@@ -1122,6 +1122,12 @@
       "path": "/discover-nashik/panchavati/",
       "type": "updated",
       "summary": "Added a district administration source and description for Tapovan and updated the matching FAQ; opening hours, fees and walking distances remain unconfirmed."
+    },
+    {
+      "date": "2026-12-20",
+      "path": "/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/",
+      "type": "updated",
+      "summary": "Added a searchable table of twelve approach-road parking arrangements from NTKMA directions checked 20 December 2026, including the inner-parking-only exception. Linked the official maps and advisories; no final route, fare or shuttle timing claimed."
     }
   ]
 }

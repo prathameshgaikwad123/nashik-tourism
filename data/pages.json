@@ -347,10 +347,11 @@
       "verificationStatus": "not_verified",
       "sources": [
         "ntka",
+        "ntka-portal",
         "freepressjournal"
       ],
       "showDates": true,
-      "quickAnswer": "On Amrut Snan days you cannot expect to drive to Ramkund or the Trimbakeshwar temple. The Authority's parking page, updated 11 December 2026, lists outer and inner parking by entry road, an official shuttle and a walk to the ghat. Shuttle timings and the final traffic plan are still pending; bus counts and fares are not official."
+      "quickAnswer": "The Authority lists parking for eight Nashik roads and four Trimbakeshwar approaches. During park-and-ride restrictions, most routes use outer parking, a shuttle and a walk. Trimbakeshwar Road into Nashik lists inner parking only. This is a reported plan, not live directions; final traffic rules, shuttle timings and fares are pending."
     },
     "/transport/shirdi-to-trimbakeshwar/": {
       "template": "article",

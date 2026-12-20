@@ -271,7 +271,7 @@ def hub():
   <h2 id="h-park">Parking, roads and traffic</h2>
   <p class="sec-sub">Parking areas, one-way systems and vehicle restrictions will be set by the police and the Authority and may change from day to day. The Authority&rsquo;s own parking page (last updated 11 December 2026) lists park-and-ride parking by entry road; shuttle timings and the final traffic plan are still to be published.</p>
   <div class="fact-list">%(card_official)s%(card)s</div>
-  <p><a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/">Kumbh parking and shuttle bus guide: what the reported plan says</a></p>
+  <p><a class="btn btn-outline" href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">Find parking by arrival road</a> <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/">Read the full parking and shuttle guide</a></p>
   <h3>Latest road and transport notices</h3>
   %(roads)s
 </div></section>""" % {"card": render.fact_card(f_("kumbh.parking.plan")), "card_official": render.fact_card(f_("kumbh.parking.official")), "roads": roads_block}
