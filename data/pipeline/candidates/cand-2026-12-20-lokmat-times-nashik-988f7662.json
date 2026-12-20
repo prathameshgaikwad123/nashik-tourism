@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-20-lokmat-times-nashik-988f7662",
+  "createdAt": "2026-12-20T02:43:16.659517+05:30",
+  "origin": "monitor",
+  "sourceId": "lokmat-times-nashik",
+  "sourceName": "Lokmat Times — Nashik",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.lokmattimes.com/nashik/",
+  "extracted": {
+    "title": "Change detected on Lokmat Times — Nashik",
+    "summary": "Nashik : Citilinc bus service extended up to Saikheda",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Nashik : Citilinc bus service extended up to Saikheda\nNashik, Dec 19 Taking note of repeated demands from commuters and students, the Nashik Mahanagar Parivahan Mahamandal Limited (Citilinc) ... ...\nNashik :‘Jackson Vadh’ book to be released on Monday\nLOKMAT NEWS NETWORK Nashik, Dec 19 The assassination of British Collector Jackson by martyr Anant Laxman Kanhere on December ... ...\nNashik :No salary until disability certificates are re-verified\nNashik, Dec 19 Zilla Parishad Chief Executive Officer Omkar Pawar has directed all department heads to immediately stop the ... ...\nNashik :NMC steps up dengue control measures after death\nLOKMAT NEWS NETWORK Nashik, Dec 19 A woman from Sinnar Phata in Ward No. 19 at Nashik Road has ... ...\nNashik :Dispute over singing turns violent; youth stabbed, two groups clash\nLokmat News Network Nashik, DEC 19 A dispute over allegedly singing loudly while staring at women washing utensils outside ... ...\nNashik :Yeola traders fined Rs 1.1 lakh for banned plastic use\nLokmat News Network Yeola, DEC 19 The Yeola Municipal Council, in association with the All India Institute of Local ... ...\nNashik :102 gramme of gold worth Rs 13.5 lakh recovered\nLokmat Ne",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
