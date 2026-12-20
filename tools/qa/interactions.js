@@ -9,7 +9,7 @@ const B='http://127.0.0.1:8099';
 let pass=0, fail=0;
 function ok(name,cond,extra){ if(cond){pass++;console.log('  PASS  '+name);} else {fail++;console.log('  FAIL  '+name+(extra?'  ['+extra+']':''));} }
 async function ctx(b,w=1280,h=900,mobile=false,opts={}){
-  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile});
+  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile,javaScriptEnabled:opts.javaScriptEnabled!==false});
   ctx.weather=opts.weather||null;
   await c.route('**/*',async r=>{const u=r.request().url();
     if(u.startsWith('https://fonts.googleapis.com/'))return r.fulfill({status:200,contentType:'text/css',body:FONT_CSS});
@@ -49,10 +49,15 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
  {
-   const c=await b.newContext({javaScriptEnabled:false}),p=await c.newPage();
-   await p.goto(B+stayPath,{waitUntil:'domcontentloaded'});
-   await p.locator('#sf-list summary').click();
-   ok('browse stays without scripts',await p.locator('.sf-row:visible').count()>=20);
+   // Reuse the routed offline asset context: waiting on third-party fonts/images
+   // while trying to click a native disclosure can make its layout unstable.
+   const c=await ctx(b,1280,900,false,{javaScriptEnabled:false}),p=await c.newPage();
+   await p.goto(B+stayPath,{waitUntil:'load'});
+   const list=p.locator('#sf-list');
+   ok('without scripts finder controls stay hidden and native list starts closed',await p.locator('#sf-controls').isHidden() && await list.getAttribute('open')===null);
+   await list.locator('summary').click();
+   const total=await list.locator('.sf-row').count();
+   ok('browse all stays without scripts',await list.getAttribute('open')!==null && total>=20 && await list.locator('.sf-row:visible').count()===total);
    await c.close();
  }
 
@@ -441,8 +446,8 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    ok('budget '+w+'px: reset clears quotes and re-enables overnight fields',await p.inputValue('#tb-stay')==='' && await p.locator('#tb-stay').isEnabled() && await p.locator('#tb-breakdown').isHidden());
    await c.close();
  }
- { const c=await b.newContext({javaScriptEnabled:false}), p=await c.newPage();
-   await p.goto(B+'/kumbh-mela-2027/plan-my-trip/',{waitUntil:'domcontentloaded'});
+ { const c=await ctx(b,1280,900,false,{javaScriptEnabled:false}), p=await c.newPage();
+   await p.goto(B+'/kumbh-mela-2027/plan-my-trip/',{waitUntil:'load'});
    ok('budget without JavaScript: calculator hidden but existing enquiry remains accessible',await p.locator('#trip-budget').isHidden() && await p.locator('#enquiryForm').isVisible());
    await c.close();
  }
