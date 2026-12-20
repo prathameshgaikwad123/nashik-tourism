@@ -13,7 +13,7 @@ PATH = "/blog/trimbakeshwar-to-nashik-distance-route/"
 TITLE_TPL = "Nashik to Trimbakeshwar Distance (and Back): %s km"   # km from data/distances.json (headline.cbsKm)
 H1 = "Nashik to Trimbakeshwar Distance (and Back): km, Time & Routes from Station, CBS and Ramkund"
 # PR E3 item 9: the snippet no longer gives the whole answer; it points at what the page adds. Only claims already on the page.
-DESC = "Bus, cab or shared jeep from Nashik to Trimbakeshwar: where each leaves from, what we have not verified, and what changes on Kumbh snan days."
+DESC = "Starting at Nashik CBS, Nashik Road station or Ramkund? Compare distances, drive times, bus, cab and jeep options, plus Kumbh snan-day parking."
 
 
 def build():
@@ -96,10 +96,10 @@ def build():
       <li><strong>Journey time:</strong> the Authority says the trip takes about an hour on an ordinary day but can take several hours during the Mela, with roads closed and traffic diverted. It gives no figure, so allow generous extra time.</li>
       <li><strong>A possible strategy:</strong> the Authority advises pilgrims to stay in one place and bathe there, and to choose a quieter day rather than an Amrut Snan day for darshan at the Trimbakeshwar Jyotirlinga. Visiting Trimbakeshwar on a different day from Nashik (Ramkund) is consistent with that.</li>
     </ul>
-    <p>For dates, passes and the latest notices, use the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> and <a href="/kumbh-mela-2027/live-updates/">live updates</a>. See also <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik for Kumbh Mela 2027</a> and <a href="/blog/kumbh-mela-2027-all-snan-dates/">the snan dates</a>.</p>
+    <p>If travelling by car, choose your approach road in the <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">Kumbh parking route finder</a> to compare the Authority&rsquo;s listed parking locations. For dates, passes and the latest notices, use the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> and <a href="/kumbh-mela-2027/live-updates/">live updates</a>. See also <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik for Kumbh Mela 2027</a> and <a href="/blog/kumbh-mela-2027-all-snan-dates/">the snan dates</a>.</p>
 
     <h2 id="which-should-you-visit-first-nashik-or-trimbakeshwar">Which should you visit first, Nashik or Trimbakeshwar?</h2>
-    <p>There is no single right order, and we have not found an official recommendation. If you arrive by train at Nashik Road station, it may be simpler to visit Nashik first, then travel to Trimbakeshwar, and return to Nashik for your onward journey. Check temple and Mela notices for both sites before you go.</p>
+    <p>There is no single right order, and we have not found an official recommendation. If you arrive by train at Nashik Road station, it may be simpler to visit Nashik first, then travel to Trimbakeshwar, and return to Nashik for your onward journey. Check temple and Mela notices for both sites before you go. If staying overnight, use the <a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">Stay Finder</a> to compare accommodation by area before arranging your return journey.</p>
 
     <h2 id="places-on-and-near-this-route">Places to visit around Nashik and Trimbakeshwar</h2>
     <ul>
