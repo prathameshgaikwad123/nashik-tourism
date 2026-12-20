@@ -1,0 +1,24 @@
+#stay-finder{scroll-margin-top:110px;margin:2rem 0;padding:clamp(14px,3vw,26px);background:#f8f6fc;border:1px solid #ded7ed;border-radius:18px;color:#30234d;font-size:1rem;line-height:1.5}
+#stay-finder [hidden]{display:none!important}
+#stay-finder h2{margin:0 0 .5rem;color:#321b65;font-size:1.45rem}
+#stay-finder small{display:block;font-size:.9rem;color:#574f66}
+#stay-finder button,#stay-finder label,#sf-list summary{cursor:pointer;min-height:44px;font:inherit;font-weight:700}
+#stay-finder button{color:#462180;background:white;border:1px solid #cfc3e1;border-radius:10px;padding:7px 12px}
+#stay-finder button:disabled{opacity:.68;cursor:default}
+#stay-finder :focus-visible{outline:3px solid #854100;outline-offset:2px}
+#stay-finder .sf-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+#stay-finder select,#sf-search{display:block;width:100%;min-width:0;padding:9px;color:#30234d;background:white;border:1px solid #978aac;border-radius:8px;font-family:inherit;font-weight:400;min-height:46px;margin-top:4px;font-size:16px}
+#stay-finder .sf-actions,#stay-finder .sf-row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:12px 0}
+#stay-finder label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px}
+#stay-finder input[type=checkbox]{width:18px;height:18px;accent-color:#502a8b}
+.sf-actions button,.sf-row label{margin-left:auto}
+#stay-finder .sf-row{background:white;border-radius:12px;padding:15px;border:1px solid #e3deed;overflow-wrap:anywhere}
+.sf-row>div:first-child{flex:1 1 220px}
+.sf-row strong{font-size:1.1rem;display:block}
+.sf-tags{display:flex;gap:6px;flex-wrap:wrap;font-size:.9rem}
+.sf-tags span{background:#e6f5ed;color:#195439;padding:3px 9px;border-radius:6px}
+#stay-finder a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:#502a8b;font-weight:700;scroll-margin-top:110px}
+#sf-more,.sf-row .sf-tags+a{width:100%}
+#stay-finder .sf-row a{width:auto;flex:1 1 55%}
+.sf-foot{margin-top:14px;border-top:1px solid #ded7ed;padding-top:8px}
+@media(max-width:600px){.sf-row>div:first-child,.sf-tags{flex-basis:100%}}

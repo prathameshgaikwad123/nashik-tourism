@@ -278,7 +278,7 @@ def hub():
 
     stay = """<section class="sec k-sec" id="stay" aria-labelledby="h-stay"><div class="inner"><span id="where-to-stay" class="anchor-alias"></span>
   <h2 id="h-stay">Where to stay</h2>
-  <p class="prose">Rooms near Ramkund and Trimbakeshwar are likely to be in demand around the main bathing dates, so decisions about where to stay are best made early. Our <a href="/blog/where-to-stay-nashik-kumbh-mela/">where-to-stay guide</a> covers areas and options. We do not track availability or prices &mdash; check the hotel or booking site directly. Official accommodation (such as Mela camps) has not been announced in a form we could verify.</p>
+  <p class="prose">Rooms near Ramkund and Trimbakeshwar are likely to be in demand around the main bathing dates, so decisions about where to stay are best made early. Our <a href="/blog/where-to-stay-nashik-kumbh-mela/">where-to-stay guide</a> covers areas and options. <a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">Compare hotels and pilgrim stays by area and facilities</a>. We do not track availability or prices &mdash; check the hotel or booking site directly. Official accommodation (such as Mela camps) has not been announced in a form we could verify.</p>
   <p><a class="btn btn-outline" href="#find-a-stay">Find hotels and check availability</a></p>
   <p class="sec-sub" style="margin:var(--s-3) 0 0;">We do not take bookings or handle payments.</p>
 </div></section>"""

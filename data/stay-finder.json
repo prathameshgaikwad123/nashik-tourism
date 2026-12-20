@@ -1,0 +1,256 @@
+{
+  "checked": "2026-12-20",
+  "sources": {
+    "nashik": "https://yatradham.org/yatradham-destinations/maharashtra/nashik.html",
+    "trimbak": "https://yatradham.org/yatradham-destinations/maharashtra/trimbakeshwar.html",
+    "dhruv": "https://hoteldhruvpalace.com/",
+    "pride": "https://hotelcitypride.com/index.php",
+    "yatri": "https://hotelpanchavatiyatri.co.in/"
+  },
+  "stays": [
+    {
+      "name": "Advani Dharamshala",
+      "area": "Panchavati",
+      "type": "Pilgrim stay",
+      "note": "Ambika Chowk · Attached toilet",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "nashik"
+    },
+    {
+      "name": "Khandve Sabhagruh",
+      "area": "Panchavati",
+      "type": "Pilgrim stay",
+      "note": "Panchavati · Hot water",
+      "features": [
+        "Lift"
+      ],
+      "source": "nashik"
+    },
+    {
+      "name": "Dada Jethanand Pagarani Dharamshala",
+      "area": "Panchavati",
+      "type": "Pilgrim stay",
+      "note": "Panchavati · Extra mattress listed",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "nashik"
+    },
+    {
+      "name": "Jalaram Bhavan",
+      "area": "Panchavati",
+      "type": "Pilgrim stay",
+      "note": "Panchavati · Extra mattress listed",
+      "features": [
+        "Parking"
+      ],
+      "source": "nashik"
+    },
+    {
+      "name": "Hotel Triton",
+      "area": "Nashik city",
+      "type": "Hotel",
+      "note": "Takle Nagar · Attached toilet",
+      "features": [
+        "Parking",
+        "Food",
+        "Lift"
+      ],
+      "source": "nashik"
+    },
+    {
+      "name": "Hotel Vaishnav Bairagi Yatri Niwas",
+      "area": "Panchavati",
+      "type": "Hotel",
+      "note": "Panchavati · Families only",
+      "features": [
+        "Parking"
+      ],
+      "source": "nashik"
+    },
+    {
+      "name": "Monghibai Bhagwandas Moolchand Trust",
+      "area": "Panchavati",
+      "type": "Pilgrim stay",
+      "note": "Panchavati · Garden",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "nashik"
+    },
+    {
+      "name": "Leuva Patidar Samaj Dharamshala",
+      "area": "Panchavati",
+      "type": "Pilgrim stay",
+      "note": "Panchavati · Ask about eligibility",
+      "features": [],
+      "source": "nashik"
+    },
+    {
+      "name": "Bhagwati Yatri Niwas",
+      "area": "Panchavati",
+      "type": "Pilgrim stay",
+      "note": "Panchavati · Group enquiries",
+      "features": [],
+      "source": "nashik"
+    },
+    {
+      "name": "Hotel Vrindavan",
+      "area": "Nashik city",
+      "type": "Hotel",
+      "note": "Krishna Nagar · Drinking water",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "nashik"
+    },
+    {
+      "name": "Hotel Panchavati Express",
+      "area": "Nashik city",
+      "type": "Hotel",
+      "note": "Bhagwant Nagar · Attached toilet",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "nashik"
+    },
+    {
+      "name": "Bharat Sevashram Sangh",
+      "area": "Nashik city",
+      "type": "Pilgrim stay",
+      "note": "Tapovan · Non-AC rooms",
+      "features": [],
+      "source": "nashik"
+    },
+    {
+      "name": "Shri Maheshwari Bhakt Niwas",
+      "area": "Trimbakeshwar",
+      "type": "Pilgrim stay",
+      "note": "Main Road · Eight-bed family hall",
+      "features": [
+        "Parking"
+      ],
+      "source": "trimbak"
+    },
+    {
+      "name": "Hotel Sahyadri",
+      "area": "Trimbakeshwar",
+      "type": "Hotel",
+      "note": "Two- and three-bed AC rooms",
+      "features": [
+        "Parking"
+      ],
+      "source": "trimbak"
+    },
+    {
+      "name": "Niranjani Akhada Bhaktnivas",
+      "area": "Trimbakeshwar",
+      "type": "Pilgrim stay",
+      "note": "Ring Road · Four-bed non-AC rooms",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "trimbak"
+    },
+    {
+      "name": "Shiv Prasad Bhakt Niwas",
+      "area": "Trimbakeshwar",
+      "type": "Pilgrim stay",
+      "note": "Jawar Road · Larger AC rooms",
+      "features": [
+        "Parking"
+      ],
+      "source": "trimbak"
+    },
+    {
+      "name": "Mama Shree Palace",
+      "area": "Trimbakeshwar",
+      "type": "Hotel",
+      "note": "Kushavarta Chowk · Four-bed rooms",
+      "features": [],
+      "source": "trimbak"
+    },
+    {
+      "name": "Kalyan Bhavan",
+      "area": "Trimbakeshwar",
+      "type": "Pilgrim stay",
+      "note": "Three- and four-bed non-AC rooms",
+      "features": [
+        "Parking"
+      ],
+      "source": "trimbak"
+    },
+    {
+      "name": "Hotel Tulsi Inn",
+      "area": "Trimbakeshwar",
+      "type": "Hotel",
+      "note": "Two-bed non-AC rooms",
+      "features": [
+        "Parking"
+      ],
+      "source": "trimbak"
+    },
+    {
+      "name": "Hotel Shivas Inn",
+      "area": "Trimbakeshwar",
+      "type": "Hotel",
+      "note": "Four-bed non-AC rooms",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "trimbak"
+    },
+    {
+      "name": "Hotel Dhruv Palace",
+      "area": "Trimbakeshwar",
+      "type": "Hotel",
+      "note": "Six-bed family room",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "dhruv"
+    },
+    {
+      "name": "Hotel Panchavati Yatri",
+      "area": "Nashik city",
+      "type": "Hotel",
+      "note": "Vakilwadi · Family and triple rooms",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "yatri"
+    },
+    {
+      "name": "Krushana Palace Lodge",
+      "area": "Trimbakeshwar",
+      "type": "Hotel",
+      "note": "Two-, three- and four-bed non-AC rooms",
+      "features": [
+        "Parking"
+      ],
+      "source": "trimbak"
+    },
+    {
+      "name": "Hotel City Pride",
+      "area": "Nashik city",
+      "type": "Hotel",
+      "note": "Sharanpur Road · Vegetarian restaurant",
+      "features": [
+        "Parking",
+        "Food"
+      ],
+      "source": "pride"
+    }
+  ]
+}
