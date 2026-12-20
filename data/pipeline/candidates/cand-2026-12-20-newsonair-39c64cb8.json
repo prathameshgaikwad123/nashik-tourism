@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-20-newsonair-39c64cb8",
+  "createdAt": "2026-12-20T02:43:16.659517+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "PM Modi attends BJP’s National Executive meeting; Women’s quota, trade pacts for upco...",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "PM Modi attends BJP’s National Executive meeting; Women’s quota, trade pacts for upco...\nThe Bharatiya Janata Party (BJP) ’s National Executive meeting has begun at the campus of Guru Gobind Singh Indraprastha University in New Delhi. The two-day meeting is being held under the leadership of Prime Minister Narendra Modi and party President Nitin Nabin. A total of 361 delegates are attending the meeting, including members of the National Executive from across the country, State Unit presidents, Organisational secretaries, Chief Ministers and the party’s leaders in States where the pa...\nGovernment Calls All-Party Meeting Ahead of Winter Session of Parliament\nPM Modi Uses Avengers Reference to Highlight India’s Progress on Key Challenges\nRescue operations continue at blast-hit Chinakuri mine in West Bengal with assistance from intern...\nCentre releases draft guidelines for safe use of social media and online gaming platforms by Chil...\nTwo Indian Seafarers Safe After Drone Attack on Tanker in Black Sea: Sarbananda Sonowal\nNISD Invites Applications for Free Geriatric Care Provider Course\nLok Sabha Speaker Om Birla Receives National Eminence Award for Public Leadership\nBangladesh: Tens",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
