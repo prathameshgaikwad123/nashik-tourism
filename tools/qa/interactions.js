@@ -49,15 +49,27 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
  {
-   // Reuse the routed offline asset context: waiting on third-party fonts/images
-   // while trying to click a native disclosure can make its layout unstable.
    const c=await ctx(b,1280,900,false,{javaScriptEnabled:false}),p=await c.newPage();
    await p.goto(B+stayPath,{waitUntil:'load'});
-   const list=p.locator('#sf-list');
+   const list=p.locator('#sf-list'), summary=list.locator('summary');
    ok('without scripts finder controls stay hidden and native list starts closed',await p.locator('#sf-controls').isHidden() && await list.getAttribute('open')===null);
-   await list.locator('summary').click();
+   // Real keyboard and pointer activation of the native disclosure. With JS
+   // disabled, Playwright's locator.click() animation-frame stability check
+   // times out even on this visible, stationary summary. Do not force a click
+   // or mutate the open attribute: verify the target by hit-testing instead.
+   await summary.press('Enter');
    const total=await list.locator('.sf-row').count();
-   ok('browse all stays without scripts',await list.getAttribute('open')!==null && total>=20 && await list.locator('.sf-row:visible').count()===total);
+   ok('keyboard opens all stays without scripts',await list.getAttribute('open')!==null && total>=20 && await list.locator('.sf-row:visible').count()===total);
+   await summary.press('Space');
+   ok('keyboard closes native stay list',await list.getAttribute('open')===null);
+   const target=await summary.evaluate(el=>{
+     el.scrollIntoView({block:'center',behavior:'instant'});
+     const r=el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+     return {x,y,hit:el.contains(document.elementFromPoint(x,y))};
+   });
+   ok('native stay summary is visible and receives pointer input',target.hit);
+   if(target.hit) await p.mouse.click(target.x,target.y);
+   ok('pointer opens all stays without scripts',await list.getAttribute('open')!==null && total>=20 && await list.locator('.sf-row:visible').count()===total);
    await c.close();
  }
 
