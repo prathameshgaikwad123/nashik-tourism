@@ -32,19 +32,24 @@
       : onlySaved ? 'No saved stays' : 'No matches. Try fewer filters.';
     more.hidden = onlySaved || total <= limit;
   }
-  function filter() { onlySaved = false; limit = 4; update(); }
+  function used() {
+    // Nothing about the visitor's searches, selections or saved properties leaves this tool.
+    if (window.NTA) { try { window.NTA.track('stay_finder_used', { page_path: location.pathname }, { once: 'page' }); } catch (e) { /* optional */ } }
+  }
+  function filter() { onlySaved = false; limit = 4; update(); used(); }
   controls.addEventListener('input', filter);
-  list.addEventListener('change', update);
+  list.addEventListener('change', () => { update(); used(); });
   get('reset').onclick = () => {
     filters.forEach(f => { f.checked = false; });
     get('area').value = get('kind').value = get('search').value = '';
     filter();
   };
-  saved.onclick = () => { onlySaved = !onlySaved; update(); };
+  saved.onclick = () => { onlySaved = !onlySaved; update(); used(); };
   more.onclick = () => {
     const next = rows.filter(row => !row.hidden).length;
     limit += 6;
     update();
+    used();
     rows.filter(row => !row.hidden)[next].querySelector('a').focus();
   };
   update();

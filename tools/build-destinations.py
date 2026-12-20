@@ -1039,7 +1039,7 @@ def build_plan_hub():
     <p class="section-sub">Worth settling early, particularly for travel around Kumbh Mela 2027.</p>
     <ul class="checklist">
       <li>Decide your travel mode first &mdash; train, bus, flight or self-drive &mdash; because it shapes everything else. See <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik</a>.</li>
-      <li>Pick the zone you want to stay in before you pick a hotel. Panchavati and Trimbakeshwar suit very different trips: <a href="/blog/where-to-stay-nashik-kumbh-mela/">where to stay</a>.</li>
+      <li>Pick the zone you want to stay in before you pick a hotel. Panchavati and Trimbakeshwar suit very different trips: <a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">compare stays</a>. For Kumbh trips, <a href="/kumbh-mela-2027/plan-my-trip/#trip-budget">estimate your budget</a> using your own quotes.</li>
       <li>Book accommodation early if your dates fall near the Amrut Snan dates &mdash; see the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 guide</a>.</li>
       <li>Carry ID, emergency contacts and a light day bag for ghat visits. Our <a href="/kumbh-mela-2027/#what-to-pack">packing list</a> goes further.</li>
       <li>Confirm timings and any festival arrangements close to your travel date &mdash; they change, and Kumbh Mela plans in particular are still being finalised.</li>

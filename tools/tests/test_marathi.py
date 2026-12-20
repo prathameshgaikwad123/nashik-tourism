@@ -159,6 +159,14 @@ class MarathiContent(unittest.TestCase):
         asset = re.compile(r"\.(webp|png|ico|js|css|json|xml|txt|webmanifest)$")
         for en, mr in i18n.PAIRS:
             h = read(mr)
+            # Only this accommodation guide may direct readers to the existing
+            # English budget/enquiry tools, with an explicit language label.
+            # Strip those exact labelled anchors before checking the language graph.
+            if mr == "/mr/kumbhmela-nivas-vyavastha/":
+                for anchor in ("trip-budget", "trip-enquiry"):
+                    pattern = r'<a href="/kumbh-mela-2027/plan-my-trip/#' + anchor + r'">[^<]+ \(इंग्रजी\)</a>'
+                    h, count = re.subn(pattern, "", h)
+                    self.assertEqual(count, 1, anchor)
             for href in set(re.findall(r'href="(/[^"#?]*)', h)):
                 if asset.search(href):
                     continue

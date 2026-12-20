@@ -79,6 +79,24 @@ class EnquiryForm(unittest.TestCase):
                     self.assertIn('href="/kumbh-mela-2027/plan-my-trip/"', h)
 
 
+class StayToolDiscovery(unittest.TestCase):
+    def test_tools_have_stable_links_and_sources_are_distinct_from_booking_links(self):
+        h = read("/blog/where-to-stay-nashik-kumbh-mela/")
+        self.assertEqual(h.count('href="#stay-finder"'), 3)
+        self.assertIn('id="stay-finder"', h)
+        self.assertIn("not directly contacted properties", h)
+        self.assertNotIn("makemytrip.com/hotels/hotel-details/", h)
+        self.assertNotIn(">Check Availability →</a>", h)
+        self.assertGreaterEqual(h.count('data-stay-source'), 20)
+        self.assertIn('id="trip-budget"', read("/kumbh-mela-2027/plan-my-trip/"))
+        for path in ("/kumbh-mela-2027/", "/hi/kumbh-mela-mein-rehne-ki-vyavastha/",
+                     "/mr/kumbhmela-nivas-vyavastha/", "/plan-your-trip/", "/transport/"):
+            with self.subTest(page=path):
+                h = read(path)
+                self.assertIn('href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder"', h)
+                self.assertIn('href="/kumbh-mela-2027/plan-my-trip/#trip-budget"', h)
+
+
 class Privacy(unittest.TestCase):
     def test_privacy_covers_partner_sharing_and_deletion(self):
         h = read("/privacy/")

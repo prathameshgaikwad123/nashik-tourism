@@ -24,7 +24,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  const b=await chromium.launch();
  const errs=[];
  const stayPath='/blog/where-to-stay-nashik-kumbh-mela/#stay-finder';
- for(const width of [320,1280]){
+ for(const width of [320,390,1280]){
    const c=await ctx(b,width,850,width<768), p=await c.newPage();
    p.on('pageerror',e=>errs.push('stay finder: '+e.message));
    await p.goto(B+stayPath,{waitUntil:'load'});

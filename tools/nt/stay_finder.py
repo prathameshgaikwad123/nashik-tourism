@@ -16,7 +16,7 @@ def render():
         if not source.startswith("https://") or name in seen or not name:
             raise ValueError("Invalid stay record: " + name)
         seen.add(name)
-        label = "YatraDham directory" if source.startswith("https://yatradham.org/") else "Hotel website"
+        label = "YatraDham area directory" if source.startswith("https://yatradham.org/") else "Hotel website"
         features = row["features"]
         if not set(features) <= {"Parking", "Food", "Lift"}:
             raise ValueError("Invalid facility for " + name)
@@ -24,7 +24,7 @@ def render():
         cards.append(f'''<div class="sf-row" data-area="{area}" data-kind="{kind}" data-tags="{' '.join(features)}">
 <div><small>{area} · {kind}</small><strong>{name}</strong><div>{note}</div></div>
 <div class="sf-tags">{tags or 'Ask about facilities'}</div>
-<a href="{escape(source)}" target="_blank" rel="noopener" aria-label="{name} — {label} (opens new tab)">{label} ↗</a>
+<a href="{escape(source)}" target="_blank" rel="noopener" data-stay-source aria-label="{name} — {label} (opens new tab)">{label} ↗</a>
 <label hidden><input type="checkbox" aria-label="Shortlist {name}"> Save</label></div>''')
     return f'''<section id="stay-finder" aria-labelledby="sf-title">
 <h2 id="sf-title">Compare stays for Nashik Kumbh</h2>
@@ -39,11 +39,12 @@ def render():
 <button type="button" id="sf-reset">Clear filters</button></div>
 <div class="sf-actions"><strong id="sf-count" role="status"></strong><button type="button" id="sf-saved" aria-pressed="false">Saved (0)</button></div>
 </div>
-<small>Sources checked {checked}. Confirm room rates, availability, eligibility and access directly for your dates. Facilities are as listed online. A lift alone does not confirm step-free access.</small>
+<small>Finder sources checked {checked} (separate from the article update date). These are online listings, not directly contacted properties. Area directory links are not individual property pages. Confirm room rates, availability, eligibility, distance and access directly for your dates. Facilities are as listed online; a lift alone does not confirm step-free access.</small>
 <details id="sf-list"><summary>Browse {len(rows)} stays</summary>
 {''.join(cards)}
 </details>
 <button type="button" hidden id="sf-more">Show more stays</button>
-<div class="sf-foot"><a href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Enquire about a Kumbh stay →</a>
+<div class="sf-foot"><a href="/kumbh-mela-2027/plan-my-trip/#trip-budget">Estimate your trip budget →</a><br>
+<a href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Enquire about a Kumbh stay →</a>
 <small id="sf-local" hidden>Your shortlist clears on reload. Enquiries do not include saved stays.</small></div>
 </section>'''

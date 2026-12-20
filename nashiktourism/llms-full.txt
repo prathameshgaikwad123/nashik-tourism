@@ -2606,7 +2606,7 @@ No live road, transport or railway notices right now. See all updates.
 
 ## Where to stay
 
-Rooms near Ramkund and Trimbakeshwar are likely to be in demand around the main bathing dates, so decisions about where to stay are best made early. Our where-to-stay guide covers areas and options. Compare hotels and pilgrim stays by area and facilities. We do not track availability or prices — check the hotel or booking site directly. Official accommodation (such as Mela camps) has not been announced in a form we could verify.
+Rooms near Ramkund and Trimbakeshwar are likely to be in demand around the main bathing dates, so decisions about where to stay are best made early. Our where-to-stay guide covers areas and options. Compare hotels and pilgrim stays by area and facilities, or estimate your budget using your own quotes. We do not track availability or prices — check the hotel or booking site directly. Official accommodation (such as Mela camps) has not been announced in a form we could verify.
 
 Looking for a dharamshala or ashram, or for a stay near Trimbakeshwar? See our guides to dharamshalas and ashrams and to hotels near Trimbakeshwar.
 
@@ -2888,7 +2888,7 @@ Reported by sources: a pilgrim helicopter service has been reported as under pla
 
 Estimate your trip budget using your own quotes, or tell us your dates and group size. With your consent, a verified travel partner may contact you. This is an enquiry, not a booking, and not a pass.
 
-Plan my Kumbh trip
+Plan my Kumbh trip   Estimate trip budget
 
 ## Use this on your site
 
@@ -3767,7 +3767,7 @@ Search Hotels → Affiliate link
 
 Estimate your trip budget using your own quotes, or tell us your dates and group size. With your consent, a verified travel partner may contact you. This is an enquiry, not a booking, and not a pass.
 
-Plan my Kumbh trip
+Plan my Kumbh trip   Estimate trip budget
 
 Check before you go
 
@@ -3909,6 +3909,8 @@ Hotel names, rates, availability and booking advice here have not been verified 
 
 Official dates, verified against the Authority’s FAQ on 22 Nov 2026: Mela opens 31 Oct 2026 · Amrut Snan 2 Aug 2027, 31 Aug 2027, 11 Sep 2027 (Nashik) and 12 Sep 2027 (Trimbakeshwar) · Mela concludes 24 Jul 2028. ✓Verified 22 Nov 2026 Dates and sources
 
+Compare hotels and pilgrim stays by area and facilities, or estimate your Kumbh trip budget using your own quotes.
+
 AI-generated illustration
 
 Find hotels for your Kumbh trip
@@ -3933,7 +3935,7 @@ Property or locality
 
 Parking Food Lift
 
-Sources checked 20 December 2026. Confirm room rates, availability, eligibility and access directly for your dates. Facilities are as listed online. A lift alone does not confirm step-free access.
+Finder sources checked 20 December 2026 (separate from the article update date). These are online listings, not directly contacted properties. Area directory links are not individual property pages. Confirm room rates, availability, eligibility, distance and access directly for your dates. Facilities are as listed online; a lift alone does not confirm step-free access.
 Browse 24 stays
 
 Panchavati · Pilgrim stayAdvani Dharamshala
@@ -3941,7 +3943,7 @@ Ambika Chowk · Attached toilet
 
 ParkingFood
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Panchavati · Pilgrim stayBhagwati Yatri Niwas
@@ -3949,7 +3951,7 @@ Panchavati · Group enquiries
 
 Ask about facilities
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Nashik city · Pilgrim stayBharat Sevashram Sangh
@@ -3957,7 +3959,7 @@ Tapovan · Non-AC rooms
 
 Ask about facilities
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Panchavati · Pilgrim stayDada Jethanand Pagarani Dharamshala
@@ -3965,7 +3967,7 @@ Panchavati · Extra mattress listed
 
 ParkingFood
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Nashik city · HotelHotel City Pride
@@ -3989,7 +3991,7 @@ Bhagwant Nagar · Attached toilet
 
 ParkingFood
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Nashik city · HotelHotel Panchavati Yatri
@@ -4005,7 +4007,7 @@ Two- and three-bed AC rooms
 
 Parking
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Trimbakeshwar · HotelHotel Shivas Inn
@@ -4013,7 +4015,7 @@ Four-bed non-AC rooms
 
 ParkingFood
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Nashik city · HotelHotel Triton
@@ -4021,7 +4023,7 @@ Takle Nagar · Attached toilet
 
 ParkingFoodLift
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Trimbakeshwar · HotelHotel Tulsi Inn
@@ -4029,7 +4031,7 @@ Two-bed non-AC rooms
 
 Parking
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Panchavati · HotelHotel Vaishnav Bairagi Yatri Niwas
@@ -4037,7 +4039,7 @@ Panchavati · Families only
 
 Parking
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Nashik city · HotelHotel Vrindavan
@@ -4045,7 +4047,7 @@ Krishna Nagar · Drinking water
 
 ParkingFood
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Panchavati · Pilgrim stayJalaram Bhavan
@@ -4053,7 +4055,7 @@ Panchavati · Extra mattress listed
 
 Parking
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Trimbakeshwar · Pilgrim stayKalyan Bhavan
@@ -4061,7 +4063,7 @@ Three- and four-bed non-AC rooms
 
 Parking
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Panchavati · Pilgrim stayKhandve Sabhagruh
@@ -4069,7 +4071,7 @@ Panchavati · Hot water
 
 Lift
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Trimbakeshwar · HotelKrushana Palace Lodge
@@ -4077,7 +4079,7 @@ Two-, three- and four-bed non-AC rooms
 
 Parking
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Panchavati · Pilgrim stayLeuva Patidar Samaj Dharamshala
@@ -4085,7 +4087,7 @@ Panchavati · Ask about eligibility
 
 Ask about facilities
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Trimbakeshwar · HotelMama Shree Palace
@@ -4093,7 +4095,7 @@ Kushavarta Chowk · Four-bed rooms
 
 Ask about facilities
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Panchavati · Pilgrim stayMonghibai Bhagwandas Moolchand Trust
@@ -4101,7 +4103,7 @@ Panchavati · Garden
 
 ParkingFood
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Trimbakeshwar · Pilgrim stayNiranjani Akhada Bhaktnivas
@@ -4109,7 +4111,7 @@ Ring Road · Four-bed non-AC rooms
 
 ParkingFood
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Trimbakeshwar · Pilgrim stayShiv Prasad Bhakt Niwas
@@ -4117,7 +4119,7 @@ Jawar Road · Larger AC rooms
 
 Parking
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
 Trimbakeshwar · Pilgrim stayShri Maheshwari Bhakt Niwas
@@ -4125,9 +4127,10 @@ Main Road · Eight-bed family hall
 
 Parking
 
-YatraDham directory ↗
+YatraDham area directory ↗
 Save
 
+Estimate your trip budget →
 Enquire about a Kumbh stay →
 Your shortlist clears on reload. Enquiries do not include saved stays.
 
@@ -4184,7 +4187,7 @@ Distances shown as Verified are Google Maps road routes measured on 22 November 
 
 Estimate your trip budget using your own quotes, or tell us your dates and group size. With your consent, a verified travel partner may contact you. This is an enquiry, not a booking, and not a pass.
 
-Plan my Kumbh trip
+Plan my Kumbh trip   Estimate trip budget
 
 ## Types of Accommodation
 
@@ -4218,7 +4221,7 @@ Nashik City
 
 Listed as an example only; check facilities, location and rates with the hotel.
 
-Check Availability → Affiliate link
+Search Nashik hotels → Affiliate link
 
 Nashik City
 
@@ -4228,7 +4231,7 @@ Nashik City
 
 Listed as an example only; check facilities, location and rates with the hotel.
 
-Check Availability → Affiliate link
+Search Nashik hotels → Affiliate link
 
 Nashik
 
@@ -4238,7 +4241,7 @@ Nashik
 
 Listed as an example only; check facilities, location and rates with the hotel.
 
-Check Availability → Affiliate link
+Search Nashik hotels → Affiliate link
 
 ## Hotels Near Ramkund (Panchavati)
 
@@ -4252,7 +4255,7 @@ Panchavati Area
 
 A practical approach is to search a booking site filtered by the Panchavati neighbourhood, sort by distance to the ghat, and confirm each location on a maps app.
 
-Search Panchavati Hotels → Affiliate link
+Search Nashik hotels → Affiliate link
 
 ## Dharamshalas & Ashrams
 
@@ -4421,8 +4424,11 @@ Change history
 -
 -
 -
+-
 
 ### Contents
+
+- Compare stays
 
 - Best Areas to Stay
 
@@ -7845,6 +7851,8 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 अधिकृत तारखा, 22 नोव्हेंबर 2026 रोजी प्राधिकरणाच्या प्रश्नोत्तरांशी पडताळलेल्या: मेळा सुरू: 31 ऑक्टोबर 2026 · अमृत स्नान: 2 ऑगस्ट 2027, 31 ऑगस्ट 2027, 11 सप्टेंबर 2027 (नाशिक) आणि 12 सप्टेंबर 2027 (त्र्यंबकेश्वर) · मेळा समाप्त: 24 जुलै 2028. ✓पडताळले 22 नोव्हेंबर 2026
 
 अमृत स्नानाच्या तारखांच्या आसपास (2 ऑगस्ट, 31 ऑगस्ट, 11–12 सप्टेंबर 2027) नाशिकमध्ये राहण्याची सोय मिळवणे कठीण जाऊ शकते. येणाऱ्या गर्दीचे अंदाज खूप वेगवेगळे आहेत आणि एकही पुष्टी झालेला नाही; पण रामकुंड आणि त्र्यंबकेश्वरजवळच्या खोल्या मर्यादित असू शकतात, म्हणून लवकर बुक करणे शहाणपणाचे. दर किंवा उपलब्धता आम्ही पडताळलेली नाही; प्रत्येक ठिकाणी थेट तपासा जाण्यापूर्वी तपासा.
+
+हॉटेल आणि धर्मशाळांच्या पर्यायांची तुलना करा (इंग्रजी) किंवा प्रवास खर्चाचा अंदाज घ्या (इंग्रजी). दर आणि उपलब्धता थेट तपासा. प्रवासाबद्दल चौकशी करा (इंग्रजी).
 
 ## नाशिकमध्ये कुठे राहावे: चार भाग
 

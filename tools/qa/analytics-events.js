@@ -240,6 +240,29 @@ const allEvents = async page => (await dl(page)).filter(e => e[0] === 'event' &&
     await ctx.close();
   }
 
+  console.log('\n[9] Stay Finder: useful interaction, only page path, consent required');
+  const stayPath = '/blog/where-to-stay-nashik-kumbh-mela/';
+  for (const [label, consent] of [['accepted', true], ['declined', false], ['unanswered', null]]) {
+    const { ctx, page } = await open(browser, consent);
+    if (consent) await ready(page, stayPath);
+    else await page.goto(PROD + stayPath, { waitUntil: 'load' });
+    ok((await ev(page, 'stay_finder_used')).length === 0, label + ': opening the page alone is not tool use');
+    await page.selectOption('#sf-area', {label: 'Trimbakeshwar'});
+    await page.fill('#sf-search', 'private visitor search');
+    await page.locator('#sf-reset').evaluate(e => e.click());
+    await page.locator('.sf-row:visible input').first().evaluate(e => e.click());
+    const before = (await allEvents(page)).length;
+    await page.locator('.sf-row:visible a[data-stay-source]').first().evaluate(e => e.click());
+    const uses = await ev(page, 'stay_finder_used');
+    const clicks = await ev(page, 'stay_source_click');
+    const exact = a => a.length === 1 && JSON.stringify(a[0]) === JSON.stringify({page_path: stayPath});
+    ok(consent ? exact(uses) : uses.length === 0, label + ': only one permitted use event, page path only', uses);
+    ok(consent ? exact(clicks) : clicks.length === 0, label + ': source click carries no property or URL', clicks);
+    ok((await allEvents(page)).length === before + (consent ? 1 : 0), label + ': no duplicate affiliate or partner event');
+    ok(!/private visitor search/.test(JSON.stringify(await dl(page))), label + ': search text absent from dataLayer');
+    await ctx.close();
+  }
+
   await browser.close();
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
