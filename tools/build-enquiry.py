@@ -101,6 +101,21 @@ def enquiry_page():
   <p><a class="btn btn-outline" href="#trip-enquiry">Skip to trip enquiry</a></p>
   <p>Travelling by road? <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">Find the published parking arrangement for your arrival route</a> before estimating your trip.</p>
 %(calculator)s
+  <section aria-labelledby="family-trip-budget">
+    <h2 id="family-trip-budget">Can a family of four visit Nashik Kumbh from Mumbai for ₹30,000?</h2>
+    <p class="prose">For three days and two nights, subtract your Mumbai–Nashik return fares and a reserve from ₹30,000 first. The rest must cover rooms, meals and local travel for all four people. The calculator above leaves out the journey to and from Nashik.</p>
+    <p class="prose"><strong>Example spending limits only.</strong> If you set aside ₹6,000 for all four return tickets and ₹3,000 for unexpected costs, your Nashik budget is ₹21,000. Here is one way to divide it.</p>
+    <ul class="prose">
+      <li><strong>Meals</strong> — ₹500 per person per day × 4 people × 3 days = ₹6,000.</li>
+      <li><strong>Local travel</strong> — allow ₹3,000 for the group, including the trip back to the station.</li>
+      <li><strong>Rooms</strong> — ₹12,000 remains for two nights. That allows ₹6,000 a night for one room approved for four guests, or ₹3,000 per room per night if you need two.</li>
+    </ul>
+    <p class="prose">These amounts illustrate the arithmetic. Ask for a tax-inclusive quote for your dates, including extra beds and any minimum stay. If you need two rooms at ₹4,000 each per night, the same plan costs ₹34,000 including the reserve.</p>
+    <h3 id="three-day-family-plan">How should we split three days with two children and one ghat visit?</h3>
+    <p class="prose"><strong>Day 1.</strong> Arrive, leave your bags at the stay and rest. Check the next day’s permitted approach and return pickup point for <a href="/kumbh-mela-2027/ramkund-or-trimbakeshwar-snan/">Ramkund or Kushavarta</a>.</p>
+    <p class="prose"><strong>Day 2.</strong> Make the chosen ghat your only fixed outing. Agree on a meeting point before joining the approach route. Leave the afternoon free if the return walk takes longer than expected.</p>
+    <p class="prose"><strong>Day 3.</strong> Keep the return train as your first priority. If it leaves early, <a href="/blog/where-to-stay-nashik-kumbh-mela/#early-return-train">choose your last night’s stay around station access</a>.</p>
+  </section>
   <h2 id="trip-enquiry">Send a trip enquiry</h2>
   <div class="status-notice" role="note"><p class="sn-title">Before you send</p>
   <p>%(note)s This form is not a booking and not a pass. See <a href="/kumbh-mela-2027/#passes">passes and registration</a>. Anyone who asks you to pay for a Kumbh &ldquo;pass&rdquo; is not acting for the Authority.</p></div>
