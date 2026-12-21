@@ -183,7 +183,7 @@ class WhereToStay(unittest.TestCase):
 
     def test_date_modified_updated(self):
         h = read(STAY)
-        self.assertIn('"dateModified": "2026-12-15"', h)
+        self.assertIn('"dateModified": "2026-12-21"', h)
 
 
 if __name__ == "__main__":
