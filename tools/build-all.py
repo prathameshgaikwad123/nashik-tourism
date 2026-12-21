@@ -19,6 +19,8 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import visitor_questions
+
 STEPS = [
     ("validate-data.py", "editorial data against the verification policy"),
     ("build-destinations.py", "destination pages and the Discover / Plan hubs"),
@@ -65,6 +67,7 @@ STEPS = [
     ("build-press.py", "/press/ (media page)"),
     ("apply-check-notes.py", "plain-words 'Check before you go' treatment: drops chips that repeat a caveat, adds the closing note"),
     ("build-news-sitemap.py", "news-sitemap.xml (updates published in the last 48 hours)"),
+    ("visitor_questions.py", "visitor answers and question directory"),
     ("build-search.py", "search index and /search/"),
     ("build-sitemap.py", "sitemap.xml"),
     ("build-seo-files.py", "robots.txt, _redirects, llms.txt, llms-full.txt, IndexNow key"),
@@ -73,6 +76,8 @@ STEPS = [
 failed = 0
 for script, what in STEPS:
     print("\n\033[1m== %s\033[0m — %s" % (script, what))
+    if script == "build-destinations.py":
+        visitor_questions.clean()
     rc = subprocess.call([sys.executable, os.path.join(HERE, script)])
     if rc != 0:
         print("   FAILED (exit %d)" % rc)
