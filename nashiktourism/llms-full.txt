@@ -4281,7 +4281,7 @@ Where to stay by area: distance, who it suits and snan-day access
 
 | Trimbakeshwar | Close to the temple and Kushavarta Tirth, where the Shaiva akhadas bathe. ◐Reported by sources From the Nashik CBS: About 29–30 km ✓Verified 22 Nov 2026 | Pilgrims bathing at Kushavarta on 12 September 2027 or visiting the Jyotirlinga. | Four approach roads with outer and inner parking; no ghat named yet. See hotels near Trimbakeshwar.
 
-| Nashik Road | About 8–14 km from Ramkund (sources differ). ⚠Sources differ Station to Trimbakeshwar: About 37–39 km ✓Verified 22 Nov 2026 | Arrivals by train who want the station close. | The Authority says pick-up points from railway stations will be published closer to the Mela. Arrive the day before.
+| Nashik Road | About 10 km from Ramkund. ◐Reported by sources Station to Trimbakeshwar: About 37–39 km ✓Verified 22 Nov 2026 | Arrivals by train who want the station close. | The Authority says pick-up points from railway stations will be published closer to the Mela. Arrive the day before.
 
 | Gangapur Road | Not yet confirmed. Check before you go | Visitors who prefer quieter outskirts and can travel to the ghat. | The Authority lists an outer parking (Tomato Market) and an inner parking (NMC School) on Gangapur Road; the ghat for it is not yet announced.
 
@@ -4475,6 +4475,8 @@ Change history
 
 - 21 Dec 2026 — Linked the individual hotel-to-Trimbakeshwar directions comparison from the independent stay finder.
 
+- 21 Dec 2026 — Updated the area comparison to the district administration’s reported distance of about 10 km between Nashik Road station and Ramkund.
+
 - 15 Dec 2026 — Tips now carry the Authority's advice to book only through official or trusted channels and to arrive the day before an Amrut Snan, and the parking tip matches the Authority's park-and-ride page. No prices or availability added.
 
 - 1 Dec 2026 — Added an area-by-area table (distance status, who it suits, snan-day access) and links to the new dharamshala and Trimbakeshwar hotel guides.
@@ -4560,7 +4562,7 @@ The sacred bathing ghat on the Godavari river. Heart of Nashik spirituality and 
 
 Nashik GuidesApril 20267 min read
 
-By the NashikTourism.com Editorial Team · Editor: Pratham.G · Last updated 15 Dec 2026 · Published 12 Apr 2026 · Based on the sources listed below
+By the NashikTourism.com Editorial Team · Editor: Pratham.G · Last updated 21 Dec 2026 · Published 12 Apr 2026 · Based on the sources listed below
 
 ! Important notice
 
@@ -4639,6 +4641,8 @@ Ramkund key facts
 
 | Ghat open hours | Open at all hours (one listing) versus about 5:30 AM to 9:30 PM (our earlier copy) ⚠Sources differ | Incredible India: Ramkund | 8 Dec 2026
 
+| Nashik Road station to Ramkund | About 10 km from Ramkund ◐Reported by sources | Nashik District tourism site: Ramkund Nashik | 21 Dec 2026
+
 | Ramkund to Trimbakeshwar | about 30–31 km; roughly 1 hr by road ✓Verified | Google Maps: Ramkund, Panchavati to Trimbakeshwar Jyotirling Mandir, driving, 22 Nov 2026 | 22 Nov 2026
 
 ## History and Significance of Ramkund
@@ -4689,9 +4693,9 @@ Distances to Ramkund, Panchavati
 
 | From | Distance | Status and source
 
-| Nashik CBS (Central Bus Stand) | About 2 km | ◐Reported by sources Trawell: Ram Kund
+| Nashik CBS (Central Bus Stand) | About 2–3 km (the district page gives both figures) | ⚠Sources differ Nashik District: Ramkund
 
-| Nashik Road railway station | About 14 km (district tourism site); our earlier copy said about 8 km | ⚠Sources differ Nashik District tourism site: Panchvati
+| Nashik Road railway station | About 10 km (district administration) | ◐Reported by sources Nashik District: Ramkund
 
 | Trimbakeshwar | About 30–31 km, roughly 1 hr by road (Google Maps, measured 22 Nov 2026) | ✓Verified 22 Nov 2026 see Trimbakeshwar to Panchavati and Ramkund and the Nashik to Trimbakeshwar distance guide
 
@@ -4701,7 +4705,9 @@ The Trimbakeshwar figure was measured on Google Maps (driving) on 22 Nov 2026; t
 
 ### From Nashik Road Railway Station
 
-Sources differ on how far Nashik Road Railway Station is from Ramkund: about 14 km on the district tourism site and about 8 km in our earlier copy, and we have not measured it (see the distance table above). Auto-rickshaws and taxis are the usual way to cover it; fares and journey times vary, so agree the fare before you set off. For the Kumbh Mela, the Authority’s parking page lists park-and-ride parking by entry road, with the last stretch on foot; see the Kumbh section below. See parking and roads and our transport page.
+Nashik Road railway station is about 10 km from Ramkund, according to the district administration’s Ramkund page (checked 21 December 2026). This is a reported distance, not our own route measurement. Auto-rickshaws and taxis are the usual way to cover it; fares and journey times vary, so agree the fare before you set off. For the Kumbh Mela, the Authority’s parking page lists park-and-ride parking by entry road, with the last stretch on foot; see the Kumbh section below. See parking and roads and our transport page.
+
+Check the route for your exact pickup and drop-off before booking: Nashik Road railway station to Ramkund directions or Ramkund to Nashik Road station directions. These links open a route planner; no live time or fare is guaranteed.
 
 ### From Nashik City Centre (CBS Bus Stand)
 
@@ -4811,6 +4817,10 @@ Parking in the Panchavati area can be limited, and arrangements have not been ve
 
 Travel listings most often give the evening Godavari aarti as about 7:00–8:00 PM, around sunset, but it varies by season and we found no timing published by the temple trust or the municipal corporation. Confirm locally on the day.
 
+### How far is Ramkund from Nashik Road railway station?
+
+About 10 km, according to Nashik District’s Ramkund tourism page (checked 21 December 2026). Compare current routes and travel times in your maps app; we have not measured this road distance ourselves.
+
 ### How far is Ramkund from Trimbakeshwar?
 
 About 30–31 km by road, roughly 1 hour (Google Maps, 22 November 2026; times vary with traffic). See the Nashik to Trimbakeshwar distance guide.
@@ -4845,7 +4855,7 @@ Published
 
 Last updated
 
-15 Dec 2026
+21 Dec 2026
 
 Basis
 
@@ -4862,6 +4872,8 @@ Sources to check
 Details can change. Confirm before travelling.
 
 Change history
+
+- 21 Dec 2026 — Replaced earlier station-distance figures with the district administration’s Ramkund-specific figure of about 10 km (reported, not measured); clarified the district’s differing 2 and 3 km CBS figures, added two-way route planner links and a station-distance FAQ.
 
 - 15 Dec 2026 — The Nashik Road station to Ramkund distance in the 'how to reach' text now matches the distance table (about 14 km on the district site, about 8 km in earlier copy; sources differ). Added what the Authority's ghat register and parking page say about Ramtirth (Ramkund).
 
@@ -7266,6 +7278,12 @@ Updates that are only true for a while carry an expiry date. When it passes, the
 ## Corrections
 
 When we find a mistake, we correct it, say so, and keep a record. If you find one, please tell us and, if you can, point us to the official source. Corrections we have made:
+
+- 21 December 2026Replaced earlier station-distance figures with the district administration’s Ramkund-specific figure of about 10 km (reported, not measured); clarified the district’s differing 2 and 3 km CBS figures, added two-way route planner links and a station-distance FAQ. — Ramkund Ghat Nashik Guide
+
+- 21 December 2026Updated the shared Nashik Road station-to-Ramkund distance to the district administration’s reported figure of about 10 km, not independently measured. — Transport hub
+
+- 21 December 2026Updated the area comparison to the district administration’s reported distance of about 10 km between Nashik Road station and Ramkund. — Where To Stay Nashik Kumbh Mela
 
 - 15 December 2026The Nashik Road station to Ramkund distance in the 'how to reach' text now matches the distance table (about 14 km on the district site, about 8 km in earlier copy; sources differ). Added what the Authority's ghat register and parking page say about Ramtirth (Ramkund). — Ramkund Ghat Nashik Guide
 

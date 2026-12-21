@@ -27,7 +27,7 @@ def block():
          "Pilgrims bathing at Ramtirth who can manage short walks. Expect high demand.", "Vehicles are kept away from the ghats on snan days and you walk from the inner parking. %s" % chip("kumbh.parking.official")],
         ["Trimbakeshwar", "Close to the temple and Kushavarta Tirth, where the Shaiva akhadas bathe. %s<br>From the Nashik CBS: %s" % (chip("kumbh.kushavarta.description"), dist_cell("cbs")),
          "Pilgrims bathing at Kushavarta on 12 September 2027 or visiting the Jyotirlinga.", "Four approach roads with outer and inner parking; no ghat named yet. See <a href=\"/blog/hotels-near-trimbakeshwar/\">hotels near Trimbakeshwar</a>."],
-        ["Nashik Road", "About %s from Ramkund (sources differ). %s<br>Station to Trimbakeshwar: %s" % (kit.esc(nr["value"].replace("About ", "").replace(" from Ramkund (sources differ)", "")), chip("transport.nashik-road.distance"), dist_cell("station")),
+        ["Nashik Road", "%s. %s<br>Station to Trimbakeshwar: %s" % (kit.esc(nr["display"]), chip("transport.nashik-road.distance"), dist_cell("station")),
          "Arrivals by train who want the station close.", "The Authority says pick-up points from railway stations will be published closer to the Mela. Arrive the day before."],
         ["Gangapur Road", "Not yet confirmed. %s" % chip("area.gangapur-road.distance"),
          "Visitors who prefer quieter outskirts and can travel to the ghat.", "The Authority lists an outer parking (Tomato Market) and an inner parking (NMC School) on Gangapur Road; the ghat for it is not yet announced."],

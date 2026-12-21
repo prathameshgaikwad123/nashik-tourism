@@ -35,8 +35,8 @@ Everything below is still open.
 | Nashik (Ozar) airport | About 40–55 km (sources differ) | Google Maps; AAI page; also confirm which scheduled flights operate |
 | Mumbai, Pune | 166–193 / 209–240 km (sources differ) | Google Maps, NHAI route |
 | Shirdi | About 100–110 km, 2.5–3 h (3–3.5 h weekends/festivals), **Reported** | Cab operator's figure (Samruddhi Cabs, dated 4 Oct 2026, accessed 7 Dec 2026), chosen by the editor on 7 Dec 2026; not a Google Maps measurement. Measure on Google Maps to verify |
-| Ramkund is about 2 km from the CBS | Reported (travel listings) | Google Maps |
-| Panchavati to Nashik Road station | 14 km (district site) vs 8 km (earlier copy): disputed | Google Maps; fact `transport.nashik-road.distance` |
+| Ramkund from the CBS | About 2–3 km (district Ramkund page gives both figures; checked 21 Dec 2026) | Google Maps |
+| Nashik Road station to Ramkund | About 10 km (district Ramkund page, reported; checked 21 Dec 2026) | Google Maps; fact `transport.nashik-road.distance` |
 | Kalaram, Sita Gufa, Sundarnarayan distances from the CBS | 2.5–3, 2.7, 2 km (reported) | nashik.gov.in places of interest; Google Maps |
 
 ## 2. Transport services (same pages)
