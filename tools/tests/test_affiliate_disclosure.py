@@ -50,7 +50,11 @@ class AffiliateDisclosure(unittest.TestCase):
     def test_explicit_editorial_sources_are_only_unpaid_stay_evidence(self):
         from html import unescape
         from nt import store
-        evidence = set(store.load("stay-finder")["sources"].values())
+        from articles.p2_hotels_trimbak import HOTEL_ROUTES
+        evidence_by_page = {
+            "blog/where-to-stay-nashik-kumbh-mela/index.html": set(store.load("stay-finder")["sources"].values()),
+            "blog/hotels-near-trimbakeshwar/index.html": {row[4] for row in HOTEL_ROUTES},
+        }
         total = 0
         for f in pages():
             h = open(f, encoding="utf-8").read()
@@ -59,14 +63,15 @@ class AffiliateDisclosure(unittest.TestCase):
                 if not re.search(r"\sdata-editorial-source(?=\s|>)", tag):
                     continue
                 total += 1
-                self.assertEqual(os.path.relpath(f, ROOT), "blog/where-to-stay-nashik-kumbh-mela/index.html")
+                page = os.path.relpath(f, ROOT)
+                self.assertIn(page, evidence_by_page)
                 href = unescape(re.search(r'href="([^"]+)"', tag).group(1))
-                self.assertIn(href, evidence, "an exemption must be backed by the stay evidence dataset")
+                self.assertIn(href, evidence_by_page[page], "an exemption must be backed by that page’s stay evidence")
                 self.assertIsNone(aff.partner_for(href), "no affiliate partner can be exempted")
                 self.assertTrue(aff.is_editorial_source(tag))
                 self.assertNotRegex(tag, r'data-track=|data-aff-base=|rel="[^"]*sponsored')
                 self.assertNotIn('class="aff-mark"', m.group(0))
-        self.assertGreaterEqual(total, 36)
+        self.assertGreaterEqual(total, 36 + len(HOTEL_ROUTES))
 
     def test_pages_with_booking_links_open_with_the_disclosure(self):
         for f in pages():

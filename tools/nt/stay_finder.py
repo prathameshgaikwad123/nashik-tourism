@@ -78,7 +78,8 @@ def render():
 {''.join(cards)}
 </details>
 <button type="button" hidden id="sf-more">Show more stays</button>
-<div class="sf-foot"><p><strong>Before paying:</strong> Get a written quote for your exact dates and group size, confirm taxes, cancellation, guest eligibility, walking access and parking restrictions. Verify payment details through the provider’s own contact channel.</p>
+<div class="sf-foot"><p>Comparing a particular hotel for temple darshan? See our <a href="/blog/hotels-near-trimbakeshwar/#hotel-to-temple-distances">hotel-to-Trimbakeshwar distance and directions table</a>.</p>
+<p><strong>Before paying:</strong> Get a written quote for your exact dates and group size, confirm taxes, cancellation, guest eligibility, walking access and parking restrictions. Verify payment details through the provider’s own contact channel.</p>
 <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">Check official-source parking and approach routes →</a><br>
 <a href="/kumbh-mela-2027/plan-my-trip/#trip-budget">Estimate your trip budget →</a><br>
 <a href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Enquire about a Kumbh stay →</a>

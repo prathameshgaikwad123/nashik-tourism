@@ -28,6 +28,7 @@ def body(fig):
       <li><strong>Book early for busy periods.</strong> Demand around festivals can be high, and we have not found any special-train plan for the 2027 Mela announced yet %(nv)s.</li>
       <li><strong>Allow slack.</strong> Delays happen. Do not plan a tight connection with a flight or a ritual slot.</li>
     </ol>
+    <p>Heading straight to the Jyotirlinga after arrival? Follow our <a href="/transport/nashik-road-station-to-trimbakeshwar/">Nashik Road railway station to Trimbakeshwar route guide</a>.</p>
     <p>For the road and air options, see <a href="/blog/how-to-reach-nashik-for-kumbh-mela/">how to reach Nashik for the Kumbh Mela</a> and <a href="/blog/nashik-airport-to-city-transport/">the airport guide</a>, and for Trimbakeshwar from the city, <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar</a>.</p>
     """ % {"fig": fig, "ex": ex, "rep": REP, "nv": NV, "dis": DIS}
 

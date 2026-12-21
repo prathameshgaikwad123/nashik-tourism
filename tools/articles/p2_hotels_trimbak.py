@@ -1,4 +1,6 @@
 """Page 2: /blog/hotels-near-trimbakeshwar/ — town versus city, snan-day access from the Authority's parking pages, what to check before paying."""
+from html import escape
+from urllib.parse import urlencode
 from nt import aeo
 from . import kit
 from .kit import chip, table, dist_cell
@@ -11,6 +13,40 @@ ROUTES = [  # from the Authority's 'Directions to Ghats and Parking' page, Trimb
     ("Saputara route (Vani, Dindori)", "Rohile", "Talwade"),
     ("Chh. Sambhajinagar and Pune route", "Khambale and one more", "Anjaneri"),
 ]
+
+
+# Provider pages checked 21 December 2026. Reported distances are not measured
+# routes; an empty value means that no figure was confirmed from that page.
+HOTEL_ROUTES = [
+    ("Hotel Shiva's Inn", "Trimbakeshwar", "walking", "500 m", "https://www.hotelshivasinn.com/about-us.html"),
+    ("Hotel Dhruv Palace", "Trimbakeshwar", "walking", "200 m and 500 m (provider page differs)", "https://hoteldhruvpalace.com/about-us/"),
+    ("Express Inn Nashik", "Nashik", "driving", "29.4 km", "https://www.expressinnhotels.com/express-inn-nashik/things-to-do.htm"),
+    ("Courtyard by Marriott Nashik", "Nashik", "driving", "", "https://www.marriott.com/en-us/hotels/iskcn-courtyard-nashik/experiences/"),
+    ("Radisson Blu Hotel & Spa Nashik", "Nashik", "driving", "", "https://www.radissonhotels.com/en-us/hotels/radisson-blu-spa-nashik"),
+    ("Gateway Nashik", "Nashik", "driving", "", "https://www.gateway-hotels.com/en-in/hotels/gateway-nashik"),
+    ("Palm Springs Resort Nashik", "Nashik", "driving", "", "https://www.palmspringsindia.com/contact"),
+    ("Ginger Nashik", "Nashik", "driving", "", "https://www.gingerhotels.com/destinations/hotels-in-nashik"),
+    ("7 Apple Hotel Nashik", "Nashik", "driving", "", "https://www.7applehotels.com/hotels/nashik/contact"),
+    ("Four Points by Sheraton Nashik", "Nashik", "driving", "", "https://www.marriott.com/en-gb/hotels/iskfp-four-points-nashik/experiences/"),
+    ("ibis Nashik", "Nashik", "driving", "", "https://all.accor.com/hotel/7347/index.in.shtml"),
+]
+
+
+def hotel_route_table():
+    rows = []
+    for name, locality, mode, distance, source in HOTEL_ROUTES:
+        route = "https://www.google.com/maps/dir/?" + urlencode({
+            "api": "1", "origin": f"{name}, {locality}, Maharashtra, India",
+            "destination": "Trimbakeshwar Jyotirling Mandir, Trimbak, Maharashtra, India",
+            "travelmode": mode,
+        })
+        source_link = f'<a href="{escape(source)}" target="_blank" rel="noopener" data-editorial-source>Hotel website</a>'
+        route_label = "Walking directions" if mode == "walking" else "Driving directions"
+        route_link = f'<a href="{escape(route)}" target="_blank" rel="noopener">{route_label}</a>'
+        rows.append([f"{escape(name)}<br><small>{escape(locality)}</small>",
+                     escape(distance or "Not confirmed"), source_link + "<br>" + route_link])
+    return table("Hotels in Nashik and Trimbakeshwar: provider-reported distances to the temple",
+                 ["Hotel", "Reported distance", "Source and route"], rows)
 
 
 def body(fig):
@@ -33,6 +69,12 @@ def body(fig):
     <p>The Nashik Simhastha has two bathing sites, Ramtirth in Nashik and Kushavarta Tirth in Trimbakeshwar, about 28 km apart by the Authority's reckoning %(c_two)s. The Authority advises pilgrims to stay in one place and bathe there, and to choose a quieter day for darshan at the Trimbakeshwar Jyotirlinga rather than an Amrut Snan day. The trade-offs on a bathing day are in the table.</p>
     %(trade)s
     <p>Our own Google Maps measurement from the Nashik CBS to the temple is 29&ndash;30 km and 55&ndash;60 minutes in late-morning traffic on an ordinary day, which does not apply to a snan day. See <a href="/transport/trimbakeshwar-to-panchavati-ramkund/">Trimbakeshwar to Ramkund</a> for the Ramkund measurement.</p>
+
+    <h2 id="hotel-to-temple-distances">Hotel to Trimbakeshwar temple distances</h2>
+    <p>Comparing a hotel in Nashik with a stay near the temple? Use this table to check the route to Trimbakeshwar Jyotirling Mandir from the individual property, rather than assuming every hotel is the same distance from the temple.</p>
+    <p>Hotel websites checked 21 December 2026. Figures are reported by the properties, not independently measured; where we could not confirm a figure, use the directions link instead. Confirm the starting pin before travelling.</p>
+    %(hotel_routes)s
+    <p>The map links are route planners, not measured distances or guarantees of access. Check live traffic and official snan-day diversions. This is an independent comparison, not a sponsored ranking or confirmation of room availability. <a href="#find-a-stay">Compare accommodation for your dates</a> or read our <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar transport guide</a>.</p>
 
     <h2 id="snan-days">How do snan days affect a hotel in Trimbakeshwar?</h2>
     <p>The third Amrut Snan is on %(d4)s at Kushavarta Tirth, the day after the Vaishnava akhadas bathe at Ramtirth on %(d3)s %(c_d)s. On bathing days and other busy days, as announced, the Authority says private vehicles are kept away from the ghats: you park at the outer parking on your approach road, take the official shuttle to the inner parking, and walk to the ghat %(c_park)s. The Authority's page lists the Trimbakeshwar approach roads below. No ghat is named yet for these roads, and shuttle timings and the final traffic plan are to be published closer to the Mela.</p>
@@ -57,7 +99,7 @@ def body(fig):
     </ul>
     <p>If you would rather stay in a trust-run place, read our guide to <a href="/blog/dharamshalas-ashrams-nashik-kumbh-2027/">dharamshalas and ashrams</a>. For help comparing options for your dates, use our <a href="/kumbh-mela-2027/plan-my-trip/">trip enquiry form</a>; it is an enquiry, not a booking.</p>
     %(slot)s
-    """ % {"booking": aeo.booking_stay_card("Find a stay near Trimbakeshwar", "Compare rooms, prices and availability on Booking.com before your visit.", [("Trimbakeshwar", "trimbak-stay", "Search Trimbakeshwar hotels")], anchor="find-a-stay"), "fig": fig, "trade": trade, "routes": routes, "slot": slot, "c_two": chip("kumbh.sites.two"), "c_d": chip("kumbh.snan.3.trimbak"),
+    """ % {"booking": aeo.booking_stay_card("Find a stay near Trimbakeshwar", "Compare rooms, prices and availability on Booking.com before your visit.", [("Trimbakeshwar", "trimbak-stay", "Search Trimbakeshwar hotels")], anchor="find-a-stay"), "fig": fig, "trade": trade, "routes": routes, "hotel_routes": hotel_route_table(), "slot": slot, "c_two": chip("kumbh.sites.two"), "c_d": chip("kumbh.snan.3.trimbak"),
            "c_park": chip("kumbh.parking.official"), "c_plan": chip("kumbh.parking.plan"), "c_adv": chip("kumbh.stay.official-advice"),
            "d3": kit.snan_date("kumbh.snan.3.nashik"), "d4": kit.snan_date("kumbh.snan.3.trimbak")}
 

@@ -1128,6 +1128,24 @@
       "path": "/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/",
       "type": "updated",
       "summary": "Added a searchable table of twelve approach-road parking arrangements from NTKMA directions checked 20 December 2026, including the inner-parking-only exception. Linked the official maps and advisories; no final route, fare or shuttle timing claimed."
+    },
+    {
+      "date": "2026-12-21",
+      "path": "/blog/hotels-near-trimbakeshwar/",
+      "type": "updated",
+      "summary": "Added an eleven-property hotel-to-temple comparison with source-linked, provider-reported distances where confirmed; separate map directions and access caveats."
+    },
+    {
+      "date": "2026-12-21",
+      "path": "/blog/where-to-stay-nashik-kumbh-mela/",
+      "type": "updated",
+      "summary": "Linked the individual hotel-to-Trimbakeshwar directions comparison from the independent stay finder."
+    },
+    {
+      "date": "2026-12-21",
+      "path": "/blog/mumbai-to-nashik-train-guide/",
+      "type": "updated",
+      "summary": "Linked the dedicated onward Nashik Road station-to-temple route guide."
     }
   ]
 }
