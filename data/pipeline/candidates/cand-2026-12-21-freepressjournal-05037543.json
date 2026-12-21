@@ -1,0 +1,34 @@
+{
+  "id": "cand-2026-12-21-freepressjournal-05037543",
+  "createdAt": "2026-12-21T03:01:56.546654+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Bank Of Maharashtra Restores ₹90.06 Crore To Maharashtra Rural Development Department And BCCI After ₹92.54 Crore Cyber Fraud",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "pricing"
+    ]
+  },
+  "excerpt": "Bank Of Maharashtra Restores ₹90.06 Crore To Maharashtra Rural Development Department And BCCI After ₹92.54 Crore Cyber Fraud\nCREDAI Shelter Property Exhibition Draws Thousands Of Visitors As Growing Housing Demand Boosts Real Estate Sector\nDhule Collector Directs Implementation Of Drought Mitigation Action Plan Covering 968 Villages And Settlements\nJalgaon Mayor Deepmala Kale Eyes Indore’s Successful Cleanliness Model To Transform City’s Sanitation System\nMaharashtra Minister Girish Mahajan Urges Youth To Stay Away From Addictions, Focus On Skills And Hard Work At Jalgaon Mega Job Fair\nNashik: Central Railway GM Inspects Deolali-Manmad-Bhusawal Section Ahead Of Simhastha Kumbh\nNashik: Speeding Duster Crosses Divider, Hits Two-Wheelers In Chandori; CCTV Footage Emerges\nThe accident occurred at around 5:57 pm. The Renault Duster reportedly went out of control, crossed... Read More\nNanded Woman With 80% Visual Impairment Cracks DMER Exam Without Private Coaching, Secures Government Job\nChandrapooja Bandre, a 29-year-old farmer’s daughter from Maharashtra’s Nanded district,... Read More\nDharashiv MP Seeks Approval For Nanded–Latur–Dharashiv–Pune Vande Bharat Express\nDharashiv MP Ompra",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
