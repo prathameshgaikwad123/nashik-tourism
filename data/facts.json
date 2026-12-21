@@ -902,44 +902,26 @@
     {
       "id": "transport.nashik-road.distance",
       "subject": "Nashik Road Railway Station",
-      "fact": "Distance from the city centre",
-      "value": "About 8–14 km from Ramkund (sources differ)",
-      "display": "About 8–14 km from Ramkund (sources differ)",
-      "status": "disputed",
+      "fact": "Distance from Nashik Road railway station to Ramkund",
+      "value": "About 10 km from Ramkund",
+      "display": "About 10 km from Ramkund",
+      "status": "reported",
       "source": {
-        "sourceId": "editorial",
-        "name": "NashikTourism.com earlier guide copy (no source cited)",
-        "url": null,
-        "path": "/blog/how-to-reach-nashik-for-kumbh-mela/"
+        "sourceId": "nashik-district",
+        "name": "Nashik District tourism site: Ramkund Nashik",
+        "url": "https://nashik.gov.in/en/tourist-place/ramkund-nashik/"
       },
       "leads": [],
-      "alternatives": [
-        {
-          "value": "About 14 km",
-          "scope": "Panchavati to Nashik Road railway station",
-          "source": {
-            "name": "Nashik District tourism site: Panchvati page",
-            "url": "https://nashik.gov.in/tourist-place/panchvati/"
-          }
-        },
-        {
-          "value": "About 8 km, 15–20 minutes",
-          "scope": "Nashik Road station from the city centre (Ramkund)",
-          "source": {
-            "name": "NashikTourism.com earlier guide copy (no source cited)",
-            "url": null
-          }
-        }
-      ],
+      "alternatives": [],
       "verifyWith": [
         "central-railway",
         "nashik-district"
       ],
       "verifiedAt": null,
       "verifiedBy": null,
-      "lastCheckedAt": "2026-11-22",
+      "lastCheckedAt": "2026-12-21",
       "topic": "transport",
-      "notes": "The figures may count different routes or reference points. Not yet measured by an editor on a map.",
+      "notes": "The district administration's specific Ramkund page reports about 10 km from Nashik Road station; its Panchvati page also gives about 10 km for the area. Replaces earlier 8–14 km figures. Not independently measured on a map.",
       "appliesTo": []
     },
     {

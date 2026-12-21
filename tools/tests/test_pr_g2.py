@@ -4,6 +4,7 @@ import json
 import os
 import re
 import unittest
+from urllib.parse import parse_qs, urlparse
 
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 PATH = os.path.join(REPO, "nashiktourism", "blog", "ramkund-ghat-nashik-guide", "index.html")
@@ -45,12 +46,35 @@ class Ramkund(unittest.TestCase):
         for fid in ("kumbh.snan.1", "kumbh.snan.2", "kumbh.snan.3.nashik"):
             self.assertIn(re.sub(r"\s*\(.*\)", "", facts[fid]["display"]).split(" ", 1)[1], htmllib.unescape(sec))
 
+    def test_station_distance_is_consistent_and_source_linked(self):
+        facts = {f["id"]: f for f in json.load(open(os.path.join(REPO, "data", "facts.json"), encoding="utf-8"))["facts"]}
+        station = facts["transport.nashik-road.distance"]
+        source = "https://nashik.gov.in/en/tourist-place/ramkund-nashik/"
+        self.assertEqual(station["status"], "reported")
+        self.assertEqual(station["display"], "About 10 km from Ramkund")
+        self.assertEqual(station["source"]["url"], source)
+        h = page()
+        sec = h[h.index('id="how-far-is-ramkund-from-the-station-the-bus-stand-and-trimbakeshwar"'):h.index('id="rules-at-ramkund-ghat"')]
+        self.assertIn("About 10 km (district administration)", sec)
+        self.assertIn("About 2–3 km", sec)
+        self.assertIn(source, sec)
+        self.assertNotIn("14 km", sec)
+        routes = [parse_qs(urlparse(htmllib.unescape(u)).query) for u in re.findall(r'href="(https://www.google.com/maps/dir/[^"]+)"', sec)]
+        self.assertEqual(len(routes), 2)
+        self.assertEqual(routes[0]["origin"], routes[1]["destination"])
+        self.assertEqual(routes[0]["destination"], routes[1]["origin"])
+        for relative in ("transport/index.html", "blog/where-to-stay-nashik-kumbh-mela/index.html"):
+            with open(os.path.join(REPO, "nashiktourism", relative), encoding="utf-8") as fh:
+                rendered = fh.read()
+            self.assertIn("About 10 km from Ramkund", rendered)
+            self.assertNotIn("About 8–14 km from Ramkund", rendered)
+
     def test_faq_count_and_schema(self):
         h = page()
         nodes = [n for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S) for n in json.loads(m).get("@graph", [])]
         faq = next(n for n in nodes if n["@type"] == "FAQPage")
         self.assertTrue(5 <= len(faq["mainEntity"]) <= 10)
-        self.assertEqual(next(n for n in nodes if n["@type"] == "Article")["dateModified"], "2026-12-15")
+        self.assertEqual(next(n for n in nodes if n["@type"] == "Article")["dateModified"], "2026-12-21")
 
 
 if __name__ == "__main__":

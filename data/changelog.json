@@ -1146,6 +1146,24 @@
       "path": "/blog/mumbai-to-nashik-train-guide/",
       "type": "updated",
       "summary": "Linked the dedicated onward Nashik Road station-to-temple route guide."
+    },
+    {
+      "date": "2026-12-21",
+      "path": "/blog/ramkund-ghat-nashik-guide/",
+      "type": "corrected",
+      "summary": "Replaced earlier station-distance figures with the district administration’s Ramkund-specific figure of about 10 km (reported, not measured); clarified the district’s differing 2 and 3 km CBS figures, added two-way route planner links and a station-distance FAQ."
+    },
+    {
+      "date": "2026-12-21",
+      "path": "/transport/",
+      "type": "corrected",
+      "summary": "Updated the shared Nashik Road station-to-Ramkund distance to the district administration’s reported figure of about 10 km, not independently measured."
+    },
+    {
+      "date": "2026-12-21",
+      "path": "/blog/where-to-stay-nashik-kumbh-mela/",
+      "type": "corrected",
+      "summary": "Updated the area comparison to the district administration’s reported distance of about 10 km between Nashik Road station and Ramkund."
     }
   ]
 }

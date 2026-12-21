@@ -79,11 +79,13 @@ def ramkund_top():
     ease = ("EaseIndiaTrip: Ramkund guide", "https://www.easeindiatrip.com/blog/?p=19949")
     ir = ("Incredible India: Ramkund", "https://www.incredibleindia.gov.in/en/maharashtra/nashik/ramkund")
     gm = r["sources"][0]
+    station = next(x for x in store.load("facts")["facts"] if x["id"] == "transport.nashik-road.distance")
     rows = [
         ("Evening Goda Aarti", "About 7:00 to 8:00 PM, around sunset; varies by season", "reported", trawell, CHECKED),
         ("Seasonal variation", "A second guide: around sunset, shifting slightly with the season", "reported", ease, CHECKED),
         ("Morning aarti", "No time found", "not_verified", ("No source found", None), None),
         ("Ghat open hours", "Open at all hours (one listing) versus about 5:30 AM to 9:30 PM (our earlier copy)", "disputed", ir, CHECKED),
+        ("Nashik Road station to Ramkund", esc(station["display"]), station["status"], (station["source"]["name"], station["source"]["url"]), station["lastCheckedAt"]),
         ("Ramkund to Trimbakeshwar", "%s; %s by road" % (esc(r["km"].lower()), esc(r["time"].lower())), r["status"], (gm["name"], gm["url"]), r["verifiedAt"]),
     ]
     box = ('<aside class="quick-answer answer-box" aria-label="Goda Aarti answers"><p class="qa-label">Goda Aarti answers</p><ul class="answer-list">%s</ul></aside>' % lis)
