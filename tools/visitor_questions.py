@@ -61,8 +61,12 @@ def guide(url, rows, topics):
     if START in h or h.count('</main>') != 1 or h.count('</head>') != 1:
         raise ValueError('Unexpected guide structure ' + url)
     heading, link, _, _ = LABELS.get(url.split('/')[1], LABELS['en'])
+    local = url.startswith(('/hi/', '/mr/'))
+    directory_link = '' if local else f'<a href="{HUB}">{link} →</a>'
+    if 'data-sponsored-disclosure' in h:
+        raise ValueError('Sponsored page ' + url)
     out = [START, '<section class="vq" aria-labelledby="vq-heading"><div class="vq-top">',
-           f'<h2 id="vq-heading">{heading}</h2><a href="{HUB}">{link} →</a></div>']
+           f'<h2 id="vq-heading">{heading}</h2>{directory_link}</div>']
     for q in rows:
         lang = q['lang']
         labels = LABELS.get(lang, LABELS['en'])
@@ -71,7 +75,7 @@ def guide(url, rows, topics):
         if q['review'] in ('Same day', 'Check provider'):
             out.append('<small>' + labels[2 if q['review'] == 'Same day' else 3] + '</small>')
         out.append(f'<p>{esc(q["answer"])}</p>')
-        if ref:
+        if ref and not local:
             out.append(f'<a class="vq-ref" lang="en" href="{esc(ref[1])}">{esc(ref[0])} ↗</a>')
         out.append('</details>')
     out.extend(['</section>', END])

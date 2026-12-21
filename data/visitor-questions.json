@@ -73,8 +73,8 @@
       "Kumbh Mela",
       "Dharamshalas and tents",
       [
-        "Akhada camp locations",
-        "https://simhasthamahakumbh.maharashtra.gov.in/akhara-camp-locations"
+        "Official pilgrim FAQ",
+        "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
       ]
     ],
     "RAIL": [
@@ -222,8 +222,8 @@
       "Kumbh Mela",
       "Akhadas and etiquette",
       [
-        "Akhada camp locations",
-        "https://simhasthamahakumbh.maharashtra.gov.in/akhara-camp-locations"
+        "Official pilgrim FAQ",
+        "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
       ]
     ],
     "PARA": [
@@ -521,7 +521,7 @@
     {
       "id": "WHEN-10",
       "lang": "hi-Latn",
-      "page": "/hi/kumbh-mela-2027/",
+      "page": "/kumbh-mela-2027/",
       "question": "Nasik kumbh mela 2027 ki sahi start aur end date kya hai?",
       "answer": "Dhwajarohan 31 October 2026 ko hua. Main mela 15 June se 30 September 2027 tak hai.",
       "review": "Editorial review",
@@ -621,7 +621,7 @@
     {
       "id": "SNAN-10",
       "lang": "mr-Latn",
-      "page": "/mr/kumbhmela-2027-snan-tarkha/",
+      "page": "/blog/kumbh-mela-2027-all-snan-dates/",
       "question": "Nashik Kumbh 2027 chya parvani tarakha calendar madhe kasha save karu?",
       "answer": "Calendar madhye tarikh ani ghat nondva. Adlya divshi suchana tapasaycha reminder lava.",
       "review": "Editorial review",
@@ -921,7 +921,7 @@
     {
       "id": "PASS-10",
       "lang": "hi-Latn",
-      "page": "/hi/kumbh-mela-e-pass/",
+      "page": "/blog/nashik-kumbh-mela-e-pass-registration-2027/",
       "question": "Nasik Kumbh ke liye koi bol raha hai Aadhaar upload karo, official rule kya hai?",
       "answer": "Sirf message dekhkar Aadhaar upload mat karo. Authority ka notice verify karo.",
       "review": "Check notices",
@@ -1221,7 +1221,7 @@
     {
       "id": "STAY-10",
       "lang": "hi-Latn",
-      "page": "/hi/kumbh-mela-mein-rehne-ki-vyavastha/",
+      "page": "/blog/where-to-stay-nashik-kumbh-mela/",
       "question": "Nasik Kumbh mein hotel ke naam mein near ghat likha hai, actual paidal kitna hai kaise check karun?",
       "answer": "Hotel gate se allowed ghat entrance tak ka walking route dekho.",
       "review": "Check provider",
@@ -1321,7 +1321,7 @@
     {
       "id": "ROOM-10",
       "lang": "hi-Latn",
-      "page": "/hi/kumbh-mela-mein-rehne-ki-vyavastha/",
+      "page": "/blog/where-to-stay-nashik-kumbh-mela/",
       "question": "Kumbh Nasik ke liye refundable room mein last free cancellation ka time kaise pata chalega?",
       "answer": "Voucher par exact deadline, local time aur penalty dekho.",
       "review": "Check provider",
@@ -1843,7 +1843,7 @@
       "lang": "en",
       "page": "/transport/shirdi-to-trimbakeshwar/",
       "question": "What is the road distance from Shirdi Sai Baba temple to Trimbakeshwar temple via Sinnar?",
-      "answer": "A cab operator reports about 100–110 km via Sinnar and Nashik. Check current endpoints.",
+      "answer": "Use the road estimate via Sinnar and Nashik in the route table above. It is an operator estimate. Recheck the exact permitted pickup and drop-off on your date.",
       "review": "Editorial review",
       "month": "2027-01",
       "benchmark": false
@@ -3021,7 +3021,7 @@
     {
       "id": "NEED-10",
       "lang": "hi-Latn",
-      "page": "/hi/kumbh-mela-2027/",
+      "page": "/kumbh-mela-2027/",
       "question": "Nashik Kumbh mein phone charge karne ki official jagah aur cash nikalne ka ATM kaise dhoondhu?",
       "answer": "Help desk par charging point aur bank ATM poochho.",
       "review": "Check notices",
@@ -3121,7 +3121,7 @@
     {
       "id": "RAIN-10",
       "lang": "hi-Latn",
-      "page": "/hi/kumbh-mela-2027/",
+      "page": "/kumbh-mela-2027/",
       "question": "Nasik kumbh ka kal ka weather kis official site pe dekhu aur ghat ka status alag kahan milega?",
       "answer": "IMD forecast aur district ghat notice dono dekho.",
       "review": "Check notices",
@@ -3621,7 +3621,7 @@
     {
       "id": "SEVA-10",
       "lang": "hi-Latn",
-      "page": "/hi/kumbh-mela-2027/",
+      "page": "/kumbh-mela-2027/",
       "question": "Nashik Kumbh volunteer form ki last date aayi hai kya aur training kab hogi?",
       "answer": "Application aur training dates official notice mein dekho.",
       "review": "Check notices",
@@ -5041,7 +5041,7 @@
     {
       "id": "RITES-02",
       "lang": "en",
-      "page": "/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/",
+      "page": "/discover-nashik/trimbakeshwar/",
       "question": "Where can I verify whether a priest offering a ceremony in Trimbakeshwar is recognised by the relevant body?",
       "answer": "Verify registration with the relevant trust or priest association.",
       "review": "Check provider",
@@ -5071,7 +5071,7 @@
     {
       "id": "RITES-05",
       "lang": "en",
-      "page": "/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/",
+      "page": "/discover-nashik/trimbakeshwar/",
       "question": "What should a written quotation for a Trimbakeshwar puja include before we pay a deposit?",
       "answer": "Specify rite, dates, materials, dakshina, cancellation and receipt.",
       "review": "Check provider",
@@ -5091,7 +5091,7 @@
     {
       "id": "RITES-07",
       "lang": "hi",
-      "page": "/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/",
+      "page": "/discover-nashik/trimbakeshwar/",
       "question": "त्र्यंबकेश्वर में पूजा बुक करने से पहले परिवार को कितने दिन रुकने की जानकारी किससे लेनी चाहिए?",
       "answer": "पुरोहित से हर दिन की उपस्थिति लिखवाएँ।",
       "review": "Check provider",
@@ -5121,7 +5121,7 @@
     {
       "id": "RITES-10",
       "lang": "hi-Latn",
-      "page": "/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/",
+      "page": "/discover-nashik/trimbakeshwar/",
       "question": "Trimbakeshwar puja ke package mein samagri aur dakshina alag hai kya, kaise confirm karun?",
       "answer": "Samagri aur dakshina ka separate total lo.",
       "review": "Check provider",
@@ -6021,7 +6021,7 @@
     {
       "id": "AUG-10",
       "lang": "hi-Latn",
-      "page": "/hi/kumbh-mela-2027-snan-tithiyan/",
+      "page": "/blog/kumbh-mela-2027-all-snan-dates/",
       "question": "Nasik Kumbh mein 2 August miss ho jaye toh 31 August se pehle koi aur parv snan hai kya?",
       "answer": "3 se 30 August tak Parva Snan calendar dekho.",
       "review": "Check notices",
@@ -6421,7 +6421,7 @@
     {
       "id": "ALT-10",
       "lang": "hi-Latn",
-      "page": "/hi/kumbh-mela-2027-snan-tithiyan/",
+      "page": "/blog/kumbh-mela-2027-all-snan-dates/",
       "question": "Kumbh Nasik mein normal weekday pe aane se kya kya alag hoga, shuttles bhi chalengi kya?",
       "answer": "Weekday shuttle confirm karo aur regular bus backup rakho.",
       "review": "Editorial review",
