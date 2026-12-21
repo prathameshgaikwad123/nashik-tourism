@@ -14,6 +14,7 @@ const PORT = (args.indexOf('--port') >= 0 ? args[args.indexOf('--port') + 1] : '
 const PROD = 'http://nashiktourism.com:' + PORT;
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 const POST2 = '/blog/kaal-sarp-dosh-types-remedies-puja-trimbakeshwar/';
+const POST3 = '/blog/kaal-sarp-dosh-puja-trimbakeshwar-pilgrim-guide/';
 const POST1 = '/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/';
 
 let pass = 0, fail = 0;
@@ -27,7 +28,7 @@ async function open(browser, consent, o) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.route(/googletagmanager\.com\/gtag\/js/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '/* stub */' }));
   await ctx.route(/res\.cloudinary\.com|images\.unsplash\.com|fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
-  await ctx.route(/trimbakpurohit\.com|trimbakeshwarpandit\.org|example-partner\.test|wa\.me|makemytrip|goibibo|tkqlhce\.com|dpbolvw\.net/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>external</p>' }));
+  await ctx.route(/trimbakpurohit\.com|trimbakeshwarpandit\.org|trimbakeshwarpujapandit\.com|example-partner\.test|wa\.me|makemytrip|goibibo|tkqlhce\.com|dpbolvw\.net/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>external</p>' }));
   await ctx.route(/formspree\.io/, r => r.fulfill({ status: o.formStatus || 200, contentType: 'application/json', body: '{"ok":true}' }));
   await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
   if (consent !== null) {
@@ -81,12 +82,26 @@ const allEvents = async page => (await dl(page)).filter(e => e[0] === 'event' &&
     await ctx.close();
   }
 
+  console.log('\n[1b] third sponsored article: view and partner click use the correct content ID');
+  {
+    const { ctx, page } = await open(browser, true);
+    await ready(page, POST3);
+    const v = await ev(page, 'sponsor_article_view');
+    ok(v.length === 1 && v[0].sponsor_id === 'beecodes' && v[0].content_id === 'kaal-sarp-dosh-puja-pilgrim-guide' && v[0].page_path === POST3, 'third article view is attributed to post 3', v);
+    await page.locator('.article-body a[rel~="sponsored"]').first().click();
+    const pc = await ev(page, 'partner_click');
+    ok(pc.length === 1 && pc[0].sponsor_id === 'beecodes' && pc[0].content_id === 'kaal-sarp-dosh-puja-pilgrim-guide' && pc[0].link_domain === 'trimbakeshwarpujapandit.com' && pc[0].placement === 'article', 'third article partner click is attributed to post 3', pc);
+    ok((await ev(page, 'accommodation_click')).length === 0, 'third article partner click is not an accommodation click');
+    await ctx.close();
+  }
+
   console.log('\n[2] /blog/ cards: impression after a continuous second at 50%; sponsor_click on the card');
   {
     const { ctx, page } = await open(browser, true);
     await ready(page, '/blog/');
-    const card = page.locator('a.gcard-spons[data-sponsor]').first();
-    ok(await page.locator('a.gcard-spons[data-sponsor]').count() === 2, 'both sponsored cards are marked');
+    ok(await page.locator('a.gcard-spons').count() === 3 && await page.locator('a.gcard-spons[data-sponsor]').count() === 3, 'all three sponsored cards are marked');
+    const card = page.locator('a.gcard-spons[href="' + POST3 + '"]');
+    ok(await card.getAttribute('data-sponsor-content') === 'kaal-sarp-dosh-puja-pilgrim-guide', 'third card has the correct content ID');
     await card.evaluate(el => el.scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(400);
     ok((await ev(page, 'sponsor_impression')).length === 0, 'no impression before a full second');
@@ -95,14 +110,14 @@ const allEvents = async page => (await dl(page)).filter(e => e[0] === 'event' &&
     await card.evaluate(el => el.scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(1500);
     let imp = await ev(page, 'sponsor_impression');
-    ok(imp.length >= 1 && imp.every(i => i.sponsor_id === 'beecodes' && i.placement === 'blog_card' && i.content_id), 'impression after the second, with sponsor, content and placement', imp);
+    ok(imp.some(i => i.content_id === 'kaal-sarp-dosh-puja-pilgrim-guide') && imp.every(i => i.sponsor_id === 'beecodes' && i.placement === 'blog_card' && i.content_id), 'impression after the second, with sponsor, content and placement', imp);
     const n = imp.length;
     await page.evaluate(() => window.scrollTo(0, 0)); await card.evaluate(el => el.scrollIntoView({ block: 'center' })); await page.waitForTimeout(1500);
     ok((await ev(page, 'sponsor_impression')).length === n, 'the same card is counted once per page');
     const before = (await allEvents(page)).length;
     await card.click();
     const sc = await ev(page, 'sponsor_click');
-    ok(sc.length === 1 && sc[0].placement === 'blog_card' && sc[0].sponsor_id === 'beecodes' && !('link_domain' in sc[0]), 'card click is one sponsor_click', sc);
+    ok(sc.length === 1 && sc[0].placement === 'blog_card' && sc[0].sponsor_id === 'beecodes' && sc[0].content_id === 'kaal-sarp-dosh-puja-pilgrim-guide' && !('link_domain' in sc[0]), 'card click is one sponsor_click', sc);
     ok((await allEvents(page)).length === before + 1, 'and nothing else');
     ok((await ev(page, 'partner_click')).length === 0, 'it is not a partner click');
     await ctx.close();
