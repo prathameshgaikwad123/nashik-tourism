@@ -75,6 +75,11 @@ class SponsoredMarking(unittest.TestCase):
     def test_registry_is_valid(self):
         self.assertEqual(sponsors.problems(), [])
 
+    def test_every_published_sponsored_blog_card_is_registered(self):
+        cards = re.findall(r'<a class="gcard gcard-spons"[^>]*href="([^"]+)"', page("/blog/"))
+        registered = {p["path"] for _, p in sponsors.placements() if p.get("blogCard")}
+        self.assertCountEqual(cards, registered)
+
     def test_each_registered_article_and_card_is_marked_once_and_only_by_attribute(self):
         for s, p in sponsors.placements():
             with self.subTest(content=p["contentId"]):
