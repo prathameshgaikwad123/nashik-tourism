@@ -1,4 +1,5 @@
-art.svg
-paths.json
-index.html
+node_modules/
+t/
+map.png
+s.png
 __pycache__/

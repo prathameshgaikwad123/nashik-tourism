@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const bad=[];
+await Promise.all([[1440,860],[1024,700],[390,844],[360,640]].map(async([w,h])=>{const p=await b.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});p.setDefaultTimeout(4000);p.on('pageerror',e=>bad.push(e.message));await p.goto('file://'+__dirname+'/site/index.html');await p.waitForTimeout(500);
+const vis=async(sel,n)=>{const r=await p.evaluate(s=>{const m=document.getElementById('map').getBoundingClientRect(),H=Math.min(m.bottom,innerHeight);return[...document.querySelectorAll(s)].filter(e=>getComputedStyle(e).visibility!='hidden').map(e=>{const q=e.getBoundingClientRect();return[e.textContent,q.left>=m.left-1&&q.right<=m.right+1&&q.top>=m.top-1&&q.bottom<=H+1]})},sel);if(!r.length)bad.push(`${w} ${n}: none`);r.filter(q=>!q[1]).forEach(q=>bad.push(`${w} ${n}: ${q[0]} off screen`))};
+for(let i=0;i<12;i++){if(i==0)await p.click('[data-w=n]');if(i==8)await p.click('[data-w=t]');await p.selectOption('#road',''+i);await p.waitForTimeout(120);await vis('.pin.st','road '+i)}
+await p.click('[data-d="2"]');if(!await p.isDisabled('[data-w=t]'))bad.push('11 Sep should be Nashik only');await p.click('[data-d="3"]');if(!await p.isDisabled('[data-w=n]'))bad.push('12 Sep should be Trimbak only');
+for(const t of[0,1,2]){await p.click('[data-t=see]');await p.click(`[data-tr="${t}"]`);await p.waitForTimeout(120);await vis('button.pin','trail '+t)}
+await p.click('[data-t=see]');for(const k of await p.$$eval('.pl [data-p]',l=>l.map(e=>e.dataset.p))){await p.click(`.pl [data-p=${k}]`);await p.waitForTimeout(80);await vis('.pin.on','place '+k);await p.click('[data-back]')}
+await p.click('[data-t=get]');await p.waitForTimeout(120);await vis('.pin:not([data-p=kus])','get');if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))bad.push(w+' overflow')}));
+console.log(bad.length?bad:'all fine');await b.close()})()
