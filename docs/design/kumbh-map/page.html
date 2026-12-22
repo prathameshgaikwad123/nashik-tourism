@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Nashik Kumbh map preview</title>
+<meta name="claude:search" content="Design preview of an illustrated, hand-drawn style map of Nashik and Trimbak for the Kumbh Mela 2027. Drag and zoom the town, tap numbered temples, ghats and stations, choose an arrival road to see its parking, and read the snan dates. Looks like a busy pictorial tourist guide map with little people and speech bubbles.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Mukta:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#231f45;--yel:#ffd34a;--org:#c94f0d;--blu:#1f6fae;--paper:#fffdf7;--grn:#17694a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--yel);color:var(--ink);font:500 15px/1.5 Montserrat,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 356px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+header{grid-column:1/-1;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px 22px;padding:10px 18px;flex-wrap:wrap}
+h1{font-size:22px;line-height:1.1;font-weight:900;margin:0;letter-spacing:-.02em}
+header p{margin:0;font-size:13px;color:#d9d5ee}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav button{min-height:44px;padding:0 14px;border-radius:6px;font-weight:700;font-size:14px;color:#fff}
+nav button:hover{background:#3a3568}nav button[aria-pressed=true]{background:var(--yel);color:var(--ink)}
+#map{position:relative;overflow:hidden;background:#bfdc86;touch-action:none;cursor:grab;border-right:2px solid var(--ink);user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}#art{position:absolute;left:0;top:0;width:2400px;height:1500px;transform-origin:0 0}#art svg{display:block;overflow:visible}
+#route{fill:none;stroke:var(--org);stroke-width:13;stroke-dasharray:26 20;animation:go 1s linear infinite}#routeb{fill:none;stroke:#fff;stroke-width:24}
+@keyframes go{to{stroke-dashoffset:-46}}@media(prefers-reduced-motion:reduce){#route{animation:none}}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;display:flex;align-items:center;pointer-events:auto;white-space:nowrap;touch-action:none}
+.pin::before{content:"";position:absolute;inset:-8px}
+.pin i{font:800 14px/1 Montserrat,sans-serif;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--yel);border:2px solid var(--ink);flex:none;z-index:1}
+.pin span{background:var(--paper);border:2px solid var(--ink);border-left:0;border-radius:0 6px 6px 0;margin-left:-10px;padding:2px 9px 2px 15px;font-weight:800;font-size:13px;line-height:1.2}
+.pin small{display:block;font:700 12px/1.15 Mukta,sans-serif;opacity:.85}
+.pin.ghat i,.pin.ghat span{background:var(--blu);color:#fff}.pin.ghat span{font-size:15px}
+.pin.mute span{display:none}.pin.dim{opacity:.25}.pin.on i{background:var(--org);color:#fff;transform:scale(1.2)}.pin.on{z-index:9}
+.pin.rp{pointer-events:none;z-index:8}.pin.rp i{border-radius:6px;background:var(--grn);color:#fff}.pin.rp span{background:var(--grn);color:#fff}
+.pin.rp.g i,.pin.rp.g span{background:var(--blu)}
+#ctl{position:absolute;right:14px;bottom:14px;display:grid;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper)}
+#ctl button{width:46px;height:46px;font-size:24px;font-weight:700;display:grid;place-items:center}#ctl button+button{border-top:2px solid var(--ink)}#ctl button:hover{background:var(--yel)}
+#fly{position:absolute;left:14px;bottom:14px;display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper)}
+#fly button{min-height:46px;padding:0 15px;font-weight:800;font-size:14px}#fly button+button{border-left:2px solid var(--ink)}#fly button:hover{background:var(--yel)}
+aside{overflow:auto;display:flex;flex-direction:column}
+[role=tablist]{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;top:0;background:var(--yel);border-bottom:2px solid var(--ink);z-index:2}
+[role=tab]{min-height:50px;font-weight:800;border-bottom:5px solid transparent}[role=tab][aria-selected=true]{border-color:var(--ink)}
+.pane{padding:14px 18px 24px}.pane[hidden]{display:none}
+ol,ul{list-style:none;margin:0;padding:0}
+#places button{display:grid;grid-template-columns:30px 1fr;gap:12px;width:100%;text-align:left;min-height:46px;align-items:center;font-weight:700;border-bottom:1.5px solid #231f4533}
+#places button:hover,#roads button:hover{background:#ffe07d}
+#places b{width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--paper)}#places .ghat b{background:var(--blu);color:#fff}
+#card{background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin:0 0 16px}
+#card h2{font-size:22px;font-weight:900;line-height:1.1;margin:0;letter-spacing:-.02em}#card h2+p{font:700 17px/1.3 Mukta,sans-serif;margin:2px 0 8px}
+#card p{margin:0 0 10px}#card .warn{background:#ffe3d3;margin:0 -16px 10px;padding:9px 16px;font-weight:700;font-size:14px}
+#card a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;margin-right:16px;text-underline-offset:3px}
+h3{font-size:17px;font-weight:900;margin:4px 0 8px;line-height:1.2}h3:not(:first-child){margin-top:22px}
+.n{font-size:13px;margin:0 0 12px}
+#roads button{display:grid;width:100%;text-align:left;padding:10px 8px;margin-inline:-8px;width:calc(100% + 16px);border-bottom:1.5px solid #231f4533;min-height:46px;font-weight:800}
+#roads button[aria-pressed=true]{background:var(--paper)}#roads dl{margin:4px 0 0;font-weight:500;font-size:14px;display:none;grid-template-columns:auto 1fr;gap:3px 12px}
+#roads [aria-pressed=true] dl{display:grid}dt{font-weight:800}dd{margin:0}
+#dates li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-bottom:1.5px solid #231f4533}#dates b{font-size:19px;font-weight:900;line-height:1.1}#dates .s b{color:#a03c05}#dates span{font-weight:700}#dates small{display:block;font-size:13px;font-weight:500}
+#rc{display:none}@media(max-width:860px){#rc:not(:empty){display:block;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:12px 16px;margin-bottom:18px}#rc h3{margin:0 0 6px}#rc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px}#roads [aria-pressed=true] dl{display:none}html,body{height:auto}body{display:block}#map{height:60svh;min-height:380px;border-right:0;border-bottom:2px solid var(--ink)}aside{overflow:visible}header{padding:10px 14px}nav{margin:0 -14px;padding:0 14px;overflow-x:auto;flex-wrap:nowrap;width:calc(100% + 28px)}nav button{flex:none}.pin span{font-size:12px}.pin.ghat span{font-size:13px}.pin small{display:none}}
+</style></head><body>
+<header><h1>Nashik Kumbh map 2027</h1><p>Drawn for orientation, not to scale</p><nav aria-label="Show on the map" id="cats"></nav></header>
+<main id="map" aria-label="Illustrated map of Nashik and Trimbak"><div id="art">@@SVG@@</div><div id="pins"></div>
+<div id="fly"><button id="f1">Nashik</button><button id="f2">Trimbak</button><button id="f3">Both</button></div>
+<div id="ctl"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div></main>
+<aside><div role="tablist"><button role="tab" id="t0" aria-controls="p0">Places</button><button role="tab" id="t1" aria-controls="p1">Your road</button><button role="tab" id="t2" aria-controls="p2">Snan dates</button></div>
+<section class="pane" id="p0" role="tabpanel"><div id="card" aria-live="polite"></div><ol id="places"></ol></section>
+<section class="pane" id="p1" role="tabpanel"><div id="rc" aria-live="polite"></div><div id="roads"></div></section>
+<section class="pane" id="p2" role="tabpanel"><h3>Amrut Snan and Mela dates, 2027</h3><ul id="dates"></ul><p class="n" style="margin-top:14px">Verified on NashikTourism.com against the Kumbh Mela Authority’s FAQ. <a href="https://nashiktourism.com/kumbh-mela-2027/#dates">Dates and sources</a></p></section></aside>
+<script>{
+const $=i=>document.getElementById(i),S='https://nashiktourism.com',B=S+'/blog/';
+// name, marathi, x, y (world), category, zoom, text, link, warning
+const PL=[
+['Ramkund','रामकुंड',1440,800,'ghat','The main bathing ghat on the Nashik side, in Panchavati on the Godavari. In the Ramayana tradition, Rama bathed here during his exile. The official calendar calls it Ramtirth.',B+'ramkund-ghat-nashik-guide/'],
+['Kushavarta','कुशावर्त तीर्थ',195,935,'ghat','The sacred stepped tank at Trimbakeshwar, a short distance from the temple. This is the second Kumbh bathing site, about 30–31 km by road from Ramkund.',S+'/discover-nashik/kushavarta-kund/'],
+['Trimbakeshwar Temple','त्र्यंबकेश्वर मंदिर',345,560,'temple','One of the twelve Jyotirlingas, in the temple town at the foot of Brahmagiri.',S+'/discover-nashik/trimbakeshwar/','Closed to all devotees until 31 January 2027. Check the Trust’s notice before you travel.'],
+['Kalaram Temple','काळाराम मंदिर',1650,735,'temple','The black stone temple of Lord Rama in Panchavati, a short walk from Ramkund.',B+'kalaram-temple-satyagraha-nashik-1930/'],
+['Sita Gufa','सीता गुफा',1855,560,'temple','A small cave shrine near Kalaram Temple, linked to Sita in the Ramayana tradition.',B+'sita-gufa-nashik-ramayana-visitor-guide/'],
+['Naroshankar Temple','नारोशंकर मंदिर',1235,690,'temple','A carved stone temple near the river, known for its large bell.',B+'naroshankar-bell-nashik-portuguese-history/'],
+['Sadhugram, Tapovan','साधुग्राम, तपोवन',2040,770,'kumbh','The proposed Nashik camp for the akhadas. The Authority says locations may change.',B+'sadhugram-nashik-kumbh-mela-2027-visitor-guide/'],
+['Brahmagiri','ब्रह्मगिरी',250,330,'nature','The hill above Trimbak where the Godavari is traditionally said to rise.',S+'/discover-nashik/things-to-do-in-trimbakeshwar/'],
+['Anjaneri','अंजनेरी',590,1130,'nature','A hill and trek between Nashik and Trimbak, held in tradition to be the birthplace of Hanuman.',B+'anjaneri-hills-trek-guide-nashik/'],
+['Pandavleni Caves','पांडवलेणी',890,1205,'nature','Ancient chambers and halls cut into a hillside south of the city.',S+'/discover-nashik/pandavleni-caves/'],
+['Someshwar Waterfall','सोमेश्वर धबधबा',1035,570,'nature','A waterfall on the Godavari, upstream of the old city.',B+'someshwar-dudhsagar-waterfall-nashik/'],
+['Gangapur Dam','गंगापूर धरण',750,440,'nature','The reservoir on the Godavari west of the city.',B+'gangapur-dam-nashik-boating-sunset/'],
+['Sula Vineyards','सुला व्हाइनयार्ड्स',800,755,'nature','The estate that made Nashik a wine destination, with tours and tastings.',S+'/discover-nashik/sula-vineyards/'],
+['Nashik Road Station','नाशिक रोड स्थानक',1880,1150,'arrive','The city’s main railway station, about 37–39 km by road from Trimbakeshwar.',S+'/transport/nashik-road-station-to-trimbakeshwar/'],
+['Mela Bus Stand','मेळा बस स्थानक',1120,835,'arrive','A bus stand in the centre of Nashik. Check the exact stand printed on your ticket.',B+'nashik-citilinc-city-bus-guide/'],
+['Nashik Airport','नाशिक विमानतळ',2130,410,'arrive','The airport at Ozar, north-east of the city. Check flights with the airline.',B+'nashik-airport-to-city-transport/']];
+const N='Not announced',RD=[
+['Mumbai Road','mumbai','Rajur Bahula 1 and 2','Mahamarg Bus Stand','Lakshminarayan Ghat',[1790,985]],
+['Pune Road','pune','Moh (1), Chincholi (2)','ISP Ground (1), Pune Road Inner Parking 2','Dasak Ghat',[2210,1090]],
+['Dhule Road','dhule','Dhule Road Outer Parking 1 and 2','Yuva Festival Ground',N],
+['Chh. Sambhajinagar Road','sambhaji','Bardi 1 and 2','Madsangvi 1 and 2','Nandur Dasak Ghat',[2120,1058]],
+['Peth Road','peth','Ramshej','Peth/Dindori Inner Parking 1 and 2','Anandvalli Ghat 2 (left bank)',[1160,562]],
+['Dindori Road','dindori','Dhakambe','Peth/Dindori Inner Parking 1 and 2','Anandvalli Ghat 2 (left bank)',[1160,562]],
+['Gangapur Road','gangapur','Tomato Market','NMC School',N],
+['Trimbakeshwar Road','trimbak','','Idgah Maidan (park here directly when directed)','Talkuteshwar Ghat (downstream)',[1545,925]],
+['Mumbai via Ghoti','ghoti','Bhilmal (1), Pahine (2), Samundi (3)','Mumbai Route Inner Parking',N],
+['Gujarat: Jawhar, Mokhada, Dharampur','jawhar','Amboli','Sapgaon',N],
+['Saputara: Vani, Dindori','saputara','Rohile','Talwade',N],
+['Chh. Sambhajinagar and Pune','trimbak','Khambale (1), Chh. Sambhajinagar Route Outer Parking 2','Anjaneri',N,0,1]];
+const PATH=@@PATHS@@;
+const DT=[['15 Jun','Main Mela period begins','Runs to 30 September 2027'],['29 Jul','Nagar Pradakshina',''],['2 Aug','First Amrut Snan','Monday, Nashik and Trimbakeshwar',1],['31 Aug','Second Amrut Snan','Tuesday, Nashik and Trimbakeshwar',1],['11 Sep','Third Amrut Snan, Nashik','Saturday',1],['12 Sep','Third Amrut Snan, Trimbakeshwar','Sunday',1]];
+const CT=[['all','Everything'],['ghat','Snan ghats'],['temple','Temples'],['nature','Hills and river'],['arrive','Stations']];
+$('dates').innerHTML=DT.map(d=>`<li class="${d[3]?'s':''}"><b>${d[0]}</b><span>${d[1]}<small>${d[2]}</small></span></li>`).join('');
+$('places').innerHTML=PL.map((p,i)=>`<li class="${p[4]}"><button data-i="${i}"><b>${i+1}</b>${p[0]}</button></li>`).join('');
+const rb=(r,i)=>`<button data-r="${i}" aria-pressed="false">${r[0]}<dl><dt>Outer parking</dt><dd>${r[2]||'None listed'}</dd><dt>Inner parking</dt><dd>${r[3]}</dd><dt>Ghat</dt><dd>${r[4]}</dd></dl></button>`;
+$('roads').innerHTML='<h3>Driving to Nashik</h3><p class="n">On the busiest days: park outside, take the shuttle to inner parking, then walk. Shuttle times are not announced yet.</p>'+RD.slice(0,8).map(rb).join('')+'<h3>Driving to Trimbakeshwar</h3>'+RD.slice(8).map((r,i)=>rb(r,i+8)).join('')+`<p class="n" style="margin-top:14px">From the Kumbh Mela Authority’s directions page, read 20 December 2026. Marker positions on the drawing are approximate. <a href="${B}nashik-kumbh-mela-2027-parking-shuttle-bus/">Full parking guide</a></p>`;
+$('cats').innerHTML=CT.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]=='all'}">${c[1]}</button>`).join('');
+$('pins').innerHTML=PL.map((p,i)=>`<button class="pin ${p[4]}" data-i="${i}" aria-label="${p[0]}"><i>${i+1}</i><span>${p[0]}<small lang="mr">${p[1]}</small></span></button>`).join('');
+const map=$('map'),art=$('art'),route=$('route'),routeb=$('routeb');let k=.5,x=0,y=0,sel=0,cat='all',stops=[],raf=0;
+const pins=[...document.querySelectorAll('.pin')];let sz=[];const measure=()=>{pins.forEach(p=>p.classList.remove('mute'));sz=pins.map(p=>[p.offsetWidth,p.offsetHeight])};
+function draw(){const W=map.clientWidth,H=map.clientHeight,mn=Math.max(W/2400,H/1500);k=Math.min(2.6,Math.max(mn,k));x=Math.min(0,Math.max(W-2400*k,x));y=Math.min(0,Math.max(H-1500*k,y));
+ art.style.transform=`translate(${x}px,${y}px) scale(${k})`;
+ const used=stops.map(s=>{const X=s.p[0]*k+x,Y=s.p[1]*k+y;s.e.style.transform=`translate(${X-14}px,${Y-14}px)`;return[X-14,Y-14,s.w,30]});
+ [...pins.keys()].sort((a,b)=>(b==sel)-(a==sel)||a-b).forEach(i=>{const p=PL[i],X=p[2]*k+x-14,Y=p[3]*k+y-sz[i][1]/2,w=sz[i][0],h=sz[i][1],dim=cat!='all'&&p[4]!=cat;
+  const hit=used.some(u=>X<u[0]+u[2]+4&&X+w+4>u[0]&&Y<u[1]+u[3]+3&&Y+h+3>u[1]);pins[i].style.transform=`translate(${X}px,${Y}px)`;
+  const m=hit||dim;pins[i].classList.toggle('mute',m);pins[i].classList.toggle('dim',dim);pins[i].classList.toggle('on',i==sel);if(!m)used.push([X,Y,w,h])})}
+const go=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+function fly(cx,cy,nk){const W=map.clientWidth,H=map.clientHeight,mn=Math.max(W/2400,H/1500),k0=k,c0=[(W/2-x)/k,(H/2-y)/k];nk=Math.max(mn,nk);const t0=performance.now(),d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:550;
+ const f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/d)),e=1-(1-u)**3;k=k0*(nk/k0)**e;x=W/2-(c0[0]+(cx-c0[0])*e)*k;y=H/2-(c0[1]+(cy-c0[1])*e)*k;draw();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function zoom(f,cx=map.clientWidth/2,cy=map.clientHeight/2){const o=k,mn=Math.max(map.clientWidth/2400,map.clientHeight/1500);k=Math.min(2.6,Math.max(mn,k*f));x=cx-(cx-x)*k/o;y=cy-(cy-y)*k/o;go()}
+function tab(n){for(let i=0;i<3;i++){$('t'+i).setAttribute('aria-selected',i==n);$('p'+i).hidden=i!=n}}
+function card(i){sel=i;const p=PL[i];$('card').innerHTML=`<h2>${p[0]}</h2><p lang="mr">${p[1]}</p>${p[7]?`<p class="warn">${p[7]}</p>`:''}<p>${p[5]}</p><a href="${p[6]}">Read the guide</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p[0].replace(', Tapovan',' Tapovan')+(i<3&&i>0||i==7?' Trimbak':' Nashik'))}">Google Maps</a>`}
+function clear(){$('rc').innerHTML='';stops.forEach(s=>s.e.remove());stops=[];route.setAttribute('d','');routeb.setAttribute('d','');document.querySelectorAll('#roads button').forEach(b=>b.setAttribute('aria-pressed',false))}
+function pick(i,mv=1){clear();tab(0);card(i);if(mv)fly(PL[i][2],PL[i][3],Math.max(k,.85));else draw();document.querySelector('aside').scrollTop=0}
+function road(i){const r=RD[i],was=document.querySelector(`[data-r="${i}"]`).getAttribute('aria-pressed')=='true';clear();sel=-1;if(was)return draw();document.querySelector(`[data-r="${i}"]`).setAttribute('aria-pressed',true);
+ $('rc').innerHTML='<h3>'+r[0]+'</h3>'+document.querySelector(`[data-r="${i}"] dl`).outerHTML;const d=PATH[r[1]];route.setAttribute('d',d);routeb.setAttribute('d',d);const L=route.getTotalLength(),at=t=>{const q=route.getPointAtLength(L*t);return[q.x,q.y]};
+ const rev=r[6],end=r[1]=='trimbak'&&!rev?[2,0,.72]:rev?[0,.62,.28]:[0,.2,.62];
+ if(rev)route.style.animationDirection='reverse';else route.style.animationDirection='';
+ const add=(p,a,t,c)=>{const e=document.createElement('div');e.className='pin rp '+c;e.innerHTML=`<i>${a}</i><span>${t}</span>`;$('pins').append(e);stops.push({p,e,w:e.offsetWidth})};
+ if(r[2])add(at(end[1]),'P','Outer parking','');add(at(end[2]),'P','Inner parking','');if(r[5])add(r[5],'G',r[4].replace(/ \(.*/,''),'g');
+ const pts=stops.map(s=>s.p),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs)-90,x1=Math.max(...xs)+260,y0=Math.min(...ys)-130,y1=Math.max(...ys)+130;
+ fly((x0+x1)/2,(y0+y1)/2,Math.min(1.1,map.clientWidth/(x1-x0),map.clientHeight/(y1-y0)))}
+document.querySelector('[role=tablist]').onclick=e=>{const b=e.target.closest('[role=tab]');if(b){const n=+b.id[1];tab(n);if(n!=1){clear();if(sel<0)card(0);draw()}}};
+$('places').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);if(innerWidth<=860)scrollTo({top:0})}};
+$('roads').onclick=e=>{const b=e.target.closest('button');if(b){road(+b.dataset.r);if(innerWidth<=860)scrollTo({top:0})}};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#cats button').forEach(q=>q.setAttribute('aria-pressed',q==b));if(cat=='ghat')fly(900,760,0);else draw()};
+$('zi').onclick=()=>zoom(1.45);$('zo').onclick=()=>zoom(1/1.45);
+$('f1').onclick=()=>fly(1500,790,innerWidth>860?.8:.5);$('f2').onclick=()=>fly(320,690,innerWidth>860?.9:.55);$('f3').onclick=()=>fly(1000,750,0);
+map.addEventListener('wheel',e=>{e.preventDefault();const r=map.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const P=new Map();let moved=0,down=null;
+map.addEventListener('pointerdown',e=>{if(e.target.closest('#ctl,#fly'))return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==1){moved=0;down=e.target.closest('button.pin')}});
+addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
+ if(P.size==1){x+=n[0]-o[0];y+=n[1]-o[1];moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(moved>5)map.classList.add('drag');go()}
+ else{const q=[...P].find(p=>p[0]!=e.pointerId)[1],r=map.getBoundingClientRect(),a=Math.hypot(o[0]-q[0],o[1]-q[1])||1,b=Math.hypot(n[0]-q[0],n[1]-q[1]);x+=(n[0]-o[0])/2;y+=(n[1]-o[1])/2;zoom(b/a,(n[0]+q[0])/2-r.left,(n[1]+q[1])/2-r.top);moved=99}
+ P.set(e.pointerId,n)});
+const upx=e=>{P.delete(e.pointerId);map.classList.remove('drag')};addEventListener('pointerup',upx);addEventListener('pointercancel',upx);
+$('pins').onclick=e=>{const b=e.target.closest('button.pin');if(b&&moved<8)pick(+b.dataset.i);moved=0};
+map.addEventListener('keydown',e=>{const m={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(m){x+=m[0];y+=m[1];go();e.preventDefault()}});
+tab(0);card(0);const small=innerWidth<=860;k=small?.46:0;measure();draw();if(small){x=map.clientWidth/2-1440*k;y=map.clientHeight/2-700*k}else x=-40*k;draw();
+const ro=new ResizeObserver(()=>go());ro.observe(map);document.fonts?.ready.then(()=>{measure();draw()});
+}</script></body></html>
