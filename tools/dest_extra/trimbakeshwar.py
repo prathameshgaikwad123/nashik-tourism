@@ -67,10 +67,10 @@ def checked_note(what):
 
 def after_history():
     darshan = """      <section id="darshan-timings">
-        <h2>What are the darshan timings and how long is the queue?</h2>
-        <p>Pilgrims ask first about hours: when the temple opens, when the aartis are, whether there is a separate line for a quicker or paid darshan, and when the queue is shortest. We cannot give you verified answers to any of these yet, and we would rather say so than print a guess that sends someone up the hill at the wrong time.</p>
+        <h2>Is Trimbakeshwar Temple open today for darshan?</h2>
+        <p>Check the <a href="https://www.trimbakeshwartrust.com/news_feed_grid">temple Trust&rsquo;s latest notices</a> before leaving for Trimbakeshwar. Look for an order covering your travel date and check for any extension. If a closure has just ended, confirm that darshan has resumed before booking transport. A closure end date alone does not confirm reopening.</p>
         %s
-        <p>What we can say is general. Queues at Trimbakeshwar lengthen considerably on auspicious days, and an ordinary weekday is a very different experience from a festival day. Plan your day around the darshan, not the other way round: build in time for the queue, a meal, and the return to Nashik, and do not assume a late-evening bus back (see <a href="/blog/trimbakeshwar-to-nashik-distance-route/#by-msrtc-bus">by MSRTC bus</a>).</p>
+        <p>On days when the temple is open, allow time for the queue, a meal and the return journey to Nashik. Check your last bus before joining the queue (see <a href="/blog/trimbakeshwar-to-nashik-distance-route/#by-msrtc-bus">by MSRTC bus</a>).</p>
         <h3>Planning around the queue (general advice, not an official rule)</h3>
         <ul>
           <li>If your dates are flexible, choose an ordinary weekday and avoid festival dates and the Amrut Snan dates.</li>
@@ -84,7 +84,7 @@ def after_history():
         ("Aarti and abhishek times", "No source we hold gives them. Not published here."),
         ("Special or paid darshan lines", "We have not verified whether a separate line exists, how it works or what it costs."),
         ("Queue length on an ordinary day", "No verified figure. Expect it to be shorter on a weekday than on a festival day."),
-        ("Festival-day closures", "Not verified. Check the trust&rsquo;s notice before you travel.")]),
+        ("Festival-day closures", "Check for a special order covering the festival date before planning your visit.")]),
         checked_note("We could not confirm any timing in this section, so check before you go."))
 
     dress = """      <section id="dress-and-entry-rules">
