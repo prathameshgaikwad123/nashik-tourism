@@ -33,7 +33,7 @@ LINKS = ' See <a href="/updates/">live updates</a> and <a href="/sources/">the o
 
 NOTICES = {
     "kumbh": ("How current is this guide?",
-              "This guide was written before the Kumbh Mela&rsquo;s official arrangements were published. Dates, figures, rules, fares, timings and facilities it describes have not been verified against official sources, and some may be out of date or wrong. Where it differs from the dates below, the dates below &mdash; which carry their sources &mdash; take precedence." + LINKS),
+              "The dates below carry their own source and verification status. Other calendar entries are for reference unless marked as verified. Check public bathing hours, access routes, fares and facilities before you travel, as these arrangements can change." + LINKS),
     "passes": ("No pass or registration scheme has been announced",
                "We could not locate any official announcement of an e-pass or registration requirement for general visitors. Registration has been reported only for religious organisations and student volunteers. Parts of this guide describe a scheme in expectation, not as announced fact. Be cautious of anyone selling a &ldquo;pass&rdquo; before the Authority announces one, and see <a href=\"/kumbh-mela-2027/#passes\">passes and registration</a> on the Kumbh hub."),
     "helicopter": ("A helicopter service is under planning, not announced",
