@@ -6,7 +6,7 @@ if D:
     J+=[(m.resize((1200,967),3),'ds',70),(m.resize((3200,2578),3),'dm',78)]
     for y in range(4):
         for x in range(4):J.append((m.crop((x*1800,y*1450,x*1800+1800,y*1450+1450)),f'd{y}{x}',78))
-    T=dict(sapta=(1490,1135,230),dhodap=(1721,1145,200),chandwad=(2119,1305,200),salher=(1558,460,230),mangi=(1842,300,230),gondesh=(1690,2215,230),yeola=(2590,1900,200),onion=(2118,1680,190),birds=(1905,1930,190),blackbuck=(2900,1695,190),igat=(880,2560,230),tringal=(790,2445,190),ramshej=(1222,1705,190),manmad=(2470,1430,240),district=(1010,2030,900))
+    T=dict(sapta=(1490,1135,230),dhodap=(1721,1145,200),chandwad=(2119,1305,200),salher=(1558,460,230),mangi=(1842,300,230),gondesh=(1690,2215,230),yeola=(2590,1900,200),onion=(2118,1680,190),birds=(1905,1930,190),blackbuck=(2900,1695,190),igat=(880,2560,230),tringal=(790,2445,190),ramshej=(1222,1705,190),manmad=(2470,1430,240),anj=(905,2105,190),sinnar=(1650,2300,200),hatgad=(1215,850,190),galna=(2669,390,190),malegaon=(2580,880,210),bhivtas=(905,1085,190),pillar=(635,1378,170),nastan=(3110,1240,180),kanchana=(1868,1180,200))
     for k,(x,y,w) in T.items():
         h=w*.62;J.append((m.crop([int(2*v) for v in(x-w/2,y-h/2,x+w/2,y+h/2)]).resize((640,397),3),'t-'+k,80))
 else:

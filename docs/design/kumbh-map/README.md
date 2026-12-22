@@ -32,3 +32,13 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
   are pulled towards the enlarged landmarks (`warp` in `page.html`); the text and distances always use the real coordinates.
   It needs HTTPS and does not work inside the preview frame, which offers a demo walk instead.
 - `node check-walk.js`: tests the district map, zooming between the maps, and the walker with pretend phone positions.
+
+## Posters, places and full screen
+
+- The Poster tab draws an A4 poster (2480 x 3508) in the visitor's browser: Nashik, Trimbakeshwar, the district, or one place.
+  The name typed in stays on the device. OpenStreetMap credit is printed on every poster and must stay on anything that is sold.
+- Every taluka has at least one place. Harangaon, Bhivtas, Nastanpur and Malegaon Fort have approximate positions and say so.
+  Sources: Peth Panchayat Samiti page (Harangaon), Deshdoot 16 July 2025 (Bhivtas), OpenStreetMap (Hatgad, Kanchana, Galna).
+  Harangaon, Bhivtas, Nastanpur, Hatgad, Kanchana, Galna and Malegaon Fort have no guide on the site yet; verify them before launch.
+- Road distances (`KM` in `page.html`) are the ones the site's own guides give. All others are straight lines and say so.
+- `node check-more.js`: tests the snan dates, full screen, distances, every taluka and the posters.
