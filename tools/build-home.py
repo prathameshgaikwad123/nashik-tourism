@@ -229,7 +229,7 @@ def main():
         '<script type="application/json" id="nt-phases">%s</script>' % json.dumps(lifecycle.client_payload()).replace("</", "<\\/"),
         '<script src="/now.js" defer></script>'])
 
-    css = HOME_CSS_EXTRA % (HERO_IMG, HERO_IMG.replace("w_1600/", "w_640/")) + "\n" + open(os.path.join(TPL, "home.css"), encoding="utf-8").read()
+    css = HOME_CSS_EXTRA % (HERO_IMG, HERO_IMG.replace("w_1600/", "w_480/")) + "\n" + open(os.path.join(TPL, "home.css"), encoding="utf-8").read()
     ld = [
         aeo.organization_ld(),
         aeo.website_ld(),
@@ -242,7 +242,7 @@ def main():
         "/", "Nashik Tourism: what you need to know about Nashik right now",
         "An independent, verified guide to Nashik: search destinations, see the latest updates, plan a trip and follow Simhastha Kumbh Mela 2027, with a source and a last-checked date on every fact.",
         body, css=css, jsonld=ld, raw_title=True, page_type="WebPage", defer_fonts=True,
-        extra_head='<link rel="preload" as="image" href="%s" media="(max-width: 600px)" fetchpriority="high" />\n  ' % HERO_IMG.replace("w_1600/", "w_640/") +
+        extra_head='<link rel="preload" as="image" href="%s" media="(max-width: 600px)" fetchpriority="high" />\n  ' % HERO_IMG.replace("w_1600/", "w_480/") +
         '<link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />')
     # The home page's WebPage node is described by the TouristDestination.
     pagekit.write("/", html)
