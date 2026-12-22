@@ -49,6 +49,5 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
   for a past visit, without a date. Stamps are kept in localStorage (`nk-pass`), never sent. The demo walk never writes to it.
   The arrival date uses the visitor's own clock; follow the site's rules for time when this becomes a real page.
 - Harangaon, Malegaon Fort and Nastanpur have no exact position, so they can only be stamped by hand.
-- The download window offers an HD image (2923 x 4135 JPG) and an A4 PDF. The follow links come first but the files are never locked:
-  Meta's spam policy does not allow "requiring users to engage (likes, shares, follows)" to get content, and a site cannot check a follow.
-  https://transparency.meta.com/policies/community-standards/spam/
+- The download window offers an HD image (2923 x 4135 JPG) and an A4 PDF. There is no follow step: Meta's spam
+  policy does not allow asking for follows in return for content. https://transparency.meta.com/policies/community-standards/spam/
