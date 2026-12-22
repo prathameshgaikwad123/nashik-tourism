@@ -36,9 +36,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 SITE = "https://nashiktourism.com"
 URL = SITE + "/disclaimer/"
 TITLE = "Disclaimer"
-META = ("What NashikTourism.com is and is not: an independent travel guide with no government "
-        "or official tourism affiliation, how it is funded, and why you should confirm timings "
-        "and Kumbh Mela arrangements with official sources before you travel.")
+META = "Learn how NashikTourism.com is funded, why it is independent and where to confirm travel details and Kumbh arrangements before your visit."
 
 CSS = """    .doc-hero { background: var(--dark); padding: 8rem var(--gutter) 3.5rem; }
     .doc-hero h1 { font-family:var(--font-display); font-size:var(--t-h1); font-weight:900; color:#fff; letter-spacing:var(--ls-display); line-height:1.08; margin:0.4rem 0 0.9rem; }

@@ -100,7 +100,7 @@ def main():
 """ % {"nav": nav, "legend": legend, "places": "".join(places), "topics": "".join(topics), "ask": ask, "verify": verify}
     html = pagekit.render(
         "/accessible-nashik/", "Accessible Nashik: access information, verified honestly",
-        "Accessibility information for Nashik and the Kumbh Mela: wheelchair access, step-free routes, toilets, senior facilities and emergency information. Nothing is called accessible without verification.",
+        "Plan an accessible Nashik or Kumbh visit. Check wheelchair access, step-free routes, toilets and facilities for seniors, including what needs confirmation.",
         body, crumbs=[("Home", "/"), ("Accessible Nashik", "/accessible-nashik/")], css=CSS, raw_title=True)
     pagekit.write("/accessible-nashik/", html)
     print("accessible: %d places, %d topics" % (len(data["places"]), len(data["topics"])))
