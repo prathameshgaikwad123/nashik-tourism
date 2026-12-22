@@ -1,0 +1,95 @@
+// The whole district at one true scale. Landmarks are models, drawn larger than life, standing on their real positions.
+const TA=Object.entries(TALUKA),inD=(x,y)=>inside(DISTRICT,x,y),inN=(x,y)=>inside(NMC,x,y),inT=(x,y)=>inside(TALUKA.Trimbakeshwar,x,y);
+const rivers=Object.values(RIVER).map(l=>l.length>3?bez(l.filter((_,i)=>i%2==0||i==l.length-1),6):l),god=bez(RIVER.godavari,8),roads=Object.values(ROADS),rails=RAIL.map(l=>bez(l,16));
+const st=(p,c,w)=>{path(p);g.strokeStyle=c;g.lineWidth=w;g.stroke()};g.lineCap=g.lineJoin='round';
+// ---------- ground: every taluka in its own quiet green
+const TC=['#b9ce6a','#c6d67e','#adc45c','#c0d274','#b3c964'],TO={Trimbakeshwar:'#d5d877',Nashik:'#bfd272',Igatpuri:'#a9c25a',Peth:'#a4be58',Surgana:'#abc55f',Dindori:'#c3d47a',Kalwan:'#b4ca67',Baglan:'#c2d37c',Deola:'#b2c865',Malegaon:'#cbd58a',Nandgaon:'#bccd74',Chandwad:'#c5d480',Niphad:'#b0c85f',Yeola:'#c9d687',Sinnar:'#bdcf72'};
+path(DISTRICT);g.closePath();g.fillStyle='#bfd272';g.fill();
+for(const[k,p]of TA){path(p);g.closePath();g.fillStyle=TO[k]||TC[0];g.fill();const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),b=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];dabs(['#87a63c','#dbe594','#9fbb4e','#cfdd84'],Math.round((b[2]-b[0])*(b[3]-b[1])/240),...b,.24,22)}
+for(const[k,p]of TA){path(p);g.closePath();g.setLineDash([2,9]);g.strokeStyle='#5d7a35';g.globalAlpha=.75;g.lineWidth=3.2;g.stroke();g.setLineDash([]);g.globalAlpha=1}
+// the city, a lighter built-up patch
+path(NMC);g.closePath();g.fillStyle='#e2dcbc';g.fill();dabs(['#d2d2a0','#f0e8d2','#c9d08d'],900,1060,1780,1490,2150,.4,16);
+// fields
+const Y=['#e9cf72','#d9b955'],Gf=['#b5cd5c','#8eae42'],Or=['#dfa35a','#cc8d45'],Vn=['#9dbb55','#6f9440'];
+const FD=[];
+// water
+for(const l of rivers)water(()=>path(l),9);water(()=>path(god),17);
+for(const p of Object.values(LAKE)){path(p);g.closePath();g.strokeStyle='#e8dcbb';g.lineWidth=9;g.stroke();g.fillStyle='#5aa6d0';g.fill()}
+const lake=(p)=>{blob(p);g.strokeStyle='#e8dcbb';g.lineWidth=11;g.stroke();blob(p);g.fillStyle='#4f9bc9';g.fill();const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);blob(p.map(q=>[c[0]+(q[0]-c[0])*.9,c[1]+(q[1]-c[1])*.84]));g.fillStyle='#69b3da';g.fill()};
+lake([[985,1905],[1020,1868],[1062,1872],[1080,1895],[1050,1922],[1010,1930]]);lake([[1845,1935],[1880,1908],[1935,1912],[1965,1938],[1930,1962],[1875,1964]]);
+for(let i=0;i<150;i++){const p=god[Math.floor(R()*god.length)];ripple(p[0]+rr(-4,4),p[1]+rr(-4,4),rr(3,6))}
+// roads and rail
+for(const l of roads)st(l,'#c4beb3',13);for(const l of roads)st(l,'#f8f5ee',10.5);
+for(const l of rails){st(l,'#c9b79d',12);g.setLineDash([3,5]);st(l,'#6b5a4b',7);g.setLineDash([])}
+// beyond the district everything fades into the paper, so the shape reads
+g.save();g.beginPath();g.rect(0,0,W,H);DISTRICT.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.clip('evenodd');g.fillStyle='rgba(241,238,230,.45)';g.fillRect(0,0,W,H);for(let i=0;i<46;i++){const u=i/46;g.lineWidth=2*(46-i)*7}g.restore();
+{const q=(x0,y0,x1,y1,x,y,w,h)=>{const a=g.createLinearGradient(x0,y0,x1,y1);a.addColorStop(0,PAPER);a.addColorStop(.35,PAPER);a.addColorStop(1,'rgba(241,238,230,0)');g.fillStyle=a;g.fillRect(x,y,w,h)};q(0,0,200,0,0,0,200,H);q(W,0,W-150,0,W-150,0,150,H);q(0,0,0,180,0,0,W,180);q(0,H,0,H-110,0,H-110,W,110);for(const[x,y,s]of[[3100,2432,150],[3320,825,120],[3080,270,110],[2556,2416,80],[660,2750,90],[215,2110,80],[2590,2080,70],[3030,2100,80]]){const a=g.createRadialGradient(x,y,0,x,y,s);a.addColorStop(0,PAPER);a.addColorStop(.3,PAPER);a.addColorStop(1,'rgba(241,238,230,0)');g.save();g.beginPath();g.rect(0,0,W,H);DISTRICT.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.clip('evenodd');g.fillStyle=a;g.fillRect(x-s,y-s,2*s,2*s);g.restore()}}
+// the borders: district, and the two Kumbh places inside it
+const edge=(p,w,c='#4a2f9e',h='rgba(112,84,190,.28)')=>{path(p);g.closePath();g.strokeStyle=h;g.lineWidth=w*3.4;g.stroke();g.strokeStyle=c;g.lineWidth=w;g.setLineDash([w*3.4,w*2.1]);g.stroke();g.setLineDash([])};
+edge(DISTRICT,7);edge(TALUKA.Trimbakeshwar,4.6,'#c2470c','rgba(226,86,15,.26)');edge(NMC,4.6,'#c2470c','rgba(226,86,15,.26)');
+g.save();g.translate(330,480);g.scale(1.1,1.1);for(const[s,c]of[[1,'#4a2f9e'],[-1,'#b9a9e2']]){g.fillStyle=c;g.beginPath();g.moveTo(0,-95);g.lineTo(26*s,22);g.lineTo(0,6);g.closePath();g.fill()}g.restore();
+// 20 km scale bar
+g.fillStyle='#4a2f9e';for(let i=0;i<4;i++)g.fillRect(2560+i*90,2690,i%2?90:90,i%2?4:12);
+const IN='#4a2f9e',OG='#8f3a10',GN='#4d6a2a';
+window.lettering=()=>{txt('North',330,345,0,40,IN);txt('20 km',2740,2670,0,40,IN);
+ for(const[s,x,y,z,r]of[['Surgana',800,1000,34],['Peth',800,1300,34],['Kalwan',1420,900,34],['Baglan (Satana)',2150,460,34],['Malegaon taluka',2860,640,34],['Deola',2030,1120,30],['Chandwad',2230,1480,32],['Nandgaon',2790,1090,34],['Dindori',1150,1620,34],['Niphad',2030,1800,32],['Yeola',2360,1790,32],['Sinnar',1930,2470,36],['Igatpuri',1150,2560,34]])txt(s,x,y,0,z,GN);
+ txt('Trimbakeshwar taluka',610,1700,0,36,OG);txt('Nashik city',1215,2182,0,36,OG);
+ txt('Godavari',1660,1912,-6,25,'#256a99');txt('Godavari',2330,2010,16,25,'#256a99');txt('Girna',2300,880,0,25,'#256a99');txt('Mosam',2180,500,36,23,'#256a99');txt('Darna',1395,2230,-50,21,'#256a99');
+ txt('to Mumbai',800,2790,-10,28);txt('to Pune',2060,2760,74,28);txt('to Dhule',2975,360,-60,28);txt('to Jawhar',255,2175,-10,28);txt('Gujarat',1050,655,0,46,'#8b8577')};
+// ---------- what the filler keeps clear of
+const LT=[[800,1000],[800,1300],[1420,900],[2150,460],[2860,640],[2030,1120],[2230,1480],[2790,1090],[1150,1620],[2030,1800],[2360,1790],[1930,2470],[1150,2560],[500,1690],[640,1690],[1215,2174]],clearL=(x,y,m)=>LT.every(l=>Math.abs(l[0]-x)>150+m||y<l[1]-40-m||y>l[1]+48+m);
+const KEEP=[];const keep=(x,y,a,b)=>KEEP.push([x,y,a,b]);
+const hl=(x,y,a,b,h,o={})=>{const F=hill(x,y,a,b,h,{seed:x*.013+y*.007,n:o.n||80,...o});keep(x,y-h*.35,a+8,b*S+h*.4);for(let i=0;i<(o.t??a/5);i++){const u=rr(0,6.28),d=.25+.75*Math.sqrt(R()),dx=Math.cos(u)*a*d,dy=Math.sin(u)*b*d,z=F(dx,dy)[2];if(z>1&&Math.abs(F(dx+5,dy)[2]-F(dx-5,dy)[2])<7)up(z,()=>round(x+dx,y+dy*S,rr(.26,.4)))}return{F,on:(dx,dy,f)=>up(F(dx,dy)[2],()=>f(x+dx,y+dy*S))}};
+// Trimbakeshwar, in its real place: Brahmagiri behind the temple, Anjaneri to the east
+{const b=hl(712,2125,92,96,78);b.on(6,6,(x,y)=>shrine(at(x,y,0,.36),{c:'#6d6670',h:58,flag:1}));temple(at(800,2085,-10,.5),{c:'#7f7582',c2:'#968b97',plinth:'#b0a5a5',h:168,mini:5,flag:1});keep(800,2050,60,95);
+ const a=hl(905,2128,56,58,48);a.on(0,2,(x,y)=>shrine(at(x,y,0,.32),{c:'#f0a35c',flag:1}));
+ const M=at(792,2180,-8,.36);box(M,0,0,0,170,160,16,'#d9cbb6');box(M,0,0,16,120,110,1,'#69b3da');for(const s of[-1,1]){box(M,s*72,0,16,14,150,24,'#a3968c');}box(M,0,-72,16,158,14,24,'#a3968c');keep(792,2175,45,35);for(let i=0;i<16;i++)man(800+rr(-50,50),2140+rr(-8,20),{s:.72})}
+// Nashik: Ramkund and the old city, houses to fill the limit
+{const M=at(1262,1938,-7,.44);const ring=(ia,ib,oa,ob,z,c)=>{const w=(oa-ia)/2,d=(ob-ib)/2;box(M,0,-(ib+d)/2,0,oa,d,z,c);box(M,0,(ib+d)/2,0,oa,d,z,c);box(M,-(ia+w)/2,0,0,w,ib,z,c);box(M,(ia+w)/2,0,0,w,ib,z,c)};ring(300,200,390,290,24,'#e9dfcc');ring(270,170,300,200,16,'#d3c2a6');ring(240,140,270,170,8,'#e6d8bf');box(M,0,0,0,240,140,4,'#69b3da');
+ for(const[x,c]of[[-140,'#857b85'],[-70,'#f2ede3'],[2,'#f0a35c'],[74,'#857b85'],[142,'#f2ede3']])shrine(T(M,x,-122,24,0,.95,.95,.95),{c,h:64,flag:1});for(const[x,y,c]of[[-172,60,SAF],[172,-20,'#d8443c'],[172,80,'#f0b636']]){const v=V(x,24,y).applyMatrix4(M);up(v.y,()=>umb(v.x,v.z*S,c,.55))}
+ for(let i=0;i<34;i++)man(1262+rr(-88,88),1938+rr(-38,46),{s:.66,z:R()<.4?2:10,bath:0});keep(1262,1915,96,70);
+ temple(at(1388,1915,8,.4),{c:'#7b7179',c2:'#948a90',h:158,mini:4,flag:1});keep(1388,1885,48,72);
+ const M2=at(1345,2030,-52,.55);box(M2,0,0,0,150,44,30,'#f3e2bd');wins(M2,0,0,0,150,44,30,2,16,'#6b4f42');gable(M2,0,0,30,150,44,18,'#c9603c',5,'#f3e2bd');keep(1345,2020,55,55)}
+// Gangapur Dam and vineyards
+{const M=at(1082,1895,75,.5);for(let i=-3;i<4;i++)box(M,i*19,0,0,19,20,30,i%2?'#d9d2c6':'#cbc3b6');box(M,0,0,30,140,24,4,'#efe8db');keep(1060,1890,70,40);for(let r=0;r<5;r++)for(let i=0;i<8;i++)lump(at(1035+i*9+r*2,1965+r*9,0,.6),0,0,5,6,pick(['#4f8a3c','#5c9644']),1);keep(1070,1985,55,35)}
+// Saptashrungi: the shrine set in the cliff of its hill, with the steps up
+{const b=hl(1490,1172,88,80,98,{steps:[[0,0],[.25,.22],[.3,.5],[.45,.56],[.5,1],[1,1.05]]});b.on(4,44,(x,y)=>shrine(at(x,y,0,.5),{c:'#f1ece2',sc:'#f0a35c',flag:1}));for(let i=0;i<22;i++){const dy=78-i*1.5,z=b.F(4+Math.sin(i*.6)*5,dy)[2];if(z>0)box(at(1494+Math.sin(i*.6)*5,1172+dy*S),0,0,z,12,4,2.4,'#efe4cd')}}
+// the Satmala range runs east from here: Dhodap, Chandwad, Ankai
+{const b=hl(1721,1190,70,58,84,{steps:[[0,0],[.3,.35],[.4,.45],[.46,.9],[1,1.05]]});b.on(0,0,(x,y)=>flag(at(x,y,0,.7),0,0,0,44));hl(1610,1200,42,38,40);hl(1840,1222,50,42,44);hl(1960,1238,44,38,38);hl(2215,1262,54,44,44);hl(2330,1330,42,36,34);const k=hl(2492,1570,46,40,46);k.on(0,0,(x,y)=>flag(at(x,y,0,.55),0,0,0,40))}
+// Chandwad: Rang Mahal
+{const M=at(2119,1318,-8,.52);box(M,0,0,0,150,90,44,'#e3cba4');wins(M,0,0,0,150,90,44,2,17,'#6b4f42');for(const a of[-70,70])for(const b of[-40,40]){cyl(M,a,b,0,12,11,60,'#d6b98c',10);ball(M,a,b,62,12,'#c9a878',.8)}box(M,0,46,0,34,8,52,'#d2ae7a');box(M,0,50,0,16,3,30,'#4a3b46');flag(M,0,0,44,34);keep(2119,1300,54,48)}
+// the north: Salher and Mangi-Tungi
+{const b=hl(1560,512,74,70,96,{steps:[[0,0],[.2,.2],[.26,.46],[.4,.52],[.46,.86],[.7,.9],[.76,1.1],[1,1.14]]});b.on(0,0,(x,y)=>flag(at(x,y,0,.8),0,0,0,46));
+ for(const x of[1815,1868]){const c=hl(x,292,44,42,74,{steps:[[0,0],[.3,.3],[.42,.5],[.5,1],[1,1.12]]});c.on(0,0,(a,y)=>x<1850?shrine(at(a,y,0,.26),{c:'#f1ece2',flag:0}):0)}const M=at(1842,352,0,.5);box(M,0,-6,0,60,22,8,'#cdbfae');cyl(M,0,0,8,9,8,54,'#cfc3b4',10);ball(M,0,0,70,9,'#cfc3b4',1.1);shrine(T(M,-52,16,0,0,.8,.8,.8),{c:'#f1ece2'});keep(1842,350,70,40);hl(1700,420,40,36,32);hl(1960,300,38,34,30)}
+// Igatpuri: the ghats, the railway and the golden pagoda; Tringalwadi above
+{for(const[x,y,a,b,h]of[[925,2655,58,50,54],[1040,2690,42,34,36],[1090,2610,40,36,34]])hl(x,y,a,b,h);const t=hl(790,2476,46,42,50);t.on(0,0,(x,y)=>flag(at(x,y,0,.55),0,0,0,40));
+ const M=at(868,2545,0,.6);cyl(M,0,0,0,46,46,6,'#e6dac5',24);cyl(M,0,0,6,36,34,8,'#e9b13c',24);put(new THREE.SphereGeometry(31,26,12,0,6.2832,0,1.5708),T(M,0,0,14),GOLD,.006);cyl(M,0,0,40,12,3,26,GOLD,14);cyl(M,0,0,66,3,0,22,GOLD,8);keep(868,2530,34,40);
+ for(const[x,y,a,b,h]of[[345,1800,46,40,40],[440,1845,42,38,36],[690,1860,50,46,42],[600,1790,40,36,32],[560,1980,38,34,30],[640,1330,54,50,46],[560,1270,44,40,38],[900,1180,50,44,42],[700,1130,46,42,38],[640,720,48,44,40],[760,860,46,40,36],[1090,1190,46,40,36],[1330,1130,54,48,46],[1240,740,44,40,36],[1430,1330,38,34,30],[2560,1240,44,40,34],[2670,1190,50,44,40],[2850,1240,42,38,32],[2600,520,44,40,34],[1740,2560,48,42,38],[1860,2620,42,36,32],[1560,2420,40,36,30],[1500,2560,42,38,32]])if(inD(x,y)&&!KEEP.some(k=>Math.abs(k[0]-x)<k[2]+a&&Math.abs(k[1]-y)<k[3]+b*S)&&[...roads,...rails,...rivers].every(l=>near(x,y,l)>a*.9))hl(x,y,a,b,h)}
+{const b=hl(1222,1728,42,38,40);b.on(0,0,(x,y)=>flag(at(x,y,0,.55),0,0,0,42))} // Ramshej
+// Sinnar: Gondeshwar, a tower with four small shrines round it
+{const M=at(1690,2235,-6,.46);box(M,0,10,0,230,230,8,'#cdc0ae');temple(T(M,0,-6,8),{c:'#8a7b72',c2:'#a08f84',h:130,mini:5});for(const[a,b]of[[-88,-70],[88,-70],[-88,84],[88,84]])shrine(T(M,a,b,8,0,.8,.8,.8),{c:'#8a7b72',h:52,rc:'#8a7b72'});keep(1690,2205,58,78)}
+// Yeola: Paithani silk hung out in the lanes
+{const P=['#8a2f7a','#d8443c','#1f8a6a','#f0b636','#3a4fa8','#e2560f'];for(let r=0;r<2;r++){const M=at(2590,1905+r*26,4,.62);for(let i=0;i<=5;i++)cyl(M,-90+i*36,0,0,1.6,1.6,44,'#7c5a3c',6);for(let i=0;i<5;i++){const c=P[(i+r*3)%6];for(let q=0;q<6;q++)box(M,-88+i*36+q*5.6+3,Math.sin(q)*2,12,5.6,1.6,30,q%2?c:cc(c).multiplyScalar(.9));box(M,-72+i*36,1.4,9,33,2,5,GOLD)}}keep(2590,1905,66,40)}
+// Lasalgaon: onions
+{for(const[x,y]of[[2075,1690],[2118,1700],[2160,1690]]){const M=at(x,y,0,.62);for(let i=0;i<34;i++){const a=rr(0,6.28),d=Math.sqrt(R())*20;ball(M,Math.cos(a)*d,Math.sin(a)*d,Math.max(0,15-d*.75),5,pick(['#b5446a','#c4577a','#a83b5e','#d98a9c']),.95,.03,1)}}keep(2118,1690,75,28)}
+// Nandur Madhmeshwar: birds on the water
+for(let i=0;i<16;i++){const x=1905+rr(-46,46),y=1936+rr(-17,17),M=at(x,y,rr(-30,30),.62),c=pick(['#fbf7ee','#fbf7ee','#f2a6ae']);for(const s of[-1.6,1.6])cyl(M,s,0,0,.7,.7,11,'#d98a5a',5);ball(M,0,0,15,6,c,.72,.01,1);cyl(M,6,0,15,1.3,1.1,13,c,6);ball(M,7,0,29,2.3,c,1,.01,1);box(M,10.5,0,28,5,1.2,1.4,'#e9a13c')}keep(1905,1935,72,36);
+// Mamdapur: blackbuck
+for(const[x,y,r]of[[2860,1690,0],[2895,1700,160],[2925,1684,20],[2880,1720,-20],[2945,1712,190]]){const M=at(x,y,r,.8);box(M,0,0,11,19,6.5,7.500,'#5b4334');box(M,0,0,9.500,18,6,2.500,'#f4ead9');for(const a of[-7,7])for(const b of[-2,2])cyl(M,a,b,0,.9,1,11,'#f0e2cb',5);cyl(M,9,0,15,2.4,1.8,9,'#5b4334',7);ball(M,12,0,26,3,'#4a372c',.9,.01,1);for(const b of[-1.6,1.6])put(new THREE.CylinderGeometry(.3,.9,15,5),T(M,9.500,b*1.6,34).multiply(new THREE.Matrix4().makeRotationZ(.25)),'#3b2f2a')}keep(2900,1700,66,30);
+// airport at Ozar, railway junction at Manmad
+{g.save();g.translate(1512,1740);g.scale(1,S);g.rotate(-.24);g.fillStyle='#8f8f9c';g.fillRect(-62,-10,124,20);g.fillStyle='#f3f0e9';for(let i=-4;i<4;i++)g.fillRect(i*14+3,-1,8,2);g.restore();const M=at(1518,1732,76,.5);cyl(T(M,0,0,14).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)),0,0,-46,9,9,86,'#fbf8f2',12);for(const s of[-1,1])prism(M,[[s*6,12],[s*62,-14],[s*62,-24],[s*6,-10]],12,2.4,'#dfe4ea');box(M,0,-44,18,2.4,15,24,SAF);keep(1512,1735,70,34)}
+{const M=at(2460,1420,-16,.5);box(M,0,0,0,170,44,30,'#efd4a0');wins(M,0,0,0,170,44,30,2,16,'#6b4f42');hip(M,0,0,30,170,44,18,'#c9603c');keep(2465,1412,52,30)}
+for(const[l,a,n]of[[0,.02,6],[0,.71,7],[0,.93,5]])for(let c=0;c<n;c++){const q=along(rails[l],a+c*.0085),M=at(q[0],q[1],q[2],.44),k=c==n-1;box(M,0,0,4,60,18,22,k?'#d8443c':'#3f77ad');box(M,0,0,14,60,18.8,7,'#e9eef2');box(M,0,0,26,58,15,2.5,'#cfd6de')}
+// ---------- towns
+const LN=[...roads,...rails,...rivers,god,...Object.values(LAKE)],HS=[];const freeH=(x,y,m)=>inD(x,y)&&!KEEP.some(k=>Math.abs(x-k[0])<k[2]+m&&Math.abs(y-k[1])<k[3]+m)&&LN.every(l=>near(x,y,l)>m+9)&&HS.every(h=>Math.hypot(h[0]-x,(h[1]-y)/S)>h[2]+m);
+const town=(X,Y,n,a,b,s)=>{for(let i=0,c=0;i<n*60&&c<n;i++){const u=rr(0,6.28),d=Math.sqrt(R()),x=X+Math.cos(u)*a*d,y=Y+Math.sin(u)*b*d,m=17*s/.45;if(!freeH(x,y,m*.8)||!clearL(x,y,8))continue;HS.push([x,y,m*.8]);house(x,y,rr(-25,25),s*rr(.9,1.1));c++}};
+{let c=0;for(let i=0;i<5000&&c<78;i++){const x=rr(1070,1490),y=rr(1790,2140),m=15;if(![[0,0],[1,0],[-1,0],[0,1],[0,-1]].every(d=>inN(x+d[0]*18,y+d[1]*14))||!freeH(x,y,m))continue;if(Math.abs(x-1385)<85&&Math.abs(y-2062)<24)continue;HS.push([x,y,m]);house(x,y,rr(-25,25),rr(.38,.46));c++}}
+town(800,2110,12,110,85,.36);town(2620,850,30,115,70,.44);town(2560,1880,12,120,70,.4);town(2470,1450,14,95,60,.4);town(1680,2290,16,110,60,.42);town(2040,770,13,85,48,.4);town(860,2590,10,90,45,.38);town(2900,1350,11,75,48,.4);town(1863,1790,10,75,40,.38);town(2110,1650,10,90,45,.38);town(1347,1550,11,75,45,.4);town(1450,1300,9,65,40,.38);town(735,1440,8,60,38,.38);town(980,840,8,60,38,.38);town(1705,975,11,75,42,.4);town(2010,1035,9,65,38,.38);town(2119,1360,11,85,45,.4);town(1370,2140,10,65,45,.38);town(965,2510,9,70,40,.38);town(1510,1790,7,60,30,.36);town(1186,800,6,45,30,.38);
+for(let i=0,c=0;i<3000&&c<46;i++){const x=rr(300,3350),y=rr(280,2720);if(!freeH(x,y,34)||KEEP.some(k=>Math.hypot(k[0]-x,k[1]-y)<90))continue;c++;town(x,y,3,34,24,.34)}
+// ---------- fields: vines in Dindori and Niphad, bare hill country left as forest in the west
+for(let i=0;i<9000&&FD.length<210;i++){const x=rr(300,3380),y=rr(270,2740),west=x<1100+Math.max(0,(900-y)*.3);if(west&&R()<.86)continue;const a=rr(44,72),b=rr(38,58);if(!freeH(x,y,a*.6)||!clearL(x,y,30)||FD.some(f=>Math.hypot(f[0]-x,(f[1]-y)/S)<78)||[[-1,-1],[1,-1],[1,1],[-1,1]].some(d=>!inD(x+d[0]*50,y+d[1]*32)))continue;const v=x>1150&&x<1950&&y>1350&&y<2000;FD.push([x,y]);field(x,y,a,b,rr(-14,14),...(v&&R()<.6?Vn:pick([Y,Gf,Gf,Or,Y])),7)}
+// ---------- trees, thick in the Sahyadri and thin in the east
+{const Q=[];for(let i=0;i<30000&&Q.length<760;i++){const x=rr(210,3440),y=rr(230,2770),west=x<1050+Math.max(0,(1100-y)*.35);if(!west&&R()<.72)continue;const m=west?22:16;if(!freeH(x,y,m)||!clearL(x,y,14)||FD.some(f=>Math.abs(f[0]-x)<48+m&&Math.abs(f[1]-y)<30+m)||Q.some(q=>Math.hypot(q[0]-x,(q[1]-y)/S)<(west?46:66)))continue;Q.push([x,y]);grove(x,y,west?3+Math.floor(R()*4):1+Math.floor(R()*3),west?18:12,8,rr(.3,.7),west?.5:.44)}}
+for(const[x,y]of[[1120,770],[1230,850],[1095,840]])grove(x,y,5,18,8,.5,.5);
+// ---------- a little traffic
+for(const l of roads)for(let i=0;i<Math.min(7,l.length/3);i++){const q=along(l,rr(.05,.95));if(!inD(q[0],q[1]))continue;(R()<.35?bus:car)(q[0],q[1]+2,q[2],pick(['#d8443c','#f2f0ea','#f0b636','#3a6fa8',SAF]),.42)}

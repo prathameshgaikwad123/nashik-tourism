@@ -1,6 +1,6 @@
 /* Painted map of Nashik and Trimbak. World px (X,Y) are picture positions on the ground; everything is modelled in 3D and lit once. */
 THREE.ColorManagement.enabled=false;
-const W=4100,OX=-800,H=2280,EL=41*Math.PI/180,S=Math.sin(EL),CO=Math.cos(EL),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const[W,OX,H]=window.DIM||[4100,-800,2280],EL=41*Math.PI/180,S=Math.sin(EL),CO=Math.cos(EL),V=(x,y,z)=>new THREE.Vector3(x,y,z);
 let sd=7;const R=()=>{sd=(sd*1664525+1013904223)%4294967296;return sd/4294967296},rr=(a,b)=>a+(b-a)*R(),pick=a=>a[Math.floor(R()*a.length)];
 const pos=[],nor=[],col=[];const cc=c=>new THREE.Color(c);
 function put(g,m,c,j=.02,grad=0){ // merge geometry with flat normals, per-face colour drift

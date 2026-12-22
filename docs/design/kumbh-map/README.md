@@ -19,3 +19,16 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 - The family card is drawn in the visitor's browser. Phone numbers are kept only in that browser and never sent.
   Its Marathi and Hindi lines need a native reader's check before launch.
 - Lettering font: Patrick Hand SC (SIL Open Font License), `ph.woff2`.
+
+## The district map and the walker
+
+- `geo-district.js`, `district.js`, `district.html`: the whole Nashik district at one true scale (18 px to the km). The district,
+  its 15 talukas, rivers, lakes and roads are OpenStreetMap data (ODbL 1.0). The Godavari east of 74.07E is Natural Earth
+  (public domain) and coarser. Landmark models are enlarged but stand on their real positions.
+  Build: `node render.js 2 district && python3 post.py district && python3 slice.py district`.
+- `ground.js`: brushes and the renderer, shared by both paintings.
+- `walker.js`: draws the pilgrim who shows where the visitor is (`site/img/walker.webp`): walk and run in eight directions, and a wave.
+- The live location uses the browser's own location service, only after the visitor asks. It is never stored or sent. City positions
+  are pulled towards the enlarged landmarks (`warp` in `page.html`); the text and distances always use the real coordinates.
+  It needs HTTPS and does not work inside the preview frame, which offers a demo walk instead.
+- `node check-walk.js`: tests the district map, zooming between the maps, and the walker with pretend phone positions.

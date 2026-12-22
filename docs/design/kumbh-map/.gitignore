@@ -1,5 +1,9 @@
-node_modules
-t/
-map.png
-s.png
 __pycache__/
+district.png
+ds.png
+map.png
+node_modules
+s.png
+t/
+td/
+walker.png
