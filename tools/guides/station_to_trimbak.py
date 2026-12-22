@@ -32,6 +32,7 @@ def build():
     <h2 id="which-station">Which station do you mean?</h2>
     <p>Nashik Road (also written Nasik Road) is the main railway station for Nashik, on the main line from Mumbai, and the one this page measures from. The Kumbh Mela Authority names four other stations near Nashik: <strong>Deolali, Odha, Kherwadi and Kasbe Sukene</strong> (its How to Reach and Local Transport Guide pages, last updated 11 December 2026) %(auth)s. We have measured none of these against Trimbakeshwar, so the figure above does not apply if you arrive at one of them. Ask for the right station when you book, and check a maps app for your own start.</p>
 
+    <p><strong>Driving directions on Google Maps:</strong> %(outbound)s &middot; %(inbound)s. For a return train, check the drop-off point and allow time to reach the platform. <a href="#how-do-you-get-from-the-station-to-the-cbs">Taking the bus via CBS?</a></p>
     <h2 id="which-option-should-you-choose">Which way should you go from the station?</h2>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Table: Options from Nashik Road station to Trimbakeshwar">
     <table class="key-facts"><caption>Options from Nashik Road station to Trimbakeshwar</caption>
@@ -55,7 +56,7 @@ def build():
     <p>Google Maps showed 1 hr 15 min to 1 hr 21 min by road from the station on the late morning of 22 November 2026; times vary with traffic. Add a buffer for the change at the CBS if you go by bus. We have no verified bus timetable. On busy days the time can be much longer.</p>
 
     <h2 id="what-changes-during-kumbh-mela-2027">What changes during Kumbh Mela 2027?</h2>
-    <p>Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located). The Authority says how to continue from each station, with pick-up points, buses and shuttles, will be published closer to the Mela, and that Nashik&ndash;Trimbakeshwar travel will be part of its transport plan; none of that is published yet. Expect crowds at the station and on the road on the Amrut Snan (Amrut Snan) dates, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> and the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> before you travel. If arranging a private car, check the <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">listed parking and approach roads</a>; a station pickup does not guarantee ghat access.</p>
+    <p>Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located). The Authority says how to continue from each station, with pick-up points, buses and shuttles, will be published closer to the Mela, and that Nashik&ndash;Trimbakeshwar travel will be part of its transport plan; none of that is published yet. Expect crowds at the station and on the road on the Amrut Snan (Amrit Snan) dates, and check <a href="/kumbh-mela-2027/live-updates/">live updates</a> and the <a href="/kumbh-mela-2027/">Kumbh Mela 2027 hub</a> before you travel. If arranging a private car, check the <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">listed parking and approach roads</a>; a station pickup does not guarantee ghat access.</p>
 
     <h2 id="plan-the-rest-of-your-trip">Plan the rest of your trip</h2>
     <ul>
@@ -67,6 +68,7 @@ def build():
       <li><a href="/transport/">Transport hub</a></li>
     </ul>
 """ % {"table": common.matrix(["station", "cbs"], "Road distance to Trimbakeshwar: Nashik Road station compared with the CBS"),
+       "outbound": common.drive_link(st, "Station to temple"), "inbound": common.drive_link(st, "Temple to station", reverse=True),
        "measured": common.how_we_measured(), "cbs": h["cbsKm"], "drive": h["cbsTime"], "auth": aeo.claim("reported", short=True),
        "erail": ext_link("https://erail.in/info/nasik-road-railway-station-NK", "erail", item="erail-nashik-road")}
     body += aeo.source_list([

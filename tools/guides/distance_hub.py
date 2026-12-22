@@ -33,7 +33,9 @@ def build():
     <h2 id="how-far-is-trimbakeshwar-from-nashik">How far is it from Nashik to Trimbakeshwar, by starting point?</h2>
     <p>The distance depends on where in Nashik you start. Nashik Road railway station is further than the city centre. Every figure below shows its own status: <strong>Verified</strong> means our editor measured it on Google Maps (driving, 22 November 2026; times vary with traffic); <strong>Reported</strong> means the named sources publish it but our editor has not measured it; <strong>Sources differ</strong> means the published figures disagree and we show all of them; <strong>Check before you go</strong> marks a figure we could not confirm.</p>
     <h3 id="which-nashik">Which &ldquo;Nashik&rdquo; do you mean: the city or the railway station?</h3>
-    <p>Most of the distance is the same road; what changes is where you start. From the city centre (CBS) it is about %(cbs)s km. From <strong>Nashik Road railway station</strong>, which is the station most travellers arrive at and sits further out, it is about %(st)s km. The Kumbh Mela Authority gives a general figure of about 28 km, or 28 to 30 km, between Nashik and Trimbakeshwar without saying where in Nashik it starts (its FAQ and Local Transport Guide, read on 15 December 2026) %(auth)s.</p>
+    <p><strong>Arriving by train?</strong> Use the %(st)s km route from Nashik Road railway station. The shorter %(cbs)s km route starts at the Central Bus Stand (CBS). <a href="/transport/nashik-road-station-to-trimbakeshwar/#how-do-you-get-from-the-station-to-the-cbs">See how to change buses at CBS</a>.</p>
+    <p><strong>Driving to Trimbakeshwar?</strong> Open Google Maps from %(from_station)s, %(from_cbs)s or %(from_ramkund)s.</p>
+    <p>The Kumbh Mela Authority gives a general figure of about 28 km, or 28 to 30 km, between Nashik and Trimbakeshwar without saying where in Nashik it starts (its FAQ and Local Transport Guide, read on 15 December 2026) %(auth)s.</p>
     %(chooser)s
     <p>The full table below adds the airport, Mumbai, Pune, Shirdi, Igatpuri and other starting points, with the status and source of every figure.</p>
     %(matrix)s
@@ -41,7 +43,8 @@ def build():
     <p>For nine starting points we have a full guide: <a href="/transport/mumbai-to-trimbakeshwar/">Mumbai to Trimbakeshwar</a>, <a href="/transport/pune-to-trimbakeshwar/">Pune to Trimbakeshwar</a>, <a href="/transport/nashik-cbs-to-trimbakeshwar/">Nashik CBS to Trimbakeshwar</a>, <a href="/transport/igatpuri-to-trimbakeshwar/">Igatpuri to Trimbakeshwar</a>, <a href="/transport/nashik-road-station-to-trimbakeshwar/">Nashik Road railway station to Trimbakeshwar</a>, <a href="/transport/trimbakeshwar-to-panchavati-ramkund/">Trimbakeshwar to Panchavati and Ramkund</a>, <a href="/transport/shirdi-to-trimbakeshwar/">Shirdi to Trimbakeshwar</a>, <a href="/transport/nashik-airport-to-trimbakeshwar/">Nashik airport to Trimbakeshwar</a> and <a href="/transport/trimbakeshwar-to-sula-vineyards/">Trimbakeshwar to Sula Vineyards</a>.</p>
 
     <h2 id="is-the-distance-the-same-in-both-directions">Is Nashik to Trimbakeshwar the same distance as Trimbakeshwar to Nashik?</h2>
-    <p>Yes. Both journeys use the same road, so the kilometres are the same. The <em>time</em> can differ, because it depends on traffic, the time of day and where in Nashik you start or finish. On busy festival and Amrut Snan days, allow far longer in either direction.</p>
+    <p>For the same route in reverse, the distance is the same. Traffic and diversions can change the route and travel time, especially on Amrut Snan days.</p>
+    <p><strong>Returning from Trimbakeshwar?</strong> Choose your destination on Google Maps: %(to_station)s, %(to_cbs)s or %(to_ramkund)s. For a train connection, allow extra time to reach your platform.</p>
 
     <h2 id="quick-answers-in-hindi-and-marathi">Quick answers in Hindi and Marathi</h2>
     <div class="lang-block" lang="mr">
@@ -116,6 +119,12 @@ def build():
       %(hotel)s
     </div>
 """ % {
+        "from_station": common.drive_link(station, "Nashik Road railway station"),
+        "to_station": common.drive_link(station, "Nashik Road railway station", reverse=True),
+        "from_cbs": common.drive_link(cbs, "Nashik CBS"),
+        "to_cbs": common.drive_link(cbs, "Nashik CBS", reverse=True),
+        "from_ramkund": common.drive_link(common.row("ramkund"), "Ramkund"),
+        "to_ramkund": common.drive_link(common.row("ramkund"), "Ramkund", reverse=True),
         "matrix": common.matrix(), "measured": common.how_we_measured(), "chooser": common.chooser(),
         "auth": aeo.claim("reported", short=True),
         "cbs": h["cbsKm"], "st": h["stationKm"],
