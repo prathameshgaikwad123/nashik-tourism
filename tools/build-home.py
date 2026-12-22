@@ -241,8 +241,9 @@ def main():
     html = pagekit.render(
         "/", "Nashik Tourism: what you need to know about Nashik right now",
         "An independent, verified guide to Nashik: search destinations, see the latest updates, plan a trip and follow Simhastha Kumbh Mela 2027, with a source and a last-checked date on every fact.",
-        body, css=css, jsonld=ld, raw_title=True, page_type="WebPage",
-        extra_head='<link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />')
+        body, css=css, jsonld=ld, raw_title=True, page_type="WebPage", defer_fonts=True,
+        extra_head='<link rel="preload" as="image" href="%s" media="(max-width: 600px)" fetchpriority="high" />\n  ' % HERO_IMG.replace("w_1600/", "w_640/") +
+        '<link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />')
     # The home page's WebPage node is described by the TouristDestination.
     pagekit.write("/", html)
     print("home built (phase: %s)" % prof["id"])

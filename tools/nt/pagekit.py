@@ -22,6 +22,11 @@ OG_ALT = "The Godavari riverfront at Nashik at dusk"
 
 # Montserrat and Lato carry no Devanagari. Marathi pages (and only those) load a Devanagari-capable family,
 # and style.css re-points --font-display / --font-body at it under :lang(mr).
+FONTS_URL = "https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap"
+FONTS = '<link rel="stylesheet" href="%s" />' % FONTS_URL
+# Does not block first paint: text renders in the metric-matched fallbacks (style.css), then swaps.
+DEFERRED_FONTS = ('<link rel="stylesheet" href="%s" media="print" onload="this.media=\'all\'" />\n'
+                  '  <noscript>%s</noscript>' % (FONTS_URL, FONTS))
 DEVANAGARI_FONT = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" />')
 
 
@@ -71,7 +76,7 @@ def page_head(title, lede=None, crumbs=None, eyebrow=None, extra="", bc_label="B
 
 
 def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, og_image=None,
-           og_alt=None, robots="index, follow, max-image-preview:large", extra_head="",
+           og_alt=None, robots="index, follow, max-image-preview:large", extra_head="", defer_fonts=False,
            analytics=True, page_type="WebPage", modified=None, published=None, name=None,
            raw_title=False, preload_css=None, lang="en", og_size=(1200, 630)):
     url = SITE + path
@@ -134,7 +139,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap" />
+  %(fonts)s
   <link rel="stylesheet" href="/style.css" />%(extra_head)s
 
   <script type="application/ld+json">
@@ -159,7 +164,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
 </body>
 </html>
 """ % {"lang": lang, "locale": {"mr": "mr_IN", "hi": "hi_IN"}.get(lang, "en_IN"), "title": esc(full_title), "desc": esc(description), "url": url, "robots": robots,
-       "og": esc(og), "alt": esc(alt), "ogw": og_size[0], "ogh": og_size[1], "extra_head": ("\n  " + extra_head) if extra_head else "",
+       "og": esc(og), "alt": esc(alt), "ogw": og_size[0], "ogh": og_size[1], "fonts": DEFERRED_FONTS if defer_fonts else FONTS, "extra_head": ("\n  " + extra_head) if extra_head else "",
        "ld": ld, "style": style, "nav": chrome.nav_html(path), "body": body,
        "footer": chrome.footer_html(path), "scripts": scripts}
 
