@@ -53,9 +53,7 @@ CSS = """    .k-sec h2 { font-family: var(--font-display); font-size: clamp(1.3r
 
 SOURCES = ["ntka", "divcom-gr", "divcom-approvals", "dgipr", "pib"]
 
-QUICK_ANSWER = ("The Nashik Kumbh Mela 2027 (Simhastha) opens with the Dhwajarohan (flag-hoisting) on 31 October 2026 and ends on 24 July 2028. "
-                "The Amrut Snan (also spelled Amrut Snan) dates are 2 August, 31 August, 11 September (Ramtirth, Nashik) and 12 September "
-                "2027 (Trimbakeshwar), per the Authority&rsquo;s official FAQ. No general-visitor pass has been announced.")
+QUICK_ANSWER = "Nashik Kumbh Mela 2027 runs from 31 October 2026 to 24 July 2028. The <a href=\"https://simhasthamahakumbh.maharashtra.gov.in/amrut-snan-calendar-2027\">official Amrut Snan calendar</a> lists 2 August and 31 August 2027 for the first two baths. The third bath falls on 11 September at Ramtirth, Nashik, and 12 September at Kushavarta Tirth, Trimbakeshwar."
 
 GUIDES = [
     ("Dates", "All Kumbh Mela 2027 snan dates", "The full calendar of bathing dates in our earlier guide.", "/blog/kumbh-mela-2027-all-snan-dates/"),
