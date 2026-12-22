@@ -24,7 +24,7 @@ def build():
         "lede": "Two of Maharashtra's best-known pilgrimages, about a morning's drive apart: the route, the time, and how to travel.",
         "quick": ("Shirdi to Trimbakeshwar is about %s km by road via Sinnar and Nashik, roughly %s in normal traffic and %s on weekends or festival days, "
                   "as reported by a cab operator (4 October 2026). Our editor has not measured it on Google Maps. A pre-booked cab is the simplest choice; check a live map first." % (km, tm, busy)),
-        "intro": """<p>Many pilgrims combine Shirdi and Trimbakeshwar (also written Trimbak or Tryambakeshwar) on one trip. This guide covers the road between them via Sinnar and Nashik. The lead figure is a cab operator&rsquo;s published figure, so it is marked <strong>Reported</strong>, not Verified; other published figures are listed lower on the page. The full table for other starting points is in the <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance guide</a>.</p>""",
+        "intro": """<p>Travelling both ways in one day? Use the <a href="#return-planner">return planner and driving directions</a> to work out when to leave Trimbakeshwar (also called Trimbak or Tryambakeshwar). The lead figure is a cab operator&rsquo;s published figure, so it is marked <strong>Reported</strong>, not Verified; other published figures are listed lower on the page. The full table for other starting points is in the <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance guide</a>.</p>""",
         "h_far": "How far is Trimbakeshwar from Shirdi?",
         "caption": "Road distance to Trimbakeshwar from Shirdi: reported figure",
         "far_extra": """<p>About %s km by road via Sinnar and Nashik, and about %s in normal traffic (%s on weekends or festival days), according to %s, a cab operator (page dated %s, accessed %s) %s. It is not a Google Maps measurement by our editor. Trimbakeshwar to Shirdi is the same road in the other direction.</p>
@@ -39,6 +39,19 @@ def build():
         ],
         "long": """<p>The cab operator reports about %s in normal traffic and %s on weekends or festival days %s. We have not timed the journey ourselves. Allow more for tolls, the Nashik city stretch, a meal and a darshan queue at Trimbakeshwar, and far more on Amrut Snan days. If you want to be back in Shirdi the same day, do not leave the return to chance: confirm the last bus or agree a return cab first. If staying overnight for Kumbh, compare properties in the <a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">Stay Finder</a> and use your own accommodation and transport quotes in the <a href="/kumbh-mela-2027/plan-my-trip/#trip-budget">trip budget calculator</a>.</p>""" % (tm, busy, reported),
         "plan": """
+    <h2 id="return-planner">When should I leave Trimbakeshwar to get back to Shirdi?</h2>
+    <p>Before travelling for darshan, check the <a href="https://www.trimbakeshwartrust.com/news_feed_grid">temple Trust notices</a> for your date. A route can be open while the temple is closed.</p>
+    <p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Shirdi+Maharashtra&amp;destination=Trimbakeshwar+Maharashtra&amp;travelmode=driving">Shirdi to Trimbakeshwar on Google Maps</a> &middot; <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Trimbakeshwar+Maharashtra&amp;destination=Shirdi+Maharashtra&amp;travelmode=driving">Return drive to Shirdi</a></p>
+    <p>Set your exact drop-off point on the return map. Work backwards from when you need to arrive in Shirdi. Subtract the return drive and extra time for stops, traffic and parking. Allow time to walk from the temple to your vehicle before departure.</p>
+    <div id="shirdi-return" hidden>
+      <div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))">
+        <label>Arrive in Shirdi by (IST)<input type="time" required style="display:block;width:100%;box-sizing:border-box;min-height:48px;font-size:1rem"></label>
+        <label>Return drive (minutes)<input type="number" min="1" max="1439" required inputmode="numeric" style="display:block;width:100%;box-sizing:border-box;min-height:48px;font-size:1rem"></label>
+        <label>Extra time (minutes)<input type="number" min="0" max="1439" required inputmode="numeric" style="display:block;width:100%;box-sizing:border-box;min-height:48px;font-size:1rem"></label>
+      </div>
+      <p role="status" aria-live="polite"></p>
+    </div>
+    <script src="/shirdi-return.js" defer></script>
     <h2 id="break-the-journey">Can you break the journey on the way?</h2>
     <p>The route reported for this trip runs via Sinnar and Nashik, so Sinnar is the natural place to stop if you want a break. Our guides to <a href="/blog/gondeshwar-temple-sinnar-panchayatana-architecture/">Gondeshwar Temple</a> and the <a href="/blog/gargoti-museum-sinnar-family-guide/">Gargoti Museum</a>, both in Sinnar, give the sources&rsquo; figures for how far Sinnar is from Nashik city (about 28 to 32 km, reported and not measured by us, and the sources differ). Add the stop to your cab fare and time before you leave.</p>
     <p>If you would rather use public transport for the Shirdi&ndash;Nashik leg and change at Nashik, see <a href="/blog/nashik-to-shirdi-bus-travel-guide/">Nashik to Shirdi by bus</a>: it sets out what the Shirdi temple trust and an independent route guide say about the state bus (about 85 km and 2 to 2.5 hours, reported), and what to confirm on the MSRTC portal. The Nashik&ndash;Trimbakeshwar leg is in the <a href="/blog/trimbakeshwar-to-nashik-distance-route/">distance guide</a>.</p>""",
