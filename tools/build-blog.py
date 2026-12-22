@@ -38,9 +38,7 @@ SITE = "https://nashiktourism.com"
 OUT = os.path.join(P.ROOT, "blog", "index.html")
 
 TITLE = "Nashik Travel Guides &amp; Kumbh Mela 2027 Articles"
-META = ("Every guide on NashikTourism.com in one place: Kumbh Mela 2027, getting to "
-        "Nashik, where to stay, what it costs, the best time to visit, and the "
-        "temples, caves and vineyards worth your time.")
+META = "Browse Nashik guides to temples, caves, vineyards and Kumbh Mela 2027. Compare routes, places to stay, travel costs and seasons."
 
 CSS = """    .blog-hero { background: var(--dark); padding: 8rem var(--gutter) 3.5rem; }
     .blog-hero h1 { font-family:var(--font-display); font-size:var(--t-h1); font-weight:900; color:#fff; letter-spacing:var(--ls-display); line-height:1.08; margin:0.4rem 0 0.9rem; }

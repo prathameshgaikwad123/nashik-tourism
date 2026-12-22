@@ -70,7 +70,7 @@ def build():
   <div class="press-gallery">%(gallery)s</div>
 
   <h2 id="embed">Embed the Kumbh snan dates</h2>
-  <p>A small card with the four Amrut Snan dates and their status labels. Copy the snippet from the <a href="/kumbh-mela-2027/#embed-box-h">Kumbh hub</a>; the card is <a href="/embed/kumbh-2027-dates/" rel="nofollow">here</a>.</p>
+  <p>A small card with the four Amrut Snan dates and their status labels. <a href="/kumbh-mela-2027/#embed-box-h">Get the calendar embed code</a>.</p>
 </div></div></section>
 """ % {"facts": facts_html(), "contact": contact, "gallery": gallery}
     html = pagekit.render(PATH, "Press: for journalists, bloggers and partners",

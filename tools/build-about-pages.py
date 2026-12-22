@@ -67,7 +67,7 @@ def editorial_team_page():
     ld = [{"@type": "AboutPage", "@id": SITE + a["path"] + "#webpage", "about": {"@id": aeo.author_id()}},
           aeo.author_ld(), aeo.organization_ld()]
     html = pagekit.render(a["path"], "Editorial team: how NashikTourism.com researches and verifies",
-                          "How the NashikTourism.com Editorial Team researches, verifies and updates its Nashik guides: official sources first, a status on every claim, dated updates and logged corrections.",
+                          "See how the NashikTourism.com editorial team checks official sources, labels unconfirmed travel details and records corrections.",
                           body, crumbs=[("Home", "/"), ("About", "/about/"), ("Editorial team", a["path"])], css=CSS, jsonld=ld, raw_title=True,
                           page_type="AboutPage")
     pagekit.write(a["path"], html)
