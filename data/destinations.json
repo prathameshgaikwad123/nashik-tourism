@@ -506,9 +506,11 @@
       "cta": "Explore Igatpuri",
       "name": "Igatpuri",
       "title": "Igatpuri – Visitor Guide",
-      "kicker": "Nature &middot; Weekend",
-      "img": "v1775450992/rajesh-kumar-D4dUzlj2LXk-unsplash_1_tinvb7.jpg",
-      "alt": "Green hills and low cloud in the Western Ghats near Igatpuri",
+      "kicker": "Nature &middot; Weekend &middot; Illustration",
+      "img": null,
+      "unsplash": null,
+      "local": "/img/hero/igatpuri",
+      "alt": "Illustration of the Western Ghats in the monsoon: misty green hills with waterfalls above a lake.",
       "lede": "Igatpuri sits in the Western Ghats in Nashik district &mdash; hills, reservoirs and, through the monsoon, a great deal of water and green. This is the part of the district people come to for the landscape rather than the temples.",
       "why": [
         "The Ghats change completely with the season here. Through the monsoon and just after, the hills are green, the streams are running and the cloud sits low over everything. It is a genuinely different landscape from the plain around Nashik city.",
@@ -599,9 +601,10 @@
       ],
       "images": [
         {
-          "cloudinary": "v1775450992/rajesh-kumar-D4dUzlj2LXk-unsplash_1_tinvb7.jpg",
+          "cloudinary": null,
           "unsplash": null,
-          "alt": "Green hills and low cloud in the Western Ghats near Igatpuri"
+          "local": "/img/hero/igatpuri-hero.webp",
+          "alt": "Illustration of the Western Ghats in the monsoon: misty green hills with waterfalls above a lake."
         }
       ],
       "location": {
@@ -643,9 +646,11 @@
       "cta": "Explore Bhandardara",
       "name": "Bhandardara",
       "title": "Bhandardara – Arthur Lake, Randha Falls and Fireflies",
-      "kicker": "Nature &middot; Weekend",
-      "img": "v1775450992/rajesh-kumar-D4dUzlj2LXk-unsplash_1_tinvb7.jpg",
-      "alt": "Green hills and low cloud in the Western Ghats near Igatpuri",
+      "kicker": "Nature &middot; Weekend &middot; Illustration",
+      "img": null,
+      "unsplash": null,
+      "local": "/img/hero/bhandardara",
+      "alt": "Illustration of a hill-ringed lake at sunset, with water spilling over a stone dam.",
       "lede": "Bhandardara is a lake and waterfall area in the Western Ghats, in Akole taluka of Ahilyanagar district just beyond the Nashik district line &mdash; Arthur Lake, Randha Falls, Umbrella Falls in the monsoon and a firefly season before it.",
       "why": [
         "Bhandardara is the lake-and-waterfall counterpart to Igatpuri's hills: Arthur Lake, Randha Falls, Umbrella Falls in the monsoon and, before it, a firefly season.",
@@ -697,9 +702,10 @@
       ],
       "images": [
         {
-          "cloudinary": "v1775450992/rajesh-kumar-D4dUzlj2LXk-unsplash_1_tinvb7.jpg",
+          "cloudinary": null,
           "unsplash": null,
-          "alt": "Green hills and low cloud in the Western Ghats near Igatpuri"
+          "local": "/img/hero/bhandardara-hero.webp",
+          "alt": "Illustration of a hill-ringed lake at sunset, with water spilling over a stone dam."
         }
       ],
       "location": {

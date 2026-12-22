@@ -42,7 +42,6 @@
     <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_560/v1775379429/steptodown.com223977_zhfdrg.jpg</image:loc></image:image>
     <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_560/v1775367941/steptodown.com803697_wj0xe2.jpg</image:loc></image:image>
     <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_560/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg</image:loc></image:image>
-    <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_560/v1775450992/rajesh-kumar-D4dUzlj2LXk-unsplash_1_tinvb7.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://nashiktourism.com/plan-your-trip/</loc>
@@ -610,8 +609,7 @@
   <url>
     <loc>https://nashiktourism.com/discover-nashik/igatpuri/</loc>
     <lastmod>2026-12-08</lastmod>
-    <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,w_1200,h_630/v1775450992/rajesh-kumar-D4dUzlj2LXk-unsplash_1_tinvb7.jpg</image:loc></image:image>
-    <image:image><image:loc>https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_16:9,w_1280/v1775450992/rajesh-kumar-D4dUzlj2LXk-unsplash_1_tinvb7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nashiktourism.com/img/hero/igatpuri-og.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nashiktourism.com/discover-nashik/kushavarta-kund/</loc>
