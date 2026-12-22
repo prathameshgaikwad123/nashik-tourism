@@ -42,3 +42,13 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
   Harangaon, Bhivtas, Nastanpur, Hatgad, Kanchana, Galna and Malegaon Fort have no guide on the site yet; verify them before launch.
 - Road distances (`KM` in `page.html`) are the ones the site's own guides give. All others are straight lines and say so.
 - `node check-more.js`: tests the snan dates, full screen, distances, every taluka and the posters.
+
+## Passport and downloads
+
+- The passport has 26 stamps. A stamp comes by itself when the live location is close to a place (`NEARM` in `page.html`), or by hand
+  for a past visit, without a date. Stamps are kept in localStorage (`nk-pass`), never sent. The demo walk never writes to it.
+  The arrival date uses the visitor's own clock; follow the site's rules for time when this becomes a real page.
+- Harangaon, Malegaon Fort and Nastanpur have no exact position, so they can only be stamped by hand.
+- The download window offers an HD image (2923 x 4135 JPG) and an A4 PDF. The follow links come first but the files are never locked:
+  Meta's spam policy does not allow "requiring users to engage (likes, shares, follows)" to get content, and a site cannot check a follow.
+  https://transparency.meta.com/policies/community-standards/spam/
