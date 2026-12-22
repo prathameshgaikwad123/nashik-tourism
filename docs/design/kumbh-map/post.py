@@ -2,7 +2,7 @@
 import json,sys,numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as gf, map_coordinates as mc
-i=json.load(open('t/i.json'));k=i['k'];W,H=int(3000*k),int(1900*k);im=Image.new('RGB',(W,H))
+i=json.load(open('t/i.json'));k=i['k'];W,H=int(4100*k),int(2280*k);im=Image.new('RGB',(W,H))
 for n,(x,y) in enumerate(i['l']): im.paste(Image.open(f't/{n}.png').convert('RGB'),(x,y))
 a=np.asarray(im).astype(np.float32);r=np.random.default_rng(4);N=lambda s:(lambda q:q/q.std())(gf(r.standard_normal((H,W)).astype(np.float32),s))
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);dx=N(5*k)*.5*k+N(1.4*k)*.13*k;dy=N(5*k)*.5*k+N(1.4*k)*.13*k

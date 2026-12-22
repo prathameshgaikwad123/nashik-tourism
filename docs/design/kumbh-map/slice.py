@@ -1,12 +1,13 @@
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor as X
 m=Image.open('map.png');J=[]
-J.append((m.resize((1000,633),3),'s',70));J.append((m.resize((3000,1900),3),'m',80))
+J.append((m.resize((1367,760),3),'s',70));J.append((m.resize((3300,1835),3),'m',80))
 for y in range(4):
-    for x in range(4):J.append((m.crop((x*1500,y*950,x*1500+1500,y*950+950)),f'h{y}{x}',80))
-T=dict(ramkund=(1795,775,520),kushavarta=(300,1140,430),trimbak=(478,840,480),kalaram=(2170,610,470),sita=(2365,600,260),naro=(2055,940,280),kapal=(1660,480,270),sadhu=(2570,850,480),brahma=(410,480,700),anjan=(890,1270,460),caves=(1370,1555,400),fall=(1330,590,230),dam=(1050,460,440),sula=(1130,850,470),station=(2190,1500,440),bus=(1430,1070,360),air=(2610,375,430),procession=(2280,905,330),road=(1330,1430,420))
+    for x in range(4):J.append((m.crop((x*2050,y*1140,x*2050+2050,y*1140+1140)),f'h{y}{x}',80))
+T=dict(ramkund=(2205,905,500),kushavarta=(505,1555,330),trimbak=(530,1265,380),kalaram=(2580,810,430),sita=(2788,835,250),naro=(2475,1060,260),kapal=(1985,750,250),sadhu=(2675,1135,330),brahma=(280,1365,470),anjan=(705,1430,300),caves=(1830,1855,400),fall=(1500,880,230),dam=(940,740,440),sula=(950,1070,400),station=(2745,1670,420),bus=(1920,1215,360),air=(2990,190,430),procession=(2540,1000,300),road=(1590,1880,420))
 for k,(x,y,w) in T.items():
+    x+=800
     h=w*.62;J.append((m.crop([int(2*v) for v in(max(0,x-w/2),y-h/2,max(0,x-w/2)+w,y+h/2)]).resize((640,397),3),'t-'+k,80))
 def sv(j):j[0].save(f'site/img/{j[1]}.webp',quality=j[2],method=5)
 with X(4) as e:list(e.map(sv,J))
-m.resize((1800,1140),3).save('s.png')
+m.resize((1815,1009),3).save('s.png')
