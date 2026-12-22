@@ -16,7 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import content, lifecycle, pagekit, render, store  # noqa: E402
+from nt import content, lifecycle, pagekit, render, store, visit_status  # noqa: E402
 
 CSS = """    .now-sec h2 { font-family: var(--font-display); font-size: clamp(1.2rem, 4vw, 1.5rem); font-weight: 800; letter-spacing: var(--ls-heading); color: var(--ink); margin-bottom: var(--s-1); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
     .now-sec .none { color: var(--stone-ink); line-height: 1.6; background: var(--white); border: 1px dashed var(--border-strong); border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); }
@@ -26,6 +26,8 @@ CSS = """    .now-sec h2 { font-family: var(--font-display); font-size: clamp(1.
     .emerg { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); background: var(--white); border: 1px solid var(--border-strong); border-left: 4px solid var(--saffron-deep); border-radius: 0 var(--r-lg) var(--r-lg) 0; padding: var(--s-4) var(--s-5); }
     .emerg strong { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: var(--ink); }
     .emerg p { flex: 1 1 14rem; font-size: 0.92rem; line-height: 1.5; color: var(--body-clr); }"""
+
+CSS += visit_status.CSS
 
 SECTIONS = [
     ("kumbh", "Kumbh Mela", ["Kumbh"], "/kumbh-mela-2027/live-updates/", "All Kumbh live updates"),
@@ -74,7 +76,7 @@ def main():
     if e112:
         emerg = """<div class="emerg"><strong>%s</strong><p>India&rsquo;s single emergency number. %s Source: %s.</p></div>""" % (
             render.esc(e112["display"]), render.fact_badge(e112["status"], e112.get("verifiedAt")), render.fact_source_html(e112))
-    nav = "".join('<li><a href="#%s">%s</a></li>' % (i, l) for i, l in [("weather", "Weather"), ("n-kumbh", "Kumbh"), ("n-transport", "Transport"), ("n-tourism", "Tourism"), ("events", "Events"), ("emergency", "Emergency")])
+    nav = "".join('<li><a href="#%s">%s</a></li>' % (i, l) for i, l in [("visit-checks", "Access"), ("weather", "Weather"), ("n-kumbh", "Kumbh"), ("n-transport", "Transport"), ("n-tourism", "Tourism"), ("events", "Events"), ("emergency", "Emergency")])
     head = pagekit.page_head(
         "Nashik Now",
         "What you need to know in Nashik right now &mdash; weather, verified updates, transport, the Kumbh and events, every item with the time it was last updated.",
@@ -84,6 +86,7 @@ def main():
                                  caveat="Live information changes quickly. Confirm anything important with the official source before acting on it.")
     body = head + """
 <nav class="sec-nav" aria-label="On this page" data-section-nav><ul>%(nav)s</ul></nav>
+%(visits)s
 <section class="sec now-sec" aria-labelledby="weather"><div class="inner">
   <h2 id="weather">Weather</h2>
   <p class="sec-sub">Model-based data from Open-Meteo, shown with its fetch time. For official forecasts and weather warnings use the India Meteorological Department.</p>
@@ -105,7 +108,7 @@ def main():
 </div></section>
 <section class="sec"><div class="inner">%(verify)s</div></section>
 <script src="/now.js" defer></script>
-""" % {"nav": nav, "sections": "\n".join(sec_html), "events": ev_html, "emerg": emerg, "verify": verify}
+""" % {"nav": nav, "visits": visit_status.section(store.load("visit-checks"), content.live_updates(when=built), built), "sections": "\n".join(sec_html), "events": ev_html, "emerg": emerg, "verify": verify}
     html = pagekit.render(
         "/nashik-now/", "Nashik Now: weather, updates and what's on, with timestamps",
         "What you need to know in Nashik right now: weather, verified updates, transport, Kumbh Mela status and events. Every item shows when it was last updated.",

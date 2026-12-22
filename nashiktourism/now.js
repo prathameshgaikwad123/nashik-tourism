@@ -152,3 +152,17 @@
     })
     .catch(function () { clearTimeout(timer); showFail(); });
 })();
+
+// The displayed order ends at midnight IST, even if the next build is delayed.
+(function () {
+  'use strict';
+  document.querySelectorAll('[data-visit-until]').forEach(function (order) {
+    var end = Date.parse(order.getAttribute('data-visit-until'));
+    function expire() {
+      var remaining = end - Date.now();
+      if (!(remaining > 0)) { order.hidden = true; return; }
+      window.setTimeout(expire, Math.min(remaining, 86400000));
+    }
+    expire();
+  });
+})();
