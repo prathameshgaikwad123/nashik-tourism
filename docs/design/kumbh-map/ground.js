@@ -1,6 +1,7 @@
 /* Shared by the city and district paintings: the ground canvas, brushes, lettering and the final render. */
 const inside=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
-const near=(X,Y,l)=>{let m=1e9;for(let i=0;i<l.length;i+=2)m=Math.min(m,Math.hypot(l[i][0]-X,(l[i][1]-Y)/S));return m};
+// distance on the ground from a point to a line, measured to the pieces between its points
+const near=(X,Y,l)=>{let m=1e9;const d=l.length>60?2:1,n=l.length-1;for(let i=0;i<n;i+=d){const a=l[i],b=l[Math.min(n,i+d)],px=X-a[0],py=(Y-a[1])/S,vx=b[0]-a[0],vy=(b[1]-a[1])/S,q=vx*vx+vy*vy,t=q?Math.max(0,Math.min(1,(px*vx+py*vy)/q)):0;m=Math.min(m,Math.hypot(px-vx*t,py-vy*t))}return m};
 const K=2,cv=document.createElement('canvas');cv.width=W*K;cv.height=H*K;const g=cv.getContext('2d');g.scale(K,K);g.translate(-OX,0);
 const PAPER='#f1eee6';g.fillStyle=PAPER;g.fillRect(OX,0,W,H);
 const path=l=>{g.beginPath();l.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]))};

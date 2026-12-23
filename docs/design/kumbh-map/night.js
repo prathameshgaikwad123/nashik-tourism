@@ -25,7 +25,7 @@ function nightfall(D){const n0=pos.length;
   if(r.k=='stall'){orb(wp(r.M,0,9,23,r.dz),1.8*s,[1,.92,.66]);light(wp(r.M,0,12,20,r.dz),23*s,1.15,LAMPC)}
   if(r.k=='boat'){orb(wp(r.M,22,0,15,r.dz),1.9*s,[1,.85,.45]);light(wp(r.M,22,0,14,r.dz),24*s,.9,FLAME,'b')}
   if(r.k=='car'){for(const b of[-5,5])orb(wp(r.M,r.a[0],b,8,r.dz),1.5*s,[1,.95,.8]);light(wp(r.M,r.a[0]+18,0,9,r.dz),19*s,.95,[1,.93,.76]);light(wp(r.M,-r.a[0]-5,0,8,r.dz),8*s,.7,[1,.16,.08])}}
- if(window.nightPlace){nightPlace();return}
+ if(window.nightPlace){for(const[x,y,z,r]of[[1089,868,24,26],[1076,862,10,18],[1102,862,10,18],[1162,900,10,32],[1142,884,8,20],[1182,884,8,20],[1322,936,28,34],[1310,924,56,24]])light(V(x,z,y/S),r,1,[1,.74,.40]);nightPlace();return}
  if(D){rope(DISTRICT,7);rope(TALUKA.Trimbakeshwar,4.6,'#ff8a3c');rope(NMC,4.6,'#ff8a3c');for(const l of roads)lampsOn(l,46,8,.42,inD);
   for(const l of[god])every(l,26,(x,y,a,t)=>{if(inD(x,y))diya(V(x,1,y/S),.6,'')});return}
  rope(CITY,6);rope(TRIMBAK,6);
@@ -43,6 +43,9 @@ function nightfall(D){const n0=pos.length;
  for(let j=g0;j<g1;j++)for(const s of[-1,1])for(let k=0;k<3;k++)if((j*2+k)%3==0){const q=bank(j,s*(33+k*9));diya(V(q[0],3+k*4.6,q[1]/S),.9)}
  for(let j=g0;j<g1;j+=5)for(const s of[-1,1]){const q=bank(j,s*62);if(land(...q))post(q[0],q[1],.9)}
  for(const[x,y,L,rot]of[[2260,1172,140,-80],[2470,1300,130,-60]]){const p=river[RI(x,y)],M=at(p[0],p[1],rot);for(let i=-7;i<8;i++)for(const s of[-1,1])bulb(wp(M,i*L/15,s*15,32),1,.34)}
+ for(const[x,y,z,r]of[[1862,914,26,30],[1846,906,12,20],[1878,906,12,20],[1934,932,12,34],[1982,906,26,34],[1970,896,56,24]])light(V(x,z,y/S),r,1,[1,.74,.40]);
+ // the small scenes have lamps of their own
+ for(const[id,X,Y]of FIND)if(['tambat','rahad','jalebi','chai','misal','tulsi','film','cricket','kite','wedding','rickshaw','flowers','pind'].includes(id)){const z=id=='kite'?66:26;light(V(X-16,z,(Y+8)/S),46,.95,LAMPC);light(V(X+20,z,(Y+6)/S),40,.8,LAMPC)}
  // walls of the great temples
  const court=(M,a,b,y0,z,d=13)=>{for(let x=-a;x<=a;x+=d){bulb(wp(M,x,y0-b,z),1,.32);bulb(wp(M,x,y0+b,z),1,.32)}for(let y=-b+d;y<b;y+=d)for(const s of[-1,1])bulb(wp(M,s*a,y0+y,z),1,.32)};
  court(at(530,1330,-12,.84),124,131,14,37);court(at(2580,880,8,.92),117,122,11,33);court(at(2475,1105,-6,.74),92,83,7,26);

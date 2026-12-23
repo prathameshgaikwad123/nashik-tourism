@@ -115,3 +115,20 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 - `node check-plan.js` tests all of this, also before, on and after each date. `check-lib.js` holds what the check scripts share.
 - Outline check, 23 December 2026: our district and all 15 taluka borders were laid over the district map the owner downloaded from the Nashik government site.
   The district overlaps by 98% and the taluka lines follow each other; the small differences are about as wide as the lines on that map.
+
+## Old Nashik, villages, farms and the small scenes
+
+- `town.js`: every building, tree, farm and person between the landmarks, shared by the three maps. `TOWN` sets the mix. A wada has a black stone base,
+  timber gallery, clay tiles and four wings round an open court, after published descriptions of Sarkarwada and other Nashik wadas
+  (Sahapedia; Free Press Journal, "Sarkar Wada"; "Adaptive reuse of heritage structures: exploring wadas of Nashik city"). None is a portrait of one building.
+- `scenes.js`: 20 small scenes on the city map. `node render.js 2` writes their places to `finds.json`; `slice.py` cuts their pictures (`f-*.webp`).
+  A tap on the bare map finds one (`catch_` in `page.html`); found scenes are kept in the browser as `nk-find`. They show ordinary life, not real spots, and the page says so.
+- After a change to `town.js`, repaint all three maps, day and night. `node check-find.js` tests the scenes.
+
+## Gandhi Talav, Ramkund Chakri, Dutondya Maruti and the Gandhi memorial
+
+- Models follow the owner's photographs. Places come from the owner's Google Earth picture (north at 47 degrees left of up, 8.7 px to the metre),
+  lined up on the 16 m round building (way 361247845) and checked against the corner of the pool (relation "Ram Kund", way 55800189) in OpenStreetMap: they agree within about a metre.
+- The marble tower stands in the picture on the bank above Ramkund; on the Panchavati map it is a few metres off because Ramkund is enlarged, so it is marked approximate.
+- Sources for the text: Free Press Journal ("Demand To Rename Gandhi Lake Sparks Controversy In Nashik") and Navbharat Live (ashes immersed at Ramkund, 12 February 1948).
+  There is a public debate about renaming Gandhi Talav; check the name before launch.

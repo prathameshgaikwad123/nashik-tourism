@@ -1,7 +1,7 @@
 # buttons and headings
 Nashik Kumbh map
 नाशिक कुंभ नकाशा
-नाशिक कुंभ मानचित्र
+नाशिक कुंभ नक्शा
 
 Snan day
 स्नान दिवस
@@ -352,11 +352,11 @@ Idgah Maidan
 
 Talkuteshwar Ghat (downstream)
 टाळकुटेश्वर घाट (प्रवाहाच्या खालच्या बाजूस)
-टाळकुटेश्वर घाट (बहाव की ओर नीचे)
+टालकुटेश्वर घाट (बहाव की ओर नीचे)
 
 Bhilmal (1), Pahine (2) or Samundi (3)
 भिलमाळ (1), पहिने (2) किंवा सामुंडी (3)
-भिलमाळ (1), पहिने (2) या सामुंडी (3)
+भिलमाल (1), पहिने (2) या सामुंडी (3)
 
 Mumbai Route Inner Parking
 मुंबई मार्ग आतील पार्किंग
@@ -432,7 +432,7 @@ Ancient chambers and halls cut into a hillside south of the city.
 शहर के दक्षिण में पहाड़ी में काटी गई प्राचीन गुफाएँ।
 
 The Someshwar temple and the Dudhsagar waterfall on the Godavari, upstream of the old city.
-जुन्या शहराच्या वरच्या प्रवाहात गोदावरीवरील सोमेश्वर मंदिर आणि दूधसागर धबधबा.
+जुन्या शहरापासून गोदावरीच्या वरच्या बाजूला असलेले सोमेश्वर मंदिर आणि दूधसागर धबधबा.
 पुराने शहर से ऊपर की ओर गोदावरी पर सोमेश्वर मंदिर और दूधसागर झरना।
 
 The reservoir on the Godavari west of the city.
@@ -538,7 +538,7 @@ A twin-peaked hill fort in the Satmala range. It is a trek, so go with someone w
 
 A ground fort by the Mosam river, built in 1740 by Naro Shankar Raje Bahadur. A school uses part of it today.
 मोसम नदीकाठचा भुईकोट किल्ला, 1740 मध्ये नारो शंकर राजे बहादूर यांनी बांधला. आज त्याच्या काही भागात शाळा भरते.
-मोसम नदी के किनारे भुईकोट किला, 1740 में नारो शंकर राजे बहादुर ने बनवाया। आज इसके एक हिस्से में स्कूल चलता है।
+मोसम नदी के किनारे मैदानी किला, 1740 में नारो शंकर राजे बहादुर ने बनवाया। आज इसके एक हिस्से में स्कूल चलता है।
 
 A hill fort north of Malegaon with caves and an old Mahadev temple.
 मालेगावच्या उत्तरेला असलेला डोंगरी किल्ला. इथे गुहा आणि जुने महादेव मंदिर आहे.
@@ -1008,7 +1008,7 @@ Or tap a place on the map. The ghats are left out because they are the most crow
 
 Exact spot
 नेमकी जागा
-सही जगह
+सटीक जगह
 
 Main gate, left side
 मुख्य दरवाजा, डावी बाजू
@@ -1023,7 +1023,7 @@ Second phone number
 दूसरा फ़ोन नंबर
 
 Your family card
-तुमचे कुटुंबाचे कार्ड
+तुमच्या कुटुंबाचे कार्ड
 आपके परिवार का कार्ड
 
 Save or send the picture
@@ -1044,11 +1044,7 @@ Choose a meeting spot
 
 Agree the exact spot together
 नेमकी जागा सर्वांनी मिळून ठरवा
-सही जगह सब मिलकर तय करें
-
-Listed inner parking: {0}
-यादीतील आतील पार्किंग: {0}
-सूची में भीतरी पार्किंग: {0}
+सटीक जगह सब मिलकर तय करें
 
 Add your phone numbers
 तुमचे फोन क्रमांक लिहा
@@ -1164,8 +1160,8 @@ In your passport
 आपके पासपोर्ट में है
 
 Stamp my passport: I have been here
-शिक्का द्या: मी इथे आलो आहे
-मुहर लगाएँ: मैं यहाँ आ चुका हूँ
+शिक्का द्या: मी इथे भेट दिली आहे
+मुहर लगाएँ: मैंने यह जगह देखी है
 
 # posters
 Make a poster of this place
@@ -1589,7 +1585,7 @@ Nashik Airport
 
 Saptashrungi Gad
 सप्तशृंगी गड
-सप्तश्रृंगी गढ़
+सप्तशृंगी गढ़
 
 Gondeshwar, Sinnar
 गोंदेश्वर, सिन्नर
@@ -1668,9 +1664,9 @@ Sadhugram
 साधुग्राम
 
 # source lines
-Purple lines: Nashik city limit, from the Municipal Corporation’s 2015 draft plan, and Trimbakeshwar taluka, at a smaller scale. Taluka and rivers © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Landmarks are enlarged.
-जांभळ्या रेषा: नाशिक शहराची हद्द (महानगरपालिकेचा 2015 चा प्रारूप आराखडा) आणि लहान प्रमाणातील त्र्यंबकेश्वर तालुका. तालुका आणि नद्या © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. महत्त्वाची ठिकाणे मोठी दाखवली आहेत.
-बैंगनी रेखाएँ: नाशिक शहर की सीमा (महानगरपालिका की 2015 की प्रारूप योजना) और छोटे पैमाने पर त्र्यंबकेश्वर तालुका। तालुका और नदियाँ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। मुख्य स्थान बड़े दिखाए गए हैं।
+Purple lines: Nashik city limit, from the Municipal Corporation’s 2015 draft plan, and Trimbakeshwar taluka, at a smaller scale. Taluka and rivers © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Landmarks are enlarged. Houses, farms and people are drawn to show the kind of place it is, not each real building.
+जांभळ्या रेषा: नाशिक शहराची हद्द (महानगरपालिकेचा 2015 चा प्रारूप आराखडा) आणि लहान प्रमाणातील त्र्यंबकेश्वर तालुका. तालुका आणि नद्या © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. महत्त्वाची ठिकाणे मोठी दाखवली आहेत. घरे, शेते आणि माणसे परिसराची कल्पना देण्यासाठी काढली आहेत, प्रत्येक खरी इमारत नाही.
+बैंगनी रेखाएँ: नाशिक शहर की सीमा (महानगरपालिका की 2015 की प्रारूप योजना) और छोटे पैमाने पर त्र्यंबकेश्वर तालुका। तालुका और नदियाँ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। मुख्य स्थान बड़े दिखाए गए हैं। घर, खेत और लोग इलाके का अंदाज़ा देने के लिए बनाए गए हैं, हर असली इमारत नहीं।
 
 True to scale. Purple line: Nashik district. Orange lines: Nashik city limit and Trimbakeshwar taluka. District, talukas, rivers and roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Lower Godavari from Natural Earth. Landmarks are enlarged.
 नकाशा प्रमाणात आहे. जांभळी रेषा: नाशिक जिल्हा. केशरी रेषा: नाशिक शहराची हद्द आणि त्र्यंबकेश्वर तालुका. जिल्हा, तालुके, नद्या आणि रस्ते © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. खालची गोदावरी: Natural Earth. महत्त्वाची ठिकाणे मोठी दाखवली आहेत.
@@ -1734,7 +1730,7 @@ Kalaram and the lanes above Ramkund
 कालाराम और रामकुंड के ऊपर की गलियाँ
 
 Across the river and downstream
-नदीपलीकडे आणि खालच्या प्रवाहात
+नदीपलीकडे आणि नदीच्या खालच्या बाजूला
 नदी पार और नीचे की ओर
 
 Also in and around Panchavati
@@ -1794,7 +1790,7 @@ A monsoon waterfall about 10 km from Trimbakeshwar, off the Jawhar road.
 त्र्यंबकेश्वर से करीब 10 किमी, जव्हार रोड से अंदर की ओर बरसाती झरना।
 
 Closed. The forest department stopped visitors in July 2026 until further orders, and we have found no order opening it again.
-बंद. वन विभागाने जुलै 2026 मध्ये पुढील आदेशापर्यंत पर्यटकांना बंदी घातली आणि पुन्हा सुरू झाल्याचा आदेश आम्हाला सापडलेला नाही.
+बंद. वन विभागाने जुलै 2026 मध्ये पुढील आदेशापर्यंत पर्यटकांना बंदी घातली आणि पुन्हा सुरू करण्याचा आदेश आम्हाला सापडलेला नाही.
 बंद। वन विभाग ने जुलाई 2026 में अगले आदेश तक पर्यटकों पर रोक लगाई और दोबारा खुलने का आदेश हमें नहीं मिला।
 
 Coin Museum, Anjaneri
@@ -1817,16 +1813,16 @@ Dutondya Maruti
 दुतोंड्या मारुती
 दुतोंड्या मारुति
 
-The two-faced Hanuman stands in the riverbed below Ramkund. In the monsoon, people judge a flood by how high the water climbs the statue.
-दोन तोंडांचा हनुमान रामकुंडाच्या खाली नदीपात्रात उभा आहे. पावसाळ्यात पाणी मूर्तीच्या किती वर चढले, यावरून लोक पुराचा अंदाज घेतात.
-दो मुख वाले हनुमान रामकुंड के नीचे नदी के पाट में खड़े हैं। बरसात में पानी मूर्ति पर कितना चढ़ा, इससे लोग बाढ़ का अंदाज़ा लगाते हैं।
+The two-faced Hanuman stands on the bank of Gandhi Talav, beside Ramkund. In the monsoon, people judge a flood by how high the water climbs the statue.
+दोन तोंडांचा हनुमान रामकुंडाजवळ गांधी तलावाच्या काठी उभा आहे. पावसाळ्यात पाणी मूर्तीच्या किती वर चढले, यावरून लोक पुराचा अंदाज घेतात.
+दो मुख वाले हनुमान रामकुंड के पास गांधी तालाब के किनारे खड़े हैं। बरसात में पानी मूर्ति पर कितना चढ़ा, इससे लोग बाढ़ का अंदाज़ा लगाते हैं।
 
 Godavari ghats
 गोदावरी घाट
 गोदावरी घाट
 
 The stone steps along both banks of the Godavari below Ramkund. The river can rise fast in the monsoon, so stay behind the barriers.
-रामकुंडाच्या खाली गोदावरीच्या दोन्ही काठांवरील दगडी पायऱ्या. पावसाळ्यात पाणी वेगाने वाढू शकते, त्यामुळे अडथळ्यांच्या मागेच थांबा.
+रामकुंडाच्या खाली गोदावरीच्या दोन्ही काठांवरील दगडी पायऱ्या. पावसाळ्यात पाणी वेगाने वाढू शकते, त्यामुळे बॅरिकेडच्या मागेच थांबा.
 रामकुंड के नीचे गोदावरी के दोनों किनारों की पत्थर की सीढ़ियाँ। बरसात में पानी तेज़ी से बढ़ सकता है, इसलिए बैरिकेड के पीछे रहें।
 
 Pataleshwar Temple
@@ -1891,10 +1887,10 @@ A Devi temple in the old city, across the river from Panchavati.
 
 Talkuteshwar Temple
 टाळकुटेश्वर मंदिर
-टाळकुटेश्वर मंदिर
+टालकुटेश्वर मंदिर
 
 A small temple by the Godavari, downstream of the old city. The ghats on both sides of the bridge carry its name.
-जुन्या शहराच्या खालच्या प्रवाहात गोदावरीकाठचे छोटे मंदिर. पुलाच्या दोन्ही बाजूंच्या घाटांना याचे नाव आहे.
+जुन्या शहरापासून नदीच्या खालच्या बाजूला, गोदावरीकाठचे छोटे मंदिर. पुलाच्या दोन्ही बाजूंच्या घाटांना याचे नाव आहे.
 पुराने शहर से नीचे की ओर गोदावरी किनारे छोटा मंदिर। पुल के दोनों ओर के घाट इसी के नाम पर हैं।
 
 Vitthal Temple
@@ -1969,7 +1965,7 @@ Help
 
 Train, bus and air
 रेल्वे, बस आणि विमान
-रेल, बस और विमान
+ट्रेन, बस और विमान
 
 Family card
 कुटुंबाचे कार्ड
@@ -2005,11 +2001,11 @@ This day is over
 
 Nashik and Trimbakeshwar
 नाशिक आणि त्र्यंबकेश्वर
-नासिक और त्र्यंबकेश्वर
+नाशिक और त्र्यंबकेश्वर
 
 Only at Nashik
 फक्त नाशिकला
-सिर्फ़ नासिक में
+सिर्फ़ नाशिक में
 
 Only at Trimbakeshwar
 फक्त त्र्यंबकेश्वरला
@@ -2045,11 +2041,11 @@ By car, on which road?
 
 Which road are you driving in on? You can also tap your city’s sign on the map.
 तुम्ही कोणत्या रस्त्याने गाडी घेऊन येणार? नकाशावरील तुमच्या शहराच्या पाटीवरही टॅप करू शकता.
-आप किस सड़क से गाड़ी लेकर आएँगे? मानचित्र पर अपने शहर के बोर्ड पर भी टैप कर सकते हैं।
+आप किस सड़क से गाड़ी लेकर आएँगे? नक्शे पर अपने शहर के बोर्ड पर भी टैप कर सकते हैं।
 
 To Nashik, Ramkund side
 नाशिकला, रामकुंडाकडे
-नासिक, रामकुंड की ओर
+नाशिक, रामकुंड की ओर
 
 To Trimbakeshwar, Kushavarta side
 त्र्यंबकेश्वरला, कुशावर्ताकडे
@@ -2057,11 +2053,11 @@ To Trimbakeshwar, Kushavarta side
 
 Nashik, Ramkund side
 नाशिक, रामकुंड परिसर
-नासिक, रामकुंड की ओर का क्षेत्र
+नाशिक, रामकुंड क्षेत्र
 
 Trimbakeshwar, Kushavarta side
 त्र्यंबकेश्वर, कुशावर्त परिसर
-त्र्यंबकेश्वर, कुशावर्त की ओर का क्षेत्र
+त्र्यंबकेश्वर, कुशावर्त क्षेत्र
 
 Use this for my snan day
 माझ्या स्नान दिवसासाठी हे वापरा
@@ -2088,7 +2084,7 @@ Send on WhatsApp
 व्हाट्सऐप पर भेजें
 
 Save as a picture
-चित्र म्हणून जतन करा
+चित्र सेव्ह करा
 तस्वीर के रूप में सहेजें
 
 If you get separated
@@ -2104,11 +2100,11 @@ Phones can stop working in a crowd. Agree on one meeting spot before you leave.
 भीड़ में फ़ोन काम करना बंद कर सकते हैं। निकलने से पहले मिलने की एक जगह तय कर लें।
 
 Open our family card
-आमचे कुटुंबाचे कार्ड उघडा
+आमच्या कुटुंबाचे कार्ड उघडा
 हमारे परिवार का कार्ड खोलें
 
 Choose a family meeting spot
-कुटुंबाच्या भेटीची जागा निवडा
+कुटुंबासाठी भेटण्याची जागा निवडा
 परिवार के मिलने की जगह चुनें
 
 Take with you
@@ -2117,7 +2113,7 @@ Take with you
 
 An identity card, and your medicines with the prescription
 ओळखपत्र आणि डॉक्टरांच्या चिठ्ठीसह तुमची औषधे
-पहचान पत्र, और डॉक्टर की पर्ची के साथ आपकी दवाएँ
+पहचान पत्र, और डॉक्टर की पर्ची के साथ अपनी दवाएँ
 
 A card in every child’s and elder’s pocket: name, a relative’s number, where you are staying
 प्रत्येक लहान मुलाच्या आणि ज्येष्ठाच्या खिशात एक कार्ड: नाव, नातेवाइकाचा नंबर, राहण्याचे ठिकाण
@@ -2144,12 +2140,12 @@ Bathing place
 स्नान की जगह
 
 How I come
-मी कसा/कशी येणार
-मैं कैसे आऊँगा/आऊँगी
+येण्याचे साधन
+आने का साधन
 
 Get down here. Extra trains are planned, but no timetable is out yet.
 इथे उतरा. जादा गाड्यांचे नियोजन आहे, पण वेळापत्रक अजून आलेले नाही.
-यहाँ उतरें। अतिरिक्त रेलगाड़ियों की योजना है, पर समय-सारणी अभी नहीं आई है।
+यहाँ उतरें। अतिरिक्त ट्रेनों की योजना है, पर समय-सारणी अभी नहीं आई है।
 
 Get down here. Trimbakeshwar is about 37–39 km away by road.
 इथे उतरा. त्र्यंबकेश्वर इथून रस्त्याने सुमारे 37–39 किमी आहे.
@@ -2196,7 +2192,7 @@ Note the name and number of your parking before you leave it.
 गाड़ी खड़ी करके निकलने से पहले पार्किंग का नाम और नंबर लिख लें।
 
 Leave the ghat after your bath
-स्नानानंतर घाट सोडा
+स्नान झाल्यावर घाटावर थांबू नका
 स्नान के बाद घाट छोड़ दें
 
 Others are waiting for your place. Follow the way out that is marked.
@@ -2208,7 +2204,7 @@ Plans can change. Check before you leave:
 योजना बदल सकती है। निकलने से पहले जाँच लें:
 
 Call for any emergency
-कोणत्याही आपत्कालीन वेळी फोन करा
+कोणत्याही आणीबाणीत फोन करा
 किसी भी आपात स्थिति में फ़ोन करें
 
 Ambulance
@@ -2257,11 +2253,11 @@ Toilets, water and first aid
 
 The Authority has not published where these will be. We will not guess. They will be on this map when it does.
 ही ठिकाणे कुठे असतील हे प्राधिकरणाने अजून जाहीर केलेले नाही. आम्ही अंदाज लावणार नाही. जाहीर झाल्यावर ती या नकाशावर दिसतील.
-ये जगहें कहाँ होंगी, यह प्राधिकरण ने अभी नहीं बताया है। हम अंदाज़ा नहीं लगाएँगे। घोषणा होने पर ये इस मानचित्र पर दिखेंगी।
+ये जगहें कहाँ होंगी, यह प्राधिकरण ने अभी नहीं बताया है। हम अंदाज़ा नहीं लगाएँगे। घोषणा होने पर ये इस नक्शे पर दिखेंगी।
 
 Parking, to Nashik
 पार्किंग, नाशिकला येताना
-पार्किंग, नासिक आते समय
+पार्किंग, नाशिक आते समय
 
 Parking, to Trimbakeshwar
 पार्किंग, त्र्यंबकेश्वरला येताना
@@ -2273,7 +2269,7 @@ The way from here
 
 Nothing on this map matches that.
 या नकाशावर असे काही सापडले नाही.
-इस मानचित्र पर ऐसा कुछ नहीं मिला।
+इस नक्शे पर ऐसा कुछ नहीं मिला।
 
 Search on Google Maps
 गूगल मॅप्सवर शोधा
@@ -2285,7 +2281,7 @@ People often look for
 
 Maps, sound and lights
 नकाशे, आवाज आणि दिवे
-मानचित्र, आवाज़ और रोशनी
+नक्शे, आवाज़ और रोशनी
 
 Pull up or down
 वर किंवा खाली ओढा
@@ -2309,4 +2305,225 @@ Farther
 
 Full map
 पूर्ण नकाशा
-पूरा मानचित्र
+पूरा नक्शा
+
+# small scenes to find
+Small scenes to find
+छोटी दृश्ये शोधा
+छोटे दृश्य खोजें
+
+20 moments of Nashik life, hidden on the map
+नाशिकच्या जीवनातील 20 क्षण, नकाशात लपलेले
+नाशिक के जीवन के 20 पल, नक्शे में छिपे हुए
+
+Small scenes of Nashik
+नाशिकची छोटी दृश्ये
+नाशिक के छोटे दृश्य
+
+Zoom in and look around the map. Tap a scene when you see it, or pick one here.
+नकाशा जवळून पाहा आणि फिरून शोधा. दृश्य दिसले की त्यावर टॅप करा, किंवा इथून एक निवडा.
+नक्शे को पास से देखें और घूमकर खोजें। दृश्य दिखे तो उस पर टैप करें, या यहाँ से एक चुनें।
+
+<b>{0}</b> of {1} scenes found
+{1} पैकी <b>{0}</b> दृश्ये सापडली
+{1} में से <b>{0}</b> दृश्य मिले
+
+See them all
+सर्व पाहा
+सभी देखें
+
+Find another
+आणखी एक शोधा
+एक और खोजें
+
+These scenes are drawn to show life in Nashik. They do not mark real places to visit.
+ही दृश्ये नाशिकचे जीवन दाखवण्यासाठी काढली आहेत. ती भेट देण्याची खरी ठिकाणे दाखवत नाहीत.
+ये दृश्य नाशिक का जीवन दिखाने के लिए बनाए गए हैं। ये घूमने की असली जगहें नहीं बताते।
+
+A wada and its tulsi
+वाडा आणि त्यातील तुळस
+वाड़ा और उसकी तुलसी
+
+Old Nashik houses are built around an open court. A tulsi plant often stands in the middle.
+जुन्या नाशिकचे वाडे मोकळ्या चौकाभोवती बांधलेले असतात. मध्यभागी बहुतेक वेळा तुळस असते.
+पुराने नाशिक के वाड़े खुले आँगन के चारों ओर बने होते हैं। बीच में अक्सर तुलसी का पौधा होता है।
+
+Coppersmiths at work
+कामात मग्न तांबट
+काम करते ठठेरे
+
+Old Tambat Ali is known for copper and brass vessels made by hand.
+जुनी तांबट आळी हाताने घडवलेल्या तांब्या-पितळेच्या भांड्यांसाठी ओळखली जाते.
+पुरानी तांबट आळी हाथ से बने ताँबे-पीतल के बर्तनों के लिए जानी जाती है।
+
+A pit full of colour
+रंगाने भरलेली रहाड
+रंग से भरी रहाड़
+
+A rahad. On Rang Panchami, people of Old Nashik jump into its coloured water.
+रंगपंचमीला जुन्या नाशिकचे लोक या रहाडीतील रंगीत पाण्यात उड्या मारतात.
+रंगपंचमी पर पुराने नाशिक के लोग इस रहाड़ के रंगीन पानी में कूदते हैं।
+
+Breakfast at a misal stall
+मिसळीच्या टपरीवर नाश्ता
+मिसल की दुकान पर नाश्ता
+
+Spicy beans, crunchy sev and soft pav. Ask for the hot tarri on the side.
+तिखट उसळ, कुरकुरीत शेव आणि मऊ पाव. तर्री वेगळी मागा.
+तीखी उसल, कुरकुरी सेव और नरम पाव। तर्री अलग से माँगें।
+
+Jalebi from a hot pan
+गरम कढईतील जिलेबी
+गरम कड़ाही की जलेबी
+
+Main Road and Bhadrakali are the places to look for old sweet shops.
+मिठाईची जुनी दुकाने मेन रोड आणि भद्रकाली भागात शोधा.
+मिठाई की पुरानी दुकानें मेन रोड और भद्रकाली इलाके में ढूँढें।
+
+Chai on two benches
+दोन बाकांवरचा चहा
+दो बेंचों पर चाय
+
+A small glass and a long talk.
+छोटा ग्लास आणि लांब गप्पा.
+छोटा गिलास और लंबी बातें।
+
+Marigolds for the temple
+देवासाठी झेंडूची फुले
+मंदिर के लिए गेंदे के फूल
+
+Baskets of flowers on the way to Ramkund.
+रामकुंडाच्या वाटेवर फुलांच्या टोपल्या.
+रामकुंड के रास्ते पर फूलों की टोकरियाँ।
+
+A family with their priest
+गुरुजींसोबत एक कुटुंब
+पुरोहित के साथ एक परिवार
+
+Families come to Ramkund to pray for those they have lost.
+आपल्या दिवंगत नातेवाइकांसाठी प्रार्थना करायला कुटुंबे रामकुंडावर येतात.
+अपने दिवंगत परिजनों के लिए प्रार्थना करने परिवार रामकुंड आते हैं।
+
+Saris drying in the sun
+उन्हात वाळणाऱ्या साड्या
+धूप में सूखती साड़ियाँ
+
+Six colours on the riverbank.
+नदीकाठी सहा रंग.
+नदी किनारे छह रंग।
+
+A shave under an umbrella
+छत्रीखाली दाढी
+छतरी के नीचे हजामत
+
+The riverbank is his shop.
+नदीचा काठ हेच त्याचे दुकान.
+नदी का किनारा ही उसकी दुकान है।
+
+A grandmother, a child and a red balloon
+आजी, नातवंड आणि लाल फुगा
+दादी, बच्चा और लाल गुब्बारा
+
+Hold hands in the crowd, and agree on a family meeting spot too.
+गर्दीत हात धरून चला आणि कुटुंबासाठी भेटण्याची जागाही ठरवा.
+भीड़ में हाथ पकड़कर चलें और परिवार के मिलने की जगह भी तय करें।
+
+Drums before the procession
+मिरवणुकीपुढे ढोल
+जुलूस के आगे ढोल
+
+You hear them long before you see them.
+दिसण्याच्या खूप आधी त्यांचा आवाज येतो.
+दिखने से बहुत पहले इनकी आवाज़ आती है।
+
+Kites from the roof
+गच्चीवरून पतंग
+छत से पतंग
+
+Three strings in the air and nobody looking down.
+आकाशात तीन पतंग आणि खाली कोणाचेच लक्ष नाही.
+आसमान में तीन पतंगें और नीचे किसी का ध्यान नहीं।
+
+Cows by the water trough
+पाण्याच्या हौदाजवळ गाई
+पानी के हौद के पास गायें
+
+A drink, some grass and a long rest.
+थोडे पाणी, थोडे गवत आणि निवांत विश्रांती.
+थोड़ा पानी, थोड़ी घास और लंबा आराम।
+
+Auto-rickshaws in a line
+रांगेत उभ्या रिक्षा
+कतार में खड़े ऑटो रिक्शा
+
+Agree on the fare before you sit.
+बसण्यापूर्वी भाडे ठरवा.
+बैठने से पहले किराया तय कर लें।
+
+A wedding under marigolds
+झेंडूच्या मांडवातील लग्न
+गेंदे के मंडप में शादी
+
+The whole family has come.
+सगळे कुटुंब आले आहे.
+पूरा परिवार आया है।
+
+Cricket on an open ground
+मोकळ्या मैदानावर क्रिकेट
+खुले मैदान में क्रिकेट
+
+The whole lane has come to watch.
+सगळी गल्ली पाहायला आली आहे.
+पूरी गली देखने आई है।
+
+A film being made
+चित्रपटाचे चित्रीकरण
+फ़िल्म की शूटिंग
+
+Dadasaheb Phalke, called the father of Indian cinema, has his memorial close by.
+भारतीय चित्रपटसृष्टीचे जनक म्हणून ओळखल्या जाणाऱ्या दादासाहेब फाळके यांचे स्मारक जवळच आहे.
+भारतीय सिनेमा के जनक कहे जाने वाले दादासाहेब फाल्के का स्मारक पास ही है।
+
+Grapes going to market
+बाजारात निघालेली द्राक्षे
+बाज़ार जाते अंगूर
+
+The harvest runs from about February to April.
+काढणीचा हंगाम साधारण फेब्रुवारी ते एप्रिल असतो.
+कटाई का मौसम लगभग फ़रवरी से अप्रैल तक रहता है।
+
+A bullock cart of onions
+कांद्याने भरलेली बैलगाडी
+प्याज़ से भरी बैलगाड़ी
+
+Nashik district is onion country. Lasalgaon has its best-known onion market.
+नाशिक जिल्हा कांद्यासाठी ओळखला जातो. लासलगावला सर्वात प्रसिद्ध कांदा बाजार आहे.
+नाशिक ज़िला प्याज़ के लिए जाना जाता है। लासलगाँव में सबसे मशहूर प्याज़ मंडी है।
+
+Mahatma Gandhi Memorial
+महात्मा गांधी स्मारक
+महात्मा गांधी स्मारक
+
+A white marble memorial beside Gandhi Talav, the pool next to Ramkund. Some of Mahatma Gandhi’s ashes were immersed at Ramkund in February 1948. The round domed pavilion by the water is called Ramkund Chakri.
+रामकुंडाशेजारील गांधी तलावाजवळचे पांढऱ्या संगमरवराचे स्मारक. महात्मा गांधींच्या काही अस्थी फेब्रुवारी 1948 मध्ये रामकुंडात विसर्जित करण्यात आल्या. पाण्याकाठच्या गोल घुमटाच्या मंडपाला रामकुंड चक्री म्हणतात.
+रामकुंड के पास गांधी तालाब के किनारे सफ़ेद संगमरमर का स्मारक। महात्मा गांधी की कुछ अस्थियाँ फ़रवरी 1948 में रामकुंड में विसर्जित की गई थीं। पानी के किनारे बने गोल गुंबद वाले मंडप को रामकुंड चक्री कहते हैं।
+
+About {0} from stop to stop in straight lines. The real way is longer.
+सरळ रेषेत सर्व थांबे मिळून सुमारे {0}. प्रत्यक्ष वाट यापेक्षा लांब आहे.
+सीधी रेखा में सभी पड़ाव मिलाकर लगभग {0}। असली रास्ता इससे लंबा है।
+
+Ramkund is about {0} away in a straight line.
+इथून रामकुंड सरळ रेषेत सुमारे {0} लांब आहे.
+यहाँ से रामकुंड सीधी रेखा में लगभग {0} दूर है।
+
+Gandhi Talav
+गांधी तलाव
+गांधी तालाब
+
+Ramkund Chakri
+रामकुंड चक्री
+रामकुंड चक्री
+
+A round pavilion with a red and white dome, on the bank of Gandhi Talav.
+गांधी तलावाच्या काठावरील लाल-पांढऱ्या घुमटाचा गोल मंडप.
+गांधी तालाब के किनारे लाल और सफ़ेद गुंबद वाला गोल मंडप।
