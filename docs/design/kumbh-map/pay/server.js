@@ -1,76 +1,78 @@
 // The lock on the paid poster files. Runs on the server (Cloudflare Pages Functions), never in the visitor's browser.
-// The print-quality art sits in a private bucket. It is sent only to a browser whose payment Razorpay itself confirms.
-// Every check fails closed: a missing setting, an odd answer or a network error means "not paid".
-export const PRICE = 9900; // paise, Rs 99. The browser never sends a price.
-const DAYS = 30, PASS_SECONDS = 6 * 3600, WHAT = 'nashik-poster-files', API = 'https://api.razorpay.com/v1';
-const BROWSER = '__Host-np-browser', ORDER = '__Host-np-order', PASS = '__Host-np-pass';
+// A personal UPI QR cannot tell a website that money arrived. So the buyer sends the 12-digit UPI transaction ID, the owner
+// looks for it in Google Pay and approves it on the desk page, and only then does the server send the art to that one browser.
+// Nothing a buyer sends can open the files. A missing setting or an error means "not paid".
+const DAYS = 30, BROWSER = '__Host-np-browser', DESK = '__Host-np-desk', DESK_SECONDS = 12 * 3600, MAX_WAITING = 500;
 const enc = new TextEncoder();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const unhex = s => /^[0-9a-f]{64}$/.test(s) ? Uint8Array.from(s.match(/../g), h => parseInt(h, 16)) : null;
+const random = n => hex(crypto.getRandomValues(new Uint8Array(n)));
 const sha = async s => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
-const hmacKey = secret => crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
-const sign = async (secret, text) => hex(await crypto.subtle.sign('HMAC', await hmacKey(secret), enc.encode(text)));
-const signed = async (secret, text, sig) => { const b = unhex(String(sig)); return !!b && crypto.subtle.verify('HMAC', await hmacKey(secret), b, enc.encode(text)); };
-const cookie = (n, v, age) => `${n}=${v}; Path=/; Max-Age=${age}; Secure; HttpOnly; SameSite=Lax`;
+const key = secret => crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+const sign = async (secret, text) => hex(await crypto.subtle.sign('HMAC', await key(secret), enc.encode(text)));
+const signed = async (secret, text, sig) => { const b = unhex(String(sig)); return !!b && crypto.subtle.verify('HMAC', await key(secret), b, enc.encode(text)); };
 const cookies = r => Object.fromEntries((r.headers.get('cookie') || '').split(/;\s*/).filter(Boolean).map(c => [c.slice(0, c.indexOf('=')), c.slice(c.indexOf('=') + 1)]));
-const reply = (status, body, set = []) => { const h = new Headers({ 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }); set.forEach(c => h.append('set-cookie', c)); return new Response(JSON.stringify(body), { status, headers: h }); };
-const ready = e => [e.RAZORPAY_KEY_ID, e.RAZORPAY_KEY_SECRET, e.SITE_ORIGIN].every(v => typeof v == 'string' && v) && typeof e.PASS_SECRET == 'string' && e.PASS_SECRET.length >= 32 && !!e.PRINTS;
+const base = { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' };
+const reply = (status, body, extra = {}) => new Response(JSON.stringify(body), { status, headers: { ...base, 'content-type': 'application/json', ...extra } });
+const ready = e => typeof e.DESK_KEY == 'string' && e.DESK_KEY.length >= 24 && typeof e.SITE_ORIGIN == 'string' && !!e.SITE_ORIGIN && !!e.DB && !!e.PRINTS && /^[\w.-]+@[a-z]+$/i.test(e.UPI_ID || '') && !!e.UPI_NAME;
 
-export async function handle(request, env, { net = fetch, now = () => Date.now() } = {}) {
-  const url = new URL(request.url), path = url.pathname.replace(/^\/api\/poster\//, '').replace(/\/$/, ''), jar = cookies(request), sec = () => Math.floor(now() / 1000);
+export async function handle(request, env, { now = () => Date.now() } = {}) {
   if (!ready(env)) return reply(503, { error: 'closed' });
-  const razorpay = async (p, init = {}) => {
-    const r = await net(API + p, { ...init, headers: { authorization: 'Basic ' + btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`), 'content-type': 'application/json' } });
-    if (!r.ok) throw new Error('razorpay ' + r.status);
-    return r.json();
-  };
-  // values we hand to the browser are signed for one purpose and tied to that browser
-  const browser = /^[0-9a-f]{64}$/.test(jar[BROWSER] || '') ? jar[BROWSER] : '', who = browser && await sha('browser:' + browser);
-  const seal = async (kind, text) => `${text}.${await sign(env.PASS_SECRET, `${kind}:${who}:${text}`)}`;
-  const open = async (kind, v) => { const i = String(v || '').lastIndexOf('.'), text = i > 0 ? v.slice(0, i) : ''; return who && text && await signed(env.PASS_SECRET, `${kind}:${who}:${text}`, v.slice(i + 1)) ? text : ''; };
-  const order = async () => { const o = await open('order', jar[ORDER]); return /^order_[A-Za-z0-9]{6,40}$/.test(o) ? o : ''; };
-  const holds = async () => { const [o, exp] = (await open('pass', jar[PASS])).split('|'); return !!o && Number(exp) > sec(); };
-  // the only thing that unlocks anything: Razorpay's own record of this order and its payment
-  const confirmed = async id => {
-    const o = await razorpay('/orders/' + id);
-    if (o.id !== id || o.status !== 'paid' || o.amount !== PRICE || o.currency !== 'INR' || !(o.amount_paid >= PRICE) || o.notes?.what !== WHAT || o.notes?.browser !== who) return false;
-    if (!(o.created_at > sec() - DAYS * 86400)) return false;
-    const { items } = await razorpay(`/orders/${id}/payments`);
-    // an order stays "paid" after a refund, so the payment itself is checked too
-    return Array.isArray(items) && items.some(p => p.order_id === id && p.status === 'captured' && p.captured === true && p.amount >= PRICE && p.currency === 'INR' && p.amount_refunded === 0);
-  };
-  const passFor = async id => [cookie(PASS, await seal('pass', `${id}|${sec() + PASS_SECONDS}`), PASS_SECONDS)], none = [cookie(PASS, '', 0)];
-  const wrong = () => request.headers.get('origin') !== env.SITE_ORIGIN || !(request.headers.get('content-type') || '').startsWith('application/json');
+  const path = new URL(request.url).pathname.replace(/^\/api\/poster\//, '').replace(/\/$/, ''), jar = cookies(request), t = Math.floor(now() / 1000), post = request.method === 'POST', get = request.method === 'GET';
+  const same = request.headers.get('origin') === env.SITE_ORIGIN, q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   try {
-    if (path === 'order' && request.method === 'POST') {
-      if (wrong()) return reply(403, { error: 'origin' });
-      const old = await order();
-      if (old && await confirmed(old).catch(() => false)) return reply(200, { paid: true }, await passFor(old));
-      // an unpaid order is used again, so a slow UPI payment is never lost and nobody is asked to pay twice
-      if (old) { const o = await razorpay('/orders/' + old); if (o.status !== 'paid' && o.amount === PRICE && o.notes?.browser === who && o.created_at > sec() - DAYS * 86400) return reply(200, { order: old, key: env.RAZORPAY_KEY_ID, amount: PRICE, currency: 'INR' }); }
-      const b = browser || hex(crypto.getRandomValues(new Uint8Array(32)));
-      if (!browser) return handle(new Request(request.url, { method: 'POST', headers: { origin: env.SITE_ORIGIN, 'content-type': 'application/json', cookie: `${BROWSER}=${b}` }, body: '{}' }), env, { net, now });
-      const o = await razorpay('/orders', { method: 'POST', body: JSON.stringify({ amount: PRICE, currency: 'INR', receipt: 'np-' + hex(crypto.getRandomValues(new Uint8Array(12))), notes: { what: WHAT, browser: who } }) });
-      if (!/^order_[A-Za-z0-9]{6,40}$/.test(o.id) || o.amount !== PRICE) throw new Error('order');
-      return reply(200, { order: o.id, key: env.RAZORPAY_KEY_ID, amount: PRICE, currency: 'INR' }, [cookie(BROWSER, b, DAYS * 86400), cookie(ORDER, await seal('order', o.id), DAYS * 86400)]);
+    if (path === 'desk' || path.startsWith('desk/')) return await desk({ request, env, path, jar, t, post, get, same, q });
+    const browser = /^[0-9a-f]{64}$/.test(jar[BROWSER] || '') ? jar[BROWSER] : '', id = browser && await sha('browser:' + browser);
+    const row = id ? await q('SELECT * FROM orders WHERE id=?', id).first() : null, paid = row?.state === 'paid' && row.decided > t - DAYS * 86400;
+    const state = paid ? 'paid' : row?.state === 'waiting' || row?.state === 'refused' ? row.state : 'new';
+    if (path === 'status' && get) return reply(200, { state, code: row && state !== 'new' ? row.code : undefined });
+    if (path === 'paid' && post) {
+      if (!same || !(request.headers.get('content-type') || '').startsWith('application/json')) return reply(403, { error: 'origin' });
+      if (paid) return reply(200, { state: 'paid', code: row.code });
+      const d = await request.json().catch(() => null), utr = typeof d?.utr == 'string' ? d.utr.replace(/\s/g, '') : '';
+      if (!/^\d{12}$/.test(utr) || /^(\d)\1+$/.test(utr)) return reply(400, { error: 'number' });
+      if (await q('SELECT 1 AS x FROM used WHERE utr=?', utr).first() || await q('SELECT 1 AS x FROM orders WHERE utr=? AND id<>?', utr, id || '-').first()) return reply(409, { error: 'used' });
+      if ((await q("SELECT COUNT(*) AS n FROM orders WHERE state='waiting'").first()).n >= MAX_WAITING) return reply(429, { error: 'busy' });
+      const b = browser || random(32), me = id || await sha('browser:' + b), code = row?.code || 'NP-' + random(3).toUpperCase();
+      await q("INSERT INTO orders (id,code,state,utr,sent,decided) VALUES (?,?,'waiting',?,?,NULL) ON CONFLICT(id) DO UPDATE SET state='waiting',utr=excluded.utr,sent=excluded.sent,decided=NULL", me, code, utr, t).run();
+      return reply(200, { state: 'waiting', code }, { 'set-cookie': `${BROWSER}=${b}; Path=/; Max-Age=${60 * 86400}; Secure; HttpOnly; SameSite=Lax` });
     }
-    if (path === 'verify' && request.method === 'POST') {
-      if (wrong()) return reply(403, { error: 'origin' });
-      const id = await order(), d = await request.json().catch(() => ({})), pay = String(d?.razorpay_payment_id || '');
-      if (!id || !/^pay_[A-Za-z0-9]{6,40}$/.test(pay) || !await signed(env.RAZORPAY_KEY_SECRET, `${id}|${pay}`, d.razorpay_signature)) return reply(402, { paid: false }, none);
-      return await confirmed(id) ? reply(200, { paid: true }, await passFor(id)) : reply(402, { paid: false }, none);
-    }
-    if (path === 'status' && request.method === 'GET') { // also finishes a payment whose page was closed half way
-      const id = await order();
-      return id && await confirmed(id) ? reply(200, { paid: true }, await passFor(id)) : reply(200, { paid: false }, none);
-    }
+    if (path === 'payee' && get) return reply(200, { upi: env.UPI_ID, name: env.UPI_NAME });
+    if (path === 'qr' && get) { const f = await env.PRINTS.get('upi-qr.webp'); return f ? new Response(f.body, { headers: { ...base, 'content-type': 'image/webp' } }) : reply(404, { error: 'missing' }); }
     const art = /^art\/([hd][0-3][0-3])$/.exec(path);
-    if (art && request.method === 'GET') {
-      if (!await holds()) return reply(402, { paid: false });
+    if (art && get) {
+      if (!paid) return reply(402, { state });
       const f = await env.PRINTS.get(art[1] + '.webp');
-      if (!f) return reply(404, { error: 'missing' });
-      return new Response(f.body, { headers: { 'content-type': 'image/webp', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff', 'cross-origin-resource-policy': 'same-origin', 'x-robots-tag': 'noindex' } });
+      return f ? new Response(f.body, { headers: { ...base, 'content-type': 'image/webp', 'cache-control': 'private, no-store', 'cross-origin-resource-policy': 'same-origin' } }) : reply(404, { error: 'missing' });
     }
     return reply(404, { error: 'not found' });
-  } catch { return reply(502, { paid: false, error: 'try again' }); }
+  } catch { return reply(502, { error: 'try again' }); }
+}
+
+// ---------- the owner's desk: plain forms, no scripts
+async function desk({ request, env, path, jar, t, post, get, same, q }) {
+  const page = (body, status = 200, extra = {}) => new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payments to check</title><style>body{margin:0 auto;max-width:560px;padding:20px 16px 60px;font:17px/1.5 system-ui,sans-serif;color:#1a1a2e;background:#f1eee6}h1{font-size:24px;margin:0 0 6px}h2{font-size:18px;margin:32px 0 8px}.c{background:#fff;border-radius:14px;padding:16px;margin:14px 0}.u{font:700 26px/1.3 ui-monospace,monospace;letter-spacing:.04em}button,input[type=password]{font:700 17px system-ui;min-height:50px;border-radius:10px;border:1.5px solid #2d1b69;padding:0 18px;width:100%;box-sizing:border-box;background:#fff;color:#2d1b69}.y{background:#0f6948;border-color:#0f6948;color:#fff}label{display:flex;gap:10px;margin:12px 0}input[type=checkbox]{width:24px;height:24px;flex:none}form+form{margin-top:10px}small{color:#5a5140}</style>${body}`, { status, headers: { ...base, 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'", 'referrer-policy': 'same-origin', ...extra } });
+  const back = (extra = {}) => new Response(null, { status: 303, headers: { ...base, location: '/api/poster/desk', ...extra } });
+  const [exp, sig] = String(jar[DESK] || '').split('.'), inside = Number(exp) > t && await signed(env.DESK_KEY, 'desk:' + exp, sig);
+  if (post && !same) return page('<h1>Not allowed</h1>', 403);
+  const form = post ? await request.formData() : null;
+  if (path === 'desk/login' && post) {
+    if (!await signed(env.DESK_KEY, 'login', await sign(String(form.get('key') || '-'), 'login'))) return page('<h1>Wrong password</h1><p><a href="/api/poster/desk">Try again</a></p>', 403);
+    const e = String(t + DESK_SECONDS); return back({ 'set-cookie': `${DESK}=${e}.${await sign(env.DESK_KEY, 'desk:' + e)}; Path=/; Max-Age=${DESK_SECONDS}; Secure; HttpOnly; SameSite=Strict` });
+  }
+  if (!inside) return get && path === 'desk' ? page('<h1>Payments to check</h1><form method="post" action="/api/poster/desk/login"><p><input type="password" name="key" aria-label="Password" placeholder="Password" autocomplete="current-password" required></p><button>Open</button></form>') : page('<h1>Please sign in</h1><p><a href="/api/poster/desk">Sign in</a></p>', 403);
+  if (post) {
+    const code = String(form.get('code') || ''), utr = String(form.get('utr') || '');
+    // the number is matched again here, so a buyer cannot swap it between your look and your tap
+    if (path === 'desk/approve' && form.get('seen') === 'yes' && await q("SELECT 1 AS x FROM orders WHERE code=? AND utr=? AND state='waiting'", code, utr).first())
+      await env.DB.batch([q('INSERT INTO used (utr,at) VALUES (?,?)', utr, t), q("UPDATE orders SET state='paid',decided=? WHERE code=? AND utr=? AND state='waiting'", t, code, utr)]);
+    if (path === 'desk/refuse') await q("UPDATE orders SET state='refused',utr=NULL,decided=? WHERE code=? AND utr=? AND state='waiting'", t, code, utr).run();
+    if (path === 'desk/close') await q("UPDATE orders SET state='closed',utr=NULL,decided=? WHERE code=? AND state='paid'", t, code).run();
+    return back();
+  }
+  if (!get || path !== 'desk') return page('<h1>Not found</h1>', 404);
+  const when = s => new Date(s * 1000).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  const wait = (await q("SELECT code,utr,sent FROM orders WHERE state='waiting' ORDER BY sent LIMIT 100").all()).results, done = (await q("SELECT code,utr,decided FROM orders WHERE state='paid' ORDER BY decided DESC LIMIT 30").all()).results;
+  const f = (a, r, body) => `<form method="post" action="/api/poster/desk/${a}"><input type="hidden" name="code" value="${r.code}"><input type="hidden" name="utr" value="${r.utr}">${body}</form>`;
+  return page(`<h1>${wait.length} to check</h1><p>Open Google Pay and find the payment with this UPI transaction ID. Approve only if you received ₹99.</p>${wait.map(r => `<div class="c"><div class="u">${r.utr.replace(/(\d{4})(?=\d)/g, '$1 ')}</div><small>Order ${r.code}, sent ${when(r.sent)}</small>${f('approve', r, '<label><input type="checkbox" name="seen" value="yes" required> I can see ₹99 received with this number</label><button class="y">Approve and open the files</button>')}${f('refuse', r, '<button>I cannot find it</button>')}</div>`).join('') || '<div class="c">Nothing is waiting.</div>'}${done.length ? `<h2>Approved</h2>${done.map(r => `<div class="c">${r.utr}<br><small>Order ${r.code}, ${when(r.decided)}</small>${f('close', r, '<label><input type="checkbox" required> I refunded this payment</label><button>Close the files</button>')}</div>`).join('')}` : ''}`);
 }

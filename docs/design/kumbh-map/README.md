@@ -55,13 +55,16 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 
 ## The payment lock (`pay/`)
 
-- `pay/server.js` runs on the server. The print-quality art is in a private bucket and is sent only after Razorpay's own record shows
-  a captured, unrefunded Rs 99 payment for an order made by the same browser. It fails closed. It lasts 30 days; a refund ends it within 6 hours.
+- The buyer pays Rs 99 to the owner's own UPI QR and sends the 12-digit UPI transaction ID. The owner finds it in
+  Google Pay and approves it on `/api/poster/desk`. Only then does `pay/server.js` send the print-quality art, and only to that browser.
+  A personal QR cannot tell a website that money arrived, so nothing opens without the owner. It fails closed.
+- A number works once, for ever. Access lasts 30 days. "Close the files" after a refund ends it at once.
 - `site/img/h??.webp` and `d??.webp` are half-size copies for the screen. `slice.py` writes the full-quality ones to `print/`, which git ignores.
   Never commit `print/`: this repository is public.
-- `node pay/check-pay.mjs` tries to get the files without paying, then buys them once in a browser with a pretend Razorpay.
-- Launch (owner): Razorpay account with automatic capture; private R2 bucket bound as `PRINTS` holding the 32 files of `print/`;
-  secrets `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `PASS_SECRET` (32+ random characters) and `SITE_ORIGIN`; a rate limit on `/api/poster/*`;
-  `pay/functions/` moved to `/functions/` at the project root. Then a test-mode purchase before the live keys. None of this is active now.
+- `node --no-warnings pay/check-pay.mjs` tries to get the files without paying, then buys them once in real browsers. Needs Node 22.
+- Launch (owner): D1 database bound as `DB` with `pay/schema.sql`; private R2 bucket bound as `PRINTS` with the 32 files of `print/`;
+  secrets `DESK_KEY` (24+ random characters, the desk password), `SITE_ORIGIN`, `UPI_ID` and `UPI_NAME`; the QR as `upi-qr.webp` in the bucket; a rate limit on `/api/poster/*`;
+  `pay/functions/` moved to `/functions/` at the project root. Then one real Rs 99 test. None of this is active now.
+- The UPI ID holds a personal name, so it and the QR never go into this repository (`test_no_personal_name_in_source_or_data`).
 - Known limits: a buyer can pass on a file they bought, and anyone can take a screenshot of the map. Older commits of this branch still
   hold the full-quality art and the source that paints it, so the art must be moved out of this public repository before selling.
