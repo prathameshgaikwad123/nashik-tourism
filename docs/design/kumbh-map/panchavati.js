@@ -3,7 +3,7 @@ TOWN='old';
 // Gandhi Talav, the wide pool west of Ramkund (OpenStreetMap relation 'Ram Kund')
 WATER.push([[791.3,861.7],[783.2,868.1],[840.1,942],[859.7,953.6],[889.3,970.8],[900.4,975.8],[969.4,1006.3],[1015.2,1020.4],[1056.9,1031.8],[1076.3,1035.6],[1090,1033.1],[1098.9,1041.3],[1117.9,1046.4],[1176.1,1008.3],[1189.6,919.9],[1100,873.5],[1013.8,828.9],[905.4,768.6],[883.9,753.2],[866.3,724.6],[820,776.7],[769.1,833.8],[791.3,861.7]]);
 // OpenStreetMap has them. Temples are drawn larger than life on their real positions. Houses in the gaps are only filling.
-const TEM={ram:[1268,1010],gan:[1270,797],bal:[1235,675],kap:[1466,770],pat:[1481,688],gor:[1516,890],kar:[1843,1010],kal:[1983,1126],sit:[2224,925],san:[1506,1390],nar:[1494,1437],sun:[663,821],bha:[1095,2479],tal:[2706,2612],dut:[1215,1190]};
+const TEM={ram:[1265,882],gan:[1270,782],bal:[1235,675],kap:[1466,770],pat:[1481,688],gor:[1516,890],kar:[1843,1010],kal:[1983,1126],sit:[2224,925],san:[1506,1390],nar:[1494,1437],sun:[663,821],bha:[1095,2479],tal:[2706,2612],dut:[1215,1190]};
 const inW=(x,y)=>WATER.some(p=>p.length>20&&inside(p,x,y));
 // a bridge is drawn only where there is water under it: small streams are not painted, so there the lane just goes on
 for(const r of ROAD)if(r[1]&&!r[2].some((q,i)=>i&&[0,.2,.4,.6,.8,1].some(t=>inW(r[2][i-1][0]+(q[0]-r[2][i-1][0])*t,r[2][i-1][1]+(q[1]-r[2][i-1][1])*t))))r[1]=0;g.lineCap=g.lineJoin='round';
@@ -24,13 +24,14 @@ for(const[k,b,p]of ROAD)if(b&&k){for(let i=0;i<p.length-1;i++){const[a,q]=[p[i],
 for(const r of ROAD)if(r[1]&&r[0])for(const[e,q]of[[r[2][0],r[2][1]],[r[2].at(-1),r[2].at(-2)]]){if(inW(e[0],e[1])||ROAD.some(o=>o!=r&&o[1]&&o[2].some(p=>Math.hypot(p[0]-e[0],p[1]-e[1])<3)))continue;const dx=e[0]-q[0],dy=(e[1]-q[1])/S,L=Math.hypot(dx,dy)||1;for(let j=0;j<4;j++)box(at(e[0]+dx/L*(5+j*10),e[1]+dy/L*(5+j*10)*S,Math.atan2(dy,dx)*57.296),0,0,0,11,RW[r[0]]+1,13.500-j*3.600,'#e6dcc9')}
 // ---------- stone steps along both banks, where the bathing ghats are
 const EDGE=[];for(const p of WATER){if(p.length<21)continue;let A=0;for(let i=0;i<p.length-1;i++)A+=p[i][0]*p[i+1][1]-p[i+1][0]*p[i][1];const s=A>0?1:-1;for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<3)continue;for(let j=0,n=Math.max(1,Math.round(L/26));j<n;j++){const u=(j+.5)/n;EDGE.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(b[1]-a[1])/L*s,-(b[0]-a[0])/L*s,L/n])}}}
-const GH=EDGE.filter(([x,y,nx,ny])=>((y>830&&y<1880&&x>1100&&x<1800)||(x>775&&x<1195&&y>735&&y<1050)||(y>2470&&x>2560&&x<3300)||(x<960&&y>150&&x>640&&y>330))&&!inW(x+nx*12,y+ny*12)&&!ROAD.some(r=>r[1]&&r[0]>1&&near(x,y,r[2])<44)&&!ROAD.some(r=>r[0]>1&&near(x+nx*18,y+ny*18,r[2])<18)&&!(Math.abs(x-1268)<100&&Math.abs(y-1010)<95));
+const GH=EDGE.filter(([x,y,nx,ny])=>((y>830&&y<1880&&x>1100&&x<1800)||(x>775&&x<1195&&y>735&&y<1050)||(y>2470&&x>2560&&x<3300)||(x<960&&y>150&&x>640&&y>330))&&!inW(x+nx*12,y+ny*12)&&!ROAD.some(r=>r[1]&&r[0]>1&&near(x,y,r[2])<44)&&!ROAD.some(r=>r[0]>1&&near(x+nx*18,y+ny*18,r[2])<18)&&!(Math.abs(x-1265)<72&&Math.abs(y-882)<66));
 for(const[x,y,nx,ny,L]of GH)for(let k=0;k<3;k++){const M=at(x+nx*(4+k*7),y+ny*(4+k*7),Math.atan2(nx/-S||0,1)*0+Math.atan2(-nx/S,ny)*57.296+180);box(M,0,0,0,L*1.25,8.2,2+k*3.4,k%2?'#dccdb4':'#ece0cb',.02)}
 // ---------- the temples
 const KEEP=[];const keep=(x,y,a,b)=>KEEP.push([x,y,a,b]);
-// Ramkund itself, in the river bed
-const RKP=(()=>{const X=1268,Y=1010,M=at(X,Y,84,.52),st=4.6,sw=8.5,a=330,b=232,n=4,Z=n*st+2,C1=['#e6d8bf','#d3c2a6'],ring=(ia,ib,oa,ob,z,c)=>{const w=(oa-ia)/2,d=(ob-ib)/2;box(M,0,-(ib+d)/2,0,oa,d,z,c);box(M,0,(ib+d)/2,0,oa,d,z,c);box(M,-(ia+w)/2,0,0,w,ib,z,c);box(M,(ia+w)/2,0,0,w,ib,z,c)};ring(a,b,a+44,b+44,Z,'#e9dfcc');for(let i=0;i<n;i++)ring(a-2*sw*(i+1),b-2*sw*(i+1),a-2*sw*i,b-2*sw*i,Z-(i+1)*st,C1[i%2]);const wa=a-2*sw*n,wb=b-2*sw*n;box(M,0,0,0,wa,wb,3,'#69b3da',.004);for(let i=0;i<120;i++)box(M,rr(-wa/2+8,wa/2-8),rr(-wb/2+4,wb/2-4),3,rr(8,20),1.2,.4,R()<.7?'#d3ebf4':'#4f9bc9');
- const on=(x,y,z,o)=>{const v=V(x,z,y).applyMatrix4(M);man(v.x,v.z*S,{...o,z:v.y,s:.62})};for(let i=0;i<34;i++)on(rr(-wa/2+8,wa/2-8),rr(-wb/2+6,wb/2-6),0,{bath:1});for(let i=0;i<60;i++){const k=Math.floor(rr(0,4)),s=R()<.5?1:-1;R()<.6?on(rr(-130,130),s*(wb/2+8.5*k+4),2+4.6*k+4.6,{}):on(s*(wa/2+8.5*k+4),rr(-80,80),2+4.6*k+4.6,{})}return{M,Z}})();keep(1268,1005,115,105);
+// Ramkund itself, in the river bed beside the round pavilion: the Authority's Ghat Register has it at 20.008059, 73.792475 (left bank), and the owner's
+// satellite picture shows it at the same place
+const RKP=(()=>{const X=1265,Y=882,M=at(X,Y,84,.36),st=4.6,sw=8.5,a=330,b=232,n=4,Z=n*st+2,C1=['#e6d8bf','#d3c2a6'],ring=(ia,ib,oa,ob,z,c)=>{const w=(oa-ia)/2,d=(ob-ib)/2;box(M,0,-(ib+d)/2,0,oa,d,z,c);box(M,0,(ib+d)/2,0,oa,d,z,c);box(M,-(ia+w)/2,0,0,w,ib,z,c);box(M,(ia+w)/2,0,0,w,ib,z,c)};ring(a,b,a+44,b+44,Z,'#e9dfcc');for(let i=0;i<n;i++)ring(a-2*sw*(i+1),b-2*sw*(i+1),a-2*sw*i,b-2*sw*i,Z-(i+1)*st,C1[i%2]);const wa=a-2*sw*n,wb=b-2*sw*n;box(M,0,0,0,wa,wb,3,'#69b3da',.004);for(let i=0;i<120;i++)box(M,rr(-wa/2+8,wa/2-8),rr(-wb/2+4,wb/2-4),3,rr(8,20),1.2,.4,R()<.7?'#d3ebf4':'#4f9bc9');
+ const on=(x,y,z,o)=>{const v=V(x,z,y).applyMatrix4(M);man(v.x,v.z*S,{...o,z:v.y,s:.62})};for(let i=0;i<20;i++)on(rr(-wa/2+8,wa/2-8),rr(-wb/2+6,wb/2-6),0,{bath:1});for(let i=0;i<38;i++){const k=Math.floor(rr(0,4)),s=R()<.5?1:-1;R()<.6?on(rr(-130,130),s*(wb/2+8.5*k+4),2+4.6*k+4.6,{}):on(s*(wa/2+8.5*k+4),rr(-80,80),2+4.6*k+4.6,{})}return{M,Z}})();keep(1265,880,76,66);
 const sm=(k,s,o,kx=46,ky=58)=>{const[x,y]=TEM[k];s*=1.36;shrine(at(x,y,o.r||0,s),{flag:1,...o});keep(x,y-14,kx,ky)};
 sm('gan',.95,{c:'#e6dccb',sc:'#a59a92',h:78});sm('bal',.95,{c:'#f3ead8',sc:'#f0a35c',h:66});sm('pat',.72,{c:'#8c8188',sc:'#7b7179',rc:'#8a7f86'});sm('gor',.95,{c:'#fbf7ef',sc:'#fdfaf3',rc:'#d9b45a',h:72});sm('kar',.92,{c:'#e9d6b8',sc:'#c98a5a',h:64});sm('san',.72,{c:'#f0c9a0',sc:'#d8553c',h:52});sm('sit',.8,{c:'#f3e2bd',sc:'#e8b25a',h:34},46,44);banyan(2180,905,.72);banyan(2270,900,.76);
 {const M=at(1466,776,8,.74);box(M,0,0,0,120,100,10,'#bfb0a0');box(M,0,0,10,104,84,10,'#cdbfae');box(M,0,0,20,88,70,8,'#d9ccbb');for(let i=0;i<8;i++)box(M,0,66-i*3.4,0,34,6,3+i*3.4,'#e6dac5');shrine(T(M,0,-6,28,0,1.15,1.15,1.15),{c:'#e9dcc6',h:80,flag:1});keep(1466,750,56,62)}
@@ -39,10 +40,10 @@ sm('gan',.95,{c:'#e6dccb',sc:'#a59a92',h:78});sm('bal',.95,{c:'#f3ead8',sc:'#f0a
 temple(at(663,818,24,.62),{c:'#8a7d78',c2:'#a1938c',h:128,mini:4});keep(663,785,56,78);temple(at(1095,2474,-6,.6),{c:'#e3c9a0',c2:'#efdcb8',sc:'#d8553c',h:96,mini:3});keep(1095,2440,54,74);sm('tal',.95,{c:'#e9dcc6',sc:'#8c8188',h:62});
 // Dutondya Maruti: the tall two-faced figure that stands in the river below Ramkund (position approximate)
 // placed from the owner's satellite picture, lined up with the pool: Dutondya Maruti and the round pavilion on the north bank of
-// Gandhi Talav, the marble tower on the river bank above Ramkund (a few metres north of its true spot, because Ramkund is enlarged)
-maruti(at(1089,850,0,.62));keep(1089,825,32,44);pavilion(at(1162,872,0,.52));keep(1162,855,36,40);gandhi(at(1322,912,0,.6));keep(1322,880,24,50);
+// Gandhi Talav, the marble tower on the river bank below Ramkund
+maruti(at(1089,850,0,.62));keep(1089,825,32,44);pavilion(at(1162,872,0,.52));keep(1162,855,36,40);gandhi(at(1330,978,0,.6));keep(1330,946,24,50);
 cyl(at(1117,958),0,0,0,6,6,4,'#cfc3b4',14);cyl(at(1117,958),0,0,4,1.200,1,12,'#efe6da',6);boat(935,905,24,SAF,.6);boat(1010,962,30,'#3a6fa8',.55);
-for(const[x,y,c]of[[1390,960,SAF],[1400,1040,'#f0b636'],[1440,1200,SAF],[1212,900,'#d8443c'],[1165,1080,'#f0b636'],[1440,1270,'#f0b636'],[1395,880,'#d8443c']])umb(x,y,c,.75);
+for(const[x,y,c]of[[1390,960,SAF],[1400,1040,'#f0b636'],[1440,1200,SAF],[1208,960,'#d8443c'],[1165,1080,'#f0b636'],[1440,1270,'#f0b636'],[1395,880,'#d8443c']])umb(x,y,c,.75);
 // market stalls on the riverside, where the vegetable market has always been
 for(const[X,Y,r]of[[1345,1330,68],[1375,1395,68],[1420,1450,68],[1330,1255,80],[1395,1300,68]]){const M=at(X,Y,r,.72);rec('stall',M);box(M,0,0,0,34,20,11,'#b98a5a');shining(.45,()=>gable(M,0,0,27,38,28,9,pick(['#d8443c',SAF,'#f0b636','#3f8a6a']),3,'#f8efdc'));for(const a of[-17,17])for(const b of[-11,11])cyl(M,a,b,0,1,1,28,'#7c5a3c',5)}keep(1385,1350,70,120);
 // ---------- houses

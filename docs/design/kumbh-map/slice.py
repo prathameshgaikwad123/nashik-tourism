@@ -4,7 +4,7 @@ import json,sys
 if sys.argv[1:]==['pan']: # Panchavati: screen tiles and small pictures, day only (slice-night.py cuts the night)
     m=Image.open('pan.png');J=[(m.resize((2400,1933),3),'pm',76)]
     J+=[(m.crop((x*1800,y*1450,x*1800+1800,y*1450+1450)).resize((900,725),3),f'p{y}{x}',78) for y in range(4) for x in range(4)]
-    for k,(x,y,w) in dict(ram=(1268,1000,330),gan=(1270,762,200),dut=(1089,830,96),gnd=(1322,872,130),chk=(1162,868,110),ghat=(1400,1330,420),kap=(1466,745,220),pat=(1481,665,180),bal=(1235,648,190),gor=(1516,862,200),kar=(1843,980,200),kal=(1983,1085,330),sit=(2224,900,230),san=(1506,1368,180),nar=(1494,1455,230),sun=(663,775,260),bha=(1095,2432,240),tal=(2706,2584,260)).items():
+    for k,(x,y,w) in dict(ram=(1265,878,230),gan=(1270,747,170),dut=(1089,830,96),gnd=(1330,938,130),chk=(1162,868,110),ghat=(1400,1330,420),kap=(1466,745,220),pat=(1481,665,180),bal=(1235,648,190),gor=(1516,862,200),kar=(1843,980,200),kal=(1983,1085,330),sit=(2224,900,230),san=(1506,1368,180),nar=(1494,1455,230),sun=(663,775,260),bha=(1095,2432,240),tal=(2706,2584,260)).items():
         h=w*.62;J.append((m.crop([int(2*v) for v in(x-w/2,y-h/2,x+w/2,y+h/2)]).resize((640,397),3),'t-p-'+k,80))
     with X(4) as e:list(e.map(lambda j:j[0].save(f'site/img/{j[1]}.webp',quality=j[2],method=5),J))
     sys.exit()

@@ -25,7 +25,7 @@ function nightfall(D){const n0=pos.length;
   if(r.k=='stall'){orb(wp(r.M,0,9,23,r.dz),1.8*s,[1,.92,.66]);light(wp(r.M,0,12,20,r.dz),23*s,1.15,LAMPC)}
   if(r.k=='boat'){orb(wp(r.M,22,0,15,r.dz),1.9*s,[1,.85,.45]);light(wp(r.M,22,0,14,r.dz),24*s,.9,FLAME,'b')}
   if(r.k=='car'){for(const b of[-5,5])orb(wp(r.M,r.a[0],b,8,r.dz),1.5*s,[1,.95,.8]);light(wp(r.M,r.a[0]+18,0,9,r.dz),19*s,.95,[1,.93,.76]);light(wp(r.M,-r.a[0]-5,0,8,r.dz),8*s,.7,[1,.16,.08])}}
- if(window.nightPlace){for(const[x,y,z,r]of[[1089,868,24,26],[1076,862,10,18],[1102,862,10,18],[1162,900,10,32],[1142,884,8,20],[1182,884,8,20],[1322,936,28,34],[1310,924,56,24]])light(V(x,z,y/S),r,1,[1,.74,.40]);nightPlace();return}
+ if(window.nightPlace){for(const[x,y,z,r]of[[1089,868,24,26],[1076,862,10,18],[1102,862,10,18],[1162,900,10,32],[1142,884,8,20],[1182,884,8,20],[1330,1002,28,34],[1318,990,56,24]])light(V(x,z,y/S),r,1,[1,.74,.40]);nightPlace();return}
  if(D){rope(DISTRICT,7);rope(TALUKA.Trimbakeshwar,4.6,'#ff8a3c');rope(NMC,4.6,'#ff8a3c');for(const l of roads)lampsOn(l,46,8,.42,inD);
   for(const l of[god])every(l,26,(x,y,a,t)=>{if(inD(x,y))diya(V(x,1,y/S),.6,'')});return}
  rope(CITY,6);rope(TRI92,5);

@@ -143,7 +143,10 @@ and the closures of Dugarwadi, Phalke Smarak, Rang Mahal and Sundar Narayan Temp
 
 - Models follow the owner's photographs. Places come from the owner's Google Earth picture (north at 47 degrees left of up, 8.7 px to the metre),
   lined up on the 16 m round building (way 361247845) and checked against the corner of the pool (relation "Ram Kund", way 55800189) in OpenStreetMap: they agree within about a metre.
-- The marble tower stands in the picture on the bank above Ramkund; on the Panchavati map it is a few metres off because Ramkund is enlarged, so it is marked approximate.
+- Ramkund: the Authority's Ghat Register (Ramtirth, 20.008059, 73.792475, left bank) and the label in the owner's picture agree within about 20 m. The
+  OpenStreetMap point named "Ramkund" (node 4115262090) lies about 88 m further south and is wrong; do not use it. The marble tower stands on the bank just below the pool.
+- Seven temples of the official list have no pin (`PU` in `page.html`). Best leads, December 2026: Nilkantheshwar near 20.0065, 73.7922 (at least two temples
+  have this name) and Katya Maruti near 20.00855, 73.80107 (two listings that may copy each other). Someone with a phone at the spot should confirm.
 - Sources for the text: Free Press Journal ("Demand To Rename Gandhi Lake Sparks Controversy In Nashik") and Navbharat Live (ashes immersed at Ramkund, 12 February 1948).
   There is a public debate about renaming Gandhi Talav; check the name before launch.
 
