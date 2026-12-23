@@ -30,7 +30,6 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 - `walker.js`, `walker.py`: two pilgrims, one in a turban and one in a Paithani sari. They are sculpted from distance fields, posed with
   jointed legs, then inked (`site/img/walker.webp`, `walker-w.webp`): 12 walking and 12 running frames in eight directions, 24 standing.
   `node walker.js test && python3 walker.py test` draws samples to `tw/test.png`; `node walker.js new && python3 walker.py` makes everything (about 5 minutes).
-- Evening lights (`lamps` in `page.html`) are drawn by the browser over the same painting. They respect reduced motion.
 - The live location uses the browser's own location service, only after the visitor asks. It is never stored or sent. City positions
   are pulled towards the enlarged landmarks (`warp` in `page.html`); the text and distances always use the real coordinates.
   It needs HTTPS and does not work inside the preview frame, which offers a demo walk instead.
@@ -71,3 +70,24 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 - The UPI ID holds a personal name, so it and the QR never go into this repository (`test_no_personal_name_in_source_or_data`).
 - Known limits: a buyer can pass on a file they bought, and anyone can take a screenshot of the map. Older commits of this branch still
   hold the full-quality art and the source that paints it, so the art must be moved out of this public repository before selling.
+
+## Evening
+
+- `night.js` lights the same 3D scene after dark: about 4,200 lamps in the city painting and 8,400 in the district one. `render-night.js` saves
+  moonlight, colour, glow, height and direction as layers; `night.py` lights every wall, step and stretch of water from those lamps by true distance.
+  Build: `node render-night.js 1.5 && node render-night.js 1.5 district`, then `python3 night.py`, `python3 night.py district`, `python3 slice-night.py`.
+- The browser fades to these tiles and draws only what moves: flickering diyas, floating lamps and the aarti (`sparkle` in `page.html`).
+  Nothing for the evening is downloaded until a visitor asks for it. Reduced motion shows it still.
+
+## Sound
+
+- Bells, river, birds, crickets and the aarti are made in the browser with Web Audio. There are no recordings, so no rights to clear.
+  Silent until asked for, stops when the tab is hidden, and follows what is in view. Tapping a temple rings its own bell.
+
+## Languages
+
+- The English sentence is the key. `lang/text.txt` holds English, Marathi and Hindi on three lines each; edit it, then `python3 lang/make.py`.
+  A native reader must check it before launch, above all the parking and ghat names, which are transliterated and shown with the English below them.
+- Lettering on the painting is drawn by the page (`LET`), so it changes language too, also on posters.
+- Yatra One does not join Marathi letters when the page is marked as Marathi. Marathi therefore uses Baloo 2.
+- `node check-lang.js` walks every screen in both languages for missing text, leftover English and overflow, and tests the evening and the sound.

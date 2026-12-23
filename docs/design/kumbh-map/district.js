@@ -27,15 +27,7 @@ g.save();g.beginPath();g.rect(0,0,W,H);DISTRICT.forEach((p,i)=>i?g.lineTo(...p):
 // the borders: district, and the two Kumbh places inside it
 const edge=(p,w,c='#4a2f9e',h='rgba(112,84,190,.28)')=>{path(p);g.closePath();g.strokeStyle=h;g.lineWidth=w*3.4;g.stroke();g.strokeStyle=c;g.lineWidth=w;g.setLineDash([w*3.4,w*2.1]);g.stroke();g.setLineDash([])};
 edge(DISTRICT,7);edge(TALUKA.Trimbakeshwar,4.6,'#c2470c','rgba(226,86,15,.26)');edge(NMC,4.6,'#c2470c','rgba(226,86,15,.26)');
-g.save();g.translate(330,480);g.scale(1.1,1.1);for(const[s,c]of[[1,'#4a2f9e'],[-1,'#b9a9e2']]){g.fillStyle=c;g.beginPath();g.moveTo(0,-95);g.lineTo(26*s,22);g.lineTo(0,6);g.closePath();g.fill()}g.restore();
-// 20 km scale bar
-g.fillStyle='#4a2f9e';for(let i=0;i<4;i++)g.fillRect(2560+i*90,2690,i%2?90:90,i%2?4:12);
-const IN='#4a2f9e',OG='#8f3a10',GN='#4d6a2a';
-window.lettering=()=>{txt('North',330,345,0,40,IN);txt('20 km',2740,2670,0,40,IN);
- for(const[s,x,y,z,r]of[['Surgana',800,1000,34],['Peth',800,1300,34],['Kalwan',1420,900,34],['Baglan (Satana)',2150,460,34],['Malegaon taluka',2860,640,34],['Deola',2030,1120,30],['Chandwad',2230,1480,32],['Nandgaon',2790,1090,34],['Dindori',1150,1620,34],['Niphad',2030,1800,32],['Yeola',2360,1790,32],['Sinnar',1930,2470,36],['Igatpuri',1150,2560,34]])txt(s,x,y,0,z,GN);
- txt('Trimbakeshwar taluka',610,1700,0,36,OG);txt('Nashik city',1215,2182,0,36,OG);
- txt('Godavari',1660,1912,-6,25,'#256a99');txt('Godavari',2330,2010,16,25,'#256a99');txt('Girna',2300,880,0,25,'#256a99');txt('Mosam',2180,500,36,23,'#256a99');txt('Darna',1395,2230,-50,21,'#256a99');
- txt('to Mumbai',800,2790,-10,28);txt('to Pune',2060,2760,74,28);txt('to Dhule',2975,360,-60,28);txt('to Jawhar',255,2175,-10,28);txt('Gujarat',1050,655,0,46,'#8b8577')};
+// the north arrow, the scale bar and all lettering are drawn by the page (LET in page.html), so they can change language
 // ---------- what the filler keeps clear of
 const LT=[[800,1000],[800,1300],[1420,900],[2150,460],[2860,640],[2030,1120],[2230,1480],[2790,1090],[1150,1620],[2030,1800],[2360,1790],[1930,2470],[1150,2560],[500,1690],[640,1690],[1215,2174]],clearL=(x,y,m)=>LT.every(l=>Math.abs(l[0]-x)>150+m||y<l[1]-40-m||y>l[1]+48+m);
 const KEEP=[];const keep=(x,y,a,b)=>KEEP.push([x,y,a,b]);

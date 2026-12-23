@@ -12,7 +12,7 @@ function water(draw,w){draw();g.strokeStyle='#e8dcbb';g.lineWidth=w+15;g.stroke(
 const ripple=(x,y,w,a=.75)=>{g.globalAlpha=a;g.strokeStyle=R()<.7?'#cfe9f3':'#3f8abb';g.lineWidth=1.7;g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x-w/2,y-3.5,x,y);g.quadraticCurveTo(x+w/2,y+3.5,x+w,y);g.stroke();g.globalAlpha=1};
 function txt(s,X,Y,rot,sz=26,c='#5f5953'){g.save();g.translate(X,Y);g.rotate(rot*Math.PI/180);g.transform(1,0,-.18,1,0,0);g.font=`600 ${sz}px "Patrick Hand SC"`;g.textAlign='center';g.letterSpacing='2.5px';g.fillStyle=c;g.fillText(s,0,0);g.restore()}
 // ---------- render
-async function render(k,TW,TH){await document.fonts.load('600 20px "Patrick Hand SC"');lettering();
+async function render(k,TW,TH){await document.fonts.load('600 20px "Patrick Hand SC"');
  const sc=new THREE.Scene(),bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));bg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
  const m=new THREE.Mesh(bg,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));m.castShadow=m.receiveShadow=true;sc.add(m);
  const tx=new THREE.CanvasTexture(cv);tx.generateMipmaps=false;tx.minFilter=THREE.LinearFilter;const gr=new THREE.Mesh(new THREE.PlaneGeometry(W,H/S).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:tx}));gr.position.set(W/2+OX,-.2,H/S/2);sc.add(gr);

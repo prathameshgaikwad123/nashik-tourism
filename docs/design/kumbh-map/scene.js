@@ -2,13 +2,18 @@
 THREE.ColorManagement.enabled=false;
 const[W,OX,H]=window.DIM||[4100,-800,2280],EL=41*Math.PI/180,S=Math.sin(EL),CO=Math.cos(EL),V=(x,y,z)=>new THREE.Vector3(x,y,z);
 let sd=7;const R=()=>{sd=(sd*1664525+1013904223)%4294967296;return sd/4294967296},rr=(a,b)=>a+(b-a)*R(),pick=a=>a[Math.floor(R()*a.length)];
-const pos=[],nor=[],col=[];const cc=c=>new THREE.Color(c);
+const pos=[],nor=[],col=[];
+/* night: which faces shine. Kept apart from the picture's own random numbers, so the day painting never changes */
+const emi=[],SHINE=[],REC=[],LIT={'#5d6f86':'win','#6b4f42':'win','#4f6f7a':'win','#6f9dbd':'win','#53677c':'cab','#3a3442':'door','#2f2a36':'door','#4a3b46':'door'};let es=11,force=0;const ER=()=>(es=(es*16807)%2147483647)/2147483647;
+const WARM=[[1,.70,.30],[1,.76,.38],[1,.64,.24],[1,.80,.48]],glowOf=c=>{const k=typeof c=='string'&&LIT[c];if(k=='win'){const q=ER();return q<.34?[.03,.035,.06]:q>.95?[.62,.76,.86]:(b=>WARM[Math.floor(ER()*4)].map(v=>v*b))(.6+.4*ER())}return k=='cab'?[.55,.42,.22]:k=='door'?[1,.58,.18]:null};
+const rec=(k,M,...a)=>REC.push({k,M:M.clone(),a,i:pos.length,dz:0});const cc=c=>new THREE.Color(c);
+const glowOf0=c=>typeof c=='string'&&!!LIT[c],shining=(k,fn)=>{const o=force;force=k;fn();force=o};
 function put(g,m,c,j=.02,grad=0){ // merge geometry with flat normals, per-face colour drift
-  g=g.index?g.toNonIndexed():g;g.applyMatrix4(m);const p=g.attributes.position.array;c=cc(c);let lo=1e9,hi=-1e9;if(grad)for(let i=1;i<p.length;i+=3){lo=Math.min(lo,p[i]);hi=Math.max(hi,p[i])}
-  const a=V(),b=V(),d=V();
+  const c0=c;g=g.index?g.toNonIndexed():g;g.applyMatrix4(m);const p=g.attributes.position.array;c=cc(c);let lo=1e9,hi=-1e9;if(grad)for(let i=1;i<p.length;i+=3){lo=Math.min(lo,p[i]);hi=Math.max(hi,p[i])}
+  const a=V(),b=V(),d=V(),E=glowOf(c0)||(force?[c.r*force*1.1,c.g*force*.72,c.b*force*.4]:[0,0,0]);if(glowOf0(c0))SHINE.push([pos.length,p.length,E]);
   for(let i=0;i<p.length;i+=9){a.set(p[i],p[i+1],p[i+2]);b.set(p[i+3],p[i+4],p[i+5]);d.set(p[i+6],p[i+7],p[i+8]);b.sub(a);d.sub(a);b.cross(d).normalize();
     const k=1+(R()-.5)*2*j+(grad?grad*(((p[i+1]+p[i+4]+p[i+7])/3-lo)/(hi-lo||1)-.5):0);
-    for(let q=0;q<9;q+=3){pos.push(p[i+q],p[i+q+1],p[i+q+2]);nor.push(b.x,b.y,b.z);col.push(Math.min(1,c.r*k),Math.min(1,c.g*k),Math.min(1,c.b*k))}}}
+    for(let q=0;q<9;q+=3){pos.push(p[i+q],p[i+q+1],p[i+q+2]);nor.push(b.x,b.y,b.z);emi.push(E[0],E[1],E[2]);col.push(Math.min(1,c.r*k),Math.min(1,c.g*k),Math.min(1,c.b*k))}}}
 /* a local frame at picture point X,Y with rotation (deg, clockwise seen from above) and scale */
 const at=(X,Y,rot=0,s=1,z=0)=>new THREE.Matrix4().compose(V(X,z,Y/S),new THREE.Quaternion().setFromAxisAngle(V(0,1,0),-rot*Math.PI/180),V(s,s,s));
 const T=(M,x,y,z,ry=0,sx=1,sy=1,sz=1)=>M.clone().multiply(new THREE.Matrix4().compose(V(x,z,y),new THREE.Quaternion().setFromAxisAngle(V(0,1,0),ry),V(sx,sy,sz))); // x right, y front, z up
@@ -32,7 +37,7 @@ const GOLD='#e9b13c',SAF='#ee7424';
 function flag(M,x,y,z,h=40,c=SAF,k=1){cyl(M,x,y,z,1.1,.9,h,'#7c5a3c',5);const s=new THREE.Shape([[0,0],[26*k,-7*k],[0,-15*k]].map(p=>new THREE.Vector2(...p)));const g=new THREE.ShapeGeometry(s),b=g.clone().rotateY(Math.PI);b.scale(-1,1,-1);for(const e of[g,g.clone().scale(1,1,1)])put(new THREE.ExtrudeGeometry(s,{depth:1.2,bevelEnabled:false}),T(M,x,y,z+h),c,.01)}
 function finial(M,x,y,z,r,c,gold=GOLD){cyl(M,x,y,z,r*.62,r*.62,r*.3,c,14);for(let i=0;i<3;i++)cyl(M,x,y,z+r*.3+i*r*.13,r*[.82,1,.82][i],r*[1,1,.7][i],r*.14,cc(c).multiplyScalar(1.12),20);cyl(M,x,y,z+r*.72,r*.4,r*.3,r*.2,c,12);ball(M,x,y,z+r*1.22,r*.36,gold,1.05,.01);cyl(M,x,y,z+r*1.5,r*.16,0,r*.7,gold,8)}
 function spire(M,x,y,z,r,h,c,o={}){ // curved tower built of thin ribbed courses, with small spires climbing the corners
-  const n=o.n||24,wd=t=>r*(1-.76*Math.pow(t,1.75)),cd=cc(c).multiplyScalar(.8),cl=cc(c).multiplyScalar(1.1);
+  rec('spire',M,x,y,z,r,h);const n=o.n||24,wd=t=>r*(1-.76*Math.pow(t,1.75)),cd=cc(c).multiplyScalar(.8),cl=cc(c).multiplyScalar(1.1);
   for(let i=0;i<n;i++){const t=i/n,hh=h/n;ratha(M,x,y,z+t*h,wd(t)*.955,hh*.45,cd,.03);ratha(M,x,y,z+t*h+hh*.4,wd(t),hh*.62,i%2?c:cl,.035)}
   if(o.mini)for(let l=0;l<o.mini;l++){const t=l/(o.mini+1.2),q=wd(t)*.72,rs=r*.2*(1-t*.45);for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1],[0,1.18],[1.18,0],[-1.18,0]]){const X=x+a*q,Y=y+b*q,zz=z+t*h;for(let i=0;i<7;i++)ratha(M,X,Y,zz+i*rs*.36,rs*(1-.1*i*Math.sqrt(i)*.4),rs*.3,i%2?c:cl);ball(M,X,Y,zz+rs*2.75,rs*.42,cl,.7)}}
   finial(M,x,y,z+h,r*.34,c)}
@@ -77,12 +82,12 @@ const bez=(p,n=22)=>{const c=new THREE.CatmullRomCurve3(p.map(q=>V(q[0],0,q[1]))
 const along=(l,t)=>{const i=Math.min(l.length-2,Math.floor(t*(l.length-1))),a=l[i],b=l[i+1];return[a[0],a[1],Math.atan2((b[1]-a[1])/S,b[0]-a[0])*180/Math.PI]};
 function crowd(l,n,a,b,w,o={}){for(let i=0;i<n;i++){const q=along(l,rr(a,b));man(q[0]+rr(-w,w),q[1]+rr(-w,w)*.65,{r:q[2]+90+rr(-30,30),...o})}}
 // ---------- vehicles
-function bus(X,Y,rot,c,s=1){const M=at(X,Y,rot,s);box(M,0,0,4,62,19,21,c);box(M,0,0,25,60,17,1.6,'#f8f3e8');box(M,0,0,14.5,63,20,7,'#53677c');for(let i=-3;i<4;i++)box(M,i*9,0,14.5,1.6,20.6,7,c);box(M,0,0,10,63,20,2,'#f8f3e8');for(const a of[-20,19])for(const b of[-9,9])put(new THREE.CylinderGeometry(4.4,4.4,3,12),T(M,a,b,4.4).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)),'#34313c')}
-function car(X,Y,rot,c,s=1){const M=at(X,Y,rot,s);box(M,0,0,3,29,14,7,c);box(M,-1,0,10,16,12.5,6.5,'#53677c');box(M,-1,0,16,15,12,1.4,c);for(const a of[-9,9])for(const b of[-6.5,6.5])put(new THREE.CylinderGeometry(3,3,2.4,10),T(M,a,b,3).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)),'#34313c')}
-function boat(X,Y,rot,c,s=1){const M=at(X,Y,rot,s);const sh=(k)=>[[-30*k,0],[-18*k,-9*k],[14*k,-9*k],[31*k,0],[14*k,9*k],[-18*k,9*k]];prism(M,sh(.86),0,5,c);prism(M,sh(1),5,3,cc(c).multiplyScalar(1.08));prism(M,sh(.8),8,.6,'#7c5a3c');for(const a of[-10,4])box(M,a,0,8,4,13,2,'#d9b483');man(X-12*s,Y-3,{z:6,s:.9,robe:1});}
+function bus(X,Y,rot,c,s=1){const M=at(X,Y,rot,s);rec('car',M,31);box(M,0,0,4,62,19,21,c);box(M,0,0,25,60,17,1.6,'#f8f3e8');box(M,0,0,14.5,63,20,7,'#53677c');for(let i=-3;i<4;i++)box(M,i*9,0,14.5,1.6,20.6,7,c);box(M,0,0,10,63,20,2,'#f8f3e8');for(const a of[-20,19])for(const b of[-9,9])put(new THREE.CylinderGeometry(4.4,4.4,3,12),T(M,a,b,4.4).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)),'#34313c')}
+function car(X,Y,rot,c,s=1){const M=at(X,Y,rot,s);rec('car',M,15);box(M,0,0,3,29,14,7,c);box(M,-1,0,10,16,12.5,6.5,'#53677c');box(M,-1,0,16,15,12,1.4,c);for(const a of[-9,9])for(const b of[-6.5,6.5])put(new THREE.CylinderGeometry(3,3,2.4,10),T(M,a,b,3).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)),'#34313c')}
+function boat(X,Y,rot,c,s=1){const M=at(X,Y,rot,s);rec('boat',M);const sh=(k)=>[[-30*k,0],[-18*k,-9*k],[14*k,-9*k],[31*k,0],[14*k,9*k],[-18*k,9*k]];prism(M,sh(.86),0,5,c);prism(M,sh(1),5,3,cc(c).multiplyScalar(1.08));prism(M,sh(.8),8,.6,'#7c5a3c');for(const a of[-10,4])box(M,a,0,8,4,13,2,'#d9b483');man(X-12*s,Y-3,{z:6,s:.9,robe:1});}
 function umb(X,Y,c,s=1){const M=at(X,Y,0,s);cyl(M,0,0,0,1,1,30,'#8a6a4a',5);for(let i=0;i<8;i++){const a=i/8*6.283;const g=new THREE.BufferGeometry(),b=a+6.283/8;g.setAttribute('position',new THREE.Float32BufferAttribute([0,41,0,Math.cos(b)*20,30,Math.sin(b)*20,Math.cos(a)*20,30,Math.sin(a)*20],3));put(g,T(M,0,0,0),i%2?c:'#f8f1e0')}}
-function tent(X,Y,rot,c,s=1,fl=1){const M=at(X,Y,rot,s);box(M,0,0,0,40,30,12,'#f7f1e4');gable(M,0,0,12,40,30,19,c,3,'#f7f1e4');box(M,0,15.2,0,12,1.4,13,'#b9553a');if(fl)flag(M,20,0,28,18,SAF,.7)}
-function marquee(X,Y,rot,s=1){const M=at(X,Y,rot,s);for(let i=-3;i<4;i++)for(const b of[-26,26])cyl(M,i*24,b,0,1.4,1.4,26,'#e9b13c',6);for(let i=-3;i<3;i++)gable(M,i*24+12,0,26,24,56,15,i%2?SAF:'#f8efdc',0);box(M,0,0,1,150,54,1,'#d8443c')}
+function tent(X,Y,rot,c,s=1,fl=1){const M=at(X,Y,rot,s);rec('tent',M);shining(.2+.22*ER(),()=>{box(M,0,0,0,40,30,12,'#f7f1e4');gable(M,0,0,12,40,30,19,c,3,'#f7f1e4')});box(M,0,15.2,0,12,1.4,13,'#b9553a');if(fl)flag(M,20,0,28,18,SAF,.7)}
+function marquee(X,Y,rot,s=1){const M=at(X,Y,rot,s);for(let i=-3;i<4;i++)for(const b of[-26,26])cyl(M,i*24,b,0,1.4,1.4,26,'#e9b13c',6);for(let i=-3;i<3;i++)shining(.55,()=>gable(M,i*24+12,0,26,24,56,15,i%2?SAF:'#f8efdc',0));box(M,0,0,1,150,54,1,'#d8443c');rec('hall',M)}
 // ---------- hill from a height field: cliffs are basalt, benches are green
 function hill(X,Y,rx,ry,h,o={}){const n=o.n||120,g=new THREE.PlaneGeometry(2.4*rx,2.4*ry,n,n).rotateX(-Math.PI/2).toNonIndexed(),p=g.attributes.position,f=o.seed||1,M=at(X,Y);
   const hf=(x,z)=>{const a=Math.atan2(z/ry,x/rx);let d=Math.hypot(x/rx,z/ry)*(1+.09*Math.sin(3*a+f)+.055*Math.sin(7*a+2*f)+.03*Math.sin(13*a+f)+.018*Math.sin(29*a));if(d>=1)return-6;let t=1-d;const T_=o.steps||[[.0,.0],[.2,.13],[.24,.3],[.38,.38],[.42,.62],[.52,.68],[.56,1],[1,1.04]];let v=0;for(let i=1;i<T_.length;i++)if(t<=T_[i][0]){const[a0,b0]=T_[i-1],[a1,b1]=T_[i];v=b0+(b1-b0)*(t-a0)/(a1-a0);break}return h*(v+.018*Math.sin(x/17+f)*Math.cos(z/19))};
@@ -92,4 +97,4 @@ function hill(X,Y,rx,ry,h,o={}){const n=o.n||120,g=new THREE.PlaneGeometry(2.4*r
   return(dx,dy)=>[X+dx,Y+dy*S-hf(dx,dy)*CO/1,hf(dx,dy)]}
 const onHill=(X,Y,H_,dx,dy,fn)=>{const z=H_(dx,dy)[2];fn(X+dx,Y+dy*S,z)};
 /* trees standing on a hill: shift matrices up by wrapping at() */
-let lift=0;const at0=at;function up(z,fn){const s=pos.length;fn();for(let i=s+1;i<pos.length;i+=3)pos[i]+=z}
+let lift=0;const at0=at;function up(z,fn){const s=pos.length;fn();for(const r of REC)if(r.i>=s)r.dz+=z;for(let i=s+1;i<pos.length;i+=3)pos[i]+=z}
