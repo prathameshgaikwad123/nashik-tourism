@@ -478,9 +478,9 @@ Ancient chambers and halls cut into a hillside south of the city.
 शहराच्या दक्षिणेला डोंगरात कोरलेली प्राचीन लेणी.
 शहर के दक्षिण में पहाड़ी में काटी गई प्राचीन गुफाएँ।
 
-A waterfall on the Godavari, upstream of the old city.
-जुन्या शहराच्या वरच्या प्रवाहात गोदावरीवरील धबधबा.
-पुराने शहर से ऊपर की ओर गोदावरी पर झरना।
+The Someshwar temple and the Dudhsagar waterfall on the Godavari, upstream of the old city.
+जुन्या शहराच्या वरच्या प्रवाहात गोदावरीवरील सोमेश्वर मंदिर आणि दूधसागर धबधबा.
+पुराने शहर से ऊपर की ओर गोदावरी पर सोमेश्वर मंदिर और दूधसागर झरना।
 
 The reservoir on the Godavari west of the city.
 शहराच्या पश्चिमेला गोदावरीवरील जलाशय.
@@ -831,9 +831,9 @@ Formerly Aurangabad. Parking is listed for both bathing sides.
 पूर्वीचे औरंगाबाद. दोन्ही स्नानस्थळांसाठी यादीत पार्किंग दिले आहे.
 पहले औरंगाबाद। दोनों स्नान स्थलों के लिए सूची में पार्किंग दी गई है।
 
-About 85 km from Nashik via Sinnar, and about 100–110 km from Trimbakeshwar. The Authority’s page does not name a parking for Shirdi.
-सिन्नरमार्गे नाशिकपासून सुमारे 85 किमी, आणि त्र्यंबकेश्वरपासून सुमारे 100–110 किमी. प्राधिकरणाच्या पृष्ठावर शिर्डीसाठी पार्किंगचे नाव दिलेले नाही.
-सिन्नर होकर नाशिक से करीब 85 किमी, और त्र्यंबकेश्वर से करीब 100–110 किमी। प्राधिकरण के पृष्ठ पर शिरडी के लिए पार्किंग का नाम नहीं दिया है।
+About 85 km from Nashik via Sinnar, and about 100–110 km from Trimbakeshwar. The Authority’s page does not name a parking for Shirdi. Shani Shingnapur is about 70 km beyond Shirdi by road.
+सिन्नरमार्गे नाशिकपासून सुमारे 85 किमी, आणि त्र्यंबकेश्वरपासून सुमारे 100–110 किमी. प्राधिकरणाच्या पृष्ठावर शिर्डीसाठी पार्किंगचे नाव दिलेले नाही. शनी शिंगणापूर शिर्डीच्या पुढे रस्त्याने सुमारे 70 किमी आहे.
+सिन्नर होकर नाशिक से करीब 85 किमी, और त्र्यंबकेश्वर से करीब 100–110 किमी। प्राधिकरण के पृष्ठ पर शिरडी के लिए पार्किंग का नाम नहीं दिया है। शनि शिंगणापुर शिरडी से आगे सड़क से करीब 70 किमी है।
 
 The hill temple is about 60–65 km from Nashik.
 गडावरील मंदिर नाशिकपासून सुमारे 60–65 किमी आहे.
@@ -1130,9 +1130,9 @@ Pilgrim passport
 यात्रेकरू पासपोर्ट
 यात्री पासपोर्ट
 
-Every place on the map has a stamp. Turn on <b>Where am I?</b> and the stamp comes by itself when you arrive.
-नकाशावरील प्रत्येक ठिकाणाचा एक शिक्का आहे. <b>मी कुठे आहे?</b> सुरू करा; तुम्ही पोहोचल्यावर शिक्का आपोआप मिळतो.
-नक्शे के हर स्थान की एक मुहर है। <b>मैं कहाँ हूँ?</b> चालू करें; पहुँचने पर मुहर अपने आप लग जाती है।
+26 places on the map have a stamp. Turn on <b>Where am I?</b> and the stamp comes by itself when you arrive.
+नकाशावरील 26 ठिकाणांचे शिक्के आहेत. <b>मी कुठे आहे?</b> सुरू करा; तुम्ही पोहोचल्यावर शिक्का आपोआप मिळतो.
+नक्शे के 26 स्थानों की मुहरें हैं। <b>मैं कहाँ हूँ?</b> चालू करें; पहुँचने पर मुहर अपने आप लग जाती है।
 
 <b>{0}</b> of {1} stamps
 {1} पैकी <b>{0}</b> शिक्के
@@ -1610,9 +1610,9 @@ Pandavleni Caves
 पांडवलेणी
 पांडवलेणी गुफाएँ
 
-Someshwar falls
-सोमेश्वर धबधबा
-सोमेश्वर झरना
+Someshwar and Dudhsagar falls
+सोमेश्वर आणि दूधसागर धबधबा
+सोमेश्वर और दूधसागर झरना
 
 Gangapur Dam
 गंगापूर धरण
@@ -1738,3 +1738,256 @@ Trimbakeshwar
 My Nashik yatra
 माझी नाशिक यात्रा
 मेरी नाशिक यात्रा
+
+# Panchavati map and the places added from the official list
+Panchavati
+पंचवटी
+पंचवटी
+
+City
+शहर
+शहर
+
+and Shani Shingnapur
+आणि शनी शिंगणापूर
+और शनि शिंगणापुर
+
+Illustrated map of Panchavati
+पंचवटीचा चित्रमय नकाशा
+पंचवटी का चित्रमय नक्शा
+
+Panchavati, temple by temple
+पंचवटी, एकेक मंदिर
+पंचवटी, एक-एक मंदिर
+
+A close-up map of Ramkund and the old city
+रामकुंड आणि जुन्या शहराचा जवळून नकाशा
+रामकुंड और पुराने शहर का नज़दीकी नक्शा
+
+Panchavati and the old city
+पंचवटी आणि जुने शहर
+पंचवटी और पुराना शहर
+
+The temples and ghats around Ramkund, on a map drawn to scale. Nearly everything here is a short walk.
+रामकुंडाभोवतीची मंदिरे आणि घाट, प्रमाणात काढलेल्या नकाशावर. इथले जवळपास सर्व काही थोड्या चालण्याच्या अंतरावर आहे.
+रामकुंड के आसपास के मंदिर और घाट, सही पैमाने के नक्शे पर। यहाँ लगभग सब कुछ थोड़ी पैदल दूरी पर है।
+
+By the river
+नदीकाठी
+नदी किनारे
+
+Kalaram and the lanes above Ramkund
+काळाराम आणि रामकुंडावरच्या गल्ल्या
+कालाराम और रामकुंड के ऊपर की गलियाँ
+
+Across the river and downstream
+नदीपलीकडे आणि खालच्या प्रवाहात
+नदी पार और नीचे की ओर
+
+Also in and around Panchavati
+पंचवटी आणि परिसरात आणखी
+पंचवटी और आसपास में और भी
+
+The District Administration lists these too. We are still confirming where each one stands.
+जिल्हा प्रशासनाच्या यादीत हीसुद्धा आहेत. प्रत्येक ठिकाणाची नेमकी जागा आम्ही अजून तपासत आहोत.
+ज़िला प्रशासन की सूची में ये भी हैं। हर एक की सही जगह हम अभी जाँच रहे हैं।
+
+Back to the Nashik map
+नाशिकच्या नकाशाकडे परत
+नाशिक के नक्शे पर वापस
+
+The Nashik District Administration lists this among the temples and monuments in and around Panchavati.
+नाशिक जिल्हा प्रशासनाच्या यादीत पंचवटी आणि परिसरातील मंदिरे व स्मारकांमध्ये याचा समावेश आहे.
+नाशिक ज़िला प्रशासन की सूची में पंचवटी और आसपास के मंदिरों व स्मारकों में यह शामिल है।
+
+We could not confirm exactly where it stands, so it has no pin yet. Directions opens a map search.
+याची नेमकी जागा आम्हाला निश्चित करता आली नाही, म्हणून नकाशावर खूण नाही. “मार्ग दाखवा” दाबल्यास नकाशावर शोध उघडतो.
+इसकी सही जगह हम पक्की नहीं कर सके, इसलिए नक्शे पर निशान नहीं है। “रास्ता देखें” दबाने पर नक्शे में खोज खुलती है।
+
+Drawn to scale. River, lanes, bridges and many houses © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Temples are enlarged and the houses in between are only drawn to fill the lanes.
+नकाशा प्रमाणात आहे. नदी, गल्ल्या, पूल आणि बरीच घरे © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. मंदिरे मोठी दाखवली आहेत आणि मधली काही घरे केवळ जागा भरण्यासाठी काढली आहेत.
+नक्शा सही पैमाने पर है। नदी, गलियाँ, पुल और बहुत से घर © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। मंदिर बड़े दिखाए गए हैं और बीच के कुछ घर केवल जगह भरने के लिए बनाए गए हैं।
+
+Dadasaheb Phalke Smarak
+दादासाहेब फाळके स्मारक
+दादासाहेब फाल्के स्मारक
+
+A memorial park below Pandavleni to Dadasaheb Phalke, who made India’s first feature film. The white dome is the Buddha memorial beside it.
+भारताचा पहिला कथापट बनवणाऱ्या दादासाहेब फाळके यांचे पांडवलेणीच्या पायथ्याशी असलेले स्मारक उद्यान. शेजारचा पांढरा घुमट म्हणजे बुद्ध स्मारक.
+भारत की पहली फ़ीचर फ़िल्म बनाने वाले दादासाहेब फाल्के का पांडवलेणी की तलहटी में स्मारक उद्यान। बगल का सफ़ेद गुंबद बुद्ध स्मारक है।
+
+The memorial is being redeveloped. Check that it is open before you go.
+स्मारकाचा पुनर्विकास सुरू आहे. जाण्यापूर्वी ते खुले आहे का, ते तपासा.
+स्मारक का पुनर्विकास चल रहा है। जाने से पहले देख लें कि यह खुला है या नहीं।
+
+Artillery Centre
+आर्टिलरी सेंटर
+आर्टिलरी सेंटर
+
+The army’s artillery training centre near Nashik Road, with an artillery museum. This is a military area, so ask about visitor entry first.
+नाशिक रोडजवळील सैन्याचे तोफखाना प्रशिक्षण केंद्र आणि तोफखाना संग्रहालय. हा लष्करी भाग आहे, त्यामुळे प्रवेशाबाबत आधी चौकशी करा.
+नाशिक रोड के पास सेना का तोपख़ाना प्रशिक्षण केंद्र और तोपख़ाना संग्रहालय। यह सैन्य क्षेत्र है, इसलिए प्रवेश के बारे में पहले पूछ लें।
+
+All Religion Temple, Tapovan
+सर्वधर्म मंदिर, तपोवन
+सर्वधर्म मंदिर, तपोवन
+
+A temple in Tapovan with deities and teachers of many faiths, near the meeting of the Godavari and the Kapila. Scenes from the Ramayana are shown inside.
+तपोवनातील अनेक धर्मांच्या देवता आणि संतांचे मंदिर, गोदावरी आणि कपिला नदीच्या संगमाजवळ. आत रामायणातील प्रसंग दाखवले आहेत.
+तपोवन में अनेक धर्मों के देवताओं और संतों का मंदिर, गोदावरी और कपिला नदी के संगम के पास। अंदर रामायण के प्रसंग दिखाए गए हैं।
+
+Dugarwadi waterfall
+दुगारवाडी धबधबा
+दुगारवाड़ी झरना
+
+A monsoon waterfall about 10 km from Trimbakeshwar, off the Jawhar road.
+त्र्यंबकेश्वरपासून सुमारे 10 किमी, जव्हार रस्त्यापासून आत असलेला पावसाळी धबधबा.
+त्र्यंबकेश्वर से करीब 10 किमी, जव्हार रोड से अंदर की ओर बरसाती झरना।
+
+Closed. The forest department stopped visitors in July 2026 until further orders, and we have found no order opening it again.
+बंद. वन विभागाने जुलै 2026 मध्ये पुढील आदेशापर्यंत पर्यटकांना बंदी घातली आणि पुन्हा सुरू झाल्याचा आदेश आम्हाला सापडलेला नाही.
+बंद। वन विभाग ने जुलाई 2026 में अगले आदेश तक पर्यटकों पर रोक लगाई और दोबारा खुलने का आदेश हमें नहीं मिला।
+
+Coin Museum, Anjaneri
+नाणे संग्रहालय, अंजनेरी
+सिक्का संग्रहालय, अंजनेरी
+
+A museum of Indian money on the Trimbakeshwar road, about 3 km from Anjaneri.
+त्र्यंबकेश्वर रस्त्यावरील भारतीय नाण्यांचे संग्रहालय, अंजनेरीपासून सुमारे 3 किमी.
+त्र्यंबकेश्वर रोड पर भारतीय मुद्रा का संग्रहालय, अंजनेरी से करीब 3 किमी।
+
+Ganga Godavari Temple
+गंगा गोदावरी मंदिर
+गंगा गोदावरी मंदिर
+
+A temple to the river itself, beside Ramkund.
+रामकुंडाशेजारी असलेले खुद्द गोदावरी नदीचे मंदिर.
+रामकुंड के बगल में स्वयं गोदावरी नदी का मंदिर।
+
+Dutondya Maruti
+दुतोंड्या मारुती
+दुतोंड्या मारुति
+
+The two-faced Hanuman stands in the riverbed below Ramkund. In the monsoon, people judge a flood by how high the water climbs the statue.
+दोन तोंडांचा हनुमान रामकुंडाच्या खाली नदीपात्रात उभा आहे. पावसाळ्यात पाणी मूर्तीच्या किती वर चढले, यावरून लोक पुराचा अंदाज घेतात.
+दो मुख वाले हनुमान रामकुंड के नीचे नदी के पाट में खड़े हैं। बरसात में पानी मूर्ति पर कितना चढ़ा, इससे लोग बाढ़ का अंदाज़ा लगाते हैं।
+
+Godavari ghats
+गोदावरी घाट
+गोदावरी घाट
+
+The stone steps along both banks of the Godavari below Ramkund. The river can rise fast in the monsoon, so stay behind the barriers.
+रामकुंडाच्या खाली गोदावरीच्या दोन्ही काठांवरील दगडी पायऱ्या. पावसाळ्यात पाणी वेगाने वाढू शकते, त्यामुळे अडथळ्यांच्या मागेच थांबा.
+रामकुंड के नीचे गोदावरी के दोनों किनारों की पत्थर की सीढ़ियाँ। बरसात में पानी तेज़ी से बढ़ सकता है, इसलिए बैरिकेड के पीछे रहें।
+
+Pataleshwar Temple
+पाताळेश्वर मंदिर
+पातालेश्वर मंदिर
+
+A temple close to Kapaleshwar.
+कपालेश्वराजवळील मंदिर.
+कपालेश्वर के पास का मंदिर।
+
+Balaji Temple
+बालाजी मंदिर
+बालाजी मंदिर
+
+A Balaji temple a short walk north of Ramkund.
+रामकुंडाच्या उत्तरेला थोड्या अंतरावरील बालाजी मंदिर.
+रामकुंड के उत्तर में थोड़ी दूरी पर बालाजी मंदिर।
+
+Goraram Mandir
+गोराराम मंदिर
+गोराराम मंदिर
+
+Named for its white idol of Rama, the pair of Kalaram, the black Rama.
+इथल्या रामाच्या पांढऱ्या मूर्तीवरून हे नाव पडले. काळाराम आणि गोराराम अशी ही जोडी आहे.
+यहाँ की राम की सफ़ेद मूर्ति से यह नाम पड़ा। कालाराम और गोराराम की यह जोड़ी है।
+
+Kartikswami Temple
+कार्तिकस्वामी मंदिर
+कार्तिकस्वामी मंदिर
+
+A temple to Kartikswami on the way from Ramkund to Kalaram Temple.
+रामकुंडाहून काळाराम मंदिराकडे जाताना लागणारे कार्तिकस्वामींचे मंदिर.
+रामकुंड से कालाराम मंदिर जाते हुए कार्तिकस्वामी का मंदिर।
+
+Sandvyachi Devi Temple
+सांडव्याची देवी मंदिर
+सांडव्याची देवी मंदिर
+
+A Devi temple by the river, next to Naroshankar.
+नारोशंकर मंदिराशेजारी, नदीकाठचे देवीचे मंदिर.
+नारोशंकर मंदिर के बगल में, नदी किनारे देवी का मंदिर।
+
+Sundar Narayan Temple
+सुंदरनारायण मंदिर
+सुंदरनारायण मंदिर
+
+A Vishnu temple of 1756 beside the Ahilyabai Holkar bridge. The official Temple Register says the sun falls on the idol around 21 March each year.
+अहिल्याबाई होळकर पुलाशेजारी असलेले 1756 मधील विष्णूचे मंदिर. अधिकृत मंदिर नोंदवहीनुसार दरवर्षी 21 मार्चच्या सुमारास सूर्यकिरण मूर्तीवर पडतात.
+अहिल्याबाई होलकर पुल के बगल में 1756 का विष्णु मंदिर। आधिकारिक मंदिर रजिस्टर के अनुसार हर साल 21 मार्च के आसपास सूर्य की किरणें मूर्ति पर पड़ती हैं।
+
+Restoration work has been reported here. Ask locally before you go.
+इथे जीर्णोद्धाराचे काम सुरू असल्याचे वृत्त आहे. जाण्यापूर्वी स्थानिक चौकशी करा.
+यहाँ जीर्णोद्धार का काम चलने की ख़बर है। जाने से पहले स्थानीय जानकारी लें।
+
+Bhadrakali Temple
+भद्रकाली मंदिर
+भद्रकाली मंदिर
+
+A Devi temple in the old city, across the river from Panchavati.
+पंचवटीच्या पलीकडे, जुन्या शहरातील देवीचे मंदिर.
+पंचवटी से नदी पार, पुराने शहर में देवी का मंदिर।
+
+Talkuteshwar Temple
+टाळकुटेश्वर मंदिर
+टाळकुटेश्वर मंदिर
+
+A small temple by the Godavari, downstream of the old city. The ghats on both sides of the bridge carry its name.
+जुन्या शहराच्या खालच्या प्रवाहात गोदावरीकाठचे छोटे मंदिर. पुलाच्या दोन्ही बाजूंच्या घाटांना याचे नाव आहे.
+पुराने शहर से नीचे की ओर गोदावरी किनारे छोटा मंदिर। पुल के दोनों ओर के घाट इसी के नाम पर हैं।
+
+Vitthal Temple
+विठ्ठल मंदिर
+विट्ठल मंदिर
+
+Nilkantheshwar Temple
+नीलकंठेश्वर मंदिर
+नीलकंठेश्वर मंदिर
+
+Murlidhar Mandir
+मुरलीधर मंदिर
+मुरलीधर मंदिर
+
+Tilbhandeshwar Mandir
+तिळभांडेश्वर मंदिर
+तिलभांडेश्वर मंदिर
+
+Katya Maruti Temple
+काट्या मारुती मंदिर
+काट्या मारुति मंदिर
+
+Panchmukhi Hanuman Temple
+पंचमुखी हनुमान मंदिर
+पंचमुखी हनुमान मंदिर
+
+Kapurthala monuments
+कपूरथळा स्मारके
+कपूरथला स्मारक
+
+Old Nashik
+जुने नाशिक
+पुराना नाशिक
+
+Ahilyabai Holkar Bridge
+अहिल्याबाई होळकर पूल
+अहिल्याबाई होलकर पुल
+
+Gadge Maharaj Bridge
+गाडगे महाराज पूल
+गाडगे महाराज पुल
+
+200 m
+200 मी
+200 मी

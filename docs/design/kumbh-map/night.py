@@ -3,7 +3,7 @@ import json,sys,numpy as np
 from concurrent.futures import ThreadPoolExecutor as X
 from PIL import Image
 from scipy.ndimage import gaussian_filter as gf, gaussian_filter1d as g1, map_coordinates as mc
-D='district' in sys.argv;T='tnd' if D else 'tn';J=json.load(open(T+'/i.json'));k=J['k'];ox=J['ox'];W0,H0=(3600,2900) if D else (4100,2280);W,H=round(W0*k),round(H0*k)
+A=(sys.argv[1:] or [''])[0];D=bool(A);T={'pan':'tnp','district':'tnd','':'tn'}[A];J=json.load(open(T+'/i.json'));k=J['k'];ox=J['ox'];W0,H0=(3600,2900) if D else (4100,2280);W,H=round(W0*k),round(H0*k)
 S=np.sin(np.radians(41));C=np.cos(np.radians(41))
 def load(n):
     im=Image.new('RGB',(W,H))
@@ -56,4 +56,4 @@ brush=(G((.7*k,5*k))*.5+G((2.2*k,1*k))*.35+G(14*k)*.6)[...,None];fine=G(.45*k)[.
 night=night*(1+q*(brush*.040+fine*.020));night=np.where(pm>.985,P+bl*.65,night)
 # fade the last few steps into the plain night, so the picture has no visible edge
 ex=np.minimum(np.minimum(xx,W-1-xx),np.minimum(yy,H-1-yy))/k;ed=np.clip((ex-6)/60,0,1)[...,None];night=P+(night-P)*ed
-Image.fromarray(np.clip(night*255+.5,0,255).astype(np.uint8)).save('district-night.png' if D else 'map-night.png')
+Image.fromarray(np.clip(night*255+.5,0,255).astype(np.uint8)).save({'pan':'pan-night.png','district':'district-night.png','':'map-night.png'}[A])

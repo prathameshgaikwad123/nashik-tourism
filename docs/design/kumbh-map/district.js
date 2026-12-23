@@ -95,3 +95,9 @@ for(let i=0;i<9000&&FD.length<210;i++){const x=rr(300,3380),y=rr(270,2740),west=
 for(const[x,y]of[[1120,770],[1230,850],[1095,840]])grove(x,y,5,18,8,.5,.5);
 // ---------- a little traffic
 for(const l of roads)for(let i=0;i<Math.min(7,l.length/3);i++){const q=along(l,rr(.05,.95));if(!inD(q[0],q[1]))continue;(R()<.35?bus:car)(q[0],q[1]+2,q[2],pick(['#d8443c','#f2f0ea','#f0b636','#3a6fa8',SAF]),.42)}
+
+// ---------- added last, so that nothing drawn before them moves
+// Dugarwadi waterfall near the Jawhar road (position approximate)
+{const F=hill(638,2022,46,38,46,{seed:3.3,n:80,steps:[[0,0],[.2,.1],[.28,.86],[1,1]]});for(let i=0;i<7;i++)box(at(629+i*3,2022+25*S,0,1),0,8,0,3.4,4,rr(36,40),i%2?'#f3fafc':'#bfe0ee');for(let i=0;i<9;i++)ball(at(638+rr(-14,14),2022+37*S+rr(-3,4)),0,0,2,rr(2.500,4),'#fbfdfd',.6)}
+// the Coin Museum on the Trimbakeshwar road, short of Anjaneri (position approximate)
+{const M=at(962,2008,-6,.62);box(M,0,0,0,84,44,26,'#f3e6c8');for(let i=-3;i<4;i++)cyl(M,i*12,25,0,2,2,24,'#fffaf0',8);box(M,0,24,24,88,10,4,'#e6d2a4');hip(M,0,0,26,84,44,14,'#c9603c',4);cyl(M,0,30,28,9,9,3,GOLD,18);box(M,0,22.5,2,14,1.500,18,'#4a3b46')}

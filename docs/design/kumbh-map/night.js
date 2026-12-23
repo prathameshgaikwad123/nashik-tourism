@@ -19,12 +19,13 @@ const lampsOn=(l,d,off,s,ok=()=>1)=>{let e=1;every(l,d,(x,y,a)=>{e=-e;const X=x-
 // the border as a string of marigold lights
 const rope=(P,w,c='#ffb347')=>{for(const[q,a]of[[ge,1],[g,1]]){q.beginPath();P.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath();q.lineJoin=q.lineCap='round';if(q==g){q.strokeStyle='#3a3270';q.lineWidth=w*1.35;q.setLineDash([]);q.stroke()}q.strokeStyle=c;q.lineWidth=w;q.setLineDash([.1,w*2.5]);q.stroke();q.setLineDash([])}};
 function nightfall(D){const n0=pos.length;
- for(const[i,n,E]of SHINE){if(E[0]<.1)continue;let x=0,y=0,z=0,c=0;for(let q=i;q<i+n;q+=3){x+=pos[q];y+=pos[q+1];z+=pos[q+2];c++}light(V(x/c,y/c-(D?1:3),z/c+(D?2:5)),D?7:15,D?.3:.34,E)}
+ for(const[i,n,E]of SHINE){const small=D||!!window.nightPlace;if(E[0]<.1)continue;let x=0,y=0,z=0,c=0;for(let q=i;q<i+n;q+=3){x+=pos[q];y+=pos[q+1];z+=pos[q+2];c++}light(V(x/c,y/c-(small?1:3),z/c+(small?2:5)),small?7:15,small?.3:.34,E)}
  for(const r of REC.slice()){const s=sOf(r.M);if(r.k=='spire')dress(r);
   if(r.k=='tent')light(wp(r.M,0,20,9,r.dz),24*s,.95,FLAME,'t');if(r.k=='hall')for(let i=-3;i<4;i++)for(const b of[-30,30]){bulb(wp(r.M,i*24,b,25,r.dz),1,.4);light(wp(r.M,i*24,b,14,r.dz),22*s,.5,LAMPC)}
   if(r.k=='stall'){orb(wp(r.M,0,9,23,r.dz),1.8*s,[1,.92,.66]);light(wp(r.M,0,12,20,r.dz),23*s,1.15,LAMPC)}
   if(r.k=='boat'){orb(wp(r.M,22,0,15,r.dz),1.9*s,[1,.85,.45]);light(wp(r.M,22,0,14,r.dz),24*s,.9,FLAME,'b')}
   if(r.k=='car'){for(const b of[-5,5])orb(wp(r.M,r.a[0],b,8,r.dz),1.5*s,[1,.95,.8]);light(wp(r.M,r.a[0]+18,0,9,r.dz),19*s,.95,[1,.93,.76]);light(wp(r.M,-r.a[0]-5,0,8,r.dz),8*s,.7,[1,.16,.08])}}
+ if(window.nightPlace){nightPlace();return}
  if(D){rope(DISTRICT,7);rope(TALUKA.Trimbakeshwar,4.6,'#ff8a3c');rope(NMC,4.6,'#ff8a3c');for(const l of roads)lampsOn(l,46,8,.42,inD);
   for(const l of[god])every(l,26,(x,y,a,t)=>{if(inD(x,y))diya(V(x,1,y/S),.6,'')});return}
  rope(CITY,6);rope(TRIMBAK,6);
