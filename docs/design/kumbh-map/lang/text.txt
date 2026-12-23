@@ -2613,3 +2613,36 @@ Snan day parking on this road
 20–24 km by road
 रस्त्याने 20–24 किमी
 सड़क से 20–24 किमी
+
+# how to recognise each fort
+Look for the domed peak and the square notch cut through its long wall of rock.
+घुमटासारखे शिखर आणि लांब कातळभिंतीतील चौकोनी खाच यावरून हा किल्ला ओळखता येतो.
+गुंबद जैसी चोटी और लंबी चट्टानी दीवार में बनी चौकोर खाँच से यह किला पहचाना जाता है।
+
+Look for a wide flat top with a pointed peak on it. A small stone temple to Parashuram stands on the peak.
+रुंद सपाट माथा आणि त्यावरील टोकदार शिखर ही याची ओळख. शिखरावर परशुरामाचे छोटे दगडी मंदिर आहे.
+चौड़ा समतल शिखर और उस पर नुकीली चोटी इसकी पहचान है। चोटी पर परशुराम का छोटा पत्थर का मंदिर है।
+
+Look for two peaks on one hill, with a needle of rock between them.
+एकाच डोंगरावर दोन शिखरे आणि त्यांच्यामध्ये एक सुळका, ही याची ओळख.
+एक ही पहाड़ी पर दो चोटियाँ और उनके बीच चट्टान की एक नुकीली मीनार, यही इसकी पहचान है।
+
+Look for a rounded hill ringed with walls, and four gates one above the other.
+तटबंदीने वेढलेली गोलसर टेकडी आणि एकावर एक असे चार दरवाजे, ही याची ओळख.
+दीवारों से घिरी गोल पहाड़ी और एक के ऊपर एक चार दरवाज़े, यही इसकी पहचान है।
+
+Look for a small steep hill above the road. The way in goes through a passage cut in the rock.
+रस्त्याच्या वर असलेली छोटी, उभ्या चढाची टेकडी ही याची ओळख. आत जाण्याचा मार्ग कातळात कोरलेला आहे.
+सड़क के ऊपर छोटी, खड़ी पहाड़ी इसकी पहचान है। अंदर जाने का रास्ता चट्टान काटकर बना है।
+
+Look for the gate cut from one rock, with a large Hanuman beside it. The Jain cave temple is at the foot of the hill.
+एकाच कातळात कोरलेला दरवाजा आणि त्याशेजारी मोठा हनुमान, ही याची ओळख. जैन लेणे डोंगराच्या पायथ्याशी आहे.
+एक ही चट्टान से कटा दरवाज़ा और उसके पास बड़े हनुमान, यही इसकी पहचान है। जैन गुफ़ा मंदिर पहाड़ी के नीचे है।
+
+Look for a long hump of dark rock. A cave temple to Rama is on the way up.
+काळ्या कातळाचा लांबट डोंगर ही याची ओळख. चढताना वाटेत रामाचे गुहेतील मंदिर लागते.
+काली चट्टान की लंबी पहाड़ी इसकी पहचान है। चढ़ते समय रास्ते में राम का गुफ़ा मंदिर आता है।
+
+Look for the tall gate, the pointed battlements and two domed kiosks on top.
+उंच दरवाजा, टोकदार चर्या आणि वरच्या दोन घुमटी छत्र्या यावरून हा किल्ला ओळखता येतो.
+ऊँचा दरवाज़ा, नुकीले कंगूरे और ऊपर की दो गुंबददार छतरियाँ इसकी पहचान हैं।

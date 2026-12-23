@@ -164,3 +164,10 @@ Sita Gufa north-east of Kalaram, Kushavarta north-west of the Trimbakeshwar temp
 on the city side of the track. The district and Panchavati maps are true to scale; a model may stand up to 4 km (district) from its spot so that it does not
 cover a road, a railway or a river. `check-truth.js` guards all this. Not confirmed: Talkuteshwar, All Religion Temple, Harangaon pillar, Bhivtas, and which
 of two temples is Goraram Mandir. Published distances for the airport differ (20 and 24 km), so the map says 20–24.
+
+## Forts
+`forts.js` draws the eight forts of the district map, each with its own outline, larger than life. What they were drawn from:
+- Dhodap, Galna (also a drawing of 1804), Hatgad, Ramshej, Malegaon: photographs on Wikimedia Commons, used only to study the shape. None is copied into the site.
+- Salher, Kanchana, Tringalwadi: written descriptions only (Durgbharari, Wikipedia, Trekshitiz and Outlook Traveller, read as search summaries). No photograph
+  could be opened, so their outlines need a look by someone who knows them.
+`LOOK` in `page.html` gives one line on how to recognise each fort.

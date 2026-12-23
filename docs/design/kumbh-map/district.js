@@ -51,11 +51,11 @@ const hl=(x,y,a,b,h,o={})=>{const F=hill(x,y,a,b,h,{seed:x*.013+y*.007,n:o.n||80
 // Saptashrungi: the shrine set in the cliff of its hill, with the steps up
 {const b=hl(1532,1184,70,66,88,{steps:[[0,0],[.25,.22],[.3,.5],[.45,.56],[.5,1],[1,1.05]]});b.on(4,37,(x,y)=>shrine(at(x,y,0,.5),{c:'#f1ece2',sc:'#f0a35c',flag:1}));for(let i=0;i<22;i++){const dy=64-i*1.25,z=b.F(4+Math.sin(i*.6)*5,dy)[2];if(z>0)box(at(1536+Math.sin(i*.6)*5,1184+dy*S),0,0,z,12,4,2.4,'#efe4cd')}}
 // the Satmala range runs east from here: Dhodap, Chandwad, Ankai
-{const b=hl(1721,1190,70,58,84,{steps:[[0,0],[.3,.35],[.4,.45],[.46,.9],[1,1.05]]});b.on(0,0,(x,y)=>flag(at(x,y,0,.7),0,0,0,44));hl(1610,1200,42,38,40);{const k=hl(1868,1212,48,42,62,{steps:[[0,0],[.28,.3],[.38,.42],[.46,.92],[1,1.06]]});k.on(0,0,(x,y)=>flag(at(x,y,0,.6),0,0,0,42))}hl(1972,1240,40,36,36);hl(2225,1308,46,40,40);hl(2330,1330,42,36,34);const k=hl(2428,1582,38,34,42);k.on(0,0,(x,y)=>flag(at(x,y,0,.55),0,0,0,40))}
+{fort('dhodap',1722,1196);hl(1606,1204,34,34,36);fort('kanchana',1892,1214);hl(2010,1236,38,34,34);hl(2225,1308,46,40,40);hl(2330,1330,42,36,34);const k=hl(2428,1582,38,34,42);k.on(0,0,(x,y)=>flag(at(x,y,0,.55),0,0,0,40))}
 // Hatgad above the Saputara road, and Galna in the far north-east
-for(const[x,y]of[[1249,882],[2669,420]]){const b=hl(x,y,46,42,54,{steps:[[0,0],[.26,.28],[.36,.44],[.44,.92],[1,1.04]]});b.on(0,0,(a,c)=>flag(at(a,c,0,.62),0,0,0,42))}
+fort('hatgad',1260,882);fort('galna',2669,420);
 // Malegaon: the ground fort by the river, four round bastions and a gate
-{const M=at(2678,800,-6,.36);for(const s of[-1,1]){box(M,s*78,0,0,10,120,40,'#b7a08a');box(M,0,s*60,0,156,10,40,'#b7a08a');for(let i=0;i<8;i++){box(M,-70+i*20,s*60,40,10,11,7,'#c6b19b');box(M,s*78,-52+i*15,40,11,8,7,'#c6b19b')}}for(const a of[-78,78])for(const b of[-60,60]){cyl(M,a,b,0,21,18,50,'#a8917b',14);cyl(M,a,b,50,20,20,5,'#c6b19b',14)}box(M,0,63,0,40,18,54,'#a8917b');box(M,0,73,0,18,3,34,'#4a3b46');box(M,0,-6,0,70,46,26,'#e3cba4');hip(M,0,-6,26,70,46,16,'#c9603c');flag(M,0,63,54,34);keep(2678,790,42,38);keep(2580,882,34,24);}
+fort('malegaon',2684,798);{keep(2580,882,34,24);}
 // Bhivtas: a fall over a dark cliff in the forest near the Peth border (position approximate)
 {const b=hl(905,1105,52,46,58,{steps:[[0,0],[.2,.1],[.28,.86],[1,1]],t:12});for(let i=0;i<9;i++){const M=at(893+i*3,1105+30*S,0,1);box(M,0,8,0,3.4,4,rr(46,50),i%2?'#f3fafc':'#bfe0ee')}for(let i=0;i<12;i++)ball(at(905+rr(-17,17),1105+44*S+rr(-3,5)),0,0,2,rr(3,5),'#fbfdfd',.6)}
 // Harangaon in Peth: the old victory pillar beside a small shrine (position approximate)
@@ -65,13 +65,13 @@ for(const[x,y]of[[1249,882],[2669,420]]){const b=hl(x,y,46,42,54,{steps:[[0,0],[
 // Chandwad: Rang Mahal
 {const M=at(2148,1336,-8,.5);box(M,0,0,0,150,90,44,'#e3cba4');wins(M,0,0,0,150,90,44,2,17,'#6b4f42');for(const a of[-70,70])for(const b of[-40,40]){cyl(M,a,b,0,12,11,60,'#d6b98c',10);ball(M,a,b,62,12,'#c9a878',.8)}box(M,0,46,0,34,8,52,'#d2ae7a');box(M,0,50,0,16,3,30,'#4a3b46');flag(M,0,0,44,34);keep(2148,1318,54,48)}
 // the north: Salher and Mangi-Tungi
-{const b=hl(1560,512,74,70,96,{steps:[[0,0],[.2,.2],[.26,.46],[.4,.52],[.46,.86],[.7,.9],[.76,1.1],[1,1.14]]});b.on(0,0,(x,y)=>flag(at(x,y,0,.8),0,0,0,46));
+{fort('salher',1566,512);
  for(const x of[1815,1868]){const c=hl(x,292,44,42,74,{steps:[[0,0],[.3,.3],[.42,.5],[.5,1],[1,1.12]]});c.on(0,0,(a,y)=>x<1850?shrine(at(a,y,0,.26),{c:'#f1ece2',flag:0}):0)}const M=at(1842,352,0,.5);box(M,0,-6,0,60,22,8,'#cdbfae');cyl(M,0,0,8,9,8,54,'#cfc3b4',10);ball(M,0,0,70,9,'#cfc3b4',1.1);shrine(T(M,-52,16,0,0,.8,.8,.8),{c:'#f1ece2'});keep(1842,350,70,40);hl(1700,420,40,36,32);hl(1960,300,38,34,30)}
 // Igatpuri: the ghats, the railway and the golden pagoda; Tringalwadi above
-{for(const[x,y,a,b,h]of[[925,2655,58,50,54],[1040,2690,42,34,36],[1090,2610,40,36,34]])hl(x,y,a,b,h);const t=hl(790,2476,46,42,50);t.on(0,0,(x,y)=>flag(at(x,y,0,.55),0,0,0,40));
+{for(const[x,y,a,b,h]of[[925,2655,58,50,54],[1040,2690,42,34,36],[1090,2610,40,36,34]])hl(x,y,a,b,h);fort('tringal',790,2476);
  const M=at(819,2523,0,.56);cyl(M,0,0,0,46,46,6,'#e6dac5',24);cyl(M,0,0,6,36,34,8,'#e9b13c',24);put(new THREE.SphereGeometry(31,26,12,0,6.2832,0,1.5708),T(M,0,0,14),GOLD,.006);cyl(M,0,0,40,12,3,26,GOLD,14);cyl(M,0,0,66,3,0,22,GOLD,8);keep(819,2508,34,40);
  for(const[x,y,a,b,h]of[[345,1800,46,40,40],[440,1845,42,38,36],[690,1860,50,46,42],[600,1790,40,36,32],[560,1980,38,34,30],[640,1330,54,50,46],[560,1270,44,40,38],[900,1180,50,44,42],[700,1130,46,42,38],[640,720,48,44,40],[760,860,46,40,36],[1090,1190,46,40,36],[1330,1130,54,48,46],[1240,740,44,40,36],[2560,1240,44,40,34],[2670,1190,50,44,40],[2850,1240,42,38,32],[2600,520,44,40,34],[1740,2560,48,42,38],[1860,2620,42,36,32],[1560,2420,40,36,30],[1500,2560,42,38,32]])if(inD(x,y)&&!KEEP.some(k=>Math.abs(k[0]-x)<k[2]+a&&Math.abs(k[1]-y)<k[3]+b*S)&&[...roads,...rails,...rivers].every(l=>near(x,y,l)>a*.9))hl(x,y,a,b,h)}
-{const b=hl(1258,1708,34,32,36);b.on(0,0,(x,y)=>flag(at(x,y,0,.55),0,0,0,42))} // Ramshej
+fort('ramshej',1261,1708); // Ramshej
 // Sinnar: Gondeshwar, a tower with four small shrines round it
 {const M=at(1666,2214,-6,.36);box(M,0,10,0,230,230,8,'#cdc0ae');temple(T(M,0,-6,8),{c:'#8a7b72',c2:'#a08f84',h:130,mini:5});for(const[a,b]of[[-88,-70],[88,-70],[-88,84],[88,84]])shrine(T(M,a,b,8,0,.8,.8,.8),{c:'#8a7b72',h:52,rc:'#8a7b72'});keep(1666,2190,48,64)}
 // Yeola: Paithani silk hung out in the lanes
