@@ -63,7 +63,7 @@ def main():
 """ % "\n".join(sections)
     html = pagekit.render(
         "/sources/", "Our sources: official links behind every guide",
-        "The official sources NashikTourism.com checks, ranked by reliability: Maharashtra Government, the Kumbh Mela Authority, railways, police and more. Use them to verify anything here.",
+        "Find official Nashik travel information from Maharashtra government departments, the Kumbh authority, police and railways.",
         body, crumbs=[("Home", "/"), ("Sources", "/sources/")], css=css, raw_title=True)
     pagekit.write("/sources/", html)
     print("sources page: %d sources listed" % len(sources))

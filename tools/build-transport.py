@@ -92,7 +92,7 @@ def main():
 """ % (nav, "\n".join(blocks), verify)
     html = pagekit.render(
         "/transport/", "Transport hub: how to reach Nashik and get around",
-        "How to reach Nashik by air, train, bus and road, plus Mumbai, Pune and Delhi routes, Trimbakeshwar, local transport and Kumbh transport, each fact labelled by how well it is verified.",
+        "Compare routes to Nashik from Mumbai, Pune and Delhi by train, bus, road or air. Plan local transport, Trimbakeshwar visits and Kumbh travel.",
         body, crumbs=[("Home", "/"), ("Transport", "/transport/")], css=CSS, raw_title=True, modified=stamp)
     pagekit.write("/transport/", html)
     print("transport: %d sections, %d facts" % (len(secs), len(all_f)))

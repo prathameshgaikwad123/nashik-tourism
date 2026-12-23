@@ -425,7 +425,7 @@ def live_updates_page():
 """ % (lst, statuslang.live_sub(), ev, WA_ROW()) + phase_json()
     html = pagekit.render(
         "/kumbh-mela-2027/live-updates/", "Simhastha Kumbh Mela live updates: verified notices",
-        "Verified notices about the Simhastha Kumbh Mela, each with its source, publication, verification and last-checked times. Items expire automatically and archive after the Mela.",
+        "Read Nashik Simhastha Kumbh Mela notices with official sources, publication dates and verification details. Check the archive for earlier updates.",
         body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Live updates", "/kumbh-mela-2027/live-updates/")],
         css=CSS, raw_title=True, page_type="CollectionPage", extra_head='<link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />')
     html = html.replace("</head>", '  <meta name="nt-section" content="kumbh" />\n</head>', 1)

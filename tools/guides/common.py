@@ -1,6 +1,7 @@
 """Shared pieces for the generated guides: the distance data and its tables."""
 import json
 import os
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from nt import aeo
 from nt.paths import DATA
@@ -20,6 +21,17 @@ def ext_link_s(name, url):
 
 def row(rid):
     return next(r for r in distances()["rows"] if r["id"] == rid)
+
+
+def drive_link(route, label, reverse=False):
+    """Use the same endpoints as the measured drive. Maps chooses the current route."""
+    url = next(s["url"] for s in route["sources"] if s["url"].startswith("https://www.google.com/maps/dir/"))
+    parts = urlsplit(url)
+    params = dict(parse_qsl(parts.query))
+    if reverse:
+        params["origin"], params["destination"] = params["destination"], params["origin"]
+    url = urlunsplit(parts._replace(query=urlencode(params)))
+    return '<a href="%s">%s</a>' % (esc(url), esc(label))
 
 
 def src_links(r):

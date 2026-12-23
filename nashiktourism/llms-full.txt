@@ -62,7 +62,11 @@ The distance depends on where in Nashik you start. Nashik Road railway station i
 
 ### Which “Nashik” do you mean: the city or the railway station?
 
-Most of the distance is the same road; what changes is where you start. From the city centre (CBS) it is about 29–30 km. From Nashik Road railway station, which is the station most travellers arrive at and sits further out, it is about 37–39 km. The Kumbh Mela Authority gives a general figure of about 28 km, or 28 to 30 km, between Nashik and Trimbakeshwar without saying where in Nashik it starts (its FAQ and Local Transport Guide, read on 15 December 2026) ◐Reported by sources.
+Arriving by train? Use the 37–39 km route from Nashik Road railway station. The shorter 29–30 km route starts at the Central Bus Stand (CBS). See how to change buses at CBS.
+
+Driving to Trimbakeshwar? Open Google Maps from Nashik Road railway station, Nashik CBS or Ramkund.
+
+The Kumbh Mela Authority gives a general figure of about 28 km, or 28 to 30 km, between Nashik and Trimbakeshwar without saying where in Nashik it starts (its FAQ and Local Transport Guide, read on 15 December 2026) ◐Reported by sources.
 
 Which starting point? Road distance to Trimbakeshwar, compared
 | If you start from | By road to Trimbakeshwar | Typical drive | Route guide
@@ -106,7 +110,9 @@ For nine starting points we have a full guide: Mumbai to Trimbakeshwar, Pune to 
 
 ## Is Nashik to Trimbakeshwar the same distance as Trimbakeshwar to Nashik?
 
-Yes. Both journeys use the same road, so the kilometres are the same. The time can differ, because it depends on traffic, the time of day and where in Nashik you start or finish. On busy festival and Amrut Snan days, allow far longer in either direction.
+For the same route in reverse, the distance is the same. Traffic and diversions can change the route and travel time, especially on Amrut Snan days.
+
+Returning from Trimbakeshwar? Choose your destination on Google Maps: Nashik Road railway station, Nashik CBS or Ramkund. For a train connection, allow extra time to reach your platform.
 
 ## Quick answers in Hindi and Marathi
 
@@ -451,6 +457,8 @@ Google Maps showed driving routes of 37.3, 38.0 and 38.8 km, measured on 22 Nove
 
 Nashik Road (also written Nasik Road) is the main railway station for Nashik, on the main line from Mumbai, and the one this page measures from. The Kumbh Mela Authority names four other stations near Nashik: Deolali, Odha, Kherwadi and Kasbe Sukene (its How to Reach and Local Transport Guide pages, last updated 11 December 2026) ◐Reported by sources. We have measured none of these against Trimbakeshwar, so the figure above does not apply if you arrive at one of them. Ask for the right station when you book, and check a maps app for your own start.
 
+Driving directions on Google Maps: Station to temple · Temple to station. For a return train, check the drop-off point and allow time to reach the platform. Taking the bus via CBS?
+
 ## Which way should you go from the station?
 
 Options from Nashik Road station to Trimbakeshwar
@@ -481,7 +489,7 @@ Google Maps showed 1 hr 15 min to 1 hr 21 min by road from the station on the la
 
 ## What changes during Kumbh Mela 2027?
 
-Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located). The Authority says how to continue from each station, with pick-up points, buses and shuttles, will be published closer to the Mela, and that Nashik–Trimbakeshwar travel will be part of its transport plan; none of that is published yet. Expect crowds at the station and on the road on the Amrut Snan (Amrut Snan) dates, and check live updates and the Kumbh Mela 2027 hub before you travel. If arranging a private car, check the listed parking and approach roads; a station pickup does not guarantee ghat access.
+Nashik Road is the station most Kumbh travellers are expected to use. The Railways describe special trains as planned (reported; no timetable located). The Authority says how to continue from each station, with pick-up points, buses and shuttles, will be published closer to the Mela, and that Nashik–Trimbakeshwar travel will be part of its transport plan; none of that is published yet. Expect crowds at the station and on the road on the Amrut Snan (Amrit Snan) dates, and check live updates and the Kumbh Mela 2027 hub before you travel. If arranging a private car, check the listed parking and approach roads; a station pickup does not guarantee ghat access.
 
 ## Plan the rest of your trip
 
@@ -2525,7 +2533,7 @@ Find hotels for Kumbh 2027
 
 Countdown to the Amrut Snan
 
-223 days
+222 days
 
 First Amrut Snan · Monday 2 August 2027
 
@@ -3782,7 +3790,7 @@ Visitor safety ↗
 
 ------------------------------------------------------------------------
 
-# Nashik Kumbh Mela 2027 E-Pass & Registration – What Has and Has Not Been Announced
+# Nashik Kumbh Mela 2027 E-Pass and Registration Updates
 URL: https://nashiktourism.com/blog/nashik-kumbh-mela-e-pass-registration-2027/
 
 # Nashik Kumbh Mela 2027 E-Pass & Registration — What Has Been Announced
@@ -8485,7 +8493,7 @@ NashikTourism.com संपादकीय चमू · अखेरचे अ�
 
 पुढील अमृत स्नानापर्यंत
 
-223 दिवस
+222 दिवस
 
 पहिल्या अमृत स्नानाला · सोमवार, 2 ऑगस्ट 2027
 
