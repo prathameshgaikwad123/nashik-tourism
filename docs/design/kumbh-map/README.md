@@ -27,7 +27,10 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
   (public domain) and coarser. Landmark models are enlarged but stand on their real positions.
   Build: `node render.js 2 district && python3 post.py district && python3 slice.py district`.
 - `ground.js`: brushes and the renderer, shared by both paintings.
-- `walker.js`: draws the pilgrim who shows where the visitor is (`site/img/walker.webp`): walk and run in eight directions, and a wave.
+- `walker.js`, `walker.py`: two pilgrims, one in a turban and one in a Paithani sari. They are sculpted from distance fields, posed with
+  jointed legs, then inked (`site/img/walker.webp`, `walker-w.webp`): 12 walking and 12 running frames in eight directions, 24 standing.
+  `node walker.js test && python3 walker.py test` draws samples to `tw/test.png`; `node walker.js new && python3 walker.py` makes everything (about 5 minutes).
+- Evening lights (`lamps` in `page.html`) are drawn by the browser over the same painting. They respect reduced motion.
 - The live location uses the browser's own location service, only after the visitor asks. It is never stored or sent. City positions
   are pulled towards the enlarged landmarks (`warp` in `page.html`); the text and distances always use the real coordinates.
   It needs HTTPS and does not work inside the preview frame, which offers a demo walk instead.

@@ -15,5 +15,6 @@ def ring(file, name, step):
 
 
 page = (here / "page.html").read_text().replace("@@LINES@@", lines)
+page = page.replace("@@RIV@@", ring("geo.js", "GODAVARI", 9))
 page = page.replace("@@TRI@@", ring("geo.js", "TRIMBAK", 5)).replace("@@DIS@@", ring("geo-district.js", "DISTRICT", 6))
 (here / "site/index.html").write_text(page)
