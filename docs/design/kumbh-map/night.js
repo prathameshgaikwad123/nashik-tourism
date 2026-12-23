@@ -37,7 +37,7 @@ function nightfall(D){const n0=pos.length;
   for(const x of[-182,182]){for(let i=0;i<8;i++)for(let q=0;q<6;q++){const a=q/6*6.283;orb(wp(M,x+Math.cos(a)*8,132+Math.sin(a)*8,Z+13+i*8),1.7,[1,.8,.34])}for(let i=0;i<4;i++)light(wp(M,x,141,Z+14+i*18),32,.9,FLAME,'d')}
   for(const x of[-120,-60,0,60,120])light(wp(M,x,104,Z+16),52,.85,FLAME,'a')}
  // Kushavarta: diyas on the steps and along the roof of its gallery
- {const M=at(500,1572,-8,.8),Z=22;for(let i=0;i<4;i++){const a=88-9*(i+.45),b=84-9*(i+.45),z=Z-(i+1)*5,n=7-i;for(let q=-n;q<=n;q++)for(const s of[-1,1]){if((q+i)%2)continue;diya(wp(M,q/n*a,s*b,z),.85);if(Math.abs(q)<n)diya(wp(M,s*a,q/n*b,z),.85)}}
+ {const M=at(280,1292,-8,.8),Z=22;for(let i=0;i<4;i++){const a=88-9*(i+.45),b=84-9*(i+.45),z=Z-(i+1)*5,n=7-i;for(let q=-n;q<=n;q++)for(const s of[-1,1]){if((q+i)%2)continue;diya(wp(M,q/n*a,s*b,z),.85);if(Math.abs(q)<n)diya(wp(M,s*a,q/n*b,z),.85)}}
   for(let q=-8;q<=8;q++){bulb(wp(M,q*13,-89,Z+29),1,.35);for(const s of[-1,1])if(q>-7&&q<5)bulb(wp(M,s*91,q*13-6,Z+29),1,.35)}for(const[x,y]of[[-60,-70],[60,-70],[-70,0],[70,0],[0,70]])light(wp(M,x,y,Z+12),44,.75,FLAME,'d')}
  // the river ghats of the old city
  for(let j=g0;j<g1;j++)for(const s of[-1,1])for(let k=0;k<3;k++)if((j*2+k)%3==0){const q=bank(j,s*(33+k*9));diya(V(q[0],3+k*4.6,q[1]/S),.9)}
@@ -57,7 +57,7 @@ function nightfall(D){const n0=pos.length;
  // dam, runway, camp and cave lamps
  {const M=at(1089,795,64,1);for(let i=-8;i<9;i++)for(const s of[-1,1])bulb(wp(M,i*11,s*11,42),1.1,.5)}
  {const f=(u,v)=>{const c=Math.cos(-.24),s=Math.sin(-.24);return V(3010+u*c-v*s,2,(175+(u*s+v*c)*S)/S)};for(let i=-9;i<10;i++)for(const s of[-1,1]){const v=f(i*20,s*28);orb(v,1.7,[.72,.88,1]);light(v,10,.6,COOL)}}
- for(const[x,y,r]of[[1830,1965,85],[1780,1955,60],[1890,1955,60],[2040,1960,60],[2680,1090,70],[2620,1190,70],[2760,1170,70],[2745,1760,80],[2690,1790,60]])light(V(x,24,y/S),r,.55,LAMPC);
+ for(const[x,y,r]of[[1830,1965,85],[1780,1955,60],[1890,1955,60],[1905,1735,60],[2680,1090,70],[2620,1190,70],[2760,1170,70],[2655,1735,80],[2560,1700,60]])light(V(x,24,y/S),r,.55,LAMPC);
 }
 const SHD=(f,u={})=>new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:u,vertexShader:'attribute vec3 em;varying vec3 vN,vP,vE;varying vec2 vU;void main(){vN=normal;vU=uv;vE=em;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:'varying vec3 vN,vP,vE;varying vec2 vU;uniform sampler2D t;void main(){'+f+'}'});
 async function renderNight(k,TW,TH,D){const sn=pos.length;nightfall(D);

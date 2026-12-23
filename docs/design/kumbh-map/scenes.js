@@ -1,7 +1,7 @@
 /* Small scenes to find on the city map. FIND lists where each one is: id, x, y, and the zoom to see it at. The words are in page.html.
    They show ordinary life; the places inside the city are approximate and the page says so. */
 const FIND=[],CLEAR=[];const spot_=(id,X,Y,a=44,b=30)=>{FIND.push([id,X,Y]);CLEAR.push([X,Y,a,b])};
-[['tambat',2415,1548,48,44],['rahad',2250,1492,50,34],['misal',2010,1462],['jalebi',2490,1452,48,46],['chai',1965,1392],['cricket',1565,1585,95,62],['kite',2475,706,40,34],['rickshaw',1736,1238,50,24],['tulsi',2318,1418,62,62],['wedding',1465,1226,62,40],['cows',2752,936,52,34],['film',2140,1958,46,30],
+[['tambat',2415,1548,48,44],['rahad',2250,1492,50,34],['misal',2010,1462],['jalebi',2490,1452,48,46],['chai',1965,1392],['cricket',1565,1585,95,62],['kite',1985,775,40,34],['rickshaw',1736,1238,50,24],['tulsi',2318,1418,62,62],['wedding',1465,1226,62,40],['cows',2812,928,52,34],['film',2018,1696,46,30],
  ['flowers',2296,1088],['pind',2236,1108],['grandma',2008,1002,20,16],['barber',2446,1186,24,18],['saris',2352,1240,30,20],['grapes',872,1146,40,24],['onion',2972,690,56,34],['dhol',2655,1030,40,20]].forEach(q=>spot_(...q));
 const SC=id=>{const q=FIND.find(f=>f[0]==id);return[q[1],q[2]]};
 const inM=(M,x,y,z=0)=>{const v=V(x,z,y).applyMatrix4(M);return[v.x,v.z*S]};

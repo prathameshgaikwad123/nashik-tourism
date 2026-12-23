@@ -157,3 +157,10 @@ OpenStreetMap (gate at 20.1104, 73.8916; meets NH 60 at 20.0724, 73.9040). It is
 `setWorld` starts the next map with the same spot under the same point of the screen, at the matching size (`tie`), and fades it in over the old one, which
 keeps moving with it. City and district are tied by their borders; city and Panchavati by Ramkund, Kalaram Temple and Sita Gufa. The mouse wheel glides
 (`glideZoom`); a map pinched too small eases back (`settle`). `check-zoom.js` films the change and fails if anything jumps.
+
+## Positions
+Checked in December 2026 against OpenStreetMap. The city painting is stretched, but neighbours lie on their true side: Kapaleshwar and Kalaram east of Ramkund,
+Sita Gufa north-east of Kalaram, Kushavarta north-west of the Trimbakeshwar temple, Brahmagiri south-west, Phalke Smarak north of the caves, the station building
+on the city side of the track. The district and Panchavati maps are true to scale; a model may stand up to 4 km (district) from its spot so that it does not
+cover a road, a railway or a river. `check-truth.js` guards all this. Not confirmed: Talkuteshwar, All Religion Temple, Harangaon pillar, Bhivtas, and which
+of two temples is Goraram Mandir. Published distances for the airport differ (20 and 24 km), so the map says 20–24.
