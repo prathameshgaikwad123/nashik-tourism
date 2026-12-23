@@ -132,3 +132,8 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 - The marble tower stands in the picture on the bank above Ramkund; on the Panchavati map it is a few metres off because Ramkund is enlarged, so it is marked approximate.
 - Sources for the text: Free Press Journal ("Demand To Rename Gandhi Lake Sparks Controversy In Nashik") and Navbharat Live (ashes immersed at Ramkund, 12 February 1948).
   There is a public debate about renaming Gandhi Talav; check the name before launch.
+
+## Direction beam and "this way" arrow (`ways/`)
+`ways/index.html` compares the painted versions of the beam (which way the phone faces) and the arrow (towards the chosen place). It is a design
+comparison only: nothing in `page.html` uses it until one is chosen. The map itself stays north up. Angles are drawn without the ground's flattening,
+so that the beam and the arrow stay true. The position and the distance are samples.

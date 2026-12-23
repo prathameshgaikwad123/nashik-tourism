@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which way? Five versions</title>
+<meta name="claude:search" content="Five painted versions of a direction beam and a this-way arrow for the illustrated Kumbh map of Nashik: diya light, marigold and mango leaf, saffron flag, rangoli, and a mix of the first two. Turn the pilgrim with a slider and compare them by day and in the evening.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f1eee6;--ink:#1a1a2e;--body:#3a3a5a;--ind:#2d1b69;--saf:#c2470c;--card:#fffcf5;--line:#dcd6c9;--vine:#0f6948}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--body);font:17px/1.45 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+header,main,.foot{max-width:1180px;margin:auto;padding:0 16px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;font-weight:800;color:var(--ink);margin:22px 0 6px;letter-spacing:-.02em}
+header p{margin:0 0 16px;max-width:60ch}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 22px}
+article{margin:0}article:last-child{grid-column:1/-1;width:100%;max-width:570px}h2{font-size:24px;line-height:1.2;color:var(--ink);margin:12px 0 2px}article p{margin:0}
+.map{position:relative;height:420px;max-width:700px;border-radius:14px;overflow:hidden;background:#cfdc9c;touch-action:pan-y;cursor:grab}
+.map img.a{position:absolute;max-width:none;width:1152px;height:672px}.map img.e{opacity:0;transition:opacity .8s}.eve .map img.e{opacity:1}
+.map svg.o{position:absolute;overflow:visible;width:1px;height:1px;filter:drop-shadow(0 0 1px #fffdf8)}
+.eve .r{filter:drop-shadow(0 0 2px #fff6d8) brightness(1.15)}.w{position:absolute;width:92px;height:123px;background:url(walker.webp) 0 0/800% 100%;filter:drop-shadow(0 0 1.2px #fffdf8) drop-shadow(0 0 1.2px #fffdf8)}
+.eve .w{filter:brightness(.86) drop-shadow(0 0 1.5px #ffe2a8)}
+.go{position:absolute;left:10px;right:10px;bottom:10px;background:var(--card);border-radius:14px;padding:8px 14px 8px 8px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px #1a1a2e40}
+.go svg{width:64px;height:64px;flex:none;background:var(--paper);border-radius:50%;overflow:visible}.go.ok svg{background:#d5ead9}
+.go b{display:block;font-size:19px;line-height:1.2;color:var(--ink)}.go strong{color:var(--saf);font-weight:700}.go.ok strong{color:var(--vine)}.go span{font-size:15px;line-height:1.3}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ind);color:#fff;padding:10px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bar div{max-width:760px;margin:auto}.bar label{display:flex;justify-content:space-between;font-weight:700}
+input{width:100%;height:36px;margin:0;accent-color:#ffb02e;display:block}
+.bt{display:flex;gap:8px;flex-wrap:wrap}.bt button{flex:1 1 90px;min-height:44px;border:1.5px solid #ffffff70;border-radius:10px;background:none;color:#fff;font:700 16px/1.1 Mukta,sans-serif;cursor:pointer;padding:4px 8px}
+.bt button[aria-pressed=true]{background:#fff;color:var(--ind)}:focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
+.foot{margin-top:28px;font-size:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Which way am I facing?</h1><p>Slide the bar to turn the pilgrim. The beam shows where you face; the arrow keeps pointing to Kalaram Temple.</p></header>
+<main id="m"></main>
+<p class="foot">Sample position and distance. The map stays north up in every version.</p>
+<div class="bar"><div><label for="t"><span>Turn the phone</span><span id="f"></span></label><input id="t" type="range" min="0" max="359" value="215"><div class="bt"><button id="auto" aria-pressed="false">Turn for me</button><button id="eve" aria-pressed="false">Evening</button><button id="weak" aria-pressed="false">Weak compass</button></div></div></div>
+<script>{
+const $=i=>document.getElementById(i),R=Math.PI/180,Z=.64,ME=[1235,676],TO=[995,585];
+const at=(r,a)=>[r*Math.sin(a*R),-r*Math.cos(a*R)],n=v=>v.toFixed(1);
+const fan=(r0,r1,s)=>{const[a,b,c,d]=[at(r0,-s),at(r1,-s),at(r1,s),at(r0,s)];return`M${a.map(n)}L${b.map(n)}A${r1} ${r1} 0 0 1 ${c.map(n)}L${d.map(n)}A${r0} ${r0} 0 0 0 ${a.map(n)}Z`};
+// one marigold, seen from above
+const gold=(x,y,r,c=0)=>{const[p,q,m]=[['#f08a00','#ffb51f','#d96a00'],['#e2560f','#ff8a2a','#b83c05']][c];let s='';for(let i=0;i<9;i++){const a=i*40;s+=`<circle cx="${n(x+r*.62*Math.sin(a*R))}" cy="${n(y-r*.62*Math.cos(a*R))}" r="${n(r*.42)}" fill="${p}"/>`}return s+`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r*.62)}" fill="${q}"/><circle cx="${n(x)}" cy="${n(y)}" r="${n(r*.26)}" fill="${m}"/>`};
+const ring=(r,k,f)=>Array.from({length:k},(_,i)=>f(...at(r,i*360/k),i)).join('');
+const V=[
+{name:'Diya light',note:'Warm lamplight falls where you look, and a flame points the way. Lovely in the evening, softer in bright daylight.',
+ beam:s=>`<path d="${fan(8,150,s+7)}" fill="url(#dl)" opacity=".6"/><path d="${fan(8,138,s-6)}" fill="url(#dl)"/>${ring(24,16,(x,y)=>`<circle cx="${n(x)}" cy="${n(y)}" r="2" fill="#a8480a"/>`)}`,
+ arrow:`<path d="M0-30C5-17 15-9 15 4A15 15 0 0 1-15 4C-15-9-5-17 0-30Z" fill="#d9480f"/><path d="M0-19C3-10 10-4 10 5A10 10 0 0 1-10 5C-10-4-3-10 0-19Z" fill="#ffab1a"/><path d="M0-7C2-2 5 1 5 6A5 5 0 0 1-5 6C-5 1-2-2 0-7Z" fill="#fff3bd"/>`},
+{name:'Marigold and mango leaf',note:'Rows of marigolds open out where you look, and a mango leaf from the toran points the way. The green leaf stands apart from the orange beam.',
+ beam:s=>`<path d="${fan(20,132,s+3)}" fill="#ffb51f" opacity=".5"/>`+ring(25,14,(x,y,i)=>gold(x,y,5.500,i%2))+[[50,3],[76,4],[103,5],[130,6]].map(([r,k],j)=>Array.from({length:k},(_,i)=>gold(...at(r,-s+2*s*i/(k-1)),7.500-j*.7,(i+j)%2)).join('')).join(''),
+ arrow:`<path d="M0-34C13-18 15 0 0 20C-15 0-13-18 0-34Z" fill="#1f7a34"/><path d="M0-34C13-18 15 0 0 20Z" fill="#35994a"/><path d="M0-28V18M0-14L7-19M0-4L9-10M0 6L7 0M0-14L-7-19M0-4L-9-10M0 6L-7 0" stroke="#cbe88f" stroke-width="1.6" fill="none" stroke-linecap="round"/>${gold(0,20,9)}`},
+{name:'Saffron flag',note:'The flag the pilgrim carries, spread on the ground. The strongest shape by day, and the plainest to read.',
+ beam:s=>{const a=at(18,0),l=at(140,-s),m=at(122,0),r=at(140,s),hl=at(136,-s/2),hr=at(136,s/2);return`<path d="M${a.map(n)}L${l.map(n)}Q${hl.map(n)} ${m.map(n)}Q${hr.map(n)} ${r.map(n)}Z" fill="#f0660f" opacity=".62"/><path d="M${a.map(n)}L${l.map(n)}Q${hl.map(n)} ${m.map(n)}Z" fill="#ffa63d" opacity=".5"/><path d="M${l.map(n)}Q${hl.map(n)} ${m.map(n)}Q${hr.map(n)} ${r.map(n)}" fill="none" stroke="#c2470c" stroke-width="3"/>`+ring(22,1,()=>'<circle r="22" fill="none" stroke="#c2470c" stroke-width="3"/>')},
+ arrow:`<path d="M0-32L20 20L0 9L-20 20Z" fill="#8f1f1f"/><path d="M0-32L20 20L0 9Z" fill="#b8302a"/><path d="M0-22L13 12L0 5L-13 12Z" fill="none" stroke="#ffc94d" stroke-width="2.200" stroke-linejoin="round"/><circle cy="12" r="4.500" fill="#ffc94d"/>`},
+{name:'Rangoli',note:'Powder drawn on the ground, as at a doorway on a festival morning. The prettiest close up, but busy where a crowd is painted.',
+ beam:s=>`<path d="${fan(20,138,s+3)}" fill="#c2185b" opacity=".3"/>`+[46,74,102,130].map((r,j)=>{const k=3+j,p=Array.from({length:k},(_,i)=>at(r,-s+2*s*i/(k-1)));return`<path d="M${p.map(q=>q.map(n)).join('L')}" fill="none" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/>`+p.map((q,i)=>`<circle cx="${n(q[0])}" cy="${n(q[1])}" r="5" fill="#fff"/><circle cx="${n(q[0])}" cy="${n(q[1])}" r="3" fill="${['#c2185b','#f08a00','#6b2f7a'][(i+j)%3]}"/>`).join('')}).join('')+ring(24,12,(x,y,i)=>`<circle cx="${n(x)}" cy="${n(y)}" r="4" fill="#fff"/><circle cx="${n(x)}" cy="${n(y)}" r="2.300" fill="${i%2?'#c2185b':'#f08a00'}"/>`),
+ arrow:`<g stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M0 20C-14 18-24 6-24-8C-12-6-2 6 0 20ZM0 20C14 18 24 6 24-8C12-6 2 6 0 20Z" fill="#f08a00"/><path d="M0-34C11-18 12 4 0 20C-12 4-11-18 0-34Z" fill="#c2185b"/></g><path d="M0-22V10" stroke="#ffd9e6" stroke-width="2.200" stroke-linecap="round"/><g fill="#6b2f7a" stroke="#fff" stroke-width="1.500"><circle cy="25" r="4"/></g>`}];
+V.push({name:'My pick: marigold by day, diya light in the evening',note:'The mango leaf points the way all day. The beam is marigold in daylight and turns to lamplight when the evening lights come on, so each is used where it looks best.',beam:s=>V[document.body.classList.contains('eve')?0:1].beam(s),arrow:V[1].arrow});
+$('m').innerHTML=`<svg width="0" height="0" style="position:absolute"><radialGradient id="dl" gradientUnits="userSpaceOnUse" r="150" cx="0" cy="0"><stop offset="0" stop-color="#ff8a00" stop-opacity=".95"/><stop offset=".5" stop-color="#ffa81f" stop-opacity=".72"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></svg>`+V.map((v,i)=>`<article><div class="map" data-i="${i}"><img class="a" src="day.webp" alt="Painted map near Kalaram Temple"><img class="a e" src="eve.webp" alt=""><svg class="o" aria-hidden="true"><g class="b"></g><ellipse rx="15" ry="6" fill="#2a203060"/><g class="r">${v.arrow}</g></svg><div class="w"></div><div class="go"><svg viewBox="-42 -42 84 84" aria-hidden="true"><g>${v.arrow}</g></svg><div><b>Kalaram Temple</b><span><strong></strong><br>About 120 m in a straight line</span></div></div></div><h2>${i+1}. ${v.name}</h2><p>${v.note}</p></article>`).join('');
+const bear=(Math.atan2(TO[0]-ME[0],ME[1]-TO[1])/R+360)%360,names=['north','north-east','east','south-east','south','south-west','west','north-west'];let h=215,weak=0,run=0;
+const say=d=>{const a=Math.abs(d);return a<15?'Straight ahead':a>150?'Behind you':`${a<50?'A little to':a<110?'To':'Behind, to'} your ${d<0?'left':'right'}`};
+function draw(){const s=weak?48:25,d=((bear-h+540)%360)-180,ok=Math.abs(d)<15;$('f').textContent='Facing '+names[Math.round(h/45)%8];
+ document.querySelectorAll('.map').forEach((e,i)=>{const W=e.clientWidth,x=W/2,y=182;e.querySelectorAll('.a').forEach(q=>{q.style.left=x-ME[0]*Z+'px';q.style.top=y-ME[1]*Z+'px'});
+  const o=e.querySelector('.o');o.style.left=x+'px';o.style.top=y+'px';const b=o.querySelector('.b');b.innerHTML=V[i].beam(s);b.setAttribute('transform',`rotate(${h})`);b.setAttribute('opacity',weak?.6:1);
+  // the figure stands up from its feet, so an arrow pointing up the map goes a little further out
+  const up=Math.max(0,Math.cos(bear*R)),r=84+52*up**3;o.querySelector('.r').setAttribute('transform',`translate(${at(r,bear).map(n)}) rotate(${bear})`);
+  const w=e.querySelector('.w');w.style.left=x-46+'px';w.style.top=y-107+'px';w.style.backgroundPosition=`${-92*((Math.round((h-90)/45)+8)%8)}px 0`;
+  const g=e.querySelector('.go');g.classList.toggle('ok',ok);g.querySelector('g').setAttribute('transform',`rotate(${d})`);g.querySelector('strong').textContent=weak?'Roughly '+say(d).toLowerCase():say(d)})}
+const set=v=>{h=(v+360)%360;$('t').value=h;draw()};
+$('t').oninput=e=>{stop();set(+e.target.value)};
+function stop(){run=0;$('auto').setAttribute('aria-pressed',false)}
+$('auto').onclick=()=>{if(run)return stop();run=1;$('auto').setAttribute('aria-pressed',true);let l=0;requestAnimationFrame(function f(t){if(!run)return;if(l)set(h+Math.min(60,t-l)*.03);l=t;requestAnimationFrame(f)})};
+$('eve').onclick=e=>{e.target.setAttribute('aria-pressed',document.body.classList.toggle('eve'));draw()};
+$('weak').onclick=e=>{weak=!weak;e.target.setAttribute('aria-pressed',weak);draw()};
+let g=null;$('m').onpointerdown=e=>{if(e.target.closest('.map'))g=[e.clientX,h],stop()};addEventListener('pointermove',e=>g&&set(g[1]+(e.clientX-g[0])*.8));for(const q of['pointerup','pointercancel'])addEventListener(q,()=>g=null);
+for(const i of document.images)i.draggable=false;addEventListener('resize',draw);draw()
+}</script></body></html>
