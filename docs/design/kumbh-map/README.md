@@ -55,13 +55,13 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 
 ## The payment lock (`pay/`)
 
-- The buyer pays Rs 99 to the owner's own UPI QR and sends the 12-digit UPI transaction ID. The owner finds it in
-  Google Pay and approves it on `/api/poster/desk`. Only then does `pay/server.js` send the print-quality art, and only to that browser.
-  A personal QR cannot tell a website that money arrived, so nothing opens without the owner. It fails closed.
-- A number works once, for ever. Access lasts 30 days. "Close the files" after a refund ends it at once.
+- The buyer pays Rs 99 to the owner's own UPI QR and types the 12-digit UPI transaction ID. The files open at once, for that browser, for 30 days.
+  The owner chose this over checking first: nobody who paid should wait. So a made-up number also opens them. Each number works once.
+- The owner compares numbers with Google Pay later on `/api/poster/desk` and closes the ones that never came. That browser must then wait
+  for the owner next time. `pay/server.js` sends the print-quality art; a missing setting or an error keeps it closed.
 - `site/img/h??.webp` and `d??.webp` are half-size copies for the screen. `slice.py` writes the full-quality ones to `print/`, which git ignores.
   Never commit `print/`: this repository is public.
-- `node --no-warnings pay/check-pay.mjs` tries to get the files without paying, then buys them once in real browsers. Needs Node 22.
+- `node --no-warnings pay/check-pay.mjs` tests all of this, with one purchase in a real browser. Needs Node 22.
 - Launch (owner): D1 database bound as `DB` with `pay/schema.sql`; private R2 bucket bound as `PRINTS` with the 32 files of `print/`;
   secrets `DESK_KEY` (24+ random characters, the desk password), `SITE_ORIGIN`, `UPI_ID` and `UPI_NAME`; the QR as `upi-qr.webp` in the bucket; a rate limit on `/api/poster/*`;
   `pay/functions/` moved to `/functions/` at the project root. Then one real Rs 99 test. None of this is active now.

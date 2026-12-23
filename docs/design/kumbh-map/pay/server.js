@@ -1,8 +1,9 @@
 // The lock on the paid poster files. Runs on the server (Cloudflare Pages Functions), never in the visitor's browser.
-// A personal UPI QR cannot tell a website that money arrived. So the buyer sends the 12-digit UPI transaction ID, the owner
-// looks for it in Google Pay and approves it on the desk page, and only then does the server send the art to that one browser.
-// Nothing a buyer sends can open the files. A missing setting or an error means "not paid".
-const DAYS = 30, BROWSER = '__Host-np-browser', DESK = '__Host-np-desk', DESK_SECONDS = 12 * 3600, MAX_WAITING = 500;
+// The owner's choice: nobody who has paid should wait. The buyer sends the 12-digit UPI transaction ID and the files open at once,
+// for that browser, and each number works once. A personal UPI QR cannot tell a website that money arrived, so a made-up number
+// opens them too. The owner compares the numbers with Google Pay later on the desk page and closes the ones that never came;
+// that browser then has to wait for the owner next time. A missing setting or an error keeps the files closed.
+const DAYS = 30, BROWSER = '__Host-np-browser', DESK = '__Host-np-desk', DESK_SECONDS = 12 * 3600;
 const enc = new TextEncoder();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const unhex = s => /^[0-9a-f]{64}$/.test(s) ? Uint8Array.from(s.match(/../g), h => parseInt(h, 16)) : null;
@@ -23,7 +24,7 @@ export async function handle(request, env, { now = () => Date.now() } = {}) {
   try {
     if (path === 'desk' || path.startsWith('desk/')) return await desk({ request, env, path, jar, t, post, get, same, q });
     const browser = /^[0-9a-f]{64}$/.test(jar[BROWSER] || '') ? jar[BROWSER] : '', id = browser && await sha('browser:' + browser);
-    const row = id ? await q('SELECT * FROM orders WHERE id=?', id).first() : null, paid = row?.state === 'paid' && row.decided > t - DAYS * 86400;
+    const row = id ? await q('SELECT * FROM orders WHERE id=?', id).first() : null, paid = !!row && row.sent > t - DAYS * 86400 && (row.state === 'paid' || row.state === 'waiting' && row.held === 0);
     const state = paid ? 'paid' : row?.state === 'waiting' || row?.state === 'refused' ? row.state : 'new';
     if (path === 'status' && get) return reply(200, { state, code: row && state !== 'new' ? row.code : undefined });
     if (path === 'paid' && post) {
@@ -32,10 +33,11 @@ export async function handle(request, env, { now = () => Date.now() } = {}) {
       const d = await request.json().catch(() => null), utr = typeof d?.utr == 'string' ? d.utr.replace(/\s/g, '') : '';
       if (!/^\d{12}$/.test(utr) || /^(\d)\1+$/.test(utr)) return reply(400, { error: 'number' });
       if (await q('SELECT 1 AS x FROM used WHERE utr=?', utr).first() || await q('SELECT 1 AS x FROM orders WHERE utr=? AND id<>?', utr, id || '-').first()) return reply(409, { error: 'used' });
-      if ((await q("SELECT COUNT(*) AS n FROM orders WHERE state='waiting'").first()).n >= MAX_WAITING) return reply(429, { error: 'busy' });
       const b = browser || random(32), me = id || await sha('browser:' + b), code = row?.code || 'NP-' + random(3).toUpperCase();
-      await q("INSERT INTO orders (id,code,state,utr,sent,decided) VALUES (?,?,'waiting',?,?,NULL) ON CONFLICT(id) DO UPDATE SET state='waiting',utr=excluded.utr,sent=excluded.sent,decided=NULL", me, code, utr, t).run();
-      return reply(200, { state: 'waiting', code }, { 'set-cookie': `${BROWSER}=${b}; Path=/; Max-Age=${60 * 86400}; Secure; HttpOnly; SameSite=Lax` });
+      const held = row?.held || 0;
+      // the number is spent in the same step that opens the files, so two people cannot use it together
+      await env.DB.batch([q('INSERT INTO used (utr,at) VALUES (?,?)', utr, t), q("INSERT INTO orders (id,code,state,utr,sent,decided) VALUES (?,?,'waiting',?,?,NULL) ON CONFLICT(id) DO UPDATE SET state='waiting',utr=excluded.utr,sent=excluded.sent,decided=NULL", me, code, utr, t)]);
+      return reply(200, { state: held ? 'waiting' : 'paid', code }, { 'set-cookie': `${BROWSER}=${b}; Path=/; Max-Age=${60 * 86400}; Secure; HttpOnly; SameSite=Lax` });
     }
     if (path === 'payee' && get) return reply(200, { upi: env.UPI_ID, name: env.UPI_NAME });
     if (path === 'qr' && get) { const f = await env.PRINTS.get('upi-qr.webp'); return f ? new Response(f.body, { headers: { ...base, 'content-type': 'image/webp' } }) : reply(404, { error: 'missing' }); }
@@ -65,14 +67,15 @@ async function desk({ request, env, path, jar, t, post, get, same, q }) {
     const code = String(form.get('code') || ''), utr = String(form.get('utr') || '');
     // the number is matched again here, so a buyer cannot swap it between your look and your tap
     if (path === 'desk/approve' && form.get('seen') === 'yes' && await q("SELECT 1 AS x FROM orders WHERE code=? AND utr=? AND state='waiting'", code, utr).first())
-      await env.DB.batch([q('INSERT INTO used (utr,at) VALUES (?,?)', utr, t), q("UPDATE orders SET state='paid',decided=? WHERE code=? AND utr=? AND state='waiting'", t, code, utr)]);
-    if (path === 'desk/refuse') await q("UPDATE orders SET state='refused',utr=NULL,decided=? WHERE code=? AND utr=? AND state='waiting'", t, code, utr).run();
+      await q("UPDATE orders SET state='paid',held=0,decided=? WHERE code=? AND utr=? AND state='waiting'", t, code, utr).run();
+    if (path === 'desk/refuse') if (await q("SELECT 1 AS x FROM orders WHERE code=? AND utr=? AND state='waiting'", code, utr).first())
+      await env.DB.batch([q("UPDATE orders SET state='refused',held=1,utr=NULL,decided=? WHERE code=? AND utr=? AND state='waiting'", t, code, utr), q('DELETE FROM used WHERE utr=?', utr)]); // free again, in case it was a typing mistake
     if (path === 'desk/close') await q("UPDATE orders SET state='closed',utr=NULL,decided=? WHERE code=? AND state='paid'", t, code).run();
     return back();
   }
   if (!get || path !== 'desk') return page('<h1>Not found</h1>', 404);
   const when = s => new Date(s * 1000).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-  const wait = (await q("SELECT code,utr,sent FROM orders WHERE state='waiting' ORDER BY sent LIMIT 100").all()).results, done = (await q("SELECT code,utr,decided FROM orders WHERE state='paid' ORDER BY decided DESC LIMIT 30").all()).results;
+  const wait = (await q("SELECT code,utr,sent,held FROM orders WHERE state='waiting' ORDER BY sent LIMIT 100").all()).results, done = (await q("SELECT code,utr,decided FROM orders WHERE state='paid' ORDER BY decided DESC LIMIT 30").all()).results;
   const f = (a, r, body) => `<form method="post" action="/api/poster/desk/${a}"><input type="hidden" name="code" value="${r.code}"><input type="hidden" name="utr" value="${r.utr}">${body}</form>`;
-  return page(`<h1>${wait.length} to check</h1><p>Open Google Pay and find the payment with this UPI transaction ID. Approve only if you received ₹99.</p>${wait.map(r => `<div class="c"><div class="u">${r.utr.replace(/(\d{4})(?=\d)/g, '$1 ')}</div><small>Order ${r.code}, sent ${when(r.sent)}</small>${f('approve', r, '<label><input type="checkbox" name="seen" value="yes" required> I can see ₹99 received with this number</label><button class="y">Approve and open the files</button>')}${f('refuse', r, '<button>I cannot find it</button>')}</div>`).join('') || '<div class="c">Nothing is waiting.</div>'}${done.length ? `<h2>Approved</h2>${done.map(r => `<div class="c">${r.utr}<br><small>Order ${r.code}, ${when(r.decided)}</small>${f('close', r, '<label><input type="checkbox" required> I refunded this payment</label><button>Close the files</button>')}</div>`).join('')}` : ''}`);
+  return page(`<h1>${(await q("SELECT COUNT(*) AS n FROM orders WHERE state='waiting'").first()).n} to check</h1><p>These buyers already have their files. When you have time, look for each UPI transaction ID in Google Pay.</p>${wait.map(r => `<div class="c"><div class="u">${r.utr.replace(/(\d{4})(?=\d)/g, '$1 ')}</div><small>Order ${r.code}, ${when(r.sent)}${r.held ? '. <b>Waiting for you:</b> an earlier number was not found' : ''}</small>${f('approve', r, '<input type="hidden" name="seen" value="yes"><p style="margin:12px 0 0"><button class="y">₹99 received</button></p>')}${f('refuse', r, '<button>Not received, close the files</button>')}</div>`).join('') || '<div class="c">Nothing is waiting.</div>'}${done.length ? `<h2>Received</h2>${done.map(r => `<div class="c">${r.utr}<br><small>Order ${r.code}, ${when(r.decided)}</small>${f('close', r, '<label><input type="checkbox" required> I refunded this payment</label><button>Close the files</button>')}</div>`).join('')}` : ''}`);
 }
