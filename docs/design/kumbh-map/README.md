@@ -134,8 +134,16 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
   There is a public debate about renaming Gandhi Talav; check the name before launch.
 
 ## Direction beam and "this way" arrow (`ways/`)
-`ways/index.html` compares the painted versions of the beam (which way the phone faces) and the arrow (towards the chosen place). It is a design
-comparison only: nothing in `page.html` uses it until one is chosen. The map itself stays north up. Angles are drawn without the ground's flattening,
+`ways/index.html` compares the painted versions of the beam (which way the phone faces) and the arrow (towards the chosen place). The owner chose
+version C (small pilgrim, plain beam, small pointer), which is now in `page.html`; the folder is kept only as the comparison. The map itself stays north up. Angles are drawn without the ground's flattening,
 so that the beam and the arrow stay true. The first set (diya, marigold, flag, rangoli) was turned down as too much.
 The plain set stands on the true-scale Panchavati map: distance and direction to Kalaram Temple agree with its coordinates to 0.1 m and 0.2 degrees. Only the
 visitor's own position is an example.
+
+In `page.html`: purple (cream in the evening) is the visitor, orange is the place. A place's "Point me there" button, or the family meeting spot under
+"Where am I?", sets `dest`; the card on the map says it in words. `compass()` reads `webkitCompassHeading` on iPhones and
+`deviceorientationabsolute` elsewhere, and ignores readings that are not measured from north. The beam widens and the card says "roughly" when the phone
+reports a poor compass. Without a compass there is no beam and no turning arrow, only the pointer and "140 m to the south-east". On the city painting,
+which is stretched around Ramkund, the beam keeps its true angle to the pointer; pointing prefers the true-scale Panchavati map.
+`check-way.js` tests all of it with a pretend position and compass. Not tested: a real phone.
+Before launch: the site's headers must not switch off `geolocation`, `accelerometer`, `gyroscope` or `magnetometer` for this page.

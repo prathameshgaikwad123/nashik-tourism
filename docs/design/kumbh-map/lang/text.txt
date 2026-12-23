@@ -2527,3 +2527,64 @@ Ramkund Chakri
 A round pavilion with a red and white dome, on the bank of Gandhi Talav.
 गांधी तलावाच्या काठावरील लाल-पांढऱ्या घुमटाचा गोल मंडप.
 गांधी तालाब के किनारे लाल और सफ़ेद गुंबद वाला गोल मंडप।
+
+# which way: the beam, the pointer and the small card
+Point me there
+मला तिकडची दिशा दाखवा
+मुझे वहाँ की दिशा दिखाएँ
+
+Point me to our meeting spot, {0}
+आमच्या भेटीच्या जागेची दिशा दाखवा: {0}
+हमारी मिलने की जगह की दिशा दिखाएँ: {0}
+
+Stop pointing
+दिशा दाखवणे थांबवा
+दिशा दिखाना बंद करें
+
+You are very near
+तुम्ही अगदी जवळ आहात
+आप बिल्कुल पास हैं
+
+roughly {0}
+साधारण {0}
+लगभग {0}
+
+straight ahead
+सरळ समोर
+सीधे सामने
+
+behind you
+तुमच्या मागे
+आपके पीछे
+
+to your left
+तुमच्या डावीकडे
+आपके बाईं ओर
+
+to your right
+तुमच्या उजवीकडे
+आपके दाईं ओर
+
+a little to your left
+थोडे डावीकडे
+थोड़ा बाईं ओर
+
+a little to your right
+थोडे उजवीकडे
+थोड़ा दाईं ओर
+
+behind you, to your left
+तुमच्या मागे, डावीकडे
+आपके पीछे, बाईं ओर
+
+behind you, to your right
+तुमच्या मागे, उजवीकडे
+आपके पीछे, दाईं ओर
+
+The beam shows which way you face. Metal and big crowds can upset a phone’s compass.
+झोत तुम्ही कोणत्या दिशेला पाहत आहात ते दाखवतो. धातू आणि मोठ्या गर्दीमुळे फोनचे होकायंत्र चुकू शकते.
+रोशनी दिखाती है कि आप किस ओर देख रहे हैं। धातु और बड़ी भीड़ से फ़ोन का कंपास गड़बड़ा सकता है।
+
+This phone is not giving us a compass, so we can’t show which way you face.
+या फोनमधून होकायंत्राची माहिती मिळत नाही, त्यामुळे तुम्ही कोणत्या दिशेला पाहत आहात ते दाखवता येत नाही.
+इस फ़ोन से कंपास की जानकारी नहीं मिल रही, इसलिए आप किस ओर देख रहे हैं यह नहीं दिखा सकते।
