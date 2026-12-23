@@ -53,6 +53,8 @@ jobs:
         run: node tools/qa/viewports.js --widths 320,360,375,390,414,768,1024,1280,1440,1920
       - name: Interactions
         run: node tools/qa/interactions.js
+      - name: The painted Kumbh map
+        run: node tools/qa/kumbh-map.js
       - name: No JavaScript
         run: node tools/qa/no-javascript.js
       - name: Horizontal overflow on every page

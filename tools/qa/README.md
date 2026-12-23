@@ -10,6 +10,7 @@ python3 tools/qa/serve.py 8099
 # then, with playwright available:
 node tools/qa/viewports.js        # overflow, CLS, LCP, tap targets, image dims
 node tools/qa/interactions.js     # explorer, planner, guide filter, nav, keyboard
+node tools/qa/kumbh-map.js        # the painted map: menu, parking, search, languages, location, temple notice and snan days over time
 node tools/qa/no-javascript.js    # what a crawler with JS disabled actually sees
 node tools/qa/search-test.js      # search ranking on the brief's example queries (no browser)
 node tools/qa/overflow-scan.js    # every sitemap page at 320 to 1920 px: fails if any page is wider than its screen (nowrap text, crowded header)

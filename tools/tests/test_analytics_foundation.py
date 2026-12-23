@@ -12,6 +12,7 @@ ROOT = os.path.join(REPO, "nashiktourism")
 sys.path.insert(0, os.path.join(REPO, "tools"))
 
 from nt import analytics  # noqa: E402
+from nt.paths import STANDALONE  # noqa: E402
 
 BEGIN, END = analytics.BEGIN, analytics.END
 
@@ -88,7 +89,8 @@ class BuiltSite(unittest.TestCase):
             if BEGIN not in h:
                 continue
             with self.subTest(page=path):
-                self.assertRegex(h, r'<script src="/site\.js" defer></script>')
+                if path not in [p + "index.html" for p in STANDALONE]:       # whole-screen pages have no site chrome to drive
+                    self.assertRegex(h, r'<script src="/site\.js" defer></script>')
                 self.assertLess(h.index("window.NTA="), h.index("window.NT_ANALYTICS="))
 
     def test_english_footers_offer_privacy_choices_and_it_points_at_the_privacy_page_for_no_javascript(self):

@@ -144,9 +144,12 @@ PRIVACY = """
     <li><strong>Changing your mind:</strong> use &ldquo;Privacy choices&rdquo; in the footer of any page, or the button below, to accept or decline again. Declining removes the analytics cookies on this site.</li>
     <li><strong>Sponsored posts and advertisers:</strong> a sponsored post is labelled as such. If we report results to a sponsor, the figures are totals (for example, how many people opened the post). They never identify a visitor.</li>
     <li><strong>Hosting and total visit counts:</strong> the site is hosted by Cloudflare, which handles your network address to deliver pages and protect the site from abuse. We use Cloudflare Web Analytics to count page views in total. It sets no cookies, stores nothing in your browser and does not identify you, so it is not covered by the Google Analytics choice above.</li>
-    <li><strong>Other storage:</strong> a browser setting remembers, for the session, that you dismissed the Kumbh bar.</li>
+    <li><strong>Other storage:</strong> a browser setting remembers, for the session, that you dismissed the Kumbh bar. The Kumbh map keeps a few things too, described below.</li>
   </ul>
   <p id="analytics-choices"><button type="button" class="btn btn-outline" data-privacy-choices>Change my analytics choice</button></p>
+  <h2 id="map">The Kumbh map</h2>
+  <p>The <a href="/kumbh-mela-2027/map/">Kumbh map</a> can show where you are if you ask it to and your browser allows it. Your location and compass are used on your own device to draw you on the map. We do not receive them or store them. If you then open directions in Google Maps, Google&rsquo;s own terms apply.</p>
+  <p>Your snan day plan, family card (including the phone numbers you type), passport stamps, found scenes, chosen language and chosen pilgrim are kept in your browser, not on our servers, until you clear this site&rsquo;s data. They leave your device only when you send or save them yourself.</p>
   <h2 id="changes">Changes and contact</h2>
   <p>If this notice changes, the new version replaces this page. Questions: <a href="/contact/?topic=privacy">contact us</a>.</p>
 </div></section>

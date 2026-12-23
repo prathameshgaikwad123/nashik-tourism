@@ -1,0 +1,2669 @@
+# buttons and headings
+Nashik Kumbh map
+नाशिक कुंभ नकाशा
+नाशिक कुंभ नक्शा
+
+Snan day
+स्नान दिवस
+स्नान दिवस
+
+Family
+कुटुंब
+परिवार
+
+Passport
+पासपोर्ट
+पासपोर्ट
+
+Whole district
+संपूर्ण जिल्हा
+पूरा ज़िला
+
+Where am I?
+मी कुठे आहे?
+मैं कहाँ हूँ?
+
+30–31 km by road
+रस्त्याने 30–31 किमी
+सड़क से 30–31 किमी
+
+Not to scale. <u>See true distances</u>
+नकाशा प्रमाणात नाही. <u>खरी अंतरे पाहा</u>
+नक्शा पैमाने पर नहीं है। <u>सही दूरी देखें</u>
+
+Sounds of Nashik
+नाशिकचे आवाज
+नाशिक की ध्वनियाँ
+
+Evening lights
+सायंकाळचे दिवे
+शाम के दीप
+
+Zoom in
+मोठे करा
+बड़ा करें
+
+Zoom out
+लहान करा
+छोटा करें
+
+Full screen map
+पूर्ण स्क्रीन नकाशा
+पूरी स्क्रीन पर नक्शा
+
+Close full screen
+पूर्ण स्क्रीन बंद करा
+पूरी स्क्रीन बंद करें
+
+Choose a map
+नकाशा निवडा
+नक्शा चुनें
+
+You are here. Show places near you
+तुम्ही इथे आहात. जवळची ठिकाणे दाखवा
+आप यहाँ हैं। पास के स्थान दिखाएँ
+
+Illustrated map of Nashik district
+नाशिक जिल्ह्याचा चित्रमय नकाशा
+नाशिक ज़िले का चित्रमय नक्शा
+
+Illustrated map of Nashik and Trimbak
+नाशिक आणि त्र्यंबकचा चित्रमय नकाशा
+नाशिक और त्र्यंबक का चित्रमय नक्शा
+
+About this map
+या नकाशाविषयी
+इस नक्शे के बारे में
+
+Back
+मागे
+वापस
+
+Read the guide
+माहिती वाचा (इंग्रजी)
+गाइड पढ़ें (अंग्रेज़ी)
+
+Guide
+माहिती
+गाइड
+
+Directions
+मार्ग दाखवा
+रास्ता देखें
+
+Open the detailed map
+सविस्तर नकाशा उघडा
+विस्तृत नक्शा खोलें
+
+You
+तुम्ही
+आप
+
+Demo
+डेमो
+डेमो
+
+# snan day
+
+Amrut Snan 2027
+अमृत स्नान 2027
+अमृत स्नान 2027
+
+Aug
+ऑगस्ट
+अगस्त
+
+Sep
+सप्टेंबर
+सितंबर
+
+Mon
+सोम
+सोम
+
+Sat
+शनि
+शनि
+
+Sun
+रवि
+रवि
+
+Monday
+सोमवार
+सोमवार
+
+Tuesday
+मंगळवार
+मंगलवार
+
+Saturday
+शनिवार
+शनिवार
+
+Sunday
+रविवार
+रविवार
+
+First Amrut Snan
+पहिले अमृत स्नान
+पहला अमृत स्नान
+
+Second Amrut Snan
+दुसरे अमृत स्नान
+दूसरा अमृत स्नान
+
+Where will you bathe?
+तुम्ही कुठे स्नान करणार?
+आप कहाँ स्नान करेंगे?
+
+Nashik
+नाशिक
+नाशिक
+
+Ramkund side
+रामकुंडाची बाजू
+रामकुंड की ओर
+
+Kushavarta side
+कुशावर्ताची बाजू
+कुशावर्त की ओर
+
+Which road are you driving in on?
+तुम्ही कोणत्या रस्त्याने येणार?
+आप किस सड़क से आ रहे हैं?
+
+Outer parking. Leave your car here.
+बाहेरील पार्किंग. गाडी इथे लावा.
+बाहरी पार्किंग। गाड़ी यहाँ खड़ी करें।
+
+Shuttle bus
+शटल बस
+शटल बस
+
+Times are not announced yet.
+वेळा अजून जाहीर झालेल्या नाहीत.
+समय अभी घोषित नहीं हुआ है।
+
+Inner parking. Shuttles stop here, then you walk.
+आतील पार्किंग. शटल इथे थांबते, पुढे पायी जायचे.
+भीतरी पार्किंग। शटल यहाँ रुकती है, आगे पैदल जाना है।
+
+Inner parking. No outer parking is listed for this road, so park here when directed.
+आतील पार्किंग. या रस्त्यासाठी यादीत बाहेरील पार्किंग नाही, त्यामुळे सूचना मिळाल्यावर गाडी इथे लावा.
+भीतरी पार्किंग। इस सड़क के लिए सूची में बाहरी पार्किंग नहीं है, इसलिए निर्देश मिलने पर गाड़ी यहाँ खड़ी करें।
+
+Outer parking
+बाहेरील पार्किंग
+बाहरी पार्किंग
+
+Inner parking
+आतील पार्किंग
+भीतरी पार्किंग
+
+Ghat not announced yet
+घाट अजून जाहीर झालेला नाही
+घाट अभी घोषित नहीं हुआ है
+
+The ghat listed for your road. It is not Ramkund itself.
+तुमच्या रस्त्यासाठी यादीत दिलेला घाट. हा रामकुंड नाही.
+आपकी सड़क के लिए सूची में दिया गया घाट। यह रामकुंड नहीं है।
+
+We will add it when the Authority names one.
+प्राधिकरणाने नाव जाहीर केल्यावर आम्ही ते इथे देऊ.
+प्राधिकरण के नाम घोषित करने पर हम इसे यहाँ जोड़ेंगे।
+
+From the Kumbh Mela Authority’s directions page, read {0}. Police may change this on the day, and marker positions are approximate.
+स्रोत: कुंभमेळा प्राधिकरणाचे मार्गदर्शन पृष्ठ, {0} रोजी पाहिले. पोलीस त्या दिवशी यात बदल करू शकतात. नकाशावरील जागा अंदाजे आहेत.
+स्रोत: कुंभ मेला प्राधिकरण का मार्गदर्शन पृष्ठ, {0} को देखा गया। पुलिस उस दिन इसमें बदलाव कर सकती है। नक्शे पर जगहें अनुमानित हैं।
+
+Parking guide
+पार्किंगची माहिती (इंग्रजी)
+पार्किंग गाइड (अंग्रेज़ी)
+
+Emergency number:
+आणीबाणी क्रमांक:
+आपातकालीन नंबर:
+
+# roads, parking and ghats
+Mumbai Road
+मुंबई रस्ता
+मुंबई रोड
+
+Pune Road
+पुणे रस्ता
+पुणे रोड
+
+Dhule Road
+धुळे रस्ता
+धुले रोड
+
+Chh. Sambhajinagar Road
+छ. संभाजीनगर रस्ता
+छ. संभाजीनगर रोड
+
+Peth Road
+पेठ रस्ता
+पेठ रोड
+
+Dindori Road
+दिंडोरी रस्ता
+दिंडोरी रोड
+
+Gangapur Road
+गंगापूर रस्ता
+गंगापुर रोड
+
+Trimbakeshwar Road
+त्र्यंबकेश्वर रस्ता
+त्र्यंबकेश्वर रोड
+
+Mumbai, via Ghoti
+मुंबई, घोटीमार्गे
+मुंबई, घोटी होकर
+
+Gujarat: Jawhar, Mokhada, Dharampur
+गुजरात: जव्हार, मोखाडा, धरमपूर
+गुजरात: जव्हार, मोखाडा, धरमपुर
+
+Saputara: Vani, Dindori
+सापुतारा: वणी, दिंडोरी
+सापुतारा: वणी, दिंडोरी
+
+Chh. Sambhajinagar and Pune
+छ. संभाजीनगर आणि पुणे
+छ. संभाजीनगर और पुणे
+
+Rajur Bahula 1 and 2
+राजूर बहुला 1 आणि 2
+राजूर बहुला 1 और 2
+
+Mahamarg Bus Stand
+महामार्ग बस स्थानक
+महामार्ग बस स्टैंड
+
+Lakshminarayan Ghat
+लक्ष्मीनारायण घाट
+लक्ष्मीनारायण घाट
+
+Moh (1) or Chincholi (2)
+मोह (1) किंवा चिंचोली (2)
+मोह (1) या चिंचोली (2)
+
+ISP Ground (1) or Pune Road Inner Parking 2
+आयएसपी मैदान (1) किंवा पुणे रस्ता आतील पार्किंग 2
+आईएसपी मैदान (1) या पुणे रोड भीतरी पार्किंग 2
+
+Dasak Ghat
+दसक घाट
+दसक घाट
+
+Dhule Road Outer Parking 1 and 2
+धुळे रस्ता बाहेरील पार्किंग 1 आणि 2
+धुले रोड बाहरी पार्किंग 1 और 2
+
+Yuva Festival Ground
+युवा महोत्सव मैदान
+युवा महोत्सव मैदान
+
+Bardi 1 and 2
+बर्डी 1 आणि 2
+बर्डी 1 और 2
+
+Madsangvi 1 and 2
+माडसांगवी 1 आणि 2
+माडसांगवी 1 और 2
+
+Nandur Dasak Ghat
+नांदूर दसक घाट
+नांदूर दसक घाट
+
+Ramshej
+रामशेज
+रामशेज
+
+Peth/Dindori Inner Parking 1 and 2
+पेठ/दिंडोरी आतील पार्किंग 1 आणि 2
+पेठ/दिंडोरी भीतरी पार्किंग 1 और 2
+
+Anandvalli Ghat 2 (left bank)
+आनंदवल्ली घाट 2 (डावा काठ)
+आनंदवल्ली घाट 2 (बायाँ किनारा)
+
+Dhakambe
+ढकांबे
+ढकांबे
+
+Tomato Market
+टोमॅटो मार्केट
+टोमैटो मार्केट
+
+NMC School
+महापालिका शाळा
+महानगरपालिका स्कूल
+
+Idgah Maidan
+ईदगाह मैदान
+ईदगाह मैदान
+
+Talkuteshwar Ghat (downstream)
+टाळकुटेश्वर घाट (प्रवाहाच्या खालच्या बाजूस)
+टालकुटेश्वर घाट (नदी के बहाव की दिशा में आगे)
+
+Bhilmal (1), Pahine (2) or Samundi (3)
+भिलमाळ (1), पहिने (2) किंवा सामुंडी (3)
+भिलमाल (1), पहिने (2) या सामुंडी (3)
+
+Mumbai Route Inner Parking
+मुंबई मार्ग आतील पार्किंग
+मुंबई मार्ग भीतरी पार्किंग
+
+Amboli
+अंबोली
+अंबोली
+
+Sapgaon
+सापगाव
+सापगाँव
+
+Rohile
+रोहिले
+रोहिले
+
+Talwade
+तळवाडे
+तलवाडे
+
+Khambale (1) or Chh. Sambhajinagar Route Outer Parking 2
+खंबाळे (1) किंवा छ. संभाजीनगर मार्ग बाहेरील पार्किंग 2
+खंबाले (1) या छ. संभाजीनगर मार्ग बाहरी पार्किंग 2
+
+# places in the city: descriptions
+The main bathing ghat on the Nashik side, on the Godavari in Panchavati. In the Ramayana tradition, Rama bathed here during his exile. The official calendar calls it Ramtirth.
+पंचवटीत गोदावरीवर असलेला नाशिककडील मुख्य स्नानघाट. रामायणाच्या परंपरेनुसार वनवासात रामाने इथे स्नान केले. अधिकृत वेळापत्रकात याला रामतीर्थ म्हटले आहे.
+पंचवटी में गोदावरी पर नाशिक की ओर का मुख्य स्नान घाट। रामायण की परंपरा में वनवास के दौरान राम ने यहाँ स्नान किया। आधिकारिक कैलेंडर में इसे रामतीर्थ कहा गया है।
+
+The stepped sacred tank at Trimbakeshwar, a short walk from the temple. It is the second Kumbh bathing site, about 30–31 km by road from Ramkund.
+त्र्यंबकेश्वरमधील पायऱ्यांचे पवित्र कुंड, मंदिरापासून थोड्याच अंतरावर. हे कुंभाचे दुसरे स्नानस्थळ असून रामकुंडापासून रस्त्याने सुमारे 30–31 किमी आहे.
+त्र्यंबकेश्वर का सीढ़ियों वाला पवित्र कुंड, मंदिर से थोड़ी ही दूर। यह कुंभ का दूसरा स्नान स्थल है, रामकुंड से सड़क के रास्ते करीब 30–31 किमी।
+
+One of the twelve Jyotirlingas, in the temple town at the foot of Brahmagiri.
+बारा ज्योतिर्लिंगांपैकी एक, ब्रह्मगिरीच्या पायथ्याशी असलेल्या मंदिरनगरीत.
+बारह ज्योतिर्लिंगों में से एक, ब्रह्मगिरि की तलहटी में बसे मंदिर नगर में।
+
+Closed to all devotees until 31 January 2027. Check the Temple Trust’s notice before you travel.
+31 जानेवारी 2027 पर्यंत सर्व भाविकांसाठी बंद. निघण्यापूर्वी देवस्थान ट्रस्टची सूचना पाहा.
+31 जनवरी 2027 तक सभी श्रद्धालुओं के लिए बंद। निकलने से पहले मंदिर ट्रस्ट की सूचना देखें।
+
+The black stone temple of Lord Rama in Panchavati, a short walk from Ramkund. It was the site of the 1930 temple entry satyagraha.
+पंचवटीतील काळ्या दगडाचे श्रीराम मंदिर, रामकुंडापासून थोड्याच अंतरावर. 1930 चा मंदिर प्रवेश सत्याग्रह इथेच झाला.
+पंचवटी में काले पत्थर का श्रीराम मंदिर, रामकुंड से थोड़ी ही दूर। 1930 का मंदिर प्रवेश सत्याग्रह यहीं हुआ था।
+
+A small cave shrine beside old banyan trees near Kalaram Temple, linked to Sita in the Ramayana tradition.
+काळाराम मंदिराजवळ जुन्या वडांच्या शेजारी असलेले छोटे गुहामंदिर. रामायणाच्या परंपरेत हे सीतेशी जोडले आहे.
+कालाराम मंदिर के पास पुराने बरगद के पेड़ों के बगल में छोटा गुफा मंदिर। रामायण की परंपरा में इसे सीता से जोड़ा जाता है।
+
+A Shiva temple up a flight of steps near Ramkund, known for having no Nandi in front of the deity.
+रामकुंडाजवळ पायऱ्या चढून जायचे शिवमंदिर. देवासमोर नंदी नसल्यामुळे ओळखले जाते.
+रामकुंड के पास शिव मंदिर, जहाँ सीढ़ियाँ चढ़कर जाते हैं। भगवान के सामने नंदी न होने के लिए जाना जाता है।
+
+A carved stone temple near the river, known for its large bell.
+नदीजवळील कोरीव दगडी मंदिर, मोठ्या घंटेसाठी प्रसिद्ध.
+नदी के पास नक्काशीदार पत्थर का मंदिर, अपने बड़े घंटे के लिए प्रसिद्ध।
+
+The proposed camp for the akhadas at Tapovan. The Authority says camp locations may change.
+तपोवनातील आखाड्यांची प्रस्तावित छावणी. छावण्यांच्या जागा बदलू शकतात, असे प्राधिकरण सांगते.
+तपोवन में अखाड़ों का प्रस्तावित शिविर। प्राधिकरण के अनुसार शिविरों की जगह बदल सकती है।
+
+The hill above Trimbak where the Godavari is traditionally said to rise.
+त्र्यंबकच्या वरचा डोंगर. परंपरेनुसार गोदावरीचा उगम इथे होतो.
+त्र्यंबक के ऊपर का पर्वत। परंपरा के अनुसार गोदावरी यहीं से निकलती है।
+
+A hill and trek between Nashik and Trimbak, held in tradition to be the birthplace of Hanuman.
+नाशिक आणि त्र्यंबकच्या मध्ये असलेला डोंगर आणि ट्रेक. परंपरेनुसार हे हनुमानाचे जन्मस्थान मानले जाते.
+नाशिक और त्र्यंबक के बीच का पर्वत और ट्रेक। परंपरा में इसे हनुमान का जन्मस्थान माना जाता है।
+
+Ancient chambers and halls cut into a hillside south of the city.
+शहराच्या दक्षिणेला डोंगरात कोरलेली प्राचीन लेणी.
+शहर के दक्षिण में पहाड़ी में काटी गई प्राचीन गुफाएँ।
+
+The Someshwar temple and the Dudhsagar waterfall on the Godavari, upstream of the old city.
+जुन्या शहरापासून गोदावरीच्या वरच्या बाजूला असलेले सोमेश्वर मंदिर आणि दूधसागर धबधबा.
+पुराने शहर से ऊपर की ओर गोदावरी पर सोमेश्वर मंदिर और दूधसागर झरना।
+
+The reservoir on the Godavari west of the city.
+शहराच्या पश्चिमेला गोदावरीवरील जलाशय.
+शहर के पश्चिम में गोदावरी पर बना जलाशय।
+
+The estate that made Nashik a wine destination, with vineyard tours and tastings.
+नाशिकला वाइनसाठी ओळख मिळवून देणारी इस्टेट. द्राक्षबागेची सफर आणि वाइन टेस्टिंग उपलब्ध.
+नाशिक को वाइन के लिए पहचान दिलाने वाली एस्टेट। अंगूर के बाग की सैर और वाइन टेस्टिंग होती है।
+
+The city’s main railway station. Trimbakeshwar is about 37–39 km away by road.
+शहराचे मुख्य रेल्वे स्थानक. त्र्यंबकेश्वर इथून रस्त्याने सुमारे 37–39 किमी आहे.
+शहर का मुख्य रेलवे स्टेशन। त्र्यंबकेश्वर यहाँ से सड़क के रास्ते करीब 37–39 किमी है।
+
+A bus stand in the centre of Nashik. Check the exact stand printed on your ticket.
+नाशिकच्या मध्यभागातील बस स्थानक. तिकिटावर छापलेले नेमके स्थानक तपासा.
+नाशिक के बीच में बस स्टैंड। टिकट पर छपा सही स्टैंड देख लें।
+
+The airport at Ozar, north-east of the city. Check current flights with the airline.
+शहराच्या ईशान्येला ओझर येथील विमानतळ. सध्याच्या उड्डाणांची माहिती विमान कंपनीकडे तपासा.
+शहर के उत्तर-पूर्व में ओझर का हवाई अड्डा। मौजूदा उड़ानों की जानकारी एयरलाइन से लें।
+
+# places in the district: descriptions
+One of the twelve Jyotirlingas, in the temple town at the foot of Brahmagiri. Kushavarta, the second Kumbh bathing place, is a short walk from the temple.
+बारा ज्योतिर्लिंगांपैकी एक, ब्रह्मगिरीच्या पायथ्याशी असलेल्या मंदिरनगरीत. कुंभाचे दुसरे स्नानस्थळ कुशावर्त मंदिरापासून थोड्याच अंतरावर आहे.
+बारह ज्योतिर्लिंगों में से एक, ब्रह्मगिरि की तलहटी में बसे मंदिर नगर में। कुंभ का दूसरा स्नान स्थल कुशावर्त मंदिर से थोड़ी ही दूर है।
+
+A hill shrine in Kalwan taluka, about 60–65 km from Nashik. The climb has over 500 steps. A funicular trolley is the other way up, so check its tickets and timings first.
+कळवण तालुक्यातील गडावरील देवस्थान, नाशिकपासून सुमारे 60–65 किमी. चढायला 500 हून अधिक पायऱ्या आहेत. फ्युनिक्युलर ट्रॉलीनेही वर जाता येते; तिकीट आणि वेळा आधी तपासा.
+कलवण तालुके में पहाड़ी पर देवी का मंदिर, नाशिक से करीब 60–65 किमी। चढ़ाई में 500 से ज़्यादा सीढ़ियाँ हैं। फ्यूनिकुलर ट्रॉली से भी ऊपर जा सकते हैं; टिकट और समय पहले देख लें।
+
+A stone temple in Sinnar, dated to the 12th century, with small shrines around the main one.
+सिन्नरमधील 12 व्या शतकातील दगडी मंदिर. मुख्य मंदिराभोवती छोटी मंदिरे आहेत.
+सिन्नर में 12वीं सदी का पत्थर का मंदिर। मुख्य मंदिर के चारों ओर छोटे मंदिर हैं।
+
+A hill town on the way from Mumbai. The golden dome marks Dhamma Giri, a meditation academy that does not let visitors inside.
+मुंबईहून येताना लागणारे डोंगराळ गाव. सोनेरी घुमट म्हणजे धम्मगिरी ध्यान केंद्र; तिथे पर्यटकांना आत प्रवेश नाही.
+मुंबई से आते समय पड़ने वाला पहाड़ी शहर। सुनहरा गुंबद धम्मगिरि ध्यान केंद्र है; वहाँ पर्यटकों को अंदर जाने की अनुमति नहीं है।
+
+The weaving town known for Paithani silk sarees.
+पैठणी रेशमी साड्यांसाठी प्रसिद्ध असलेले विणकरांचे शहर.
+पैठणी रेशमी साड़ियों के लिए प्रसिद्ध बुनकरों का शहर।
+
+Twin peaks sacred to Jains, about 125 km from Nashik, with a 108-foot statue of Bhagwan Rishabhdev.
+जैन धर्मीयांसाठी पवित्र जुळी शिखरे, नाशिकपासून सुमारे 125 किमी. इथे भगवान ऋषभदेवांची 108 फुटी मूर्ती आहे.
+जैन धर्म के लिए पवित्र जुड़वाँ चोटियाँ, नाशिक से करीब 125 किमी। यहाँ भगवान ऋषभदेव की 108 फुट की प्रतिमा है।
+
+A bird sanctuary on the Godavari, listed as a Ramsar wetland. The season is October to March.
+गोदावरीवरील पक्षी अभयारण्य, रामसर पाणथळ स्थळ म्हणून नोंद. हंगाम ऑक्टोबर ते मार्च.
+गोदावरी पर पक्षी अभयारण्य, रामसर आर्द्रभूमि के रूप में दर्ज। मौसम अक्टूबर से मार्च तक।
+
+One of the 12 Maratha forts added to the UNESCO World Heritage List in 2025.
+2025 मध्ये युनेस्कोच्या जागतिक वारसा यादीत समाविष्ट झालेल्या 12 मराठा किल्ल्यांपैकी एक.
+2025 में यूनेस्को की विश्व धरोहर सूची में शामिल 12 मराठा किलों में से एक।
+
+An 18th-century palace built by Ahilyabai Holkar.
+अहिल्याबाई होळकरांनी 18 व्या शतकात बांधलेला वाडा.
+अहिल्याबाई होलकर का 18वीं सदी में बनवाया महल।
+
+Reported closed for repairs in March 2025. Ask locally before you go.
+मार्च 2025 मध्ये दुरुस्तीसाठी बंद असल्याचे वृत्त होते. जाण्यापूर्वी स्थानिक चौकशी करा.
+मार्च 2025 में मरम्मत के लिए बंद होने की ख़बर थी। जाने से पहले स्थानीय जानकारी लें।
+
+A town known for its onion market. You need permission to visit the market yard.
+कांद्याच्या बाजारपेठेसाठी प्रसिद्ध गाव. बाजार समितीच्या आवारात जाण्यासाठी परवानगी लागते.
+प्याज़ मंडी के लिए प्रसिद्ध कस्बा। मंडी परिसर देखने के लिए अनुमति लेनी होती है।
+
+A conservation reserve near Yeola where blackbuck are reported. Check access locally.
+येवल्याजवळील संवर्धन राखीव क्षेत्र. इथे काळवीट आढळतात असे वृत्त आहे. प्रवेशाबाबत स्थानिक चौकशी करा.
+येवला के पास संरक्षण आरक्षित क्षेत्र। यहाँ काले हिरण होने की ख़बर है। प्रवेश की जानकारी स्थानीय स्तर पर लें।
+
+A hill fort trek that starts from Hatti village.
+हट्टी गावातून सुरू होणारा किल्ल्याचा ट्रेक.
+हट्टी गाँव से शुरू होने वाला पहाड़ी किले का ट्रेक।
+
+A small hill fort north of the city with a Maratha siege story. State tourism puts the climb at about an hour.
+शहराच्या उत्तरेला असलेला छोटा डोंगरी किल्ला, मुघलांच्या वेढ्याला मराठ्यांनी दिलेल्या झुंजीसाठी प्रसिद्ध. राज्य पर्यटन विभागानुसार चढायला सुमारे एक तास लागतो.
+शहर के उत्तर में छोटा पहाड़ी किला, मुग़लों की घेराबंदी में मराठों के मुक़ाबले के लिए प्रसिद्ध। राज्य पर्यटन के अनुसार चढ़ाई में करीब एक घंटा लगता है।
+
+A fort trek near Igatpuri, with a protected Jain temple.
+इगतपुरीजवळील किल्ल्याचा ट्रेक. इथे संरक्षित जैन मंदिर आहे.
+इगतपुरी के पास किले का ट्रेक। यहाँ संरक्षित जैन मंदिर है।
+
+A mineral museum in Sinnar with a large collection of zeolites.
+सिन्नरमधील खनिज संग्रहालय, झिओलाइटचा मोठा संग्रह.
+सिन्नर में खनिज संग्रहालय, ज़ियोलाइट का बड़ा संग्रह।
+
+A hill fort above the Saputara road, on the Gujarat border.
+गुजरात सीमेवर, सापुतारा रस्त्याच्या वर असलेला डोंगरी किल्ला.
+गुजरात सीमा पर, सापुतारा सड़क के ऊपर पहाड़ी किला।
+
+A monsoon waterfall in the Kelavan area, near the Peth border. Ask locally about the path and the water before you go.
+पेठ सीमेजवळ केळवण परिसरातील पावसाळी धबधबा. जाण्यापूर्वी वाट आणि पाण्याबाबत स्थानिक चौकशी करा.
+पेठ सीमा के पास केलवण इलाके में बरसाती झरना। जाने से पहले रास्ते और पानी के बारे में स्थानीय जानकारी लें।
+
+A Yadava-era victory pillar, about 800 years old according to the Zilla Parishad, beside the Harnai Devi temple.
+यादवकालीन विजयस्तंभ, जिल्हा परिषदेनुसार सुमारे 800 वर्षे जुना, हरणाई देवी मंदिराशेजारी.
+यादव काल का विजय स्तंभ, ज़िला परिषद के अनुसार करीब 800 साल पुराना, हरणाई देवी मंदिर के पास।
+
+A twin-peaked hill fort in the Satmala range. It is a trek, so go with someone who knows the route.
+सातमाळा रांगेतील दोन शिखरांचा किल्ला. हा ट्रेक आहे, त्यामुळे वाट माहीत असलेल्या व्यक्तीसोबत जा.
+सातमाला पर्वतमाला में दो चोटियों वाला किला। यह ट्रेक है, इसलिए रास्ता जानने वाले के साथ जाएँ।
+
+A ground fort by the Mosam river, built in 1740 by Naro Shankar Raje Bahadur. A school uses part of it today.
+मोसम नदीकाठचा भुईकोट किल्ला, 1740 मध्ये नारो शंकर राजे बहादूर यांनी बांधला. आज त्याच्या काही भागात शाळा भरते.
+मोसम नदी के किनारे मैदानी किला, 1740 में नारो शंकर राजे बहादुर ने बनवाया। आज इसके एक हिस्से में स्कूल चलता है।
+
+A hill fort north of Malegaon with caves and an old Mahadev temple.
+मालेगावच्या उत्तरेला असलेला डोंगरी किल्ला. इथे गुहा आणि जुने महादेव मंदिर आहे.
+मालेगाँव के उत्तर में पहाड़ी किला। यहाँ गुफाएँ और पुराना महादेव मंदिर है।
+
+A village known for its Shani temple, east of Nandgaon on the Chalisgaon road.
+नांदगावच्या पूर्वेला चाळीसगाव रस्त्यावरील गाव, शनी मंदिरासाठी प्रसिद्ध.
+नांदगाँव के पूर्व में चालीसगाँव सड़क पर बसा गाँव, शनि मंदिर के लिए प्रसिद्ध।
+
+# distances
+About {0} km
+सुमारे {0} किमी
+करीब {0} किमी
+
+About {0}
+सुमारे {0}
+करीब {0}
+
+{0} m
+{0} मी
+{0} मी
+
+{0} km
+{0} किमी
+{0} किमी
+
+by road from Ramkund
+रामकुंडापासून रस्त्याने
+रामकुंड से सड़क के रास्ते
+
+by road from Nashik city
+नाशिक शहरापासून रस्त्याने
+नाशिक शहर से सड़क के रास्ते
+
+from Ramkund in a straight line. The road is longer.
+रामकुंडापासून सरळ रेषेत. रस्त्याने अंतर जास्त आहे.
+रामकुंड से सीधी रेखा में। सड़क से दूरी ज़्यादा है।
+
+from the temple in a straight line. The road is longer.
+मंदिरापासून सरळ रेषेत. रस्त्याने अंतर जास्त आहे.
+मंदिर से सीधी रेखा में। सड़क से दूरी ज़्यादा है।
+
+Its position on this map is approximate. Check Directions for the distance.
+या नकाशावरील जागा अंदाजे आहे. अंतरासाठी “मार्ग दाखवा” पाहा.
+इस नक्शे पर जगह अनुमानित है। दूरी के लिए “रास्ता देखें” दबाएँ।
+
+# places tab
+See Nashik
+नाशिक पाहा
+नाशिक देखें
+
+Follow a short route or pick a place.
+छोटा मार्ग निवडा किंवा एखादे ठिकाण निवडा.
+छोटा रास्ता चुनें या कोई स्थान चुनें।
+
+Panchavati on foot
+पंचवटी पायी
+पंचवटी पैदल
+
+Ramkund, Kapaleshwar, Kalaram, Sita Gufa, Naroshankar
+रामकुंड, कपालेश्वर, काळाराम, सीता गुफा, नारोशंकर
+रामकुंड, कपालेश्वर, कालाराम, सीता गुफा, नारोशंकर
+
+Trimbak in a day
+एका दिवसात त्र्यंबक
+एक दिन में त्र्यंबक
+
+Temple, Kushavarta, then the Brahmagiri steps
+मंदिर, कुशावर्त, मग ब्रह्मगिरीच्या पायऱ्या
+मंदिर, कुशावर्त, फिर ब्रह्मगिरि की सीढ़ियाँ
+
+Water and wine
+पाणी आणि वाइन
+पानी और वाइन
+
+Someshwar falls, Gangapur Dam, Sula Vineyards
+सोमेश्वर धबधबा, गंगापूर धरण, सुला व्हाइनयार्ड्स
+सोमेश्वर झरना, गंगापुर बाँध, सुला वाइनयार्ड्स
+
+All places
+सर्व ठिकाणे
+सभी स्थान
+
+See the whole district
+संपूर्ण जिल्हा पाहा
+पूरा ज़िला देखें
+
+Nashik district
+नाशिक जिल्हा
+नाशिक ज़िला
+
+The Kumbh is held at two places in this district: Nashik city and Trimbakeshwar. Both have an orange border on the map. There is something to see in every taluka.
+या जिल्ह्यात कुंभ दोन ठिकाणी भरतो: नाशिक शहर आणि त्र्यंबकेश्वर. नकाशावर दोन्हींना केशरी सीमा आहे. प्रत्येक तालुक्यात पाहण्यासारखे काहीतरी आहे.
+इस ज़िले में कुंभ दो जगह होता है: नाशिक शहर और त्र्यंबकेश्वर। नक्शे पर दोनों की सीमा नारंगी है। हर तालुके में देखने लायक कुछ है।
+
+Kumbh places
+कुंभाची ठिकाणे
+कुंभ के स्थान
+
+{0} taluka
+{0} तालुका
+{0} तालुका
+
+# get here
+Get to Nashik
+नाशिकला कसे यावे
+नाशिक कैसे पहुँचें
+
+Where you will arrive, and how far the bathing places are.
+तुम्ही कुठे पोहोचाल आणि स्नानाची ठिकाणे किती दूर आहेत.
+आप कहाँ पहुँचेंगे और स्नान के स्थान कितनी दूर हैं।
+
+By train
+रेल्वेने
+ट्रेन से
+
+Nashik Road Station, south-east of the centre
+नाशिक रोड स्थानक, शहराच्या आग्नेयेला
+नाशिक रोड स्टेशन, शहर के दक्षिण-पूर्व में
+
+By bus
+बसने
+बस से
+
+Mela Bus Stand, in the city centre
+मेळा बस स्थानक, शहराच्या मध्यभागी
+मेला बस स्टैंड, शहर के बीच में
+
+By air
+विमानाने
+हवाई जहाज़ से
+
+Nashik Airport at Ozar
+ओझर येथील नाशिक विमानतळ
+ओझर का नाशिक हवाई अड्डा
+
+By car
+गाडीने
+कार से
+
+See the parking for your road
+तुमच्या रस्त्यावरील पार्किंग पाहा
+अपनी सड़क की पार्किंग देखें
+
+Between the two bathing places
+दोन्ही स्नानस्थळांमधील अंतर
+दोनों स्नान स्थलों के बीच
+
+Ramkund to Trimbakeshwar is about 30–31 km by road.
+रामकुंड ते त्र्यंबकेश्वर रस्त्याने सुमारे 30–31 किमी आहे.
+रामकुंड से त्र्यंबकेश्वर सड़क के रास्ते करीब 30–31 किमी है।
+
+Routes and distances
+मार्ग आणि अंतरे
+रास्ते और दूरी
+
+# neighbours
+Mumbai
+मुंबई
+मुंबई
+
+Surat
+सुरत
+सूरत
+
+Pune
+पुणे
+पुणे
+
+Dhule
+धुळे
+धुले
+
+Chh. Sambhajinagar
+छ. संभाजीनगर
+छ. संभाजीनगर
+
+Shirdi
+शिर्डी
+शिरडी
+
+Maharashtra
+महाराष्ट्र
+महाराष्ट्र
+
+Gujarat
+गुजरात
+गुजरात
+
+and Madhya Pradesh
+आणि मध्य प्रदेश
+और मध्य प्रदेश
+
+Vani, Maharashtra
+वणी, महाराष्ट्र
+वणी, महाराष्ट्र
+
+South-west of Nashik
+नाशिकच्या नैऋत्येला
+नाशिक के दक्षिण-पश्चिम में
+
+North-west of Nashik
+नाशिकच्या वायव्येला
+नाशिक के उत्तर-पश्चिम में
+
+South of Nashik
+नाशिकच्या दक्षिणेला
+नाशिक के दक्षिण में
+
+North-east of Nashik
+नाशिकच्या ईशान्येला
+नाशिक के उत्तर-पूर्व में
+
+East of Nashik
+नाशिकच्या पूर्वेला
+नाशिक के पूर्व में
+
+South-east of Nashik
+नाशिकच्या आग्नेयेला
+नाशिक के दक्षिण-पूर्व में
+
+North of Nashik
+नाशिकच्या उत्तरेला
+नाशिक के उत्तर में
+
+About 167 km from Nashik by road. Direct trains run to Nashik Road.
+नाशिकपासून रस्त्याने सुमारे 167 किमी. नाशिक रोडसाठी थेट गाड्या आहेत.
+नाशिक से सड़क के रास्ते करीब 167 किमी। नाशिक रोड के लिए सीधी ट्रेनें हैं।
+
+About 232–263 km by road via Saputara. Look for a direct bus first. The train needs a change.
+सापुतारामार्गे रस्त्याने सुमारे 232–263 किमी. आधी थेट बस पाहा. रेल्वेने गाडी बदलावी लागते.
+सापुतारा होकर सड़क से करीब 232–263 किमी। पहले सीधी बस देखें। ट्रेन बदलनी पड़ती है।
+
+About 210 km by road.
+रस्त्याने सुमारे 210 किमी.
+सड़क से करीब 210 किमी।
+
+The road in from Dhule, and from Madhya Pradesh beyond it. The Authority lists parking on this road for the Nashik side.
+धुळे आणि त्यापलीकडे मध्य प्रदेशातून येणारा रस्ता. नाशिककडील स्नानासाठी प्राधिकरणाने या रस्त्यावर पार्किंग दिले आहे.
+धुले और उससे आगे मध्य प्रदेश से आने वाली सड़क। नाशिक की ओर के लिए प्राधिकरण ने इस सड़क पर पार्किंग दी है।
+
+Formerly Aurangabad. Parking is listed for both bathing sides.
+पूर्वीचे औरंगाबाद. दोन्ही स्नानस्थळांसाठी यादीत पार्किंग दिले आहे.
+पुराना नाम औरंगाबाद। दोनों स्नान स्थलों के लिए सूची में पार्किंग दी गई है।
+
+About 85 km from Nashik via Sinnar, and about 100–110 km from Trimbakeshwar. The Authority’s page does not name a parking for Shirdi. Shani Shingnapur is about 70 km beyond Shirdi by road.
+सिन्नरमार्गे नाशिकपासून सुमारे 85 किमी, आणि त्र्यंबकेश्वरपासून सुमारे 100–110 किमी. प्राधिकरणाच्या पृष्ठावर शिर्डीसाठी पार्किंगचे नाव दिलेले नाही. शनी शिंगणापूर शिर्डीच्या पुढे रस्त्याने सुमारे 70 किमी आहे.
+सिन्नर होकर नाशिक से करीब 85 किमी, और त्र्यंबकेश्वर से करीब 100–110 किमी। प्राधिकरण के पृष्ठ पर शिरडी के लिए पार्किंग का नाम नहीं दिया है। शनि शिंगणापुर शिरडी से आगे सड़क से करीब 70 किमी है।
+
+The hill temple is about 60–65 km from Nashik.
+गडावरील मंदिर नाशिकपासून सुमारे 60–65 किमी आहे.
+पहाड़ी मंदिर नाशिक से करीब 60–65 किमी है।
+
+A hill town on the way from Mumbai, about 57 km by road from Trimbakeshwar.
+मुंबईहून येताना लागणारे डोंगराळ गाव, त्र्यंबकेश्वरपासून रस्त्याने सुमारे 57 किमी.
+मुंबई से आते समय पड़ने वाला पहाड़ी शहर, त्र्यंबकेश्वर से सड़क के रास्ते करीब 57 किमी।
+
+See parking for your road
+तुमच्या रस्त्यावरील पार्किंग पाहा
+अपनी सड़क की पार्किंग देखें
+
+to Nashik, Ramkund side
+नाशिक, रामकुंडाच्या बाजूला
+नाशिक, रामकुंड की ओर
+
+to Trimbakeshwar, Kushavarta side
+त्र्यंबकेश्वर, कुशावर्ताच्या बाजूला
+त्र्यंबकेश्वर, कुशावर्त की ओर
+
+Train guide
+रेल्वेची माहिती (इंग्रजी)
+ट्रेन गाइड (अंग्रेज़ी)
+
+Driving guide
+कार प्रवासाची माहिती (इंग्रजी)
+कार यात्रा गाइड (अंग्रेज़ी)
+
+Bus guide
+बसची माहिती (इंग्रजी)
+बस गाइड (अंग्रेज़ी)
+
+Surat to Nashik guide
+सुरत ते नाशिक माहिती (इंग्रजी)
+सूरत से नाशिक गाइड (अंग्रेज़ी)
+
+Saputara bus guide
+सापुतारा बसची माहिती (इंग्रजी)
+सापुतारा बस गाइड (अंग्रेज़ी)
+
+Pune to Trimbakeshwar
+पुणे ते त्र्यंबकेश्वर (इंग्रजी)
+पुणे से त्र्यंबकेश्वर (अंग्रेज़ी)
+
+How to reach Nashik
+नाशिकला कसे पोहोचायचे (इंग्रजी)
+नाशिक कैसे पहुँचें (अंग्रेज़ी)
+
+Bus and travel guide
+बस आणि प्रवासाची माहिती (इंग्रजी)
+बस और यात्रा गाइड (अंग्रेज़ी)
+
+Shirdi to Trimbakeshwar
+शिर्डी ते त्र्यंबकेश्वर (इंग्रजी)
+शिरडी से त्र्यंबकेश्वर (अंग्रेज़ी)
+
+Funicular guide
+फ्युनिक्युलर ट्रॉलीची माहिती (इंग्रजी)
+फ्यूनिकुलर ट्रॉली गाइड (अंग्रेज़ी)
+
+Igatpuri to Trimbakeshwar
+इगतपुरी ते त्र्यंबकेश्वर (इंग्रजी)
+इगतपुरी से त्र्यंबकेश्वर (अंग्रेज़ी)
+
+Igatpuri or Bhandardara?
+इगतपुरी की भंडारदरा? (इंग्रजी)
+इगतपुरी या भंडारदरा? (अंग्रेज़ी)
+
+# where am I
+Choose your pilgrim
+तुमचा यात्रेकरू निवडा
+अपना यात्री चुनें
+
+Change your pilgrim
+यात्रेकरू बदला
+यात्री बदलें
+
+Choose your pilgrim. They walk on the map when you walk and run when you run.
+तुमचा यात्रेकरू निवडा. तुम्ही चालल्यावर ते नकाशावर चालतात आणि तुम्ही धावल्यावर धावतात.
+अपना यात्री चुनें। आपके चलने पर वे नक्शे पर चलते हैं और दौड़ने पर दौड़ते हैं।
+
+In a turban
+फेटा घातलेला
+पगड़ी वाले
+
+In a Paithani
+पैठणी नेसलेली
+पैठणी साड़ी वाली
+
+Show me on the map
+मला नकाशावर दाखवा
+मुझे नक्शे पर दिखाएँ
+
+Try again
+पुन्हा प्रयत्न करा
+फिर कोशिश करें
+
+Watch a demo walk
+डेमो पाहा
+डेमो देखें
+
+Finding you…
+तुमचे ठिकाण शोधत आहोत…
+आपकी जगह खोज रहे हैं…
+
+Location is turned off for this page. Allow it in your browser settings, then try again.
+या पृष्ठासाठी लोकेशन बंद आहे. ब्राउझरच्या सेटिंगमध्ये परवानगी द्या आणि पुन्हा प्रयत्न करा.
+इस पृष्ठ के लिए लोकेशन बंद है। ब्राउज़र की सेटिंग में अनुमति दें और फिर कोशिश करें।
+
+Your phone could not find its location. Step into the open and try again.
+तुमच्या फोनला ठिकाण सापडले नाही. मोकळ्या जागेत जाऊन पुन्हा प्रयत्न करा.
+आपके फ़ोन को अपनी जगह नहीं मिली। खुली जगह में जाकर फिर कोशिश करें।
+
+Your location can’t be read inside this window. Open this map on NashikTourism.com, or try the demo walk here.
+या विंडोमध्ये तुमचे ठिकाण कळू शकत नाही. हा नकाशा NashikTourism.com वर उघडा, किंवा इथे डेमो पाहा.
+इस विंडो में आपकी जगह पता नहीं चल सकती। यह नक्शा NashikTourism.com पर खोलें, या यहाँ डेमो देखें।
+
+Your location stays on your phone. We do not save it or send it anywhere.
+तुमचे ठिकाण तुमच्या फोनमध्येच राहते. आम्ही ते साठवत नाही किंवा कुठेही पाठवत नाही.
+आपकी जगह आपके फ़ोन में ही रहती है। हम इसे न सहेजते हैं, न कहीं भेजते हैं।
+
+You are outside Nashik district, about {0} from Ramkund in a straight line.
+तुम्ही नाशिक जिल्ह्याबाहेर आहात. रामकुंड सरळ रेषेत सुमारे {0} दूर आहे.
+आप नाशिक ज़िले से बाहर हैं। रामकुंड सीधी रेखा में करीब {0} दूर है।
+
+You are at {0}
+तुम्ही इथे आहात: {0}
+आप यहाँ हैं: {0}
+
+You are {0} {1} of {2}
+सर्वात जवळचे ठिकाण: {2}. तुम्ही तिथून {0} {1} दिशेला आहात.
+सबसे पास का स्थान: {2}। आप वहाँ से {0} {1} दिशा में हैं।
+
+{0} to the {1}
+{0}, {1} दिशेला
+{0}, {1} दिशा में
+
+east
+पूर्व
+पूर्व
+
+south-east
+आग्नेय
+दक्षिण-पूर्व
+
+south
+दक्षिण
+दक्षिण
+
+south-west
+नैऋत्य
+दक्षिण-पश्चिम
+
+west
+पश्चिम
+पश्चिम
+
+north-west
+वायव्य
+उत्तर-पश्चिम
+
+north
+उत्तर
+उत्तर
+
+north-east
+ईशान्य
+उत्तर-पूर्व
+
+This is a demo walk, not your real location.
+हा डेमो आहे, तुमचे खरे ठिकाण नाही.
+यह डेमो है, आपकी असली जगह नहीं।
+
+Your phone says this is right to within about {0}. Crowds and tall buildings can make it worse.
+तुमच्या फोननुसार यात सुमारे {0} फरक असू शकतो. गर्दी आणि उंच इमारतींमुळे फरक वाढू शकतो.
+आपके फ़ोन के अनुसार इसमें करीब {0} का फ़र्क़ हो सकता है। भीड़ और ऊँची इमारतों से फ़र्क़ बढ़ सकता है।
+
+How far to go
+किती दूर जायचे आहे
+कितनी दूर जाना है
+
+Near you
+तुमच्या जवळ
+आपके पास
+
+Distances are straight lines. The painting is not to exact scale, so use Directions for the real streets.
+अंतरे सरळ रेषेत आहेत. चित्र अचूक प्रमाणात नाही, त्यामुळे खऱ्या रस्त्यांसाठी “मार्ग दाखवा” वापरा.
+दूरी सीधी रेखा में है। चित्र सही पैमाने पर नहीं है, इसलिए असली रास्तों के लिए “रास्ता देखें” दबाएँ।
+
+Take me back to my pilgrim
+माझ्या यात्रेकरूकडे परत जा
+मेरे यात्री पर वापस जाएँ
+
+Stop the demo
+डेमो थांबवा
+डेमो रोकें
+
+Stop showing me
+मला दाखवणे थांबवा
+मुझे दिखाना बंद करें
+
+# family card
+Make a family card
+कुटुंबाचे कार्ड बनवा
+परिवार का कार्ड बनाएँ
+
+Phones can stop working in a crowd. Choose one meeting spot, then send this picture to everyone before you leave.
+गर्दीत फोन चालणे बंद होऊ शकते. भेटण्याची एक जागा ठरवा आणि निघण्यापूर्वी हे चित्र सर्वांना पाठवा.
+भीड़ में फ़ोन काम करना बंद कर सकते हैं। मिलने की एक जगह तय करें और निकलने से पहले यह तस्वीर सबको भेजें।
+
+Where will you meet?
+कुठे भेटणार?
+कहाँ मिलेंगे?
+
+Or tap a place on the map. The ghats are left out because they are the most crowded.
+किंवा नकाशावरील ठिकाणावर टॅप करा. घाटांवर सर्वाधिक गर्दी असते, म्हणून ते यात नाहीत.
+या नक्शे पर किसी स्थान पर टैप करें। घाटों पर सबसे ज़्यादा भीड़ होती है, इसलिए वे इसमें नहीं हैं।
+
+Exact spot
+नेमकी जागा
+सटीक जगह
+
+Main gate, left side
+मुख्य दरवाजा, डावी बाजू
+मुख्य द्वार, बाईं ओर
+
+First phone number
+पहिला फोन क्रमांक
+पहला फ़ोन नंबर
+
+Second phone number
+दुसरा फोन क्रमांक
+दूसरा फ़ोन नंबर
+
+Your family card
+तुमच्या कुटुंबाचे कार्ड
+आपके परिवार का कार्ड
+
+Save or send the picture
+चित्र सेव्ह करा किंवा पाठवा
+तस्वीर सहेजें या भेजें
+
+Police may close roads or move crowds, so agree on a second spot too. What you type stays in this browser.
+पोलीस रस्ते बंद करू शकतात किंवा गर्दी वळवू शकतात, म्हणून दुसरी जागाही ठरवा. तुम्ही लिहिलेली माहिती याच ब्राउझरमध्ये राहते.
+पुलिस रास्ते बंद कर सकती है या भीड़ को मोड़ सकती है, इसलिए दूसरी जगह भी तय करें। आप जो लिखते हैं, वह इसी ब्राउज़र में रहता है।
+
+If we get separated, meet here
+चुकामूक झाली तर इथे भेटा
+बिछड़ जाएँ तो यहाँ मिलें
+
+Choose a meeting spot
+भेटण्याची जागा निवडा
+मिलने की जगह चुनें
+
+Agree the exact spot together
+नेमकी जागा सर्वांनी मिळून ठरवा
+सटीक जगह सब मिलकर तय करें
+
+Add your phone numbers
+तुमचे फोन क्रमांक लिहा
+अपने फ़ोन नंबर लिखें
+
+Emergency: 112
+आणीबाणी: 112
+आपातकालीन नंबर: 112
+
+Saved.
+सेव्ह झाले.
+सहेज लिया।
+
+This view could not save the picture. Press and hold it instead.
+इथून चित्र सेव्ह झाले नाही. चित्रावर थोडा वेळ दाबून ठेवा.
+यहाँ से तस्वीर सहेजी नहीं जा सकी। तस्वीर को दबाकर रखें।
+
+# passport
+Passport or poster
+पासपोर्ट किंवा पोस्टर
+पासपोर्ट या पोस्टर
+
+My stamps
+माझे शिक्के
+मेरी मुहरें
+
+My poster
+माझे पोस्टर
+मेरा पोस्टर
+
+Pilgrim passport
+यात्रेकरू पासपोर्ट
+यात्री पासपोर्ट
+
+26 places on the map have a stamp. Turn on <b>Where am I?</b> and the stamp comes by itself when you arrive.
+नकाशावरील 26 ठिकाणांचे शिक्के आहेत. <b>मी कुठे आहे?</b> सुरू करा; तुम्ही पोहोचल्यावर शिक्का आपोआप मिळतो.
+नक्शे के 26 स्थानों की मुहरें हैं। <b>मैं कहाँ हूँ?</b> चालू करें; पहुँचने पर मुहर अपने आप लग जाती है।
+
+<b>{0}</b> of {1} stamps
+{1} पैकी <b>{0}</b> शिक्के
+{1} में से <b>{0}</b> मुहरें
+
+The two Kumbh places
+कुंभाची दोन ठिकाणे
+कुंभ के दो स्थान
+
+Panchavati walk
+पंचवटी फेरी
+पंचवटी की सैर
+
+Around the city
+शहराच्या आसपास
+शहर के आसपास
+
+One in every other taluka
+इतर प्रत्येक तालुक्यात एक
+बाकी हर तालुके में एक
+
+Complete
+पूर्ण
+पूरा
+
+{0} of {1}
+{1} पैकी {0}
+{1} में से {0}
+
+Stamped
+शिक्का मिळाला
+मुहर लगी
+
+not stamped yet
+अजून शिक्का नाही
+अभी मुहर नहीं
+
+Print my stamps on a poster
+माझे शिक्के पोस्टरवर छापा
+मेरी मुहरें पोस्टर पर छापें
+
+Your stamps stay in this browser, so clearing its data removes them. Go only where a place is open and safe to visit.
+तुमचे शिक्के याच ब्राउझरमध्ये राहतात; त्याचा डेटा पुसल्यास ते जातात. ठिकाण खुले आणि सुरक्षित असेल तरच जा.
+आपकी मुहरें इसी ब्राउज़र में रहती हैं; इसका डेटा मिटाने पर वे हट जाती हैं। तभी जाएँ जब स्थान खुला और सुरक्षित हो।
+
+Start a new passport
+नवा पासपोर्ट सुरू करा
+नया पासपोर्ट शुरू करें
+
+Tap again to erase all stamps
+सर्व शिक्के पुसण्यासाठी पुन्हा टॅप करा
+सभी मुहरें मिटाने के लिए फिर टैप करें
+
+{0} stamped
+{0}: शिक्का मिळाला
+{0}: मुहर लगी
+
+{0} demo stamp
+{0}: डेमो शिक्का
+{0}: डेमो मुहर
+
+A real one comes when you visit.
+तुम्ही भेट दिल्यावर खरा शिक्का मिळेल.
+आप जाएँगे तो असली मुहर मिलेगी।
+
+{0} of {1} in your passport
+तुमच्या पासपोर्टमध्ये {1} पैकी {0}
+आपके पासपोर्ट में {1} में से {0}
+
+Demo stamp
+डेमो शिक्का
+डेमो मुहर
+
+In your passport
+तुमच्या पासपोर्टमध्ये आहे
+आपके पासपोर्ट में है
+
+Stamp my passport: I have been here
+शिक्का द्या: मी इथे भेट दिली आहे
+मुहर लगाएँ: मैंने यह जगह देखी है
+
+# posters
+Make a poster of this place
+या ठिकाणाचे पोस्टर बनवा
+इस स्थान का पोस्टर बनाएँ
+
+Make your poster
+तुमचे पोस्टर बनवा
+अपना पोस्टर बनाएँ
+
+Turn the painted map into a print for your wall. Add your name and the pilgrim stands where you stood.
+हा रंगवलेला नकाशा भिंतीवर लावा. तुमचे नाव लिहा; तुम्ही जिथे उभे होता तिथे यात्रेकरू दिसेल.
+इस चित्रित नक्शे को अपनी दीवार पर लगाएँ। अपना नाम लिखें; आप जहाँ खड़े थे, वहाँ यात्री दिखेगा।
+
+Choose a design
+डिझाइन निवडा
+डिज़ाइन चुनें
+
+Trimbak
+त्र्यंबक
+त्र्यंबक
+
+District
+जिल्हा
+ज़िला
+
+My place
+माझे ठिकाण
+मेरा स्थान
+
+Where did you stand?
+तुम्ही कुठे उभे होता?
+आप कहाँ खड़े थे?
+
+Who stands on the poster?
+पोस्टरवर कोण हवे?
+पोस्टर पर कौन दिखे?
+
+Name on the poster
+पोस्टरवरील नाव
+पोस्टर पर नाम
+
+The Patil family
+पाटील कुटुंब
+पाटिल परिवार
+
+Date
+तारीख
+तारीख
+
+2 August 2027
+2 ऑगस्ट 2027
+2 अगस्त 2027
+
+Your poster
+तुमचे पोस्टर
+आपका पोस्टर
+
+Get the poster
+पोस्टर मिळवा
+पोस्टर पाएँ
+
+The phone picture is free. The print files, an HD image and a PDF, are ₹99 together. Your name stays on this device.
+फोनसाठीचे चित्र मोफत आहे. छपाईच्या फाइल्स, म्हणजे HD चित्र आणि PDF, दोन्ही मिळून ₹99. तुमचे नाव याच डिव्हाइसवर राहते.
+फ़ोन वाली तस्वीर मुफ़्त है। छपाई की फ़ाइलें, यानी HD तस्वीर और PDF, दोनों मिलाकर ₹99। आपका नाम इसी डिवाइस पर रहता है।
+
+Simhastha Kumbh Mela 2027
+सिंहस्थ कुंभमेळा 2027
+सिंहस्थ कुंभ मेला 2027
+
+{0} of {1} places visited
+{1} पैकी {0} ठिकाणे पाहिली
+{1} में से {0} स्थान देखे
+
+Nashik, Trimbakeshwar
+नाशिक, त्र्यंबकेश्वर
+नाशिक, त्र्यंबकेश्वर
+
+# download and payment
+Take your poster home
+पोस्टर घरी न्या
+पोस्टर घर ले जाएँ
+
+Phone picture
+फोनसाठी चित्र
+फ़ोन के लिए तस्वीर
+
+Free
+मोफत
+मुफ़्त
+
+For WhatsApp, Instagram or your phone screen.
+व्हॉट्सॲप, इन्स्टाग्राम किंवा फोनच्या स्क्रीनसाठी.
+व्हाट्सऐप, इंस्टाग्राम या फ़ोन की स्क्रीन के लिए।
+
+Download free
+मोफत डाउनलोड करा
+मुफ़्त डाउनलोड करें
+
+Print files
+छपाईच्या फाइल्स
+छपाई की फ़ाइलें
+
+Paid
+पैसे मिळाले
+भुगतान हुआ
+
+An HD image and a PDF, sharp at A3 size. Works for every poster you make here for 30 days.
+HD चित्र आणि PDF, A3 आकारात स्पष्ट. 30 दिवस इथे बनवलेल्या प्रत्येक पोस्टरसाठी चालते.
+HD तस्वीर और PDF, A3 आकार में साफ़। 30 दिन तक यहाँ बनाए हर पोस्टर के लिए।
+
+HD image
+HD चित्र
+HD तस्वीर
+
+prints up to A3
+A3 पर्यंत छपाई
+A3 तक छपाई
+
+Payment is not open yet
+पेमेंट अजून सुरू झालेले नाही
+भुगतान अभी शुरू नहीं हुआ है
+
+We are checking your payment
+तुमचे पेमेंट तपासत आहोत
+आपका भुगतान जाँच रहे हैं
+
+Order {0}. Each payment is checked by hand. Come back to this page on this device and your files will open here.
+ऑर्डर {0}. प्रत्येक पेमेंट आम्ही स्वतः तपासतो. याच डिव्हाइसवर या पृष्ठावर परत या; तुमच्या फाइल्स इथे उघडतील.
+ऑर्डर {0}। हर भुगतान हम ख़ुद जाँचते हैं। इसी डिवाइस पर इस पृष्ठ पर वापस आएँ; आपकी फ़ाइलें यहीं खुलेंगी।
+
+We could not find that payment
+ते पेमेंट सापडले नाही
+वह भुगतान नहीं मिला
+
+Check the 12-digit number in your UPI app and send it again.
+UPI ॲपमधील 12 अंकी क्रमांक तपासा आणि पुन्हा पाठवा.
+UPI ऐप में 12 अंकों का नंबर जाँचें और फिर भेजें।
+
+Pay {0}
+{0} भरा
+{0} दें
+
+Pay {0} by UPI
+UPI ने {0} भरा
+UPI से {0} दें
+
+Paying {0}
+पैसे कोणाला: {0}
+भुगतान किसे: {0}
+
+Copy UPI ID
+UPI आयडी कॉपी करा
+UPI आईडी कॉपी करें
+
+Save the QR
+QR सेव्ह करा
+QR सहेजें
+
+Pay exactly {0} with any UPI app.
+कोणत्याही UPI ॲपने बरोबर {0} भरा.
+किसी भी UPI ऐप से ठीक {0} दें।
+
+Open that payment in your app and find the 12-digit UPI transaction ID. Some apps call it UTR.
+ॲपमध्ये ते पेमेंट उघडा आणि 12 अंकी UPI ट्रान्झॅक्शन आयडी शोधा. काही ॲपमध्ये याला UTR म्हणतात.
+ऐप में वह भुगतान खोलें और 12 अंकों की UPI ट्रांज़ैक्शन आईडी देखें। कुछ ऐप में इसे UTR कहते हैं।
+
+Type it here and your files open straight away.
+तो इथे लिहा; तुमच्या फाइल्स लगेच उघडतील.
+उसे यहाँ लिखें; आपकी फ़ाइलें तुरंत खुल जाएँगी।
+
+UPI transaction ID
+UPI ट्रान्झॅक्शन आयडी
+UPI ट्रांज़ैक्शन आईडी
+
+12 digits
+12 अंक
+12 अंक
+
+Get my files
+माझ्या फाइल्स द्या
+मेरी फ़ाइलें दें
+
+Preview only. Please do not pay yet.
+हा फक्त प्रिव्ह्यू आहे. कृपया आत्ता पैसे भरू नका.
+यह केवल प्रीव्यू है। कृपया अभी भुगतान न करें।
+
+Please enter the real number. We check payments later, and each number works once.
+कृपया खरा क्रमांक लिहा. आम्ही पेमेंट नंतर तपासतो आणि प्रत्येक क्रमांक एकदाच चालतो.
+कृपया असली नंबर लिखें। हम भुगतान बाद में जाँचते हैं और हर नंबर एक ही बार चलता है।
+
+Painting your poster…
+तुमचे पोस्टर रंगवत आहोत…
+आपका पोस्टर बना रहे हैं…
+
+Painting your print files…
+छपाईच्या फाइल्स तयार करत आहोत…
+छपाई की फ़ाइलें बना रहे हैं…
+
+Ready.
+तयार आहे.
+तैयार है।
+
+The poster could not be made. Check your connection and try again.
+पोस्टर बनले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.
+पोस्टर नहीं बन सका। इंटरनेट जाँचें और फिर कोशिश करें।
+
+Payment could not be opened. Please try again in a few minutes.
+पेमेंट उघडता आले नाही. काही मिनिटांनी पुन्हा प्रयत्न करा.
+भुगतान नहीं खुल सका। कुछ मिनट बाद फिर कोशिश करें।
+
+The number must have exactly 12 digits.
+क्रमांक बरोबर 12 अंकी असला पाहिजे.
+नंबर ठीक 12 अंकों का होना चाहिए।
+
+This is a preview, so nothing was sent. On the website the files open now.
+हा प्रिव्ह्यू आहे, त्यामुळे काहीही पाठवले नाही. वेबसाइटवर फाइल्स आता उघडतील.
+यह प्रीव्यू है, इसलिए कुछ नहीं भेजा गया। वेबसाइट पर फ़ाइलें अब खुल जाएँगी।
+
+Opening your files…
+तुमच्या फाइल्स उघडत आहोत…
+आपकी फ़ाइलें खोल रहे हैं…
+
+This number has already been used. Check that you typed it correctly.
+हा क्रमांक आधीच वापरला गेला आहे. तो बरोबर लिहिला आहे का, ते तपासा.
+यह नंबर पहले ही इस्तेमाल हो चुका है। देखें कि सही लिखा है या नहीं।
+
+That number does not look right. Check it in your UPI app.
+हा क्रमांक बरोबर वाटत नाही. UPI ॲपमध्ये तपासा.
+यह नंबर सही नहीं लगता। अपने UPI ऐप में जाँचें।
+
+It could not be sent. Please try again in a few minutes.
+पाठवता आले नाही. काही मिनिटांनी पुन्हा प्रयत्न करा.
+भेजा नहीं जा सका। कुछ मिनट बाद फिर कोशिश करें।
+
+It could not be sent. Check your connection and try again.
+पाठवता आले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.
+भेजा नहीं जा सका। इंटरनेट जाँचें और फिर कोशिश करें।
+
+UPI ID copied.
+UPI आयडी कॉपी झाला.
+UPI आईडी कॉपी हो गई।
+
+Press and hold the UPI ID to copy it.
+कॉपी करण्यासाठी UPI आयडीवर दाबून ठेवा.
+कॉपी करने के लिए UPI आईडी को दबाकर रखें।
+
+# lettering and town names
+North
+उत्तर
+उत्तर
+
+20 km
+20 किमी
+20 किमी
+
+to Peth
+पेठकडे
+पेठ की ओर
+
+to Dindori
+दिंडोरीकडे
+दिंडोरी की ओर
+
+to Ghoti
+घोटीकडे
+घोटी की ओर
+
+to Jawhar
+जव्हारकडे
+जव्हार की ओर
+
+to Mumbai
+मुंबईकडे
+मुंबई की ओर
+
+to Pune
+पुण्याकडे
+पुणे की ओर
+
+to Dhule
+धुळ्याकडे
+धुले की ओर
+
+Central Railway
+मध्य रेल्वे
+मध्य रेल
+
+Godavari
+गोदावरी
+गोदावरी
+
+Girna
+गिरणा
+गिरणा
+
+Mosam
+मोसम
+मोसम
+
+Darna
+दारणा
+दारणा
+
+Trimbakeshwar taluka
+त्र्यंबकेश्वर तालुका
+त्र्यंबकेश्वर तालुका
+
+Malegaon taluka
+मालेगाव तालुका
+मालेगाँव तालुका
+
+Baglan (Satana)
+बागलाण (सटाणा)
+बागलाण (सटाणा)
+
+Baglan
+बागलाण
+बागलाण
+
+Surgana
+सुरगाणा
+सुरगाणा
+
+Peth
+पेठ
+पेठ
+
+Kalwan
+कळवण
+कलवण
+
+Deola
+देवळा
+देवला
+
+Chandwad
+चांदवड
+चांदवड
+
+Nandgaon
+नांदगाव
+नांदगाँव
+
+Dindori
+दिंडोरी
+दिंडोरी
+
+Niphad
+निफाड
+निफाड
+
+Sinnar
+सिन्नर
+सिन्नर
+
+Malegaon
+मालेगाव
+मालेगाँव
+
+Manmad
+मनमाड
+मनमाड
+
+Satana
+सटाणा
+सटाणा
+
+Vani
+वणी
+वणी
+
+Ghoti
+घोटी
+घोटी
+
+Ozar
+ओझर
+ओझर
+
+# place names that differ from the Marathi ones in Hindi
+Nashik city
+नाशिक शहर
+नाशिक शहर
+
+Kalaram Temple
+काळाराम मंदिर
+कालाराम मंदिर
+
+Brahmagiri
+ब्रह्मगिरी
+ब्रह्मगिरि
+
+Pandavleni Caves
+पांडवलेणी
+पांडवलेणी गुफाएँ
+
+Someshwar and Dudhsagar
+सोमेश्वर आणि दूधसागर
+सोमेश्वर और दूधसागर
+
+Gangapur Dam
+गंगापूर धरण
+गंगापुर बाँध
+
+Sula Vineyards
+सुला व्हाइनयार्ड्स
+सुला वाइनयार्ड्स
+
+Nashik Road Station
+नाशिक रोड स्थानक
+नाशिक रोड स्टेशन
+
+Mela Bus Stand
+मेळा बस स्थानक
+मेला बस स्टैंड
+
+Nashik Airport
+नाशिक विमानतळ
+नाशिक हवाई अड्डा
+
+Saptashrungi Gad
+सप्तशृंगी गड
+सप्तशृंगी गढ़
+
+Gondeshwar, Sinnar
+गोंदेश्वर, सिन्नर
+गोंदेश्वर, सिन्नर
+
+Mangi Tungi
+मांगी तुंगी
+मांगी तुंगी
+
+Nandur Madhmeshwar
+नांदूर मध्यमेश्वर
+नांदूर मध्यमेश्वर
+
+Salher Fort
+साल्हेर किल्ला
+साल्हेर किला
+
+Rang Mahal, Chandwad
+रंगमहाल, चांदवड
+रंगमहल, चांदवड
+
+Lasalgaon
+लासलगाव
+लासलगाँव
+
+Mamdapur
+ममदापूर
+ममदापुर
+
+Dhodap Fort
+धोडप किल्ला
+धोडप किला
+
+Ramshej Fort
+रामशेज किल्ला
+रामशेज किला
+
+Tringalwadi Fort
+त्रिंगलवाडी किल्ला
+त्रिंगलवाड़ी किला
+
+Gargoti Museum
+गारगोटी संग्रहालय
+गारगोटी संग्रहालय
+
+Hatgad Fort
+हातगड किल्ला
+हातगड किला
+
+Bhivtas waterfall
+भिवतास धबधबा
+भिवतास झरना
+
+Harangaon pillar
+हरणगाव विजय स्तंभ
+हरणगाँव विजय स्तंभ
+
+Kanchana Fort
+कांचना किल्ला
+कांचना किला
+
+Malegaon Fort
+मालेगाव किल्ला
+मालेगाँव किला
+
+Galna Fort
+गाळणा किल्ला
+गालणा किला
+
+Nastanpur
+नस्तनपूर शनी मंदिर
+नस्तनपुर शनि मंदिर
+
+Sadhugram
+साधुग्राम
+साधुग्राम
+
+# source lines
+Purple lines: Nashik city limit, from the Municipal Corporation’s 2015 draft plan, and Trimbakeshwar taluka. Taluka and rivers © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Landmarks are enlarged. Houses, farms and people are drawn to show the kind of place it is, not each real building.
+जांभळ्या रेषा: नाशिक शहराची हद्द (महानगरपालिकेचा 2015 चा प्रारूप आराखडा) आणि त्र्यंबकेश्वर तालुका. तालुका आणि नद्या © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. महत्त्वाची ठिकाणे मोठी दाखवली आहेत. घरे, शेते आणि माणसे परिसराची कल्पना देण्यासाठी काढली आहेत, प्रत्येक खरी इमारत नाही.
+बैंगनी रेखाएँ: नाशिक शहर की सीमा (महानगरपालिका की 2015 की प्रारूप योजना) और त्र्यंबकेश्वर तालुका। तालुका और नदियाँ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। मुख्य स्थान बड़े दिखाए गए हैं। घर, खेत और लोग इलाके का अंदाज़ा देने के लिए बनाए गए हैं, हर असली इमारत नहीं।
+
+True to scale. Purple line: Nashik district. Orange lines: Nashik city limit and Trimbakeshwar taluka. District, talukas, rivers and roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Lower Godavari from Natural Earth. Landmarks are enlarged.
+नकाशा प्रमाणात आहे. जांभळी रेषा: नाशिक जिल्हा. केशरी रेषा: नाशिक शहराची हद्द आणि त्र्यंबकेश्वर तालुका. जिल्हा, तालुके, नद्या आणि रस्ते © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. खालची गोदावरी: Natural Earth. महत्त्वाची ठिकाणे मोठी दाखवली आहेत.
+नक्शा सही पैमाने पर है। बैंगनी रेखा: नाशिक ज़िला। नारंगी रेखाएँ: नाशिक शहर की सीमा और त्र्यंबकेश्वर तालुका। ज़िला, तालुके, नदियाँ और सड़कें © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। निचली गोदावरी: Natural Earth। मुख्य स्थान बड़े दिखाए गए हैं।
+
+Digital files only. Print them wherever you like.
+फक्त डिजिटल फाइल्स. तुम्हाला हवे तिथे छापा.
+केवल डिजिटल फ़ाइलें। जहाँ चाहें वहाँ छपवाएँ।
+
+Close
+बंद करा
+बंद करें
+
+Trimbakeshwar
+त्र्यंबकेश्वर
+त्र्यंबकेश्वर
+
+My Nashik yatra
+माझी नाशिक यात्रा
+मेरी नाशिक यात्रा
+
+# Panchavati map and the places added from the official list
+Panchavati
+पंचवटी
+पंचवटी
+
+City
+शहर
+शहर
+
+and Shani Shingnapur
+आणि शनी शिंगणापूर
+और शनि शिंगणापुर
+
+Illustrated map of Panchavati
+पंचवटीचा चित्रमय नकाशा
+पंचवटी का चित्रमय नक्शा
+
+Panchavati, temple by temple
+पंचवटी, एकेक मंदिर
+पंचवटी, एक-एक मंदिर
+
+A close-up map of Ramkund and the old city
+रामकुंड आणि जुने शहर जवळून दाखवणारा नकाशा
+रामकुंड और पुराने शहर को पास से दिखाने वाला नक्शा
+
+Panchavati and the old city
+पंचवटी आणि जुने शहर
+पंचवटी और पुराना शहर
+
+The temples and ghats around Ramkund, on a map drawn to scale. Nearly everything here is a short walk.
+रामकुंडाभोवतीची मंदिरे आणि घाट, प्रमाणात काढलेल्या नकाशावर. इथली जवळपास सर्व ठिकाणे थोडे चालून पोहोचण्याइतकी जवळ आहेत.
+रामकुंड के आसपास के मंदिर और घाट, सही पैमाने के नक्शे पर। यहाँ लगभग सब कुछ थोड़ी पैदल दूरी पर है।
+
+By the river
+नदीकाठी
+नदी किनारे
+
+Kalaram and the lanes above Ramkund
+काळाराम आणि रामकुंडाच्या वरच्या बाजूच्या गल्ल्या
+कालाराम और रामकुंड के ऊपर की गलियाँ
+
+Across the river and downstream
+नदीपलीकडे आणि नदीच्या खालच्या बाजूला
+नदी पार और नीचे की ओर
+
+Also in and around Panchavati
+पंचवटी आणि परिसरात आणखी
+पंचवटी और आसपास के अन्य स्थान
+
+The District Administration lists these too. We are still confirming where each one stands.
+जिल्हा प्रशासनाच्या यादीत हीसुद्धा आहेत. प्रत्येक ठिकाणाची नेमकी जागा आम्ही अजून तपासत आहोत.
+ज़िला प्रशासन की सूची में ये भी हैं। हर एक की सही जगह हम अभी जाँच रहे हैं।
+
+The Nashik District Administration lists this among the temples and monuments in and around Panchavati.
+नाशिक जिल्हा प्रशासनाच्या यादीत पंचवटी आणि परिसरातील मंदिरे व स्मारकांमध्ये याचा समावेश आहे.
+नाशिक ज़िला प्रशासन की सूची में पंचवटी और आसपास के मंदिरों व स्मारकों में यह शामिल है।
+
+We could not confirm exactly where it stands, so it has no pin yet. Directions opens a map search.
+याची नेमकी जागा आम्हाला निश्चित करता आली नाही, म्हणून नकाशावर अजून खूण नाही. “मार्ग दाखवा” दाबल्यास गूगल मॅप्सवर शोध सुरू होतो.
+इसकी सही जगह हम पक्की नहीं कर सके, इसलिए नक्शे पर अभी निशान नहीं है। “रास्ता देखें” दबाने पर गूगल मैप्स पर खोज शुरू होती है।
+
+Drawn to scale. River, lanes, bridges and many houses © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Temples are enlarged and the houses in between are only drawn to fill the lanes.
+नकाशा प्रमाणात आहे. नदी, गल्ल्या, पूल आणि बरीच घरे © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. मंदिरे मोठी दाखवली आहेत आणि मधली काही घरे केवळ जागा भरण्यासाठी काढली आहेत.
+नक्शा सही पैमाने पर है। नदी, गलियाँ, पुल और बहुत से घर © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। मंदिर बड़े दिखाए गए हैं और बीच के कुछ घर केवल जगह भरने के लिए बनाए गए हैं।
+
+Dadasaheb Phalke Smarak
+दादासाहेब फाळके स्मारक
+दादासाहेब फाल्के स्मारक
+
+A memorial park below Pandavleni to Dadasaheb Phalke, who made India’s first feature film. The white dome is the Buddha memorial beside it.
+भारताचा पहिला कथापट बनवणाऱ्या दादासाहेब फाळके यांचे पांडवलेणीच्या पायथ्याशी असलेले स्मारक उद्यान. शेजारचा पांढरा घुमट म्हणजे बुद्ध स्मारक.
+भारत की पहली फ़ीचर फ़िल्म बनाने वाले दादासाहेब फाल्के का पांडवलेणी की तलहटी में स्मारक उद्यान। बगल का सफ़ेद गुंबद बुद्ध स्मारक है।
+
+The memorial is being redeveloped. Check that it is open before you go.
+स्मारकाचा पुनर्विकास सुरू आहे. जाण्यापूर्वी ते खुले आहे का, ते तपासा.
+स्मारक का पुनर्विकास चल रहा है। जाने से पहले देख लें कि यह खुला है या नहीं।
+
+Artillery Centre
+आर्टिलरी सेंटर
+आर्टिलरी सेंटर
+
+The army’s artillery training centre near Nashik Road, with an artillery museum. This is a military area, so ask about visitor entry first.
+नाशिक रोडजवळील सैन्याचे तोफखाना प्रशिक्षण केंद्र आणि तोफखाना संग्रहालय. हा लष्करी भाग आहे, त्यामुळे प्रवेशाबाबत आधी चौकशी करा.
+नाशिक रोड के पास सेना का तोपख़ाना प्रशिक्षण केंद्र और तोपख़ाना संग्रहालय। यह सैन्य क्षेत्र है, इसलिए प्रवेश के बारे में पहले पूछ लें।
+
+All Religion Temple, Tapovan
+सर्वधर्म मंदिर, तपोवन
+सर्वधर्म मंदिर, तपोवन
+
+A temple in Tapovan with deities and teachers of many faiths, near the meeting of the Godavari and the Kapila. Scenes from the Ramayana are shown inside.
+तपोवनातील अनेक धर्मांच्या देवता आणि संतांचे मंदिर, गोदावरी आणि कपिला नदीच्या संगमाजवळ. आत रामायणातील प्रसंग दाखवले आहेत.
+तपोवन में अनेक धर्मों के देवताओं और संतों का मंदिर, गोदावरी और कपिला नदी के संगम के पास। अंदर रामायण के प्रसंग दिखाए गए हैं।
+
+Dugarwadi waterfall
+दुगारवाडी धबधबा
+दुगारवाड़ी झरना
+
+A monsoon waterfall about 10 km from Trimbakeshwar, off the Jawhar road.
+त्र्यंबकेश्वरपासून सुमारे 10 किमी, जव्हार रस्त्यापासून आत असलेला पावसाळी धबधबा.
+त्र्यंबकेश्वर से करीब 10 किमी, जव्हार रोड से अंदर की ओर बरसाती झरना।
+
+Closed. The forest department stopped visitors in July 2026 until further orders, and we have found no order opening it again.
+बंद. वन विभागाने जुलै 2026 मध्ये पुढील आदेशापर्यंत पर्यटकांना बंदी घातली आणि पुन्हा सुरू करण्याचा आदेश आम्हाला सापडलेला नाही.
+बंद। वन विभाग ने जुलाई 2026 में अगले आदेश तक पर्यटकों पर रोक लगाई और इसे दोबारा खोलने का कोई आदेश हमें नहीं मिला।
+
+Coin Museum, Anjaneri
+नाणे संग्रहालय, अंजनेरी
+सिक्का संग्रहालय, अंजनेरी
+
+A museum of Indian money on the Trimbakeshwar road, about 3 km from Anjaneri.
+त्र्यंबकेश्वर रस्त्यावरील भारतीय नाण्यांचे संग्रहालय, अंजनेरीपासून सुमारे 3 किमी.
+त्र्यंबकेश्वर रोड पर भारतीय मुद्रा का संग्रहालय, अंजनेरी से करीब 3 किमी।
+
+Ganga Godavari Temple
+गंगा गोदावरी मंदिर
+गंगा गोदावरी मंदिर
+
+A temple to the river itself, beside Ramkund.
+रामकुंडाशेजारी असलेले खुद्द गोदावरी नदीचे मंदिर.
+रामकुंड के बगल में स्वयं गोदावरी नदी का मंदिर।
+
+Dutondya Maruti
+दुतोंड्या मारुती
+दुतोंड्या मारुति
+
+The two-faced Hanuman stands on the bank of Gandhi Talav, beside Ramkund. In the monsoon, people judge a flood by how high the water climbs the statue.
+दोन तोंडांचा हनुमान रामकुंडाजवळ गांधी तलावाच्या काठी उभा आहे. पावसाळ्यात पाणी मूर्तीवर कुठपर्यंत चढले, यावरून लोक पुराचा अंदाज घेतात.
+दो मुख वाले हनुमान रामकुंड के पास गांधी तालाब के किनारे खड़े हैं। बरसात में पानी मूर्ति पर कितना चढ़ा, इससे लोग बाढ़ का अंदाज़ा लगाते हैं।
+
+Godavari ghats
+गोदावरी घाट
+गोदावरी घाट
+
+The stone steps along both banks of the Godavari below Ramkund. The river can rise fast in the monsoon, so stay behind the barriers.
+रामकुंडाच्या पुढे, नदीच्या खालच्या बाजूला, गोदावरीच्या दोन्ही काठांवरील दगडी पायऱ्या. पावसाळ्यात पाणी वेगाने वाढू शकते, त्यामुळे बॅरिकेडच्या मागेच थांबा.
+रामकुंड से आगे, बहाव की दिशा में, गोदावरी के दोनों किनारों की पत्थर की सीढ़ियाँ। बरसात में पानी तेज़ी से बढ़ सकता है, इसलिए बैरिकेड के पीछे रहें।
+
+Pataleshwar Temple
+पाताळेश्वर मंदिर
+पातालेश्वर मंदिर
+
+A temple close to Kapaleshwar.
+कपालेश्वराजवळील मंदिर.
+कपालेश्वर के पास का मंदिर।
+
+Balaji Temple
+बालाजी मंदिर
+बालाजी मंदिर
+
+A Balaji temple a short walk north of Ramkund.
+रामकुंडाच्या उत्तरेला थोड्या अंतरावरील बालाजी मंदिर.
+रामकुंड के उत्तर में थोड़ी दूरी पर बालाजी मंदिर।
+
+Goraram Mandir
+गोराराम मंदिर
+गोराराम मंदिर
+
+Named for its white idol of Rama, the pair of Kalaram, the black Rama.
+इथल्या रामाच्या पांढऱ्या मूर्तीवरून हे नाव पडले. काळाराम आणि गोराराम अशी ही जोडी आहे.
+यहाँ की राम की सफ़ेद मूर्ति से यह नाम पड़ा। कालाराम और गोराराम की यह जोड़ी है।
+
+Kartikswami Temple
+कार्तिकस्वामी मंदिर
+कार्तिकस्वामी मंदिर
+
+A temple to Kartikswami on the way from Ramkund to Kalaram Temple.
+रामकुंडाहून काळाराम मंदिराकडे जाताना लागणारे कार्तिकस्वामींचे मंदिर.
+रामकुंड से कालाराम मंदिर जाते हुए कार्तिकस्वामी का मंदिर।
+
+Sandvyachi Devi Temple
+सांडव्याची देवी मंदिर
+सांडव्याची देवी मंदिर
+
+A Devi temple by the river, next to Naroshankar.
+नारोशंकर मंदिराशेजारी, नदीकाठचे देवीचे मंदिर.
+नारोशंकर मंदिर के बगल में, नदी किनारे देवी का मंदिर।
+
+Sundar Narayan Temple
+सुंदरनारायण मंदिर
+सुंदरनारायण मंदिर
+
+A Vishnu temple of 1756 beside the Ahilyabai Holkar bridge. The official Temple Register says the sun falls on the idol around 21 March each year.
+अहिल्याबाई होळकर पुलाशेजारी असलेले 1756 मधील विष्णूचे मंदिर. अधिकृत मंदिर नोंदवहीनुसार दरवर्षी 21 मार्चच्या सुमारास सूर्यकिरण मूर्तीवर पडतात.
+अहिल्याबाई होलकर पुल के बगल में 1756 का विष्णु मंदिर। आधिकारिक मंदिर रजिस्टर के अनुसार हर साल 21 मार्च के आसपास सूर्य की किरणें मूर्ति पर पड़ती हैं।
+
+Restoration work has been reported here. Ask locally before you go.
+इथे जीर्णोद्धाराचे काम सुरू असल्याचे वृत्त आहे. जाण्यापूर्वी स्थानिक चौकशी करा.
+यहाँ जीर्णोद्धार का काम चलने की ख़बर है। जाने से पहले स्थानीय जानकारी लें।
+
+Bhadrakali Temple
+भद्रकाली मंदिर
+भद्रकाली मंदिर
+
+A Devi temple in the old city, across the river from Panchavati.
+पंचवटीच्या पलीकडे, जुन्या शहरातील देवीचे मंदिर.
+पंचवटी से नदी पार, पुराने शहर में देवी का मंदिर।
+
+Talkuteshwar Temple
+टाळकुटेश्वर मंदिर
+टालकुटेश्वर मंदिर
+
+A small temple by the Godavari, downstream of the old city. The ghats on both sides of the bridge carry its name.
+जुन्या शहरापासून नदीच्या खालच्या बाजूला, गोदावरीकाठचे छोटे मंदिर. पुलाच्या दोन्ही बाजूंच्या घाटांना याचे नाव आहे.
+पुराने शहर से नीचे की ओर गोदावरी किनारे छोटा मंदिर। पुल के दोनों ओर के घाट इसी के नाम पर हैं।
+
+Vitthal Temple
+विठ्ठल मंदिर
+विट्ठल मंदिर
+
+Nilkantheshwar Temple
+नीलकंठेश्वर मंदिर
+नीलकंठेश्वर मंदिर
+
+Murlidhar Mandir
+मुरलीधर मंदिर
+मुरलीधर मंदिर
+
+Tilbhandeshwar Mandir
+तिळभांडेश्वर मंदिर
+तिलभांडेश्वर मंदिर
+
+Katya Maruti Temple
+काट्या मारुती मंदिर
+काट्या मारुति मंदिर
+
+Panchmukhi Hanuman Temple
+पंचमुखी हनुमान मंदिर
+पंचमुखी हनुमान मंदिर
+
+Kapurthala monuments
+कपूरथळा स्मारके
+कपूरथला स्मारक
+
+Old Nashik
+जुने नाशिक
+पुराना नाशिक
+
+Ahilyabai Holkar Bridge
+अहिल्याबाई होळकर पूल
+अहिल्याबाई होलकर पुल
+
+Gadge Maharaj Bridge
+गाडगे महाराज पूल
+गाडगे महाराज पुल
+
+200 m
+200 मी
+200 मी
+
+# first screen, my snan day, help and search
+
+What do you need?
+तुम्हाला काय हवे आहे?
+आपको क्या चाहिए?
+
+Search a temple, ghat or road
+मंदिर, घाट किंवा रस्ता शोधा
+मंदिर, घाट या सड़क खोजें
+
+Temple, ghat or road
+मंदिर, घाट किंवा रस्ता
+मंदिर, घाट या सड़क
+
+Temples
+मंदिरे
+मंदिर
+
+Parking
+पार्किंग
+पार्किंग
+
+Help
+मदत
+मदद
+
+Train, bus and air
+रेल्वे, बस आणि विमान
+ट्रेन, बस और विमान
+
+Family card
+कुटुंबाचे कार्ड
+परिवार का कार्ड
+
+One meeting spot, if you get separated
+चुकामूक झाल्यास भेटण्याची एक जागा
+बिछड़ जाएँ तो मिलने की एक जगह
+
+Collect stamps and make a poster
+शिक्के जमवा आणि पोस्टर बनवा
+मुहरें जुटाएँ और पोस्टर बनाएँ
+
+My snan day
+माझा स्नान दिवस
+मेरा स्नान दिवस
+
+Our snan day
+आमचा स्नान दिवस
+हमारा स्नान दिवस
+
+Third Amrut Snan
+तिसरे अमृत स्नान
+तीसरा अमृत स्नान
+
+Which day will you bathe?
+तुम्ही कोणत्या दिवशी स्नान करणार?
+आप किस दिन स्नान करेंगे?
+
+This day is over
+हा दिवस होऊन गेला
+यह दिन बीत चुका है
+
+Nashik and Trimbakeshwar
+नाशिक आणि त्र्यंबकेश्वर
+नाशिक और त्र्यंबकेश्वर
+
+Only at Nashik
+फक्त नाशिकला
+सिर्फ़ नाशिक में
+
+Only at Trimbakeshwar
+फक्त त्र्यंबकेश्वरला
+सिर्फ़ त्र्यंबकेश्वर में
+
+These are the most crowded days of the Kumbh. The Authority advises choosing a quieter day if you can.
+कुंभातील हे सर्वात जास्त गर्दीचे दिवस आहेत. शक्य असल्यास कमी गर्दीचा दिवस निवडा, असा प्राधिकरणाचा सल्ला आहे.
+कुंभ में सबसे ज़्यादा भीड़ इन्हीं दिनों होती है। प्राधिकरण की सलाह है कि हो सके तो कम भीड़ वाला दिन चुनें।
+
+See all bathing dates
+स्नानाच्या सर्व तारखा पाहा (इंग्रजी)
+स्नान की सभी तारीखें देखें (अंग्रेज़ी)
+
+The Authority advises staying at one of the two and bathing there. The road between them can take several hours during the Mela.
+दोन्हीपैकी एका ठिकाणी राहून तिथेच स्नान करा, असा प्राधिकरणाचा सल्ला आहे. मेळ्याच्या काळात दोन्ही ठिकाणांमधील प्रवासाला अनेक तास लागू शकतात.
+प्राधिकरण की सलाह है कि दोनों में से एक जगह ठहरें और वहीं स्नान करें। मेले के दौरान दोनों जगहों के बीच के सफ़र में कई घंटे लग सकते हैं।
+
+How will you come?
+तुम्ही कसे येणार?
+आप कैसे आएँगे?
+
+I will already be there
+मी आधीच तिथे असेन
+मैं पहले से वहीं रहूँगा/रहूँगी
+
+Already there
+आधीच तिथे
+पहले से वहीं
+
+By car, on which road?
+गाडीने येणार? कोणत्या रस्त्याने?
+कार से आएँगे? किस सड़क से?
+
+Which road are you driving in on? You can also tap your city’s sign on the map.
+तुम्ही कोणत्या रस्त्याने गाडी घेऊन येणार? नकाशावरील तुमच्या शहराच्या पाटीवरही टॅप करू शकता.
+आप किस सड़क से गाड़ी लेकर आएँगे? नक्शे पर अपने शहर के बोर्ड पर भी टैप कर सकते हैं।
+
+To Nashik, Ramkund side
+नाशिकला, रामकुंडाकडे
+नाशिक, रामकुंड की ओर
+
+To Trimbakeshwar, Kushavarta side
+त्र्यंबकेश्वरला, कुशावर्ताकडे
+त्र्यंबकेश्वर, कुशावर्त की ओर
+
+Nashik, Ramkund side
+नाशिक, रामकुंड परिसर
+नाशिक, रामकुंड क्षेत्र
+
+Trimbakeshwar, Kushavarta side
+त्र्यंबकेश्वर, कुशावर्त परिसर
+त्र्यंबकेश्वर, कुशावर्त क्षेत्र
+
+Use this for my snan day
+माझ्या स्नान दिवसासाठी हे वापरा
+इसे मेरे स्नान दिवस के लिए चुनें
+
+Choose another road
+दुसरा रस्ता निवडा
+दूसरी सड़क चुनें
+
+Tomorrow
+उद्या
+कल
+
+Today
+आज
+आज
+
+{0} days to go
+आणखी {0} दिवस
+{0} दिन बाकी
+
+Send on WhatsApp
+व्हॉट्सॲपवर पाठवा
+व्हाट्सऐप पर भेजें
+
+Save as a picture
+चित्र सेव्ह करा
+तस्वीर के रूप में सहेजें
+
+If you get separated
+चुकामूक झाली तर
+अगर बिछड़ जाएँ
+
+Meet at {0}.
+इथे भेटा: {0}.
+यहाँ मिलें: {0}।
+
+Phones can stop working in a crowd. Agree on one meeting spot before you leave.
+गर्दीत फोन बंद पडू शकतात. निघण्यापूर्वी भेटण्याची एक जागा ठरवा.
+भीड़ में फ़ोन काम करना बंद कर सकते हैं। निकलने से पहले मिलने की एक जगह तय कर लें।
+
+Open our family card
+आमच्या कुटुंबाचे कार्ड उघडा
+हमारे परिवार का कार्ड खोलें
+
+Choose a family meeting spot
+कुटुंबासाठी भेटण्याची जागा निवडा
+परिवार के मिलने की जगह चुनें
+
+Take with you
+सोबत काय घ्याल
+साथ क्या रखें
+
+An identity card, and your medicines with the prescription
+ओळखपत्र आणि डॉक्टरांच्या चिठ्ठीसह तुमची औषधे
+पहचान पत्र, और डॉक्टर की पर्ची के साथ अपनी दवाएँ
+
+A card in every child’s and elder’s pocket: name, a relative’s number, where you are staying
+प्रत्येक लहान मुलाच्या आणि ज्येष्ठाच्या खिशात एक कार्ड: नाव, नातेवाइकाचा नंबर, राहण्याचे ठिकाण
+हर बच्चे और बुज़ुर्ग की जेब में एक कार्ड: नाम, किसी रिश्तेदार का नंबर, ठहरने की जगह
+
+Water, a charged phone and very little luggage
+पाणी, चार्ज केलेला फोन आणि अगदी कमी सामान
+पानी, चार्ज किया हुआ फ़ोन और बहुत कम सामान
+
+Shoes that grip: the ghat steps can be wet and slippery
+न घसरणारी पादत्राणे: घाटाच्या पायऱ्या ओल्या आणि निसरड्या असू शकतात
+न फिसलने वाले जूते-चप्पल: घाट की सीढ़ियाँ गीली और फिसलन भरी हो सकती हैं
+
+Change my plan
+माझी योजना बदला
+मेरी योजना बदलें
+
+Day
+दिवस
+दिन
+
+Bathing place
+स्नानाचे ठिकाण
+स्नान की जगह
+
+How I come
+येण्याचे साधन
+आने का साधन
+
+Get down here. Extra trains are planned, but no timetable is out yet.
+इथे उतरा. जादा गाड्यांचे नियोजन आहे, पण वेळापत्रक अजून आलेले नाही.
+यहाँ उतरें। अतिरिक्त ट्रेनों की योजना है, पर समय-सारणी अभी नहीं आई है।
+
+Get down here. Trimbakeshwar is about 37–39 km away by road.
+इथे उतरा. त्र्यंबकेश्वर इथून रस्त्याने सुमारे 37–39 किमी आहे.
+यहाँ उतरें। त्र्यंबकेश्वर यहाँ से सड़क के रास्ते लगभग 37–39 किमी है।
+
+Bus from the station
+स्थानकावरून बस
+स्टेशन से बस
+
+Buses from the railway stations are reported to be planned. Routes and times are not announced yet.
+रेल्वे स्थानकांवरून बस सोडण्याचे नियोजन असल्याचे वृत्त आहे. मार्ग आणि वेळा अजून जाहीर झालेल्या नाहीत.
+ख़बरों के अनुसार रेलवे स्टेशनों से बसें चलाने की योजना है। मार्ग और समय अभी घोषित नहीं हुए हैं।
+
+Your bus stop
+तुमचा बसथांबा
+आपका बस स्टॉप
+
+Ask your bus operator where the bus will stop on the snan day. Vehicles are kept away from the ghats that day.
+स्नानाच्या दिवशी बस कुठे थांबेल, ते बस चालवणाऱ्यांना विचारा. घाटांजवळ वाहने नेता येणार नाहीत.
+स्नान के दिन बस कहाँ रुकेगी, यह बस वालों से पूछ लें। घाटों के पास वाहन नहीं जा सकेंगे।
+
+Walk to the ghats
+घाटाकडे चालत जा
+घाट तक पैदल जाएँ
+
+Vehicles are kept away from the ghats on snan days, so plan to walk the last part.
+स्नानाच्या दिवशी वाहने घाटांपासून दूर ठेवली जातात, त्यामुळे शेवटचा टप्पा चालण्याची तयारी ठेवा.
+स्नान के दिनों में वाहन घाटों से दूर रखे जाते हैं, इसलिए आख़िरी हिस्सा पैदल चलने की तैयारी रखें।
+
+Go where the police send you
+पोलीस सांगतील तिथे जा
+पुलिस जहाँ भेजे, वहीं जाएँ
+
+They may direct you to a different ghat from the one you planned.
+तुम्ही ठरवलेल्या घाटाऐवजी ते तुम्हाला दुसऱ्या घाटावर पाठवू शकतात.
+वे आपको आपके तय किए घाट के बजाय किसी दूसरे घाट पर भेज सकते हैं।
+
+Go back the same way
+त्याच मार्गाने परत जा
+उसी रास्ते से लौटें
+
+Note the name and number of your parking before you leave it.
+गाडी लावल्यावर निघण्यापूर्वी पार्किंगचे नाव आणि क्रमांक लिहून घ्या.
+गाड़ी खड़ी करके निकलने से पहले पार्किंग का नाम और नंबर लिख लें।
+
+Leave the ghat after your bath
+स्नान झाल्यावर घाटावर थांबू नका
+स्नान के बाद घाट छोड़ दें
+
+Others are waiting for your place. Follow the way out that is marked.
+इतर लोक तुमच्या जागेची वाट पाहत आहेत. बाहेर जाण्याच्या खुणांनुसार चला.
+दूसरे लोग आपकी जगह का इंतज़ार कर रहे हैं। बाहर जाने के निशानों के अनुसार चलें।
+
+Plans can change. Check before you leave:
+नियोजन बदलू शकते. निघण्यापूर्वी तपासा:
+योजना बदल सकती है। निकलने से पहले जाँच लें:
+
+Call for any emergency
+कोणत्याही आणीबाणीत फोन करा
+किसी भी आपात स्थिति में फ़ोन करें
+
+Ambulance
+रुग्णवाहिका
+एम्बुलेंस
+
+Child helpline
+मुलांसाठी हेल्पलाइन
+बच्चों की हेल्पलाइन
+
+Women’s helpline
+महिला हेल्पलाइन
+महिला हेल्पलाइन
+
+Health advice
+आरोग्य सल्ला
+स्वास्थ्य सलाह
+
+Fire
+अग्निशमन दल
+फ़ायर ब्रिगेड
+
+Disaster control room
+आपत्ती नियंत्रण कक्ष
+आपदा नियंत्रण कक्ष
+
+Numbers from the Kumbh Mela Authority’s official FAQ.
+हे क्रमांक कुंभमेळा प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांतून घेतले आहेत.
+ये नंबर कुंभ मेला प्राधिकरण के आधिकारिक प्रश्नोत्तर से लिए गए हैं।
+
+If you are lost
+तुम्ही हरवला असाल तर
+अगर आप खो गए हैं
+
+Show me where I am
+मी कुठे आहे ते दाखवा
+मैं कहाँ हूँ, दिखाएँ
+
+Police, volunteers and help desks at the Mela are there to help. Ask the nearest one.
+मेळ्यातील पोलीस, स्वयंसेवक आणि मदत कक्ष तुमच्या मदतीसाठी आहेत. जवळच्यांना विचारा.
+मेले में पुलिस, स्वयंसेवक और सहायता केंद्र आपकी मदद के लिए हैं। सबसे पास वाले से पूछें।
+
+Toilets, water and first aid
+शौचालय, पाणी आणि प्रथमोपचार
+शौचालय, पानी और प्राथमिक उपचार
+
+The Authority has not published where these will be. We will not guess. They will be on this map when it does.
+ही ठिकाणे कुठे असतील हे प्राधिकरणाने अजून जाहीर केलेले नाही. आम्ही अंदाज लावणार नाही. जाहीर झाल्यावर ती या नकाशावर दिसतील.
+ये जगहें कहाँ होंगी, यह प्राधिकरण ने अभी नहीं बताया है। हम अंदाज़ा नहीं लगाएँगे। घोषणा होने पर ये इस नक्शे पर दिखेंगी।
+
+Parking, to Nashik
+पार्किंग, नाशिकला येताना
+पार्किंग, नाशिक आते समय
+
+Parking, to Trimbakeshwar
+पार्किंग, त्र्यंबकेश्वरला येताना
+पार्किंग, त्र्यंबकेश्वर आते समय
+
+The way from here
+इथून येण्याचा मार्ग
+यहाँ से आने का रास्ता
+
+Nothing on this map matches that.
+या नकाशावर असे काही सापडले नाही.
+इस नक्शे पर ऐसा कुछ नहीं मिला।
+
+Search on Google Maps
+गूगल मॅप्सवर शोधा
+गूगल मैप्स पर खोजें
+
+People often look for
+लोक नेहमी शोधतात
+लोग अक्सर खोजते हैं
+
+Maps, sound and lights
+नकाशे, आवाज आणि दिवे
+नक्शे, आवाज़ और रोशनी
+
+Pull up or down
+वर किंवा खाली ओढा
+ऊपर या नीचे खींचें
+
+Sound
+आवाज
+आवाज़
+
+Evening
+संध्याकाळ
+शाम
+
+Closer
+जवळून
+पास से
+
+Farther
+लांबून
+दूर से
+
+Full map
+पूर्ण नकाशा
+पूरा नक्शा
+
+# small scenes to find
+Small scenes to find
+छोटी दृश्ये शोधा
+छोटे दृश्य खोजें
+
+20 moments of Nashik life, hidden on the map
+नाशिकच्या जीवनातील 20 क्षण, नकाशात लपलेले
+नाशिक के जीवन के 20 पल, नक्शे में छिपे हुए
+
+Small scenes of Nashik
+नाशिकची छोटी दृश्ये
+नाशिक के छोटे दृश्य
+
+Zoom in and look around the map. Tap a scene when you see it, or pick one here.
+नकाशा जवळून पाहा आणि फिरून शोधा. दृश्य दिसले की त्यावर टॅप करा, किंवा इथून एक निवडा.
+नक्शे को पास से देखें और घूमकर खोजें। दृश्य दिखे तो उस पर टैप करें, या यहाँ से एक चुनें।
+
+<b>{0}</b> of {1} scenes found
+{1} पैकी <b>{0}</b> दृश्ये सापडली
+{1} में से <b>{0}</b> दृश्य मिले
+
+See them all
+सर्व पाहा
+सभी देखें
+
+Find another
+आणखी एक शोधा
+एक और खोजें
+
+These scenes are drawn to show life in Nashik. They do not mark real places to visit.
+ही दृश्ये नाशिकचे जीवन दाखवण्यासाठी काढली आहेत. ती भेट देण्याची खरी ठिकाणे दाखवत नाहीत.
+ये दृश्य नाशिक का जीवन दिखाने के लिए बनाए गए हैं। ये घूमने की असली जगहें नहीं बताते।
+
+A wada and its tulsi
+वाडा आणि त्यातील तुळस
+वाड़ा और उसकी तुलसी
+
+Old Nashik houses are built around an open court. A tulsi plant often stands in the middle.
+जुन्या नाशिकचे वाडे मोकळ्या चौकाभोवती बांधलेले असतात. मध्यभागी बहुतेक वेळा तुळस असते.
+पुराने नाशिक के वाड़े खुले आँगन के चारों ओर बने होते हैं। बीच में अक्सर तुलसी का पौधा होता है।
+
+Coppersmiths at work
+कामात मग्न तांबट
+काम करते ठठेरे
+
+Old Tambat Ali is known for copper and brass vessels made by hand.
+जुनी तांबट आळी हाताने घडवलेल्या तांब्या-पितळेच्या भांड्यांसाठी ओळखली जाते.
+पुरानी तांबट आळी हाथ से बने ताँबे-पीतल के बर्तनों के लिए जानी जाती है।
+
+A pit full of colour
+रंगाने भरलेली रहाड
+रंग से भरी रहाड़
+
+A rahad. On Rang Panchami, people of Old Nashik jump into its coloured water.
+रंगपंचमीला जुन्या नाशिकचे लोक या रहाडीतील रंगीत पाण्यात उड्या मारतात.
+रंगपंचमी पर पुराने नाशिक के लोग इस रहाड़ के रंगीन पानी में कूदते हैं।
+
+Breakfast at a misal stall
+मिसळीच्या टपरीवर नाश्ता
+मिसल की दुकान पर नाश्ता
+
+Spicy beans, crunchy sev and soft pav. Ask for the hot tarri on the side.
+तिखट उसळ, कुरकुरीत शेव आणि मऊ पाव. तर्री वेगळी मागा.
+तीखी उसल, कुरकुरी सेव और नरम पाव। तर्री अलग से माँगें।
+
+Jalebi from a hot pan
+गरम कढईतील जिलेबी
+गरम कड़ाही की जलेबी
+
+Main Road and Bhadrakali are the places to look for old sweet shops.
+मिठाईची जुनी दुकाने मेन रोड आणि भद्रकाली भागात शोधा.
+मिठाई की पुरानी दुकानें मेन रोड और भद्रकाली इलाके में ढूँढें।
+
+Chai on two benches
+दोन बाकांवरचा चहा
+दो बेंचों पर चाय
+
+A small glass and a long talk.
+छोटा ग्लास आणि लांब गप्पा.
+छोटा गिलास और लंबी बातें।
+
+Marigolds for the temple
+देवासाठी झेंडूची फुले
+मंदिर के लिए गेंदे के फूल
+
+Baskets of flowers on the way to Ramkund.
+रामकुंडाच्या वाटेवर फुलांच्या टोपल्या.
+रामकुंड के रास्ते पर फूलों की टोकरियाँ।
+
+A family with their priest
+गुरुजींसोबत एक कुटुंब
+पुरोहित के साथ एक परिवार
+
+Families come to Ramkund to pray for those they have lost.
+आपल्या दिवंगत नातेवाइकांसाठी प्रार्थना करायला कुटुंबे रामकुंडावर येतात.
+अपने दिवंगत परिजनों के लिए प्रार्थना करने परिवार रामकुंड आते हैं।
+
+Saris drying in the sun
+उन्हात वाळणाऱ्या साड्या
+धूप में सूखती साड़ियाँ
+
+Six colours on the riverbank.
+नदीकाठी सहा रंग.
+नदी किनारे छह रंग।
+
+A shave under an umbrella
+छत्रीखाली दाढी
+छतरी के नीचे हजामत
+
+The riverbank is his shop.
+नदीचा काठ हेच त्याचे दुकान.
+नदी का किनारा ही उसकी दुकान है।
+
+A grandmother, a child and a red balloon
+आजी, नातवंड आणि लाल फुगा
+दादी, बच्चा और लाल गुब्बारा
+
+Hold hands in the crowd, and agree on a family meeting spot too.
+गर्दीत हात धरून चला आणि कुटुंबासाठी भेटण्याची जागाही ठरवा.
+भीड़ में हाथ पकड़कर चलें और परिवार के मिलने की जगह भी तय करें।
+
+Drums before the procession
+मिरवणुकीपुढे ढोल
+जुलूस के आगे ढोल
+
+You hear them long before you see them.
+दिसण्याच्या खूप आधी त्यांचा आवाज येतो.
+दिखने से बहुत पहले इनकी आवाज़ आती है।
+
+Kites from the roof
+गच्चीवरून पतंग
+छत से पतंग
+
+Three strings in the air and nobody looking down.
+आकाशात तीन पतंग आणि खाली कोणाचेच लक्ष नाही.
+आसमान में तीन पतंगें और नीचे किसी का ध्यान नहीं।
+
+Cows by the water trough
+पाण्याच्या हौदाजवळ गाई
+पानी के हौद के पास गायें
+
+A drink, some grass and a long rest.
+थोडे पाणी, थोडे गवत आणि निवांत विश्रांती.
+थोड़ा पानी, थोड़ी घास और लंबा आराम।
+
+Auto-rickshaws in a line
+रांगेत उभ्या रिक्षा
+कतार में खड़े ऑटो रिक्शा
+
+Agree on the fare before you sit.
+बसण्यापूर्वी भाडे ठरवा.
+बैठने से पहले किराया तय कर लें।
+
+A wedding under marigolds
+झेंडूच्या मांडवातील लग्न
+गेंदे के मंडप में शादी
+
+The whole family has come.
+सगळे कुटुंब आले आहे.
+पूरा परिवार आया है।
+
+Cricket on an open ground
+मोकळ्या मैदानावर क्रिकेट
+खुले मैदान में क्रिकेट
+
+The whole lane has come to watch.
+सगळी गल्ली पाहायला आली आहे.
+पूरी गली देखने आई है।
+
+A film being made
+चित्रपटाचे चित्रीकरण
+फ़िल्म की शूटिंग
+
+Dadasaheb Phalke, called the father of Indian cinema, has his memorial close by.
+भारतीय चित्रपटसृष्टीचे जनक म्हणून ओळखल्या जाणाऱ्या दादासाहेब फाळके यांचे स्मारक जवळच आहे.
+भारतीय सिनेमा के जनक कहे जाने वाले दादासाहेब फाल्के का स्मारक पास ही है।
+
+Grapes going to market
+बाजारात निघालेली द्राक्षे
+बाज़ार जाते अंगूर
+
+The harvest runs from about February to April.
+काढणीचा हंगाम साधारण फेब्रुवारी ते एप्रिल असतो.
+कटाई का मौसम लगभग फ़रवरी से अप्रैल तक रहता है।
+
+A bullock cart of onions
+कांद्याने भरलेली बैलगाडी
+प्याज़ से भरी बैलगाड़ी
+
+Nashik district is onion country. Lasalgaon has its best-known onion market.
+नाशिक जिल्हा कांद्यासाठी ओळखला जातो. लासलगावला सर्वात प्रसिद्ध कांदा बाजार आहे.
+नाशिक ज़िला प्याज़ के लिए जाना जाता है। लासलगाँव में सबसे मशहूर प्याज़ मंडी है।
+
+Mahatma Gandhi Memorial
+महात्मा गांधी स्मारक
+महात्मा गांधी स्मारक
+
+A white marble memorial beside Gandhi Talav, the pool next to Ramkund. Some of Mahatma Gandhi’s ashes were immersed at Ramkund in February 1948. The round domed pavilion by the water is called Ramkund Chakri.
+रामकुंडाशेजारील गांधी तलावाजवळचे पांढऱ्या संगमरवराचे स्मारक. महात्मा गांधींच्या काही अस्थी फेब्रुवारी 1948 मध्ये रामकुंडात विसर्जित करण्यात आल्या. पाण्याकाठच्या गोल घुमटाच्या मंडपाला रामकुंड चक्री म्हणतात.
+रामकुंड के पास गांधी तालाब के किनारे सफ़ेद संगमरमर का स्मारक। महात्मा गांधी की कुछ अस्थियाँ फ़रवरी 1948 में रामकुंड में विसर्जित की गई थीं। पानी के किनारे बने गोल गुंबद वाले मंडप को रामकुंड चक्री कहते हैं।
+
+About {0} from stop to stop in straight lines. The real way is longer.
+सरळ रेषेत सर्व थांबे मिळून सुमारे {0}. प्रत्यक्ष वाट यापेक्षा लांब आहे.
+सीधी रेखा में सभी पड़ाव मिलाकर लगभग {0}। असली रास्ता इससे लंबा है।
+
+Ramkund is about {0} away in a straight line.
+इथून रामकुंड सरळ रेषेत सुमारे {0} लांब आहे.
+यहाँ से रामकुंड सीधी रेखा में लगभग {0} दूर है।
+
+Gandhi Talav
+गांधी तलाव
+गांधी तालाब
+
+Ramkund Chakri
+रामकुंड चक्री
+रामकुंड चक्री
+
+A round pavilion with a red and white dome, on the bank of Gandhi Talav.
+गांधी तलावाच्या काठावरील लाल-पांढऱ्या घुमटाचा गोल मंडप.
+गांधी तालाब के किनारे लाल और सफ़ेद गुंबद वाला गोल मंडप।
+
+# which way: the beam, the pointer and the small card
+Point me there
+मला तिकडची दिशा दाखवा
+मुझे वहाँ की दिशा दिखाएँ
+
+Point me to our meeting spot, {0}
+आमच्या भेटीच्या जागेची दिशा दाखवा: {0}
+हमारे मिलने की जगह की दिशा दिखाएँ: {0}
+
+Stop pointing
+दिशा दाखवणे थांबवा
+दिशा दिखाना बंद करें
+
+You are very near
+तुम्ही अगदी जवळ आहात
+आप बिल्कुल पास हैं
+
+roughly {0}
+साधारण {0}
+लगभग {0}
+
+straight ahead
+सरळ समोर
+सीधे सामने
+
+behind you
+तुमच्या मागे
+आपके पीछे
+
+to your left
+तुमच्या डावीकडे
+आपके बाईं ओर
+
+to your right
+तुमच्या उजवीकडे
+आपके दाईं ओर
+
+a little to your left
+थोडे डावीकडे
+थोड़ा बाईं ओर
+
+a little to your right
+थोडे उजवीकडे
+थोड़ा दाईं ओर
+
+behind you, to your left
+तुमच्या मागे, डावीकडे
+आपके पीछे, बाईं ओर
+
+behind you, to your right
+तुमच्या मागे, उजवीकडे
+आपके पीछे, दाईं ओर
+
+The beam shows which way you face. Metal and big crowds can upset a phone’s compass.
+झोत तुम्ही कोणत्या दिशेला पाहत आहात ते दाखवतो. धातू आणि मोठ्या गर्दीमुळे फोनचे होकायंत्र चुकू शकते.
+रोशनी दिखाती है कि आप किस ओर देख रहे हैं। धातु और बड़ी भीड़ से फ़ोन का कंपास गड़बड़ा सकता है।
+
+This phone is not giving us a compass, so we can’t show which way you face.
+या फोनमधून होकायंत्राची माहिती मिळत नाही, त्यामुळे तुम्ही कोणत्या दिशेला पाहत आहात ते दाखवता येत नाही.
+इस फ़ोन से कंपास की जानकारी नहीं मिल रही, इसलिए आप किस ओर देख रहे हैं यह नहीं दिखा सकते।
+
+# the way in from the airport, station and bus stand
+The way to Ramkund
+रामकुंडाकडे जाणारा मार्ग
+रामकुंड तक का रास्ता
+
+From the airport gate, a road runs about 5 km south to the Mumbai–Agra highway (NH 60). The highway brings you to Nashik, and the road goes on to Panchavati and Ramkund.
+विमानतळाच्या गेटपासून एक रस्ता सुमारे 5 किमी दक्षिणेला मुंबई–आग्रा महामार्गाला (NH 60) मिळतो. महामार्गाने तुम्ही नाशिकला पोहोचता आणि तिथून रस्ता पंचवटी आणि रामकुंडाकडे जातो.
+हवाई अड्डे के गेट से एक सड़क करीब 5 किमी दक्षिण में मुंबई–आगरा राजमार्ग (NH 60) से मिलती है। राजमार्ग से आप नाशिक पहुँचते हैं और वहाँ से सड़क पंचवटी और रामकुंड तक जाती है।
+
+The orange line follows the painted roads. Use Directions for the real streets.
+केशरी रेषा चित्रातील रस्त्यांवरून जाते. खऱ्या रस्त्यांसाठी “मार्ग दाखवा” वापरा.
+नारंगी रेखा चित्र की सड़कों पर चलती है। असली सड़कों के लिए “रास्ता देखें” इस्तेमाल करें।
+
+See the temples around Ramkund
+रामकुंडाजवळची मंदिरे पाहा
+रामकुंड के आसपास के मंदिर देखें
+
+Snan day parking on this road
+या रस्त्यावरील स्नान दिवसाचे पार्किंग
+इस सड़क पर स्नान दिवस की पार्किंग
+
+20–24 km by road
+रस्त्याने 20–24 किमी
+सड़क से 20–24 किमी
+
+# how to recognise each fort
+Look for the domed peak and the square notch cut through its long wall of rock.
+घुमटासारखे शिखर आणि लांब कातळभिंतीतील चौकोनी खाच यावरून हा किल्ला ओळखता येतो.
+गुंबद जैसी चोटी और लंबी चट्टानी दीवार में बनी चौकोर खाँच से यह किला पहचाना जाता है।
+
+Look for a wide flat top with a pointed peak on it. A small stone temple to Parashuram stands on the peak.
+रुंद सपाट माथा आणि त्यावरील टोकदार शिखर ही याची ओळख. शिखरावर परशुरामाचे छोटे दगडी मंदिर आहे.
+चौड़ा समतल शिखर और उस पर नुकीली चोटी इसकी पहचान है। चोटी पर परशुराम का छोटा पत्थर का मंदिर है।
+
+Look for two peaks on one hill, with a needle of rock between them.
+एकाच डोंगरावर दोन शिखरे आणि त्यांच्यामध्ये एक सुळका, ही याची ओळख.
+एक ही पहाड़ी पर दो चोटियाँ और उनके बीच चट्टान की एक नुकीली मीनार, यही इसकी पहचान है।
+
+Look for a rounded hill ringed with walls, and four gates one above the other.
+तटबंदीने वेढलेली गोलसर टेकडी आणि एकावर एक असे चार दरवाजे, ही याची ओळख.
+दीवारों से घिरी गोल पहाड़ी और एक के ऊपर एक चार दरवाज़े, यही इसकी पहचान है।
+
+Look for a small steep hill above the road. The way in goes through a passage cut in the rock.
+रस्त्याच्या वर असलेली छोटी, उभ्या चढाची टेकडी ही याची ओळख. आत जाण्याचा मार्ग कातळात कोरलेला आहे.
+सड़क के ऊपर छोटी, खड़ी पहाड़ी इसकी पहचान है। अंदर जाने का रास्ता चट्टान काटकर बना है।
+
+Look for the gate cut from one rock, with a large Hanuman beside it. The Jain cave temple is at the foot of the hill.
+एकाच कातळात कोरलेला दरवाजा आणि त्याशेजारी मोठा हनुमान, ही याची ओळख. जैन लेणे डोंगराच्या पायथ्याशी आहे.
+एक ही चट्टान से कटा दरवाज़ा और उसके पास बड़े हनुमान, यही इसकी पहचान है। जैन गुफ़ा मंदिर पहाड़ी के नीचे है।
+
+Look for a long hump of dark rock. A cave temple to Rama is on the way up.
+काळ्या कातळाचा लांबट डोंगर ही याची ओळख. चढताना वाटेत रामाचे गुहेतील मंदिर लागते.
+काली चट्टान की लंबी पहाड़ी इसकी पहचान है। चढ़ते समय रास्ते में राम का गुफ़ा मंदिर आता है।
+
+Look for the tall gate, the pointed battlements and two domed kiosks on top.
+उंच दरवाजा, टोकदार चर्या आणि वरच्या दोन घुमटाकार छत्र्या यावरून हा किल्ला ओळखता येतो.
+ऊँचा दरवाज़ा, नुकीले कंगूरे और ऊपर की दो गुंबददार छतरियाँ इसकी पहचान हैं।
+
+# the page on the website
+Check the Temple Trust’s latest notice before you travel.
+निघण्यापूर्वी देवस्थान ट्रस्टची ताजी सूचना पाहा.
+निकलने से पहले मंदिर ट्रस्ट की ताज़ा सूचना देखें।
+
+Kumbh guide
+कुंभ मार्गदर्शक
+कुंभ गाइड
+
+Privacy
+गोपनीयता
+गोपनीयता
+
+Privacy choices
+गोपनीयता पर्याय
+गोपनीयता विकल्प
+
+The picture is free. Your name stays on this device.
+हे चित्र मोफत आहे. तुमचे नाव याच डिव्हाइसवर राहते.
+यह तस्वीर मुफ़्त है। आपका नाम इसी डिवाइस पर रहता है।
+
+Skip to the map menu
+थेट नकाशाच्या यादीकडे जा
+सीधे नक्शे की सूची पर जाएँ

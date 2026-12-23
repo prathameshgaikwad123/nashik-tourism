@@ -22,7 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt import countdown, i18n  # noqa: E402
-from nt.paths import DATA, ROOT  # noqa: E402
+from nt.paths import DATA, ROOT, STANDALONE  # noqa: E402
 from nt.render import esc  # noqa: E402
 
 BAND = ("<!-- BEGIN:NT-KUMBH-BAND -->", "<!-- END:NT-KUMBH-BAND -->")
@@ -115,7 +115,7 @@ def kumbh_pages():
         if "index.html" in files:
             rel = os.path.relpath(os.path.join(dp, "index.html"), ROOT).replace(os.sep, "/")
             path = "/" if rel == "index.html" else "/" + rel[:-len("index.html")]
-            if "kumbh" in path and not path.startswith("/embed/"):
+            if "kumbh" in path and not path.startswith("/embed/") and path not in STANDALONE:
                 out.append(path)
     return sorted(out)
 

@@ -1,0 +1,113 @@
+{
+  "_about": "What the painted map (/kumbh-mela-2027/map/, tools/build-kumbh-map.py) says that can change and is not already a fact record. Dates, helplines and the date the parking page was read come from data/facts.json; the temple notice comes from data/updates.json. Every text here must also be in tools/kumbh-map/text.txt with its Marathi and Hindi, or the build stops.",
+  "published": "2026-12-23",
+  "updated": "2026-12-23",
+  "parking": {
+    "_about": "The Authority's 'Directions to Ghats and Parking' table (status reported, fact kumbh.parking.official). Same twelve rows as the route finder in the parking guide; tools/tests/test_kumbh_map.py compares the two, so change both together. town: n = Nashik, t = Trimbakeshwar. An empty outer or ghat means that the Authority lists none. Keep ids and their order: the painting's signs are tied to them.",
+    "factId": "kumbh.parking.official",
+    "roads": [
+      {
+        "id": "mumbai",
+        "town": "n",
+        "road": "Mumbai Road",
+        "outer": "Rajur Bahula 1 and 2",
+        "inner": "Mahamarg Bus Stand",
+        "ghat": "Lakshminarayan Ghat"
+      },
+      {
+        "id": "pune",
+        "town": "n",
+        "road": "Pune Road",
+        "outer": "Moh (1) or Chincholi (2)",
+        "inner": "ISP Ground (1) or Pune Road Inner Parking 2",
+        "ghat": "Dasak Ghat"
+      },
+      {
+        "id": "dhule",
+        "town": "n",
+        "road": "Dhule Road",
+        "outer": "Dhule Road Outer Parking 1 and 2",
+        "inner": "Yuva Festival Ground",
+        "ghat": ""
+      },
+      {
+        "id": "sambhaji",
+        "town": "n",
+        "road": "Chh. Sambhajinagar Road",
+        "outer": "Bardi 1 and 2",
+        "inner": "Madsangvi 1 and 2",
+        "ghat": "Nandur Dasak Ghat"
+      },
+      {
+        "id": "peth",
+        "town": "n",
+        "road": "Peth Road",
+        "outer": "Ramshej",
+        "inner": "Peth/Dindori Inner Parking 1 and 2",
+        "ghat": "Anandvalli Ghat 2 (left bank)"
+      },
+      {
+        "id": "dindori",
+        "town": "n",
+        "road": "Dindori Road",
+        "outer": "Dhakambe",
+        "inner": "Peth/Dindori Inner Parking 1 and 2",
+        "ghat": "Anandvalli Ghat 2 (left bank)"
+      },
+      {
+        "id": "gangapur",
+        "town": "n",
+        "road": "Gangapur Road",
+        "outer": "Tomato Market",
+        "inner": "NMC School",
+        "ghat": ""
+      },
+      {
+        "id": "trimbak",
+        "town": "n",
+        "road": "Trimbakeshwar Road",
+        "outer": "",
+        "inner": "Idgah Maidan",
+        "ghat": "Talkuteshwar Ghat (downstream)"
+      },
+      {
+        "id": "t-ghoti",
+        "town": "t",
+        "road": "Mumbai, via Ghoti",
+        "outer": "Bhilmal (1), Pahine (2) or Samundi (3)",
+        "inner": "Mumbai Route Inner Parking",
+        "ghat": ""
+      },
+      {
+        "id": "t-jawhar",
+        "town": "t",
+        "road": "Gujarat: Jawhar, Mokhada, Dharampur",
+        "outer": "Amboli",
+        "inner": "Sapgaon",
+        "ghat": ""
+      },
+      {
+        "id": "t-saputara",
+        "town": "t",
+        "road": "Saputara: Vani, Dindori",
+        "outer": "Rohile",
+        "inner": "Talwade",
+        "ghat": ""
+      },
+      {
+        "id": "t-trimbak",
+        "town": "t",
+        "road": "Chh. Sambhajinagar and Pune",
+        "outer": "Khambale (1) or Chh. Sambhajinagar Route Outer Parking 2",
+        "inner": "Anjaneri",
+        "ghat": ""
+      }
+    ]
+  },
+  "templeNotice": {
+    "_about": "now is shown only while the update below is live, and the browser drops it at the update's expiry; after that, and after any other change to the update, 'then' is shown. It never says that the temple is open.",
+    "updateId": "2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31",
+    "now": "Closed to all devotees until 31 January 2027. Check the Temple Trust’s notice before you travel.",
+    "then": "Check the Temple Trust’s latest notice before you travel."
+  }
+}

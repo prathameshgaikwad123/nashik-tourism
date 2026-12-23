@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which way? Three plain versions</title>
+<meta name="claude:search" content="Three minimal versions of a direction beam and a pointer to a place, on the painted true-scale map of Panchavati, Nashik: a dot with a pointer, a dot with a line, and a small pilgrim. Turn with a slider and compare by day, in the evening and with a weak compass.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f1eee6;--ink:#1a1a2e;--body:#3a3a5a;--ind:#2d1b69;--saf:#c2470c;--card:#fffcf5;--line:#dcd6c9;--vine:#0f6948}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--body);font:17px/1.45 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+header,main,.foot{max-width:1180px;margin:auto;padding:0 16px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;font-weight:800;color:var(--ink);margin:22px 0 6px;letter-spacing:-.02em}
+header p{margin:0 0 16px;max-width:60ch}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 20px}
+article{margin:0}h2{font-size:24px;line-height:1.2;color:var(--ink);margin:12px 0 2px}article p{margin:0}
+.map{position:relative;height:378px;max-width:700px;border-radius:14px;overflow:hidden;background:#cfdc9c;touch-action:pan-y;cursor:grab}
+.map img.a{position:absolute;max-width:none;width:736px;height:416px}.map img.e{opacity:0;transition:opacity .8s}.eve .map img.e{opacity:1}
+.map{--me:#2d1b69;--to:#d4480a;--rim:#fff}.bm{fill:url(#gd);stroke:#fff;stroke-opacity:.7;stroke-width:1.2}.eve .bm{fill:url(#ge);stroke-opacity:.35}.eve .map{--me:#fff3cf;--to:#ff8a2a;--rim:#1a1a3a}.map svg.o{position:absolute;overflow:visible;width:1px;height:1px}
+.w{position:absolute;width:62px;height:83px;background:url(walker.webp) 0 0/800% 100%;filter:drop-shadow(0 0 1.2px #fffdf8) drop-shadow(0 0 1.2px #fffdf8)}
+.eve .w{filter:brightness(.86) drop-shadow(0 0 1.5px #ffe2a8)}
+.go{position:absolute;left:10px;bottom:10px;background:var(--card);border-radius:12px;padding:6px 14px 6px 6px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 6px #1a1a2e38;font-size:16px;line-height:1.25}.go svg{width:44px;height:44px;flex:none}.go b{display:block;color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ind);color:#fff;padding:10px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bar div{max-width:760px;margin:auto}.bar label{display:flex;justify-content:space-between;font-weight:700}
+input{width:100%;height:36px;margin:0;accent-color:#ffb02e;display:block}
+.bt{display:flex;gap:8px;flex-wrap:wrap}.bt button{flex:1 1 90px;min-height:44px;border:1.5px solid #ffffff70;border-radius:10px;background:none;color:#fff;font:700 16px/1.1 Mukta,sans-serif;cursor:pointer;padding:4px 8px}
+.bt button[aria-pressed=true]{background:#fff;color:var(--ind)}:focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
+.foot{margin-top:28px;font-size:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Which way am I facing?</h1><p>Slide the bar to turn. The soft beam is where you face. Orange is where Kalaram Temple is.</p></header>
+<main id="m"></main>
+<p class="foot">The direction and the distance are worked out from the temple's real position, on the true-scale Panchavati map. Your own position here is an example.</p>
+<div class="bar"><div><label for="t"><span>Turn the phone</span><span id="f"></span></label><input id="t" type="range" min="0" max="359" value="60"><div class="bt"><button id="auto" aria-pressed="false">Turn for me</button><button id="eve" aria-pressed="false">Evening</button><button id="weak" aria-pressed="false">Weak compass</button></div></div></div>
+<script>{
+const $=i=>document.getElementById(i),R=Math.PI/180,Z=.8,PX=2.4; // 2.4 map pixels to the metre
+const ME=[1700,940],TO=[(73.79522-73.7873)*251040,(20.0112-20.00695)*265680];
+const dx=TO[0]-ME[0],dy=TO[1]-ME[1],bear=(Math.atan2(dx,-dy)/R+360)%360,dist=Math.hypot(dx,dy)/PX,END=[dx*Z,dy*Z],far=dist*PX*Z;
+const at=(r,a)=>[r*Math.sin(a*R),-r*Math.cos(a*R)].map(v=>v.toFixed(1));
+const beam=(r,s)=>`<path d="M0 0L${at(r,-s)}A${r} ${r} 0 0 1 ${at(r,s)}Z" class="bm"/>`;
+const dot='<circle r="10" fill="var(--rim)"/><circle r="7" fill="var(--me)"/>',tip='<path d="M0-9L8 6L0 2.500L-8 6Z" fill="var(--to)" stroke="var(--rim)" stroke-width="2.500" stroke-linejoin="round" paint-order="stroke"/>';
+const goal=`<g transform="translate(${END})"><circle r="8" fill="none" stroke="var(--rim)" stroke-width="6"/><circle r="8" fill="none" stroke="var(--to)" stroke-width="3"/></g>`;
+const G=(i,c)=>`<radialGradient id="${i}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="92"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".6" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity=".12"/></radialGradient>`;
+const V=[
+['Dot, beam and pointer','The least on the map. One dot is you, one soft beam is where you face, one small pointer is the way to go.',s=>beam(84,s),`<g transform="rotate(${bear}) translate(0 -26)">${tip}</g>`,0],
+['Dot, beam and line','A thin line runs straight to the place, so you see how far it is as well. It crosses houses, so some people may take it for a path.',s=>beam(84,s),`<path d="M0 0L${END}" stroke="var(--rim)" stroke-width="5"/><path d="M0 0L${END}" stroke="var(--to)" stroke-width="2.200"/>`,0],
+['Small pilgrim, same beam','Keeps our pilgrim, but smaller. The body covers part of the beam when you face north.',s=>beam(92,s),`<g transform="rotate(${bear}) translate(0 -34)">${tip}</g>`,1]];
+$('m').innerHTML=`<svg width="0" height="0" style="position:absolute">${G('gd','#4a2bb8')}${G('ge','#ffe9a8')}</svg>`+V.map((v,i)=>`<article><div class="map"><img class="a" src="day.webp" alt="Painted map of the lanes near Kalaram Temple"><img class="a e" src="eve.webp" alt=""><svg class="o" aria-hidden="true">${goal}<g class="b"></g>${v[3]}${v[4]?'<ellipse rx="10" ry="4" fill="#2a203070"/>':dot}</svg>${v[4]?'<div class="w"></div>':''}<div class="go"><svg viewBox="-22 -22 44 44" aria-hidden="true"><circle r="21" fill="#f1eee6"/><path d="M0-14L11 10L0 5L-11 10Z" fill="#c2470c"/></svg><div><b>Kalaram Temple</b><span></span></div></div></div><h2>${'ABC'[i]}. ${v[0]}</h2><p>${v[1]}</p></article>`).join('');
+const names=['north','north-east','east','south-east','south','south-west','west','north-west'];let h=60,weak=0,run=0;
+const say=d=>{const a=Math.abs(d);return a<15?'straight ahead':a>150?'behind you':`${a<50?'a little to':a<110?'to':'behind, to'} your ${d<0?'left':'right'}`};
+function draw(){const d=((bear-h+540)%360)-180;$('f').textContent='Facing '+names[Math.round(h/45)%8];
+ document.querySelectorAll('.map').forEach((e,i)=>{const x=e.clientWidth*.22,y=150,o=e.querySelector('.o');e.querySelectorAll('.a').forEach(q=>{q.style.left=x-(ME[0]-1440)*Z+'px';q.style.top=y-(ME[1]-715)*Z+'px'});
+  o.style.left=x+'px';o.style.top=y+'px';const b=o.querySelector('.b');b.innerHTML=V[i][2](weak?45:20);b.setAttribute('transform',`rotate(${h})`);b.setAttribute('opacity',weak?.7:1);
+  const w=e.querySelector('.w');if(w){w.style.left=x-31+'px';w.style.top=y-72+'px';w.style.backgroundPosition=`${-62*((Math.round((h-90)/45)+8)%8)}px 0`}
+  e.querySelector('.go path').setAttribute('transform',`rotate(${d})`);e.querySelector('.go span').textContent=`${Math.round(dist/10)*10} m, ${weak?'roughly ':''}${say(d)}`})}
+const set=v=>{h=(v+360)%360;$('t').value=h;draw()};
+$('t').oninput=e=>{stop();set(+e.target.value)};
+function stop(){run=0;$('auto').setAttribute('aria-pressed',false)}
+$('auto').onclick=()=>{if(run)return stop();run=1;$('auto').setAttribute('aria-pressed',true);let l=0;requestAnimationFrame(function f(t){if(!run)return;if(l)set(h+Math.min(60,t-l)*.03);l=t;requestAnimationFrame(f)})};
+$('eve').onclick=e=>{e.target.setAttribute('aria-pressed',document.body.classList.toggle('eve'));draw()};
+$('weak').onclick=e=>{weak=!weak;e.target.setAttribute('aria-pressed',weak);draw()};
+let g=null;$('m').onpointerdown=e=>{if(e.target.closest('.map'))g=[e.clientX,h],stop()};addEventListener('pointermove',e=>g&&set(g[1]+(e.clientX-g[0])*.8));for(const q of['pointerup','pointercancel'])addEventListener(q,()=>g=null);
+for(const i of document.images)i.draggable=false;addEventListener('resize',draw);draw()
+}</script></body></html>
