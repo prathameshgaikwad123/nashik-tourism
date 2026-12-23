@@ -623,9 +623,9 @@ let fading=null;function setWorld(v,ax=map.clientWidth/2,ay=mh()/2){if(v==world)
  map.setAttribute('aria-label',_(pan()?'Illustrated map of Panchavati':dist()?'Illustrated map of Nashik district':'Illustrated map of Nashik and Trimbak'))}
 function view(v){if(v==world&&!here&&!sel&&!nb){home();return}here=0;sel=nb='';trail=-1;if(v!='city')mode='see';setWorld(v);body();up();home();draw()}
 // zooming far into Nashik or Trimbakeshwar on the district map opens the detailed map there
-function through(f,ax,ay,step){if(['look','snan','park','meet'].includes(mode))return;const X=((ax??map.clientWidth/2)-x)/k,Y=((ay??mh()/2)-y)/k,on=(a,b,c,d)=>X>a&&X<b&&Y>c&&Y<d,out=step?fit()*1.02:low_();let v='';
+function through(f,ax,ay,step){if(['look','snan','park','meet'].includes(mode))return;const W=map.clientWidth/2,H=mh()/2,at=[[ax??W,ay??H],[W,H]].map(q=>[(q[0]-x)/k,(q[1]-y)/k]),on=(a,b,c,d)=>at.some(([X,Y])=>X>a&&X<b&&Y>c&&Y<d),out=step?fit()*1.02:low_();let v='';
  if(dist()&&f>1&&k>=1.15&&(on(1040,1500,1770,2160)||on(620,990,1950,2260)))v='city';
- else if(city()&&f>1&&on(1940,2660,680,1130)&&!loc?.demo){if(k>.8)base('pan');if(k>=1.5)v='pan'}
+ else if(city()&&f>1&&on(1940,2660,680,1190)&&!loc?.demo){if(k>.8)base('pan');if(k>=1.5)v='pan'}
  else if(pan()&&f<1&&k<=out)v='city';
  else if(city()&&f<1&&trail<0&&!sel&&!stops.length){base('dist');if(k<=out)v='dist'}
  if(!v)return;here=0;sel=nb='';if(v=='pan'||v=='dist')mode='see';setWorld(v,ax,ay);body();draw();return 1}
