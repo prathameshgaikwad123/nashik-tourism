@@ -121,10 +121,6 @@ Mon
 सोम
 सोम
 
-Tue
-मंगळ
-मंगल
-
 Sat
 शनि
 शनि
@@ -217,9 +213,9 @@ We will add it when the Authority names one.
 प्राधिकरणाने नाव जाहीर केल्यावर आम्ही ते इथे देऊ.
 प्राधिकरण के नाम घोषित करने पर हम इसे यहाँ जोड़ेंगे।
 
-From the Kumbh Mela Authority’s directions page, read 20 December 2026. Police may change this on the day, and marker positions are approximate.
-स्रोत: कुंभमेळा प्राधिकरणाचे मार्गदर्शन पृष्ठ, 20 डिसेंबर 2026 रोजी पाहिले. पोलीस त्या दिवशी यात बदल करू शकतात. नकाशावरील जागा अंदाजे आहेत.
-स्रोत: कुंभ मेला प्राधिकरण का मार्गदर्शन पृष्ठ, 20 दिसंबर 2026 को देखा गया। पुलिस उस दिन इसमें बदलाव कर सकती है। नक्शे पर जगहें अनुमानित हैं।
+From the Kumbh Mela Authority’s directions page, read {0}. Police may change this on the day, and marker positions are approximate.
+स्रोत: कुंभमेळा प्राधिकरणाचे मार्गदर्शन पृष्ठ, {0} रोजी पाहिले. पोलीस त्या दिवशी यात बदल करू शकतात. नकाशावरील जागा अंदाजे आहेत.
+स्रोत: कुंभ मेला प्राधिकरण का मार्गदर्शन पृष्ठ, {0} को देखा गया। पुलिस उस दिन इसमें बदलाव कर सकती है। नक्शे पर जगहें अनुमानित हैं।
 
 Parking guide
 पार्किंगची माहिती (इंग्रजी)
@@ -901,9 +897,9 @@ Your phone could not find its location. Step into the open and try again.
 तुमच्या फोनला ठिकाण सापडले नाही. मोकळ्या जागेत जाऊन पुन्हा प्रयत्न करा.
 आपके फ़ोन को अपनी जगह नहीं मिली। खुली जगह में जाकर फिर कोशिश करें।
 
-This preview can’t read your location. It will work on NashikTourism.com. Try the demo walk here.
-या प्रिव्ह्यूमध्ये तुमचे ठिकाण कळू शकत नाही. NashikTourism.com वर ते चालेल. इथे डेमो पाहा.
-इस प्रीव्यू में आपकी जगह पता नहीं चल सकती। NashikTourism.com पर यह चलेगा। यहाँ डेमो देखें।
+Your location can’t be read inside this window. Open this map on NashikTourism.com, or try the demo walk here.
+या विंडोमध्ये तुमचे ठिकाण कळू शकत नाही. हा नकाशा NashikTourism.com वर उघडा, किंवा इथे डेमो पाहा.
+इस विंडो में आपकी जगह पता नहीं चल सकती। यह नक्शा NashikTourism.com पर खोलें, या यहाँ डेमो देखें।
 
 Your location stays on your phone. We do not save it or send it anywhere.
 तुमचे ठिकाण तुमच्या फोनमध्येच राहते. आम्ही ते साठवत नाही किंवा कुठेही पाठवत नाही.
@@ -2646,3 +2642,28 @@ Look for a long hump of dark rock. A cave temple to Rama is on the way up.
 Look for the tall gate, the pointed battlements and two domed kiosks on top.
 उंच दरवाजा, टोकदार चर्या आणि वरच्या दोन घुमटी छत्र्या यावरून हा किल्ला ओळखता येतो.
 ऊँचा दरवाज़ा, नुकीले कंगूरे और ऊपर की दो गुंबददार छतरियाँ इसकी पहचान हैं।
+
+# the page on the website
+Check the Temple Trust’s latest notice before you travel.
+निघण्यापूर्वी देवस्थान ट्रस्टची ताजी सूचना पाहा.
+निकलने से पहले मंदिर ट्रस्ट की ताज़ा सूचना देखें।
+
+Kumbh guide
+कुंभ मार्गदर्शक
+कुंभ गाइड
+
+Privacy
+गोपनीयता
+गोपनीयता
+
+Privacy choices
+गोपनीयता पर्याय
+गोपनीयता विकल्प
+
+The picture is free. Your name stays on this device.
+हे चित्र मोफत आहे. तुमचे नाव याच डिव्हाइसवर राहते.
+यह तस्वीर मुफ़्त है। आपका नाम इसी डिवाइस पर रहता है।
+
+Skip to the map menu
+थेट नकाशाच्या यादीकडे जा
+सीधे नक्शे की सूची पर जाएँ

@@ -1,4 +1,4 @@
-// Films the zoom between the three maps and measures every frame: nothing on the screen may jump. Needs site/ served on port 8123.  node check-zoom.js [screenshot folder]
+// Films the zoom between the three maps and measures every frame: nothing on the screen may jump. Needs the page served on port 8123 (see README.md).  node check-zoom.js [screenshot folder]
 const {chromium}=require('playwright');const out=process.argv[2],bad=[];
 (async()=>{const b=await chromium.launch();
 const run=async(n,w,h,path)=>{const p=require('./check-lib')(await b.newPage({viewport:{width:w,height:h}}));p.on('pageerror',e=>bad.push(n+' '+e.message));p.setDefaultTimeout(6000);

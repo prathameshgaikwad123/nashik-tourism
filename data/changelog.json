@@ -1164,6 +1164,18 @@
       "path": "/blog/where-to-stay-nashik-kumbh-mela/",
       "type": "corrected",
       "summary": "Updated the area comparison to the district administration’s reported distance of about 10 km between Nashik Road station and Ramkund."
+    },
+    {
+      "date": "2026-12-23",
+      "path": "/kumbh-mela-2027/map/",
+      "type": "published",
+      "summary": "Published the painted map of Nashik, Trimbakeshwar and the district, with bathing dates, parking by arrival road and a snan-day planner."
+    },
+    {
+      "date": "2026-12-23",
+      "path": "/privacy/",
+      "type": "updated",
+      "summary": "Described what the Kumbh map keeps in the browser, and that a visitor’s location stays on their device."
     }
   ]
 }

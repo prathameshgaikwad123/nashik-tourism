@@ -28,7 +28,7 @@ else:
     for k,(x,y,w) in T.items():
         x+=1200;y+=300
         h=w*.62;J.append((m.crop([int(2*v) for v in(max(0,x-w/2),y-h/2,max(0,x-w/2)+w,y+h/2)]).resize((640,397),3),'t-'+k,80))
-    for k,x,y in json.load(open('finds.json')):
+    for k,x,y in json.load(open('../../../tools/kumbh-map/finds.json')):
         x+=1200;y+=300;J.append((m.crop([int(2*v) for v in(x-78,y-66,x+78,y+38)]).resize((468,312),3),'f-'+k,80))
 # print/ holds the full-quality art that is sold. It is ignored by git and belongs only in the private bucket.
 import os;os.makedirs('print',exist_ok=True)

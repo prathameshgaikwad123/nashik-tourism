@@ -1,1 +1,5 @@
 reports/
+
+# who is paid is never public (docs/design/kumbh-map/pay/)
+payee.json
+upi-qr.webp

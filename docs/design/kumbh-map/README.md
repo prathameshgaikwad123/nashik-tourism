@@ -1,8 +1,25 @@
-# Illustrated Kumbh map: design preview
+# The painted Kumbh map: workshop
 
-Not part of the site build and not served. Awaiting the owner's approval of the look before it becomes `/kumbh-mela-2027/map/`.
+The map is a page of the website, `/kumbh-mela-2027/map/`. This folder holds what paints it and what tests it.
 
-Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` holds the finished painting; the page needs nothing else except web fonts.
+| What | Where |
+|---|---|
+| The page (controls, texts, places) | `tools/kumbh-map/page.html` |
+| Marathi and Hindi | `tools/kumbh-map/text.txt` |
+| Dates, helplines, parking, temple notice | `data/facts.json`, `data/kumbh-map.json`, `data/updates.json` |
+| The builder | `tools/build-kumbh-map.py` (run by `tools/build-all.py`) |
+| The pictures | `nashiktourism/kumbh-mela-2027/map/img/`; `site/img` here is a link to that folder, so the scripts below write straight into it |
+| Tests run by CI | `tools/tests/test_kumbh_map.py`, `tools/qa/kumbh-map.js` |
+
+After changing the page or the painting: `python3 tools/build-all.py`, then serve the page's folder and run the check scripts here:
+`python3 -m http.server 8123 -d nashiktourism/kumbh-mela-2027/map`, then `node check.js` and the other `check-*.js`.
+
+**The paid print files are not on the website.** They sit in `page.html` between `//#if sales` and `//#endif`, and only the private preview has them:
+`python3 build.py` writes it to `site/` (git ignores it; who is paid goes in `site/private/`, never in git). `node pay/check-pay.mjs` tests that part.
+To open sales later: set up `pay/` on the host, then let the builder keep those parts for the website too.
+
+What the page still says by hand and must be changed when the Authority announces it: shuttle times, special trains, toilets, water and first aid,
+and the closures of Dugarwadi, Phalke Smarak, Rang Mahal and Sundar Narayan Temple (`page.html`). Marathi and Hindi have not been read by a native reader.
 
 - `geo.js`: the real geography, north up. The city border is the Nashik Municipal Corporation limit: 1,640 marks from its
   modified draft plan of November 2015 (`nmc-outline.svg`, via nashikdp.com). It is not a statement of today's legal limit.
@@ -10,12 +27,10 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
   relation 10345697 in its true shape, at 40 px to the km against the city's 92, and moved closer. River lines: © OpenStreetMap contributors, ODbL 1.0.
 - `scene.js`, `layout.js`: the scene, modelled in three.js from a fixed seed. Inside the city, rivers, ghats, parking and main
   roads follow real positions; landmarks are enlarged. Trimbakeshwar and other places outside are moved closer.
-- To redraw, from this folder: `npm install`, `node render.js 2`, `python3 post.py`, `python3 slice.py`, `python3 build.py`.
+- To redraw, from this folder: `npm install`, `node render.js 2`, `python3 post.py`, `python3 slice.py`, `python3 tools/build-all.py` from the top folder.
   Needs Playwright, numpy, scipy and Pillow. These are design tools only; the site build stays standard library.
-- `page.html`: controls and copy. serve `site/` on port 8123, then `node check.js` tests every road, date,
+- `page.html`: controls and copy. `node check.js` tests every road, date,
   route, place, city sign and the family card at four screen sizes. `node shots.js <folder>` takes review screenshots.
-- Parking rows, dates and the temple closure are typed in for the preview. Before launch they must come from `data/`
-  so they expire and update with the rest of the site.
 - The family card is drawn in the visitor's browser. Phone numbers are kept only in that browser and never sent.
   Its Marathi and Hindi lines need a native reader's check before launch.
 - Lettering font: Patrick Hand SC (SIL Open Font License), `ph.woff2`.
@@ -86,7 +101,7 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 
 ## Languages
 
-- The English sentence is the key. `lang/text.txt` holds English, Marathi and Hindi on three lines each; edit it, then `python3 lang/make.py`.
+- The English sentence is the key. `tools/kumbh-map/text.txt` holds English, Marathi and Hindi on three lines each; edit it, then `python3 tools/build-kumbh-map.py`.
   A native reader must check it before launch, above all the parking and ghat names, which are transliterated and shown with the English below them.
 - Lettering on the painting is drawn by the page (`LET`), so it changes language too, also on posters.
 - Yatra One does not join Marathi letters when the page is marked as Marathi. Marathi therefore uses Baloo 2.
@@ -110,7 +125,6 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 - `mh()` is the height of the map that can be seen above the sheet. Use it, not `map.clientHeight`, to place anything on the map.
 - My snan day asks for a day, a bathing place and a way to come, then builds `stages()`: the page, the WhatsApp message and the picture all read from it.
   Anything the Authority has not announced is drawn with a dashed ring. The plan is kept in the browser as `nk-plan`; a day that has passed is not offered.
-- Dates, parking and helplines are typed into this preview. The real page must read them from `data/`.
 - Toilets, water and first aid are not shown because the Authority has not published where they will be. Do not add guessed points.
 - `node check-plan.js` tests all of this, also before, on and after each date. `check-lib.js` holds what the check scripts share.
 - Outline check, 23 December 2026: our district and all 15 taluka borders were laid over the district map the owner downloaded from the Nashik government site.

@@ -111,6 +111,7 @@ def kumbh_block(prof, facts):
       <p class="kc-caveat">Check with the official authority before travelling. <a class="lb-link" href="/kumbh-mela-2027/#dates">What is confirmed, and what is not</a></p>
       <div class="kc-actions">
         <a class="btn btn-primary" href="/kumbh-mela-2027/">Kumbh hub</a>
+        <a class="btn btn-secondary" href="/kumbh-mela-2027/map/">Kumbh map</a>
         <a class="btn btn-secondary" href="/kumbh-mela-2027/live-updates/">Live updates</a>
         <a class="btn btn-secondary" href="/kumbh-mela-2027/#passes">Passes: what is known</a>
       </div>

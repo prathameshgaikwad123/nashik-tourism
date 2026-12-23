@@ -33,6 +33,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
 from nt import analytics, store  # noqa: E402
+from nt.paths import STANDALONE  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      "..", "nashiktourism"))
@@ -174,6 +175,8 @@ def main():
             page = page_path(full)
             if page.startswith("/embed/"):
                 continue            # embeddable iframe cards carry no site chrome
+            if page in STANDALONE:
+                continue            # whole-screen pages build their own frame and analytics
             with open(full, encoding="utf-8") as fh:
                 before = fh.read()
             after, notes = apply(before, page)

@@ -1,4 +1,4 @@
-// Tests the ways in from the airport, the station and the bus stand. Needs site/ served on port 8123.  node check-ways-in.js
+// Tests the ways in from the airport, the station and the bus stand. Needs the page served on port 8123 (see README.md).  node check-ways-in.js
 const {chromium}=require('playwright'),bad=[];
 (async()=>{const b=await chromium.launch();await Promise.all([[1440,860],[1280,720],[390,844],[360,640]].map(async([w,h])=>{try{
  const p=require('./check-lib')(await b.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'}));p.setDefaultTimeout(5000);p.on('pageerror',e=>bad.push(w+' '+e.message));await p.goto('http://127.0.0.1:8123/');await p.waitForTimeout(400);

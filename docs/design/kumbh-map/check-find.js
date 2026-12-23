@@ -1,5 +1,5 @@
-// Tests the small scenes to find. Needs site/ served on port 8123.  node check-find.js [screenshot folder]
-const {chromium}=require('playwright'),lib=require('./check-lib'),out=process.argv[2],bad=[],ids=require('./finds.json').map(f=>f[0]);
+// Tests the small scenes to find. Needs the page served on port 8123 (see README.md).  node check-find.js [screenshot folder]
+const {chromium}=require('playwright'),lib=require('./check-lib'),out=process.argv[2],bad=[],ids=require('../../../tools/kumbh-map/finds.json').map(f=>f[0]);
 (async()=>{const b=await chromium.launch();await Promise.all([[1440,860],[390,844],[360,640]].map(async([w,h])=>{try{const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'}),p=lib(await c.newPage()),say=t=>bad.push(w+' '+t);p.setDefaultTimeout(6000);p.on('pageerror',e=>say(e.message));await p.goto('http://127.0.0.1:8123/');await p.waitForTimeout(400);
  const kept=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('nk-find')||'[]').length),mid=async()=>{const m=await p.seen();return[m.x+m.width/2,m.y+m.height/2]};
  await p.click('[data-t=look]');const l=await p.locator('[data-find]').evaluateAll(e=>e.map(q=>q.dataset.find));if(l.length!=20||[...l].sort().join()!=[...ids].sort().join())say('list '+l);if(await p.locator('.scn img').count())say('pictures shown before they are found');

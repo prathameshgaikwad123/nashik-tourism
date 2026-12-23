@@ -1,4 +1,4 @@
-// Tests "My snan day", search, help, the phone sheet and the way back. Needs site/ served on port 8123.  node check-plan.js [screenshot folder]
+// Tests "My snan day", search, help, the phone sheet and the way back. Needs the page served on port 8123 (see README.md).  node check-plan.js [screenshot folder]
 const {chromium}=require('playwright'),fs=require('fs'),lib=require('./check-lib'),out=process.argv[2],bad=[],U='http://127.0.0.1:8123/';
 (async()=>{const b=await chromium.launch(),J=[];const open=async(w,h,o={},at)=>{const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',...o}),p=lib(await c.newPage());p.setDefaultTimeout(5000);p.on('pageerror',e=>bad.push(w+' '+e.message));if(at)await p.clock.setFixedTime(new Date(at));await p.goto(U);await p.waitForTimeout(500);return[p,c]};
 const mid=async(p,i)=>{const[m,q]=await Promise.all([p.seen(),p.locator(`.pin[data-p=${i}]`).boundingBox()]);return q&&Math.abs(q.x+q.width/2-m.x-m.width/2)<m.width*.2&&q.y>=m.y&&q.y<m.y+m.height*.75};

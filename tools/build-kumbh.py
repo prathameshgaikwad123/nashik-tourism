@@ -42,6 +42,7 @@ CSS = """    .k-sec h2 { font-family: var(--font-display); font-size: clamp(1.3r
     .loc h3 { margin-top: 0; }
     .loc p { color: var(--body-clr); line-height: 1.65; font-size: 0.96rem; }
     .loc a.nc-link { margin-top: var(--s-2); }
+    .k-map { display: block; margin: var(--s-4) 0; max-width: 760px; } .k-map img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
     .guide-links { list-style: none; display: grid; gap: var(--s-3); }
     .guide-links a { display: block; background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); min-height: var(--tap); }
     .guide-links a:hover { border-color: var(--primary); }
@@ -174,7 +175,7 @@ def hub():
     roads_live = content.live_updates(categories=["Roads", "Transport", "Railways"], limit=3)
     stamp = max([f.get("lastCheckedAt") or "" for f in facts.values() if f["id"].startswith("kumbh.")] + [""]) or None
     nav = "".join('<li><a href="#%s">%s</a></li>' % (i, l) for i, l in [
-        ("at-a-glance", "At a glance"), ("quick-answers", "Quick answers"), ("dates", "Dates"), ("locations", "Locations"), ("getting-here", "Getting here"),
+        ("at-a-glance", "At a glance"), ("map", "Map"), ("quick-answers", "Quick answers"), ("dates", "Dates"), ("locations", "Locations"), ("getting-here", "Getting here"),
         ("passes", "Passes"), ("parking-roads", "Parking &amp; roads"), ("stay", "Stay"), ("safety", "Safety"), ("tips", "Tips"),
         ("accessibility", "Access"), ("guides", "Guides"), ("what-to-pack", "Packing"), ("figures", "Figures"), ("faqs", "FAQs")])
 
@@ -216,6 +217,13 @@ def hub():
             anchor="find-a-stay"),
         "recent": (('<a href="/updates/#u-%s">%s</a> (%s).' % (render.esc(kumbh_live[0]["id"]), render.esc(kumbh_live[0]["title"]), render.esc(render.fmt_date(kumbh_live[0]["publishedAt"], short=True))))
                    if kumbh_live else "Nothing new is published. See <a href=\"/kumbh-mela-2027/live-updates/\">live updates</a>.")}
+
+    map_block = """<section class="sec sec-alt k-sec" id="map" aria-labelledby="h-map"><div class="inner">
+  <h2 id="h-map">See it all on one map</h2>
+  <p class="prose">We painted Nashik, Trimbakeshwar and the whole district as one map. Find the ghats and temples, see the parking listed for your road, or plan your snan day and send it to your family. In English, Marathi and Hindi.</p>
+  <a class="k-map" href="/kumbh-mela-2027/map/"><img src="/kumbh-mela-2027/map/img/share.jpg" alt="Painted map of Panchavati with Ramkund, the Godavari and the temples around it" width="1200" height="630" loading="lazy" decoding="async" /></a>
+  <p><a class="btn btn-primary" href="/kumbh-mela-2027/map/">Open the Kumbh map</a></p>
+</div></section>"""
 
     def date_tr(label, fid, note=""):
         f = facts[fid]
@@ -378,7 +386,7 @@ def hub():
 </div></section>""" % updates_block
 
     body = (head + live_band(prof) + '\n<nav class="sec-nav" aria-label="On this page" data-section-nav><ul>%s</ul></nav>\n' % nav
-            + glance + latest + quick + dates + locations + getting + passes + parking + stay + safety + tips + access + guides + pack + figures + faqs + signup
+            + glance + map_block + latest + quick + dates + locations + getting + passes + parking + stay + safety + tips + access + guides + pack + figures + faqs + signup
             + '<section class="sec"><div class="inner">%s</div></section>\n' % verify + phase_json())
 
     faq_ld = {"@type": "FAQPage", "mainEntity": [

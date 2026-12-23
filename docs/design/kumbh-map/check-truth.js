@@ -1,5 +1,5 @@
 // Compares the drawings with the real positions: on the city painting neighbours must lie on their true side, on the two true-scale maps every place must
-// stand where it is. Needs site/ served on port 8123.  node check-truth.js
+// stand where it is. Needs the page served on port 8123 (see README.md).  node check-truth.js
 const {chromium}=require('playwright'),bad=[];
 (async()=>{const b=await chromium.launch(),p=await b.newPage();await p.route('**/127.0.0.1:8123/',async r=>{const q=await r.fetch();await r.fulfill({response:q,body:(await q.text()).replace('function through(f,','window.T={P,GP,DG,PX,toD,toP};function through(f,')})});await p.goto('http://127.0.0.1:8123/');await p.waitForTimeout(500);
 const T=await p.evaluate(()=>{const o={g:T.GP,v:{},d:{},x:{}};for(const i in T.GP)o.v[i]=[T.P[i][5],T.P[i][6]];for(const i in T.DG)o.d[i]=[T.P[i][5],T.P[i][6],...T.toD(...T.DG[i])];for(const i in T.PX)o.x[i]=[T.P[i][5],T.P[i][6],...T.toP(...T.PX[i])];return o});

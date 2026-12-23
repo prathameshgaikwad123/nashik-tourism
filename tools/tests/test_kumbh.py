@@ -16,6 +16,7 @@ ROOT = os.path.join(REPO, "nashiktourism")
 sys.path.insert(0, TOOLS)
 
 from nt import countdown, store  # noqa: E402
+from nt.paths import STANDALONE  # noqa: E402
 
 
 def facts_with(**overrides):
@@ -55,7 +56,7 @@ def all_pages():
         if "index.html" in files:
             rel = os.path.relpath(os.path.join(dp, "index.html"), ROOT).replace(os.sep, "/")
             path = "/" if rel == "index.html" else "/" + rel[:-len("index.html")]
-            if not path.startswith("/embed/"):          # standalone iframe card: no site chrome, theme or strip
+            if not path.startswith("/embed/") and path not in STANDALONE:     # iframe cards and whole-screen pages: no site chrome, theme or strip
                 out.append(path)
     return sorted(out)
 

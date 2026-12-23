@@ -1,4 +1,4 @@
-// Tests the beam and the pointer with a pretend position and a pretend compass. Needs site/ served on port 8123.  node check-way.js [screenshot folder]
+// Tests the beam and the pointer with a pretend position and a pretend compass. Needs the page served on port 8123 (see README.md).  node check-way.js [screenshot folder]
 const {chromium}=require('playwright');const U='http://127.0.0.1:8123/',out=process.argv[2],bad=[];
 const A=20.0112-940/265680,O=73.7873+1700/251040; // in the lanes above Ramkund: Kalaram Temple is 144 m away, 123 degrees from north
 (async()=>{const b=await chromium.launch();

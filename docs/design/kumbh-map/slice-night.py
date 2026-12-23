@@ -15,4 +15,4 @@ with X(4) as e:list(e.map(lambda j:j[0].save(f'site/img/{j[1]}.webp',quality=j[2
 S,C=math.sin(math.radians(41)),math.cos(math.radians(41));K={'d':0,'a':1,'b':2}
 for f,o in(('tn','lights'),('tnp','lights-pan')):
     L=[[round(x),round(z*S-y*C),K[k]] for x,y,z,r,i,a,b,c,k in json.load(open(f+'/i.json'))['lamps'] if k in K]
-    open(f'site/{o}.json','w').write(json.dumps(L,separators=(',',':')));print(len(L),'moving lamps')
+    open(f'site/img/{o}.json','w').write(json.dumps(L,separators=(',',':')));print(len(L),'moving lamps')

@@ -64,6 +64,7 @@ STEPS = [
     ("apply-chrome.py", "shared header, footer and /site.js on every page"),
     ("build-home-guides.py", "the homepage's latest-guide cards"),
     ("build-embed.py", "/embed/kumbh-2027-dates/ (noindex iframe card)"),
+    ("build-kumbh-map.py", "/kumbh-mela-2027/map/, the painted map (dates, parking, helplines and the temple notice from data/)"),
     ("build-press.py", "/press/ (media page)"),
     ("apply-check-notes.py", "plain-words 'Check before you go' treatment: drops chips that repeat a caveat, adds the closing note"),
     ("build-news-sitemap.py", "news-sitemap.xml (updates published in the last 48 hours)"),
