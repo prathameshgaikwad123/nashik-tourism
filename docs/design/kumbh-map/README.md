@@ -49,8 +49,19 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
   for a past visit, without a date. Stamps are kept in localStorage (`nk-pass`), never sent. The demo walk never writes to it.
   The arrival date uses the visitor's own clock; follow the site's rules for time when this becomes a real page.
 - Harangaon, Malegaon Fort and Nastanpur have no exact position, so they can only be stamped by hand.
-- The download window offers a free phone picture (1080 px wide) and, for one payment of Rs 99, an HD image (2923 x 4135 JPG) and an A4 PDF.
-  Digital files only. The preview takes no payment: the QR is a placeholder and "I have paid" simply opens the files, until the page is reloaded.
-  Before launch: the owner's UPI QR and UPI ID, a decision on how a payment is checked, and unlocking that survives a reload.
+- The download window offers a free phone picture (1080 px wide) and, for Rs 99, an HD image (3300 x 4668 JPG) and a PDF. Digital files only.
   There is no follow step: Meta's spam
   policy does not allow asking for follows in return for content. https://transparency.meta.com/policies/community-standards/spam/
+
+## The payment lock (`pay/`)
+
+- `pay/server.js` runs on the server. The print-quality art is in a private bucket and is sent only after Razorpay's own record shows
+  a captured, unrefunded Rs 99 payment for an order made by the same browser. It fails closed. It lasts 30 days; a refund ends it within 6 hours.
+- `site/img/h??.webp` and `d??.webp` are half-size copies for the screen. `slice.py` writes the full-quality ones to `print/`, which git ignores.
+  Never commit `print/`: this repository is public.
+- `node pay/check-pay.mjs` tries to get the files without paying, then buys them once in a browser with a pretend Razorpay.
+- Launch (owner): Razorpay account with automatic capture; private R2 bucket bound as `PRINTS` holding the 32 files of `print/`;
+  secrets `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `PASS_SECRET` (32+ random characters) and `SITE_ORIGIN`; a rate limit on `/api/poster/*`;
+  `pay/functions/` moved to `/functions/` at the project root. Then a test-mode purchase before the live keys. None of this is active now.
+- Known limits: a buyer can pass on a file they bought, and anyone can take a screenshot of the map. Older commits of this branch still
+  hold the full-quality art and the source that paints it, so the art must be moved out of this public repository before selling.
