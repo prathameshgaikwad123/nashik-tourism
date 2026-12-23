@@ -44,7 +44,9 @@ WHERE = {"nt": "Nashik and Trimbakeshwar", "n": "Only at Nashik", "t": "Only at 
 
 CSS = """
 main{display:contents}.skip-link{position:absolute;left:8px;top:-60px;z-index:99;background:#fff;color:var(--ind);padding:12px 16px;border-radius:5px;font-weight:700}.skip-link:focus{top:8px}
-#src nav{display:flex;flex-wrap:wrap;gap:0 18px;padding:4px 24px 0;border-top:1px solid var(--line)}#src nav a,#src div a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}#src nav+details summary{border-top:0}#src div a{min-height:32px}@media(max-width:760px){#src nav{padding-inline:18px}}
+#src nav{display:flex;flex-wrap:wrap;gap:0 18px;padding:4px 24px 0;border-top:1px solid var(--line)}#src nav a,#src div a[href*=privacy]{display:inline-flex;align-items:center;min-height:44px;font-weight:700}#src nav+details summary{border-top:0}#src summary{min-height:44px;line-height:24px}#lng button{min-height:44px;min-width:42px;text-align:center}#body :is(.note,p) a:not(.main){display:inline-block;padding:10px 0;margin:-6px 0}#gap::before{content:"";position:absolute;inset:-9px}
+@media(max-width:379px){#top h1,html:is(:lang(mr),:lang(hi)) #top h1{font-size:17px}}
+@media(max-width:760px){#src nav{padding-inline:18px}}
 .nt-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:700px;margin-inline:auto;padding:12px 16px;background:#fff;color:var(--ink);border:1px solid var(--ind);border-radius:8px;box-shadow:0 6px 24px #1a1a2e38;font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.nt-consent-text{margin:0;flex:1 1 280px}.nt-consent-actions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.nt-consent-actions button{min-height:44px;min-width:120px;padding:0 14px;text-align:center;font-weight:700;color:var(--ind);border:1.5px solid var(--ind);border-radius:5px;background:#fff}
 @media(min-width:761px){.nt-consent{left:412px}}@media(max-width:760px){.nt-consent{top:12px;bottom:auto}.nt-consent-actions{width:100%}.nt-consent-actions button{min-width:0}}
 /* until the script has run (and without one) the panel holds the same information as plain text */
