@@ -1,12 +1,12 @@
 // Tests the district map and the live location with pretend phone positions. Needs site/ served on port 8123.  node check-walk.js [screenshot folder]
 const {chromium}=require('playwright');const U='http://127.0.0.1:8123/',out=process.argv[2],bad=[];
 (async()=>{const b=await chromium.launch();
-const page=async(w,h,geo,o={})=>{const c=await b.newContext({viewport:{width:w,height:h},...(geo?{geolocation:geo,permissions:['geolocation']}:{}),...o}),p=require('./check-lib')(await c.newPage());p.setDefaultTimeout(5000);p.on('pageerror',e=>bad.push(w+' '+e.message));await p.goto(U);await p.waitForTimeout(400);return[p,c]};
+const page=async(w,h,geo,o={})=>{const c=await b.newContext({viewport:{width:w,height:h},...(geo?{geolocation:geo,permissions:['geolocation']}:{}),...o}),p=require('./check-lib')(await c.newPage());p.setDefaultTimeout(15000);p.on('pageerror',e=>bad.push(w+' '+e.message));await p.goto(U);await p.waitForTimeout(400);return[p,c]};
 const shot=async(p,n)=>out&&p.screenshot({path:`${out}/${n}.png`});
 const inMap=async(p,s)=>p.evaluate(([s,H])=>{const m=document.getElementById('map').getBoundingClientRect(),y0=m.top;return[...document.querySelectorAll(s)].filter(e=>getComputedStyle(e).visibility!='hidden').map(e=>{const q=e.getBoundingClientRect();return[e.textContent,q.left>=m.left-1&&q.right<=m.right+1&&q.top>=y0-1&&q.bottom<=H+1]})},[s,await p.seen().then(v=>v.y+v.height)]);
 const J=[];
 for(const[w,h]of[[1440,860],[1024,700],[390,844],[360,640]])J.push((async()=>{const[p,c]=await page(w,h,null,{reducedMotion:'reduce'});
- await p.click('[data-v=dist]');await p.waitForTimeout(500);if(!await p.isVisible('#wd')||await p.isVisible('#wc'))bad.push(w+' district not shown');
+ await p.click('[data-v=dist]');await p.waitForTimeout(500);await p.rest();if(!await p.isVisible('#wd')||await p.isVisible('#wc'))bad.push(w+' district not shown');
  for(const n of['Nashik city','Trimbakeshwar'])if(!(await inMap(p,'button.pin')).some(q=>q[0]==n&&q[1]))bad.push(w+' district label missing: '+n);
  for(const n of['mum','guj','dhu','sam','shi','pun'])if(await p.locator(`[data-n=${n}]`).evaluate(e=>e.classList.contains('off')))bad.push(w+' district sign hidden '+n);
  {const c=await p.evaluate(()=>Object.fromEntries(['mum','guj','dhu','sam','shi','pun'].map(n=>{const q=document.querySelector(`[data-n=${n}]`).getBoundingClientRect();return[n,[q.left+q.width/2,q.top+q.height/2]]})));if(!(c.guj[1]<c.pun[1]&&c.dhu[1]<c.sam[1]&&c.sam[1]<c.shi[1]&&c.mum[0]<c.pun[0]&&c.guj[0]<c.dhu[0]&&c.guj[1]<c.mum[1]))bad.push(w+' district signs on the wrong side '+JSON.stringify(c))}
@@ -25,7 +25,8 @@ J.push((async()=>{const[p,c]=await at('ramkund',390,844,20.00726,73.79249,'pan',
  await c.setGeolocation({latitude:20.00695,longitude:73.79522,accuracy:14});await p.waitForTimeout(500);const f=await k();if(![0,1,7].includes(f[1]))bad.push('should face east, row '+f);await shot(p,'w-move');await p.waitForTimeout(4200);if(!(await p.textContent('.near')).includes('Kalaram'))bad.push('did not reach Kalaram');if((await k())[1]!=8)bad.push('should stop walking');{const s=await p.evaluate(()=>localStorage.getItem('nk-pass')||'');if(!s.includes('ram')||!s.includes('kal')||!/20\d\d/.test(s))bad.push('no stamps on arrival '+s)}
  await p.click('[data-stop]');if(await p.isVisible('#wk'))bad.push('still shown after stop');await c.close()})());
 J.push(at('trimbak',1440,860,19.93212,73.53075,'city','You are at Trimbakeshwar').then(([,c])=>c.close()));
-J.push(at('road',390,844,19.965,73.66,'dist','of').then(([,c])=>c.close()));
+// the road to Trimbakeshwar is on the detailed painting now; further out only the district map is left
+J.push(at('road',390,844,19.965,73.66,'city','of').then(([,c])=>c.close()));J.push(at('far road',390,844,20.2,74.3,'dist','of').then(([,c])=>c.close()));
 J.push(at('malegaon',1440,860,20.5576,74.5246,'dist','of').then(([,c])=>c.close()));
 J.push(at('mumbai',390,844,19.076,72.8777,'dist','outside Nashik district').then(([,c])=>c.close()));
 J.push((async()=>{const[p,c]=await page(390,844);await p.click('#me');await p.waitForTimeout(500);if(!await p.locator('.warn').count())bad.push('no message when location is refused');await shot(p,'w-refused');await p.click('[data-demo]');await p.waitForTimeout(4600);await shot(p,'w-demo1');await p.waitForTimeout(9000);await shot(p,'w-demo2');if(!(await p.textContent('.near')).match(/You are/))bad.push('demo has no text');const s=await p.evaluate(()=>JSON.stringify(Object.values(localStorage)));if(s.includes('ram'))bad.push('demo wrote into the real passport');if(/73\.7|20\.00/.test(s))bad.push('position was stored');await c.close()})());

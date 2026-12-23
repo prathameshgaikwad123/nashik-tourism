@@ -1,6 +1,6 @@
 /* Nightfall: lamps, diyas and strings of light added over the finished scene. Every lamp here also lights the walls and
    ground around it (night.py). Nothing here touches the random numbers of the day painting. */
-const LM=[],GND=document.createElement('canvas');GND.width=W*K;GND.height=H*K;const ge=GND.getContext('2d');ge.fillStyle='#000';ge.fillRect(0,0,GND.width,GND.height);ge.scale(K,K);ge.translate(-OX,0);
+const LM=[],GND=document.createElement('canvas');GND.width=W*K;GND.height=H*K;const ge=GND.getContext('2d');ge.fillStyle='#000';ge.fillRect(0,0,GND.width,GND.height);ge.scale(K,K);ge.translate(-OX,-OY);
 const FLAME=[1,.72,.30],BULB=[1,.80,.46],LAMPC=[1,.78,.46],COOL=[.55,.78,1];
 const wp=(M,x,y,z,dz=0)=>{const v=V(x,z,y).applyMatrix4(M);v.y+=dz;return v},sOf=M=>Math.hypot(M.elements[0],M.elements[1],M.elements[2]);
 /* k: what it is (for the browser's flicker), r: reach of the light, i: strength */
@@ -28,16 +28,16 @@ function nightfall(D){const n0=pos.length;
  if(window.nightPlace){for(const[x,y,z,r]of[[1089,868,24,26],[1076,862,10,18],[1102,862,10,18],[1162,900,10,32],[1142,884,8,20],[1182,884,8,20],[1322,936,28,34],[1310,924,56,24]])light(V(x,z,y/S),r,1,[1,.74,.40]);nightPlace();return}
  if(D){rope(DISTRICT,7);rope(TALUKA.Trimbakeshwar,4.6,'#ff8a3c');rope(NMC,4.6,'#ff8a3c');for(const l of roads)lampsOn(l,46,8,.42,inD);
   for(const l of[god])every(l,26,(x,y,a,t)=>{if(inD(x,y))diya(V(x,1,y/S),.6,'')});return}
- rope(CITY,6);rope(TRIMBAK,6);
- const land=(x,y)=>(inCity(x,y)||inTri(x,y))&&near(x,y,river)>40&&!(Math.abs(x-2205)<205&&Math.abs(y-900)<150);
- for(const k in RD)lampsOn(RD[k],72,19,1,land);for(const l of lanes)lampsOn(l,74,13,.9,land);lampsOn(AIR,72,19,1,()=>true);
+ rope(CITY,6);rope(TRI92,5);
+ const land=(x,y)=>(inCity(x,y)||town_(x,y))&&near(x,y,river)>40&&!(Math.abs(x-2205)<205&&Math.abs(y-900)<150);
+ for(const k in RD)lampsOn(RD[k],k=='trimbak'?86:72,19,1,k=='trimbak'?()=>true:land);for(const l of lanes)lampsOn(l,74,13,.9,land);lampsOn(AIR,72,19,1,()=>true);
  // Ramkund: diyas on every step, bulbs along the garland, and flames up the two lamp towers
  {const{M,Z}=RK,A=330,B=232,sw=8.5,st=4.6;for(const i of[0,1,3,4]){const a=A/2-sw*(i+.45),b=B/2-sw*(i+.45),z=Z-(i+1)*st,n=Math.round(a/8.5),m=Math.round(b/8.5);for(let q=-n;q<=n;q++)for(const s of[-1,1])if((q+i)%2==0)diya(wp(M,q/n*a,s*b,z),.8);for(let q=1-m;q<m;q++)for(const s of[-1,1])if((q+i)%2==0)diya(wp(M,s*a,q/m*b,z),.8)}
   for(let i=-5;i<5;i++)for(let q=0;q<6;q++){const t=q/6;bulb(wp(M,i*33+t*33,119.5,Z+24-Math.sin(t*Math.PI)*8),1,.3)}
   for(const x of[-182,182]){for(let i=0;i<8;i++)for(let q=0;q<6;q++){const a=q/6*6.283;orb(wp(M,x+Math.cos(a)*8,132+Math.sin(a)*8,Z+13+i*8),1.7,[1,.8,.34])}for(let i=0;i<4;i++)light(wp(M,x,141,Z+14+i*18),32,.9,FLAME,'d')}
   for(const x of[-120,-60,0,60,120])light(wp(M,x,104,Z+16),52,.85,FLAME,'a')}
  // Kushavarta: diyas on the steps and along the roof of its gallery
- {const M=at(280,1292,-8,.8),Z=22;for(let i=0;i<4;i++){const a=88-9*(i+.45),b=84-9*(i+.45),z=Z-(i+1)*5,n=7-i;for(let q=-n;q<=n;q++)for(const s of[-1,1]){if((q+i)%2)continue;diya(wp(M,q/n*a,s*b,z),.85);if(Math.abs(q)<n)diya(wp(M,s*a,q/n*b,z),.85)}}
+ {const M=at(-510,1822,-8,.8),Z=22;for(let i=0;i<4;i++){const a=88-9*(i+.45),b=84-9*(i+.45),z=Z-(i+1)*5,n=7-i;for(let q=-n;q<=n;q++)for(const s of[-1,1]){if((q+i)%2)continue;diya(wp(M,q/n*a,s*b,z),.85);if(Math.abs(q)<n)diya(wp(M,s*a,q/n*b,z),.85)}}
   for(let q=-8;q<=8;q++){bulb(wp(M,q*13,-89,Z+29),1,.35);for(const s of[-1,1])if(q>-7&&q<5)bulb(wp(M,s*91,q*13-6,Z+29),1,.35)}for(const[x,y]of[[-60,-70],[60,-70],[-70,0],[70,0],[0,70]])light(wp(M,x,y,Z+12),44,.75,FLAME,'d')}
  // the river ghats of the old city
  for(let j=g0;j<g1;j++)for(const s of[-1,1])for(let k=0;k<3;k++)if((j*2+k)%3==0){const q=bank(j,s*(33+k*9));diya(V(q[0],3+k*4.6,q[1]/S),.9)}
@@ -48,15 +48,15 @@ function nightfall(D){const n0=pos.length;
  for(const[id,X,Y]of FIND)if(['tambat','rahad','jalebi','chai','misal','tulsi','film','cricket','kite','wedding','rickshaw','flowers','pind'].includes(id)){const z=id=='kite'?66:26;light(V(X-16,z,(Y+8)/S),46,.95,LAMPC);light(V(X+20,z,(Y+6)/S),40,.8,LAMPC)}
  // walls of the great temples
  const court=(M,a,b,y0,z,d=13)=>{for(let x=-a;x<=a;x+=d){bulb(wp(M,x,y0-b,z),1,.32);bulb(wp(M,x,y0+b,z),1,.32)}for(let y=-b+d;y<b;y+=d)for(const s of[-1,1])bulb(wp(M,s*a,y0+y,z),1,.32)};
- court(at(530,1330,-12,.84),124,131,14,37);court(at(2580,880,8,.92),117,122,11,33);court(at(2475,1105,-6,.74),92,83,7,26);
- for(const[X,Y,a,b]of[[530,1330,85,85],[2580,880,90,85],[2475,1105,55,55]])for(const[u,v]of[[-1,-1],[1,-1],[-1,1],[1,1],[0,1.1]])light(V(X+u*a,20,(Y+v*b*S)/S),60,.55,LAMPC);
+ court(at(-260,1860,-12,.84),124,131,14,37);court(at(2580,880,8,.92),117,122,11,33);court(at(2475,1105,-6,.74),92,83,7,26);
+ for(const[X,Y,a,b]of[[-260,1860,85,85],[2580,880,90,85],[2475,1105,55,55]])for(const[u,v]of[[-1,-1],[1,-1],[-1,1],[1,1],[0,1.1]])light(V(X+u*a,20,(Y+v*b*S)/S),60,.55,LAMPC);
  // torches of the akhada procession
  {const l=bez([[2590,1215],[2560,1150],[2580,1040],[2500,1005],[2425,995]]);for(let i=0;i<15;i++){const q=along(l,.05+i/15*.9),s=i%2?9:-9,v=V(q[0]+s,31,q[1]/S);orb(v,2.3,[1,.72,.26]);light(v.clone().add(V(0,-6,0)),30,.85,FLAME,'d')}}
  for(const x of[-70,-35,0,35,70])for(const y of[-22,26,52])light(wp(at(1930,1235,-4,.95),x,y,18),30,.75,LAMPC);
- for(const x of[-110,-70,-30,10,50,90])light(wp(at(2745,1700,-58,1),x,34,24),42,.8,LAMPC);for(const x of[-140,-90,-40,10,60,110])light(wp(at(2745,1700,-58,1),x,-52,22),34,.8,LAMPC);
+ for(const x of[-110,-70,-30,10,50,90])light(wp(at(2648,1652,122,1),x,34,24),42,.8,LAMPC);for(const x of[-140,-90,-40,10,60,110])light(wp(at(2648,1652,122,1),x,-52,22),34,.8,LAMPC);
  // dam, runway, camp and cave lamps
  {const M=at(1089,795,64,1);for(let i=-8;i<9;i++)for(const s of[-1,1])bulb(wp(M,i*11,s*11,42),1.1,.5)}
- {const f=(u,v)=>{const c=Math.cos(-.24),s=Math.sin(-.24);return V(3010+u*c-v*s,2,(175+(u*s+v*c)*S)/S)};for(let i=-9;i<10;i++)for(const s of[-1,1]){const v=f(i*20,s*28);orb(v,1.7,[.72,.88,1]);light(v,10,.6,COOL)}}
+ {const f=(u,v)=>{const c=Math.cos(-.24),s=Math.sin(-.24);return V(3213+u*c-v*s,2,(-61+(u*s+v*c)*S)/S)};for(let i=-9;i<10;i++)for(const s of[-1,1]){const v=f(i*20,s*28);orb(v,1.7,[.72,.88,1]);light(v,10,.6,COOL)}}
  for(const[x,y,r]of[[1830,1965,85],[1780,1955,60],[1890,1955,60],[1905,1735,60],[2680,1090,70],[2620,1190,70],[2760,1170,70],[2655,1735,80],[2560,1700,60]])light(V(x,24,y/S),r,.55,LAMPC);
 }
 const SHD=(f,u={})=>new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:u,vertexShader:'attribute vec3 em;varying vec3 vN,vP,vE;varying vec2 vU;void main(){vN=normal;vU=uv;vE=em;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:'varying vec3 vN,vP,vE;varying vec2 vU;uniform sampler2D t;void main(){'+f+'}'});
@@ -65,11 +65,11 @@ async function renderNight(k,TW,TH,D){const sn=pos.length;nightfall(D);
  const plane=new THREE.PlaneGeometry(W,H/S).rotateX(-Math.PI/2),tex=c=>{const t=new THREE.CanvasTexture(c);t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;return t},tA=tex(cv),tE=tex(GND);
  const passes={moon:null,alb:[new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),new THREE.MeshBasicMaterial({map:tA})],emi:[SHD('gl_FragColor=vec4(vE,1.);'),SHD('gl_FragColor=vec4(texture2D(t,vU).rgb,1.);',{t:{value:tE}})],
   nrm:[SHD('gl_FragColor=vec4(normalize(vN)*.5+.5,1.);'),SHD('gl_FragColor=vec4(.5,1.,.5,1.);')],hgt:[SHD('float h=clamp((vP.y+10.)/520.,0.,.9999)*255.;gl_FragColor=vec4(floor(h)/255.,fract(h),1.,1.);'),SHD('float h=(10./520.)*255.;gl_FragColor=vec4(floor(h)/255.,fract(h),0.,1.);')]};
- const cam=new THREE.OrthographicCamera(-W/2,W/2,H/2,-H/2,1,8000),c=V(W/2+OX,0,H/S/2);cam.position.copy(c).add(V(0,S,CO).multiplyScalar(3500));cam.lookAt(c);const out={};
+ const cam=new THREE.OrthographicCamera(-W/2,W/2,H/2,-H/2,1,8000),c=V(W/2+OX,0,MZ);cam.position.copy(c).add(V(0,S,CO).multiplyScalar(3500));cam.lookAt(c);const out={};
  for(const[aa,names]of[[true,['moon','alb','emi']],[false,['nrm','hgt']]]){const r=new THREE.WebGLRenderer({antialias:aa,preserveDrawingBuffer:true});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.setSize(TW,TH);r.setClearColor('#000');
-  for(const n of names){const sc=new THREE.Scene(),q=passes[n]||[new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),new THREE.MeshBasicMaterial({map:tA,color:'#4c5c9c'})],m=new THREE.Mesh(bg,q[0]),gr=new THREE.Mesh(plane,q[1]);gr.position.set(W/2+OX,-.2,H/S/2);sc.add(m,gr);r.shadowMap.enabled=n=='moon';
-   if(n=='moon'){r.shadowMap.type=THREE.PCFSoftShadowMap;m.castShadow=m.receiveShadow=true;const sh=new THREE.Mesh(plane,new THREE.ShadowMaterial({color:'#070a2a',opacity:.5}));sh.position.set(W/2+OX,.1,H/S/2);sh.receiveShadow=true;sc.add(sh);
+  for(const n of names){const sc=new THREE.Scene(),q=passes[n]||[new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),new THREE.MeshBasicMaterial({map:tA,color:'#4c5c9c'})],m=new THREE.Mesh(bg,q[0]),gr=new THREE.Mesh(plane,q[1]);gr.position.set(W/2+OX,-.2,MZ);sc.add(m,gr);r.shadowMap.enabled=n=='moon';
+   if(n=='moon'){r.shadowMap.type=THREE.PCFSoftShadowMap;m.castShadow=m.receiveShadow=true;const sh=new THREE.Mesh(plane,new THREE.ShadowMaterial({color:'#070a2a',opacity:.5}));sh.position.set(W/2+OX,.1,MZ);sh.receiveShadow=true;sc.add(sh);
     // moonlight comes from the other side of the sky, low and blue
-    sc.add(new THREE.HemisphereLight('#5a6cb4','#23204a',Math.PI*.55));const d=new THREE.DirectionalLight('#a9bdf5',Math.PI*.42);d.position.set(W/2+OX+1100,1350,H/S/2+420);d.target.position.copy(c);sc.add(d,d.target);d.castShadow=true;d.shadow.mapSize.set(8192,8192);Object.assign(d.shadow.camera,{left:-W/2-500,right:W/2+500,top:H/S/2+312,bottom:-H/S/2-312,near:100,far:5200});d.shadow.bias=-.0006;d.shadow.normalBias=1.2}
+    sc.add(new THREE.HemisphereLight('#5a6cb4','#23204a',Math.PI*.55));const d=new THREE.DirectionalLight('#a9bdf5',Math.PI*.42);d.position.set(W/2+OX+1100,1350,MZ+420);d.target.position.copy(c);sc.add(d,d.target);d.castShadow=true;d.shadow.mapSize.set(8192,8192);Object.assign(d.shadow.camera,{left:-W/2-500,right:W/2+500,top:H/S/2+312,bottom:-H/S/2-312,near:100,far:6400});d.shadow.bias=-.0006;d.shadow.normalBias=1.2}
    for(let y=0,i=0;y<H*k;y+=TH)for(let x=0;x<W*k;x+=TW,i++){cam.setViewOffset(W*k,H*k,x,y,TW,TH);r.render(sc,cam);r.shadowMap.autoUpdate=false;await window.keep(n,i,x,y,r.domElement.toDataURL('image/png'))}r.shadowMap.autoUpdate=true}r.dispose()}
  return LM.length}

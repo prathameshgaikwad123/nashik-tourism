@@ -153,21 +153,10 @@ Before launch: the site's headers must not switch off `geolocation`, `accelerome
 OpenStreetMap (gate at 20.1104, 73.8916; meets NH 60 at 20.0724, 73.9040). It is kept out of `RD` and `FL` so that nothing else in the painting moved.
 `WAY` in `page.html` draws the routes from the airport, the station and the bus stand to Ramkund along the painted roads; `check-ways-in.js` tests them.
 
-## Zooming between the three maps
-`setWorld` starts the next map with the same spot under the same point of the screen, at the matching size (`tie`), and fades it in over the old one, which
-keeps moving with it. City and district are tied by their borders; city and Panchavati by Ramkund, Kalaram Temple and Sita Gufa. The mouse wheel glides
-(`glideZoom`); a map pinched too small eases back (`settle`). `check-zoom.js` films the change and fails if anything jumps.
-
-## Positions
-Checked in December 2026 against OpenStreetMap. The city painting is stretched, but neighbours lie on their true side: Kapaleshwar and Kalaram east of Ramkund,
-Sita Gufa north-east of Kalaram, Kushavarta north-west of the Trimbakeshwar temple, Brahmagiri south-west, Phalke Smarak north of the caves, the station building
-on the city side of the track. The district and Panchavati maps are true to scale; a model may stand up to 4 km (district) from its spot so that it does not
-cover a road, a railway or a river. `check-truth.js` guards all this. Not confirmed: Talkuteshwar, All Religion Temple, Harangaon pillar, Bhivtas, and which
-of two temples is Goraram Mandir. Published distances for the airport differ (20 and 24 km), so the map says 20–24.
-
-## Forts
-`forts.js` draws the eight forts of the district map, each with its own outline, larger than life. What they were drawn from:
-- Dhodap, Galna (also a drawing of 1804), Hatgad, Ramshej, Malegaon: photographs on Wikimedia Commons, used only to study the shape. None is copied into the site.
-- Salher, Kanchana, Tringalwadi: written descriptions only (Durgbharari, Wikipedia, Trekshitiz and Outlook Traveller, read as search summaries). No photograph
-  could be opened, so their outlines need a look by someone who knows them.
-`LOOK` in `page.html` gives one line on how to recognise each fort.
+## One landscape
+The city painting (`layout.js`, 5000 x 3000 from -1200, -300) shows the country between Trimbakeshwar and Ozar at its true place, 92 px to the kilometre, with roads,
+rivers, lakes, taluka borders and railway taken from the district data (`FD` turns a district point into a city point). On the page the district lies under it
+all the time (`#wn` holds both, `SCX` and the others tie them): the city comes up out of the district as one zooms in (`layers`) and nothing goes away.
+`post.py` paints the country round the places paler; the edges of the pictures fade out (`soft` in `slice.py`). `night.py` works the large picture at 1.4.
+Only Ramkund and the temples round it are drawn larger than life. Panchavati is still a separate map that fades in, tied by Ramkund, Kalaram Temple and Sita Gufa.
+The mouse wheel glides (`glideZoom`). `check-zoom.js` films the change and fails if anything jumps or the district goes away.

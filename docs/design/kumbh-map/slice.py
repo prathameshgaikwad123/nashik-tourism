@@ -17,17 +17,21 @@ if D:
     for k,(x,y,w) in T.items():
         h=w*.62;J.append((m.crop([int(2*v) for v in(x-w/2,y-h/2,x+w/2,y+h/2)]).resize((640,397),3),'t-'+k,80))
 else:
-    J.append((m.resize((1367,760),3),'s',70));J.append((m.resize((3300,1835),3),'m',80))
+    # the edges fade out, so that the painting lies on the district map without a seam
+    import numpy as np
+    def soft(m):
+        W_,H_=m.size;f=300*W_/5000;r=lambda n:np.clip(np.minimum(np.arange(n),n-1-np.arange(n))/f,0,1);e=lambda t:t*t*(3-2*t);a=np.minimum(e(r(W_))[None,:],e(r(H_))[:,None]);q=m.convert('RGBA');q.putalpha(Image.fromarray((a*255).astype(np.uint8)));return q
+    J.append((soft(m.resize((1500,900),3)),'s',66));J.append((soft(m.resize((3500,2100),3)),'m',76));n4=soft(m.resize((5000,3000),3))
     for y in range(4):
-        for x in range(4):q=m.crop((x*2050,y*1140,x*2050+2050,y*1140+1140));J+=[(q.resize((1025,570),3),f'h{y}{x}',80),(q,f'../../print/h{y}{x}',90)]
-    T=dict(ramkund=(2205,905,500),kushavarta=(280,1278,330),trimbak=(530,1265,380),kalaram=(2580,810,430),sita=(2760,757,250),naro=(2475,1060,260),kapal=(2442,695,250),sadhu=(2675,1135,330),brahma=(270,1555,440),anjan=(705,1430,300),caves=(1830,1855,400),fall=(1500,880,230),dam=(940,740,440),sula=(950,1070,400),station=(2660,1640,400),bus=(1920,1215,360),air=(2990,190,430),procession=(2540,1000,300),road=(1590,1880,420),phalke=(1925,1690,300),artillery=(2296,1862,260),sarva=(2742,1245,240))
+        for x in range(4):J+=[(n4.crop((x*1250,y*750,x*1250+1250,y*750+750)),f'h{y}{x}',78),(m.crop((x*2500,y*1500,x*2500+2500,y*1500+1500)),f'../../print/h{y}{x}',90)]
+    T=dict(ramkund=(2205,905,500),kushavarta=(-510,1808,330),trimbak=(-260,1795,380),kalaram=(2580,810,430),sita=(2760,757,250),naro=(2475,1060,260),kapal=(2442,695,250),sadhu=(2675,1135,330),brahma=(-522,2085,440),anjan=(130,2020,360),caves=(1830,1855,400),fall=(1500,880,230),dam=(940,740,440),sula=(950,1070,400),station=(2660,1640,400),bus=(1920,1215,360),air=(3193,-46,430),procession=(2540,1000,300),road=(1590,1880,420),phalke=(1925,1690,300),artillery=(2296,1862,260),sarva=(2742,1245,240))
     for k,(x,y,w) in T.items():
-        x+=800
+        x+=1200;y+=300
         h=w*.62;J.append((m.crop([int(2*v) for v in(max(0,x-w/2),y-h/2,max(0,x-w/2)+w,y+h/2)]).resize((640,397),3),'t-'+k,80))
     for k,x,y in json.load(open('finds.json')):
-        x+=800;J.append((m.crop([int(2*v) for v in(x-78,y-66,x+78,y+38)]).resize((468,312),3),'f-'+k,80))
+        x+=1200;y+=300;J.append((m.crop([int(2*v) for v in(x-78,y-66,x+78,y+38)]).resize((468,312),3),'f-'+k,80))
 # print/ holds the full-quality art that is sold. It is ignored by git and belongs only in the private bucket.
 import os;os.makedirs('print',exist_ok=True)
 def sv(j):j[0].save(f'site/img/{j[1]}.webp',quality=j[2],method=5)
 with X(4) as e:list(e.map(sv,J))
-m.resize((1800,1450) if D else (1815,1009),3).save('ds.png' if D else 's.png')
+m.resize((1800,1450) if D else (1800,1080),3).save('ds.png' if D else 's.png')

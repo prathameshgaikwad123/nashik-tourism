@@ -1,6 +1,6 @@
 /* Painted map of Nashik and Trimbak. World px (X,Y) are picture positions on the ground; everything is modelled in 3D and lit once. */
 THREE.ColorManagement.enabled=false;
-const[W,OX,H]=window.DIM||[4100,-800,2280],EL=41*Math.PI/180,S=Math.sin(EL),CO=Math.cos(EL),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const[W,OX,H,OY=0]=window.DIM||[5000,-1200,3000,-300],EL=41*Math.PI/180,S=Math.sin(EL),CO=Math.cos(EL),V=(x,y,z)=>new THREE.Vector3(x,y,z);
 let sd=7;const R=()=>{sd=(sd*1664525+1013904223)%4294967296;return sd/4294967296},rr=(a,b)=>a+(b-a)*R(),pick=a=>a[Math.floor(R()*a.length)];
 const pos=[],nor=[],col=[];
 /* night: which faces shine. Kept apart from the picture's own random numbers, so the day painting never changes */

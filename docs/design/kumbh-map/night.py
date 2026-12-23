@@ -3,14 +3,18 @@ import json,sys,numpy as np
 from concurrent.futures import ThreadPoolExecutor as X
 from PIL import Image
 from scipy.ndimage import gaussian_filter as gf, gaussian_filter1d as g1, map_coordinates as mc
-A=(sys.argv[1:] or [''])[0];D=bool(A);T={'pan':'tnp','district':'tnd','':'tn'}[A];J=json.load(open(T+'/i.json'));k=J['k'];ox=J['ox'];W0,H0=(3600,2900) if D else (4100,2280);W,H=round(W0*k),round(H0*k)
+A=(sys.argv[1:] or [''])[0];D=bool(A);T={'pan':'tnp','district':'tnd','':'tn'}[A];J=json.load(open(T+'/i.json'));k=J['k'];ox=J['ox'];oy=J.get('oy',0);W0,H0=(3600,2900) if D else (5000,3000);W,H=round(W0*k),round(H0*k)
 S=np.sin(np.radians(41));C=np.cos(np.radians(41))
+# the large picture is worked at the size its pieces are cut from, or it would not fit in memory
+k0=k;K1=1.4 if not A and k>1.4 else k;W1,H1=round(W0*K1),round(H0*K1)
 def load(n):
     im=Image.new('RGB',(W,H))
     for i,(x,y) in enumerate(J['l']):im.paste(Image.open(f'{T}/{n}{i}.png').convert('RGB'),(x,y))
+    if K1!=k0:im=im.resize((W1,H1),{'hgt':0,'nrm':4}.get(n,3)) # heights must not be mixed, everything else may be
     return np.asarray(im)
 f=lambda a:a.astype(np.float32)/255
 moon,alb,emi,nrm,hgt=map(load,['moon','alb','emi','nrm','hgt'])
+k,W,H=K1,W1,H1
 h=(hgt[...,0].astype(np.float32)+hgt[...,1].astype(np.float32)/255)/255*520-10;solid=hgt[...,2]>127
 N=nrm.astype(np.float32)/127.5-1;alb=f(alb);emi=f(emi);moon=f(moon)
 # water: the blues of the river, the lake and the tanks
@@ -21,9 +25,9 @@ light=np.zeros((H,W,3),np.float32);lamps=J['lamps'];rows=np.array_split(np.arang
 def band(R):
     y0,y1=R[0],R[-1]+1
     for x,y,z,rad,i,cr,cg,cb,kind in lamps:
-        px=(x-ox)*k;py=(z*S-y*C)*k;q=rad*2.9*k;a=max(0,int(px-q));c=min(W,int(px+q)+1);u=max(y0,int(py-q*.95));v=min(y1,int(py+q*.95)+1)
+        px=(x-ox)*k;py=(z*S-y*C-oy)*k;q=rad*2.9*k;a=max(0,int(px-q));c=min(W,int(px+q)+1);u=max(y0,int(py-q*.95));v=min(y1,int(py+q*.95)+1)
         if a>=c or u>=v:continue
-        hh=h[u:v,a:c];wx=(np.arange(a,c,dtype=np.float32)/k+ox)[None];wz=(np.arange(u,v,dtype=np.float32)[:,None]/k+hh*C)/S
+        hh=h[u:v,a:c];wx=(np.arange(a,c,dtype=np.float32)/k+ox)[None];wz=(np.arange(u,v,dtype=np.float32)[:,None]/k+oy+hh*C)/S
         dx=x-wx;dy=y-hh;dz=z-wz;d2=dx*dx+dy*dy+dz*dz;R2=(rad*2.9)**2;w=np.clip(1-d2/R2,0,1)
         n=N[u:v,a:c];nl=(n[...,0]*dx+n[...,1]*dy+n[...,2]*dz)/np.sqrt(d2+1);e=i*w*w/(1+d2/(rad*rad))*(.30+.95*np.clip(nl,0,1))
         light[u:v,a:c]+=e[...,None]*np.array([cr,cg,cb],np.float32)

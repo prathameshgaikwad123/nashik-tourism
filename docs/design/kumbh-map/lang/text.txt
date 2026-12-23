@@ -1664,9 +1664,9 @@ Sadhugram
 साधुग्राम
 
 # source lines
-Purple lines: Nashik city limit, from the Municipal Corporation’s 2015 draft plan, and Trimbakeshwar taluka, at a smaller scale. Taluka and rivers © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Landmarks are enlarged. Houses, farms and people are drawn to show the kind of place it is, not each real building.
-जांभळ्या रेषा: नाशिक शहराची हद्द (महानगरपालिकेचा 2015 चा प्रारूप आराखडा) आणि लहान प्रमाणातील त्र्यंबकेश्वर तालुका. तालुका आणि नद्या © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. महत्त्वाची ठिकाणे मोठी दाखवली आहेत. घरे, शेते आणि माणसे परिसराची कल्पना देण्यासाठी काढली आहेत, प्रत्येक खरी इमारत नाही.
-बैंगनी रेखाएँ: नाशिक शहर की सीमा (महानगरपालिका की 2015 की प्रारूप योजना) और छोटे पैमाने पर त्र्यंबकेश्वर तालुका। तालुका और नदियाँ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। मुख्य स्थान बड़े दिखाए गए हैं। घर, खेत और लोग इलाके का अंदाज़ा देने के लिए बनाए गए हैं, हर असली इमारत नहीं।
+Purple lines: Nashik city limit, from the Municipal Corporation’s 2015 draft plan, and Trimbakeshwar taluka. Taluka and rivers © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Landmarks are enlarged. Houses, farms and people are drawn to show the kind of place it is, not each real building.
+जांभळ्या रेषा: नाशिक शहराची हद्द (महानगरपालिकेचा 2015 चा प्रारूप आराखडा) आणि त्र्यंबकेश्वर तालुका. तालुका आणि नद्या © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. महत्त्वाची ठिकाणे मोठी दाखवली आहेत. घरे, शेते आणि माणसे परिसराची कल्पना देण्यासाठी काढली आहेत, प्रत्येक खरी इमारत नाही.
+बैंगनी रेखाएँ: नाशिक शहर की सीमा (महानगरपालिका की 2015 की प्रारूप योजना) और त्र्यंबकेश्वर तालुका। तालुका और नदियाँ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। मुख्य स्थान बड़े दिखाए गए हैं। घर, खेत और लोग इलाके का अंदाज़ा देने के लिए बनाए गए हैं, हर असली इमारत नहीं।
 
 True to scale. Purple line: Nashik district. Orange lines: Nashik city limit and Trimbakeshwar taluka. District, talukas, rivers and roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Lower Godavari from Natural Earth. Landmarks are enlarged.
 नकाशा प्रमाणात आहे. जांभळी रेषा: नाशिक जिल्हा. केशरी रेषा: नाशिक शहराची हद्द आणि त्र्यंबकेश्वर तालुका. जिल्हा, तालुके, नद्या आणि रस्ते © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. खालची गोदावरी: Natural Earth. महत्त्वाची ठिकाणे मोठी दाखवली आहेत.

@@ -14,6 +14,8 @@ const trip=async(p,n)=>{const m=await p.seen(),r=await p.evaluate(()=>{const q=d
  for(const[a,to,X,Y,z,dy]of[['dist','city',1262,1938,.7,-90],['city','pan',2330,900,.9,-90],['pan','city',1500,1100,.4,90],['city','dist',2205,1000,.3,90]]){
   await p.evaluate(([X,Y,z])=>T.go(X,Y,z),[X,Y,z]).catch(()=>0);if(await p.evaluate(()=>T.w)!=a){await p.click(`[data-v=${a}]`);await p.waitForTimeout(1700);if(await p.locator('#map.tray').count())await p.click('#opt');await p.evaluate(([X,Y,z])=>T.go(X,Y,z),[X,Y,z])}
   await p.waitForTimeout(150);await p.mouse.move(cx,cy);await film(p,ax,ay);await wheelTo(p,ax,ay,dy,to,out&&`${n}-${a}-${to}-`);await p.waitForTimeout(900);await judge(p,n+' '+a+' to '+to,ax,ay);
-  await p.waitForFunction(()=>['wc','wd','wp'].filter(i=>!document.getElementById(i).hidden).length==1,null,{timeout:4000}).catch(()=>0);const v=await p.evaluate(()=>['wc','wd','wp'].filter(i=>!document.getElementById(i).hidden).length);if(v!=1)bad.push(`${n} ${v} maps left showing`)}};
+  await p.waitForFunction(()=>document.getElementById('wn').hidden!=document.getElementById('wp').hidden,null,{timeout:4000}).catch(()=>bad.push(n+' two landscapes left showing'));
+  // one landscape: at the change from district to city the district must still be there, and stay all round the city
+  if(to=='city'&&a=='dist'){const q=await p.evaluate(()=>({d:document.getElementById('wd').style.visibility,o:+document.getElementById('wc').style.opacity}));if(q.d=='hidden'&&q.o<1)bad.push(n+' the district went away')}}};
 await Promise.all([run('computer',1280,800,trip),run('phone',390,844,trip)].map(q=>q.catch(e=>bad.push(e.message.slice(0,300)))));
 console.log(bad.length?bad:'zoom fine');await b.close()})()
