@@ -136,4 +136,6 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 ## Direction beam and "this way" arrow (`ways/`)
 `ways/index.html` compares the painted versions of the beam (which way the phone faces) and the arrow (towards the chosen place). It is a design
 comparison only: nothing in `page.html` uses it until one is chosen. The map itself stays north up. Angles are drawn without the ground's flattening,
-so that the beam and the arrow stay true. The position and the distance are samples.
+so that the beam and the arrow stay true. The first set (diya, marigold, flag, rangoli) was turned down as too much.
+The plain set stands on the true-scale Panchavati map: distance and direction to Kalaram Temple agree with its coordinates to 0.1 m and 0.2 degrees. Only the
+visitor's own position is an example.
