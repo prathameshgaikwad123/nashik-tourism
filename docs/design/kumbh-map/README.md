@@ -91,3 +91,14 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 - Lettering on the painting is drawn by the page (`LET`), so it changes language too, also on posters.
 - Yatra One does not join Marathi letters when the page is marked as Marathi. Marathi therefore uses Baloo 2.
 - `node check-lang.js` walks every screen in both languages for missing text, leftover English and overflow, and tests the evening and the sound.
+
+## Panchavati map and the official list of places
+
+- `panchavati.js`, `geo-pan.js`, `panchavati.html`: Panchavati and the old city at one true scale (2.4 px to the metre). River, lanes, bridges and most
+  houses are OpenStreetMap data (ODbL 1.0, December 2026); houses in the gaps are filling. Build it like the others with `pan` as the argument:
+  `node render.js 2 pan`, `python3 post.py pan`, `python3 slice.py pan`; `node render-night.js 1.5 pan`, `python3 night.py pan`, `python3 slice-night.py`.
+- `node check-places.js`: every place on the owner's list from https://simhasthamahakumbh.maharashtra.gov.in/nearby-tourist-locations (read 23 December 2026)
+  can be found, has directions, and has a distance or a note.
+- Positions: OpenStreetMap; Talkuteshwar from the official Ghat Register. Approximate, and said so: Dutondya Maruti, All Religion Temple, Coin Museum, Dugarwadi.
+- No reliable position found, so listed without a pin: Vitthal, Nilkantheshwar, Murlidhar, Tilbhandeshwar, Katya Maruti, Panchmukhi Hanuman, Kapurthala
+  monuments (`PU` in `page.html`). Sources disagree about Nilkantheshwar. OpenStreetMap has a second "Sundar Narayan" and a second "Goraram"; confirm ours locally.

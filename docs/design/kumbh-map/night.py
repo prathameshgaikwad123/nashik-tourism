@@ -55,5 +55,5 @@ night=np.stack([mc(night[...,c],[yy+dy,xx+dx],order=1,mode='nearest') for c in r
 brush=(G((.7*k,5*k))*.5+G((2.2*k,1*k))*.35+G(14*k)*.6)[...,None];fine=G(.45*k)[...,None];q=1-pm
 night=night*(1+q*(brush*.040+fine*.020));night=np.where(pm>.985,P+bl*.65,night)
 # fade the last few steps into the plain night, so the picture has no visible edge
-ex=np.minimum(np.minimum(xx,W-1-xx),np.minimum(yy,H-1-yy))/k;ed=np.clip((ex-6)/60,0,1)[...,None];night=P+(night-P)*ed
+ex=np.minimum(np.minimum(xx,W-1-xx),np.minimum(yy,H-1-yy))/k;ed=(np.clip((ex-45)/210,0,1)**1.4 if A=='pan' else np.clip((ex-6)/60,0,1))[...,None];night=P+(night-P)*ed
 Image.fromarray(np.clip(night*255+.5,0,255).astype(np.uint8)).save({'pan':'pan-night.png','district':'district-night.png','':'map-night.png'}[A])
