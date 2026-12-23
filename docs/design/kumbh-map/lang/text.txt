@@ -2588,3 +2588,24 @@ The beam shows which way you face. Metal and big crowds can upset a phone’s co
 This phone is not giving us a compass, so we can’t show which way you face.
 या फोनमधून होकायंत्राची माहिती मिळत नाही, त्यामुळे तुम्ही कोणत्या दिशेला पाहत आहात ते दाखवता येत नाही.
 इस फ़ोन से कंपास की जानकारी नहीं मिल रही, इसलिए आप किस ओर देख रहे हैं यह नहीं दिखा सकते।
+
+# the way in from the airport, station and bus stand
+The way to Ramkund
+रामकुंडाकडे जाणारा मार्ग
+रामकुंड तक का रास्ता
+
+From the airport gate, a road runs about 5 km south to the Mumbai–Agra highway (NH 60). The highway brings you to Nashik, and the road goes on to Panchavati and Ramkund.
+विमानतळाच्या गेटपासून एक रस्ता सुमारे 5 किमी दक्षिणेला मुंबई–आग्रा महामार्गाला (NH 60) मिळतो. महामार्गाने तुम्ही नाशिकला पोहोचता आणि तिथून रस्ता पंचवटी आणि रामकुंडाकडे जातो.
+हवाई अड्डे के गेट से एक सड़क करीब 5 किमी दक्षिण में मुंबई–आगरा राजमार्ग (NH 60) से मिलती है। राजमार्ग से आप नाशिक पहुँचते हैं और वहाँ से सड़क पंचवटी और रामकुंड तक जाती है।
+
+The orange line follows the painted roads. Use Directions for the real streets.
+केशरी रेषा चित्रातील रस्त्यांवरून जाते. खऱ्या रस्त्यांसाठी “मार्ग दाखवा” वापरा.
+नारंगी रेखा चित्र की सड़कों पर चलती है। असली सड़कों के लिए “रास्ता देखें” इस्तेमाल करें।
+
+See the temples around Ramkund
+रामकुंडाजवळची मंदिरे पाहा
+रामकुंड के आसपास के मंदिर देखें
+
+Snan day parking on this road
+या रस्त्यावरील स्नान दिवसाचे पार्किंग
+इस सड़क पर स्नान दिवस की पार्किंग

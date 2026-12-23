@@ -35,14 +35,18 @@ g.lineCap='round';g.lineJoin='round';
 // what the houses must keep clear of: x, y, half width, half height
 const KEEP=[[2205,900,235,165],[2580,860,165,150],[2788,840,115,75],[2475,1090,105,85],[1985,775,90,95],[2680,1130,125,115],[1930,1225,150,60],[2230,1275,140,60],[1830,1800,215,190],[2040,1910,70,50],[2745,1680,150,130],[1502,880,80,55],[2600,585,150,45],[2560,2130,40,140],[2296,1870,75,50],[2742,1262,60,45],[1950,888,62,50],[1862,870,42,44],...CLEAR];
 const lanes=[[[2425,1010],[2330,1060],[2270,1170]],[[640,1290],[600,1450],[610,1610]],[[2090,1330],[2200,1300],[2272,1190]],[[2230,1370],[2290,1500],[2200,1600],[2000,1625],[1781,1621]],[[2570,1640],[2620,1664],[2684,1672]],[[2850,1000],[2700,1090],[2610,1190]],[[1690,1720],[1622,1850],[1700,1985],[1880,2002],[2010,1965]],[[2570,1640],[2480,1780],[2410,1850],[2345,1885]],[[1600,1300],[1678,1430],[1692,1570],[1710,1698]]].map(l=>bez(l));
+// the airport's own road: from its gate down to the Mumbai-Agra highway (NH 60), which is the road from Dhule. Not in RD or FL, so that nothing else moves
+const AIR=window.AIR=bez([[2912,318],[2950,352],[3040,392],[3112,446],[3183,516]]);
 const FL=[...Object.values(RD),...lanes];const free=(x,y,m)=>inCity(x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].every(d=>inCity(x+d[0]*m,y+d[1]*m*.7))&&!KEEP.some(k=>Math.abs(x-k[0])<k[2]+m*.5&&Math.abs(y-k[1])<k[3]+m*.5)&&near(x,y,river)>m+42&&near(x,y,rail)>m+16&&FL.every(l=>near(x,y,l)>m+8);
 const OLDT=[[2130,1345,2600,1640,-7],[1885,560,2520,770,5],[2690,880,2900,1010,-6],[1955,1045,2130,1200,-8],[1880,1370,2130,1560,-7]],ROWS=[];
 for(const[x0,y0,x1,y1,a]of OLDT){const cx=(x0+x1)/2,cy=(y0+y1)/2,w=(x1-x0)/2,h=(y1-y0)/2,c=Math.cos(a/57.3),s_=Math.sin(a/57.3);for(let v=-h/S;v<h/S;v+=66){let u=-w+rr(0,20),run=0;while(u<w){const wa=R()<.17,q=wa?rr(62,72):rr(34,50),X=cx+(u+q/2)*c-v*s_,Y=cy+((u+q/2)*s_+v*c)*S;if(free(X,Y,q*.52+2)){ROWS.push([X,Y,a+rr(-1.5,1.5),wa,q]);u+=q*.9;run++;if(run>4+R()*4){u+=20;run=0}}else{u+=12;run=0}}}}
 // the lanes themselves
 for(const[X,Y,a,w,q]of ROWS){const M=at(X,Y,a);g.fillStyle='#e6dcc6';g.beginPath();[[-q/2-9,-30],[q/2+9,-30],[q/2+9,42],[-q/2-9,42]].forEach((p,i)=>{const v=V(p[0],0,p[1]).applyMatrix4(M);i?g.lineTo(v.x,v.z*S):g.moveTo(v.x,v.z*S)});g.closePath();g.fill()}
 for(const l of lanes){path(l);g.strokeStyle='#cfcac0';g.lineWidth=17;g.stroke()}
+path(AIR);g.strokeStyle='#c4beb3';g.lineWidth=28;g.stroke();
 for(const k in RD){path(RD[k]);g.strokeStyle='#c4beb3';g.lineWidth=main(k)?28:21;g.stroke()}
 for(const l of lanes){path(l);g.strokeStyle='#f3f0e9';g.lineWidth=14.5;g.stroke()}
+path(AIR);g.strokeStyle='#f6f3ec';g.lineWidth=25;g.stroke();
 for(const k in RD){path(RD[k]);g.strokeStyle='#f6f3ec';g.lineWidth=main(k)?25:18.5;g.stroke()}
 for(const f of SPOTS){const[X,Y,rot]=f,s=.84,pt=[[-100,-48],[100,-48],[-100,48],[100,48],[0,0],[0,-50],[0,50]].map(p=>[X+p[0]*s*1.15,Y+p[1]*s*1.15]),c=pt.map(p=>inCity(...p)),d=pt.map(p=>inTri(...p));if(!c.every(v=>v==c[0])||!d.every(v=>v==d[0])||pt.some(p=>near(p[0],p[1],river)<62||near(p[0],p[1],DARNA)<40||near(p[0],p[1],rail)<40||FL.some(l=>near(p[0],p[1],l)<30)||KEEP.some(k=>Math.abs(p[0]-k[0])<k[2]&&Math.abs(p[1]-k[1])<k[3]))||FARMS.some(q=>Math.hypot(q[0]-X,(q[1]-Y)/S)<200))continue;FARMS.push([X,Y,rot])}
 for(const[X,Y,rot]of FARMS)farm(X,Y,rot,4,.84);
@@ -175,7 +179,7 @@ for(let i=0,n=0;i<4000&&n<26;i++){const v=pick([[430,800,110,130],[-90,960,120,6
 {const Q=[];for(let i=0;i<9000&&Q.length<120;i++){const X=rr(-780,880),Y=rr(225,2210);if(freeT(X,Y,28)&&clear(X,Y,HOUSES,72)&&clear(X,Y,TF,135)&&clear(X,Y,Q,92)){Q.push([X,Y]);grove(X,Y,2+Math.floor(R()*4),34,16)}}}
 // ---------- planting
 OF([[930,620,7,50,14,.4],[1150,610,5,30,16,.4],[960,340,9,70,16,.5]],-118,275).concat([[830,1240,7,30,16,.5],[1060,1240,7,20,16,.6],[2790,140,8,20,40,.6],[3180,260,10,40,20,.6],[3080,75,8,80,10,.6]]).forEach(q=>grove(...q));
-{const Q=[];for(let i=0;i<9000&&Q.length<64;i++){const X=rr(-770,3260),Y=rr(210,2230);if(inCity(X,Y)||inTri(X,Y)||[...CITY,...TRIMBAK].some((p,i)=>i%6==0&&Math.hypot(p[0]-X,p[1]-Y)<52)||near(X,Y,river)<70||near(X,Y,DARNA)<56||near(X,Y,rail)<46||FL.some(l=>near(X,Y,l)<38)||!clear(X,Y,FARMS,150)||!clear(X,Y,Q,118)||GRASS.some(p=>{const a=p.map(q=>q[0]),b=p.map(q=>q[1]);return X>Math.min(...a)-40&&X<Math.max(...a)+40&&Y>Math.min(...b)-34&&Y<Math.max(...b)+34})||Math.abs(X+640)<60&&Math.abs(Y-1740)<140)continue;Q.push([X,Y]);grove(X,Y,2+Math.floor(R()*4),38,16)}}
+{const Q=[];for(let i=0;i<9000&&Q.length<64;i++){const X=rr(-770,3260),Y=rr(210,2230);if(inCity(X,Y)||inTri(X,Y)||[...CITY,...TRIMBAK].some((p,i)=>i%6==0&&Math.hypot(p[0]-X,p[1]-Y)<52)||near(X,Y,river)<70||near(X,Y,DARNA)<56||near(X,Y,rail)<46||FL.some(l=>near(X,Y,l)<38)||!clear(X,Y,FARMS,150)||!clear(X,Y,Q,118)||GRASS.some(p=>{const a=p.map(q=>q[0]),b=p.map(q=>q[1]);return X>Math.min(...a)-40&&X<Math.max(...a)+40&&Y>Math.min(...b)-34&&Y<Math.max(...b)+34})||Math.abs(X+640)<60&&Math.abs(Y-1740)<140)continue;Q.push([X,Y]);const n=2+Math.floor(R()*4);grove(X-(near(X,Y,AIR)<62?130:0),Y,n,38,16)}}
 {const T=[];for(let i=0;i<6000&&T.length<190;i++){const X=rr(1140,3230),Y=rr(330,2140);if(!free(X,Y,34)||HOUSES.some(h=>Math.hypot(h[0]-X,(h[1]-Y)/S)<56)||T.some(q=>Math.hypot(q[0]-X,(q[1]-Y)/S)<62)||FIELDS.some(f=>Math.hypot(f[0]-X,(f[1]-Y)/S)<130))continue;T.push([X,Y]);grove(X,Y,1+Math.floor(R()*2.6),20,9)}}
 // trees along the main roads
 for(const k in RD){let e=1,q=0;const l=RD[k];for(let i=1;i<l.length;i++){q+=Math.hypot(l[i][0]-l[i-1][0],(l[i][1]-l[i-1][1])/S);if(q<92)continue;q=0;e=-e;const a=Math.atan2((l[i][1]-l[i-1][1])/S,l[i][0]-l[i-1][0]),X=l[i][0]-Math.sin(a)*27*e,Y=l[i][1]+Math.cos(a)*27*e*S;if((inCity(X,Y)||inTri(X,Y))&&near(X,Y,river)>52&&FL.every(m=>m==l||near(X,Y,m)>24)&&clear(X,Y,HOUSES,44)&&!KEEP.some(z=>Math.abs(X-z[0])<z[2]&&Math.abs(Y-z[1])<z[3]))tree(X,Y,.62,pick(['neem','rain','neem','rain','mango','gul','copper']))}}
@@ -195,3 +199,5 @@ for(const[x,y,a,c]of[[2100,1088,0,SAF],[2360,1200,30,'#f0b636'],[2610,1343,4,'#d
 {const M=at(2742,1262,-4,.8);box(M,0,6,0,104,60,7,'#d9ccbb');box(M,0,0,7,88,40,24,'#fbf3e4');for(let i=-3;i<4;i++)box(M,i*11.5,20.5,9,6.500,1.500,16,'#4a3b46');box(M,0,0,31,94,46,3,'#e8b25a');spire(M,0,-2,34,17,46,'#f0a35c',{n:13,mini:2});for(const q of[-1,1]){ball(M,q*31,0,39,11,q<0?'#8fc0a9':'#f3f0ea',.95);cyl(M,q*31,0,48,1.300,0,9,GOLD,6)}flag(M,44,10,7,40,'#f2f0ea',.8)}
 // by Ramkund: the pavilion and marble memorial at Gandhi Talav, and Dutondya Maruti by the river (positions approximate)
 maruti(at(1862,892,0,.62));pavilion(at(1934,905,0,.56));gandhi(at(1982,886,0,.56));
+// traffic on the airport road
+for(const[t,c,f]of[[.34,'#f2f0ea'],[.74,'#3a6fa8',1]]){const q=along(AIR,t);(f?bus:car)(q[0],q[1]+3,q[2],c,f?.8:.88)}

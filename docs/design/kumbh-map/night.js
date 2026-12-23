@@ -30,7 +30,7 @@ function nightfall(D){const n0=pos.length;
   for(const l of[god])every(l,26,(x,y,a,t)=>{if(inD(x,y))diya(V(x,1,y/S),.6,'')});return}
  rope(CITY,6);rope(TRIMBAK,6);
  const land=(x,y)=>(inCity(x,y)||inTri(x,y))&&near(x,y,river)>40&&!(Math.abs(x-2205)<205&&Math.abs(y-900)<150);
- for(const k in RD)lampsOn(RD[k],72,19,1,land);for(const l of lanes)lampsOn(l,74,13,.9,land);
+ for(const k in RD)lampsOn(RD[k],72,19,1,land);for(const l of lanes)lampsOn(l,74,13,.9,land);lampsOn(AIR,72,19,1,()=>true);
  // Ramkund: diyas on every step, bulbs along the garland, and flames up the two lamp towers
  {const{M,Z}=RK,A=330,B=232,sw=8.5,st=4.6;for(const i of[0,1,3,4]){const a=A/2-sw*(i+.45),b=B/2-sw*(i+.45),z=Z-(i+1)*st,n=Math.round(a/8.5),m=Math.round(b/8.5);for(let q=-n;q<=n;q++)for(const s of[-1,1])if((q+i)%2==0)diya(wp(M,q/n*a,s*b,z),.8);for(let q=1-m;q<m;q++)for(const s of[-1,1])if((q+i)%2==0)diya(wp(M,s*a,q/m*b,z),.8)}
   for(let i=-5;i<5;i++)for(let q=0;q<6;q++){const t=q/6;bulb(wp(M,i*33+t*33,119.5,Z+24-Math.sin(t*Math.PI)*8),1,.3)}

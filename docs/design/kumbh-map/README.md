@@ -147,3 +147,8 @@ reports a poor compass. Without a compass there is no beam and no turning arrow,
 which is stretched around Ramkund, the beam keeps its true angle to the pointer; pointing prefers the true-scale Panchavati map.
 `check-way.js` tests all of it with a pretend position and compass. Not tested: a real phone.
 Before launch: the site's headers must not switch off `geolocation`, `accelerometer`, `gyroscope` or `magnetometer` for this page.
+
+## The ways in
+`AIR` in `layout.js` is the airport's own road: gate, about 5 km south to the Mumbai-Agra highway (NH 60), which is the painted road from Dhule. It follows
+OpenStreetMap (gate at 20.1104, 73.8916; meets NH 60 at 20.0724, 73.9040). It is kept out of `RD` and `FL` so that nothing else in the painting moved.
+`WAY` in `page.html` draws the routes from the airport, the station and the bus stand to Ramkund along the painted roads; `check-ways-in.js` tests them.
