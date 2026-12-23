@@ -102,3 +102,16 @@ Serve `site/` (`python3 -m http.server 8123 -d site`) and open it. `site/img/` h
 - Positions: OpenStreetMap; Talkuteshwar from the official Ghat Register. Approximate, and said so: Dutondya Maruti, All Religion Temple, Coin Museum, Dugarwadi.
 - No reliable position found, so listed without a pin: Vitthal, Nilkantheshwar, Murlidhar, Tilbhandeshwar, Katya Maruti, Panchmukhi Hanuman, Kapurthala
   monuments (`PU` in `page.html`). Sources disagree about Nilkantheshwar. OpenStreetMap has a second "Sundar Narayan" and a second "Goraram"; confirm ours locally.
+
+## First screen, My snan day, search and help
+
+- One question on the first screen, four signboards (Snan day, Temples, Parking, Help) and a search. No tabs. Phone and desktop use the same screens;
+  on a phone they sit in a sheet over the map (low, middle, high) and the map choices, sound, evening and zoom are behind one button.
+- `mh()` is the height of the map that can be seen above the sheet. Use it, not `map.clientHeight`, to place anything on the map.
+- My snan day asks for a day, a bathing place and a way to come, then builds `stages()`: the page, the WhatsApp message and the picture all read from it.
+  Anything the Authority has not announced is drawn with a dashed ring. The plan is kept in the browser as `nk-plan`; a day that has passed is not offered.
+- Dates, parking and helplines are typed into this preview. The real page must read them from `data/`.
+- Toilets, water and first aid are not shown because the Authority has not published where they will be. Do not add guessed points.
+- `node check-plan.js` tests all of this, also before, on and after each date. `check-lib.js` holds what the check scripts share.
+- Outline check, 23 December 2026: our district and all 15 taluka borders were laid over the district map the owner downloaded from the Nashik government site.
+  The district overlaps by 98% and the taluka lines follow each other; the small differences are about as wide as the lines on that map.

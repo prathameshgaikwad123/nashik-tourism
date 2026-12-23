@@ -7,14 +7,6 @@ Snan day
 स्नान दिवस
 स्नान दिवस
 
-Places
-ठिकाणे
-स्थान
-
-Get here
-प्रवास
-यात्रा
-
 Family
 कुटुंब
 परिवार
@@ -112,17 +104,6 @@ Demo
 डेमो
 
 # snan day
-Plan your snan day
-स्नानाच्या दिवसाचे नियोजन करा
-अपने स्नान दिवस की योजना बनाएँ
-
-Pick a date, a bathing place and your road. The map shows where to park and which ghat is listed.
-तारीख, स्नानाचे ठिकाण आणि तुमचा रस्ता निवडा. गाडी कुठे लावायची आणि यादीत कोणता घाट आहे, हे नकाशावर दिसेल.
-तारीख, स्नान का स्थान और अपना रास्ता चुनें। नक्शा दिखाएगा कि गाड़ी कहाँ खड़ी करनी है और सूची में कौन सा घाट है।
-
-Amrut Snan date, 2027
-अमृत स्नानाची तारीख, 2027
-अमृत स्नान की तारीख, 2027
 
 Amrut Snan 2027
 अमृत स्नान 2027
@@ -176,26 +157,6 @@ Second Amrut Snan
 दुसरे अमृत स्नान
 दूसरा अमृत स्नान
 
-Third Amrut Snan, Nashik
-तिसरे अमृत स्नान, नाशिक
-तीसरा अमृत स्नान, नाशिक
-
-Third Amrut Snan, Trimbakeshwar
-तिसरे अमृत स्नान, त्र्यंबकेश्वर
-तीसरा अमृत स्नान, त्र्यंबकेश्वर
-
-People bathe at both places.
-दोन्ही ठिकाणी स्नान होते.
-दोनों स्थानों पर स्नान होता है।
-
-Only at Nashik.
-फक्त नाशिकमध्ये.
-केवल नाशिक में।
-
-Only at Trimbakeshwar.
-फक्त त्र्यंबकेश्वरमध्ये.
-केवल त्र्यंबकेश्वर में।
-
 Where will you bathe?
 तुम्ही कुठे स्नान करणार?
 आप कहाँ स्नान करेंगे?
@@ -215,14 +176,6 @@ Kushavarta side
 Which road are you driving in on?
 तुम्ही कोणत्या रस्त्याने येणार?
 आप किस सड़क से आ रहे हैं?
-
-Choose your road
-तुमचा रस्ता निवडा
-अपनी सड़क चुनें
-
-Or tap your city’s sign on the map.
-किंवा नकाशावरील तुमच्या शहराच्या फलकावर टॅप करा.
-या नक्शे पर अपने शहर के नाम पर टैप करें।
 
 Outer parking. Leave your car here.
 बाहेरील पार्किंग. गाडी इथे लावा.
@@ -1792,10 +1745,6 @@ The District Administration lists these too. We are still confirming where each 
 जिल्हा प्रशासनाच्या यादीत हीसुद्धा आहेत. प्रत्येक ठिकाणाची नेमकी जागा आम्ही अजून तपासत आहोत.
 ज़िला प्रशासन की सूची में ये भी हैं। हर एक की सही जगह हम अभी जाँच रहे हैं।
 
-Back to the Nashik map
-नाशिकच्या नकाशाकडे परत
-नाशिक के नक्शे पर वापस
-
 The Nashik District Administration lists this among the temples and monuments in and around Panchavati.
 नाशिक जिल्हा प्रशासनाच्या यादीत पंचवटी आणि परिसरातील मंदिरे व स्मारकांमध्ये याचा समावेश आहे.
 नाशिक ज़िला प्रशासन की सूची में पंचवटी और आसपास के मंदिरों व स्मारकों में यह शामिल है।
@@ -1991,3 +1940,373 @@ Gadge Maharaj Bridge
 200 m
 200 मी
 200 मी
+
+# first screen, my snan day, help and search
+
+What do you need?
+तुम्हाला काय हवे आहे?
+आपको क्या चाहिए?
+
+Search a temple, ghat or road
+मंदिर, घाट किंवा रस्ता शोधा
+मंदिर, घाट या सड़क खोजें
+
+Temple, ghat or road
+मंदिर, घाट किंवा रस्ता
+मंदिर, घाट या सड़क
+
+Temples
+मंदिरे
+मंदिर
+
+Parking
+पार्किंग
+पार्किंग
+
+Help
+मदत
+मदद
+
+Train, bus and air
+रेल्वे, बस आणि विमान
+रेल, बस और विमान
+
+Family card
+कुटुंबाचे कार्ड
+परिवार का कार्ड
+
+One meeting spot, if you get separated
+चुकामूक झाल्यास भेटण्याची एक जागा
+बिछड़ जाएँ तो मिलने की एक जगह
+
+Collect stamps and make a poster
+शिक्के जमवा आणि पोस्टर बनवा
+मुहरें जुटाएँ और पोस्टर बनाएँ
+
+My snan day
+माझा स्नान दिवस
+मेरा स्नान दिवस
+
+Our snan day
+आमचा स्नान दिवस
+हमारा स्नान दिवस
+
+Third Amrut Snan
+तिसरे अमृत स्नान
+तीसरा अमृत स्नान
+
+Which day will you bathe?
+तुम्ही कोणत्या दिवशी स्नान करणार?
+आप किस दिन स्नान करेंगे?
+
+This day is over
+हा दिवस होऊन गेला
+यह दिन बीत चुका है
+
+Nashik and Trimbakeshwar
+नाशिक आणि त्र्यंबकेश्वर
+नासिक और त्र्यंबकेश्वर
+
+Only at Nashik
+फक्त नाशिकला
+सिर्फ़ नासिक में
+
+Only at Trimbakeshwar
+फक्त त्र्यंबकेश्वरला
+सिर्फ़ त्र्यंबकेश्वर में
+
+These are the most crowded days of the Kumbh. The Authority advises choosing a quieter day if you can.
+कुंभातील हे सर्वात जास्त गर्दीचे दिवस आहेत. शक्य असल्यास कमी गर्दीचा दिवस निवडा, असा प्राधिकरणाचा सल्ला आहे.
+कुंभ में सबसे ज़्यादा भीड़ इन्हीं दिनों होती है। प्राधिकरण की सलाह है कि हो सके तो कम भीड़ वाला दिन चुनें।
+
+See all bathing dates
+स्नानाच्या सर्व तारखा पाहा (इंग्रजी)
+स्नान की सभी तारीखें देखें (अंग्रेज़ी)
+
+The Authority advises staying at one of the two and bathing there. The road between them can take several hours during the Mela.
+दोन्हीपैकी एका ठिकाणी राहून तिथेच स्नान करा, असा प्राधिकरणाचा सल्ला आहे. मेळ्याच्या काळात दोन्ही ठिकाणांमधील प्रवासाला अनेक तास लागू शकतात.
+प्राधिकरण की सलाह है कि दोनों में से एक जगह ठहरें और वहीं स्नान करें। मेले के दौरान दोनों जगहों के बीच के सफ़र में कई घंटे लग सकते हैं।
+
+How will you come?
+तुम्ही कसे येणार?
+आप कैसे आएँगे?
+
+I will already be there
+मी आधीच तिथे असेन
+मैं पहले से वहीं रहूँगा/रहूँगी
+
+Already there
+आधीच तिथे
+पहले से वहीं
+
+By car, on which road?
+गाडीने येणार? कोणत्या रस्त्याने?
+कार से आएँगे? किस सड़क से?
+
+Which road are you driving in on? You can also tap your city’s sign on the map.
+तुम्ही कोणत्या रस्त्याने गाडी घेऊन येणार? नकाशावरील तुमच्या शहराच्या पाटीवरही टॅप करू शकता.
+आप किस सड़क से गाड़ी लेकर आएँगे? मानचित्र पर अपने शहर के बोर्ड पर भी टैप कर सकते हैं।
+
+To Nashik, Ramkund side
+नाशिकला, रामकुंडाकडे
+नासिक, रामकुंड की ओर
+
+To Trimbakeshwar, Kushavarta side
+त्र्यंबकेश्वरला, कुशावर्ताकडे
+त्र्यंबकेश्वर, कुशावर्त की ओर
+
+Nashik, Ramkund side
+नाशिक, रामकुंड परिसर
+नासिक, रामकुंड की ओर का क्षेत्र
+
+Trimbakeshwar, Kushavarta side
+त्र्यंबकेश्वर, कुशावर्त परिसर
+त्र्यंबकेश्वर, कुशावर्त की ओर का क्षेत्र
+
+Use this for my snan day
+माझ्या स्नान दिवसासाठी हे वापरा
+इसे मेरे स्नान दिवस के लिए चुनें
+
+Choose another road
+दुसरा रस्ता निवडा
+दूसरी सड़क चुनें
+
+Tomorrow
+उद्या
+कल
+
+Today
+आज
+आज
+
+{0} days to go
+आणखी {0} दिवस
+{0} दिन बाकी
+
+Send on WhatsApp
+व्हॉट्सॲपवर पाठवा
+व्हाट्सऐप पर भेजें
+
+Save as a picture
+चित्र म्हणून जतन करा
+तस्वीर के रूप में सहेजें
+
+If you get separated
+चुकामूक झाली तर
+अगर बिछड़ जाएँ
+
+Meet at {0}.
+इथे भेटा: {0}.
+यहाँ मिलें: {0}।
+
+Phones can stop working in a crowd. Agree on one meeting spot before you leave.
+गर्दीत फोन बंद पडू शकतात. निघण्यापूर्वी भेटण्याची एक जागा ठरवा.
+भीड़ में फ़ोन काम करना बंद कर सकते हैं। निकलने से पहले मिलने की एक जगह तय कर लें।
+
+Open our family card
+आमचे कुटुंबाचे कार्ड उघडा
+हमारे परिवार का कार्ड खोलें
+
+Choose a family meeting spot
+कुटुंबाच्या भेटीची जागा निवडा
+परिवार के मिलने की जगह चुनें
+
+Take with you
+सोबत काय घ्याल
+साथ क्या रखें
+
+An identity card, and your medicines with the prescription
+ओळखपत्र आणि डॉक्टरांच्या चिठ्ठीसह तुमची औषधे
+पहचान पत्र, और डॉक्टर की पर्ची के साथ आपकी दवाएँ
+
+A card in every child’s and elder’s pocket: name, a relative’s number, where you are staying
+प्रत्येक लहान मुलाच्या आणि ज्येष्ठाच्या खिशात एक कार्ड: नाव, नातेवाइकाचा नंबर, राहण्याचे ठिकाण
+हर बच्चे और बुज़ुर्ग की जेब में एक कार्ड: नाम, किसी रिश्तेदार का नंबर, ठहरने की जगह
+
+Water, a charged phone and very little luggage
+पाणी, चार्ज केलेला फोन आणि अगदी कमी सामान
+पानी, चार्ज किया हुआ फ़ोन और बहुत कम सामान
+
+Shoes that grip: the ghat steps can be wet and slippery
+न घसरणारी पादत्राणे: घाटाच्या पायऱ्या ओल्या आणि निसरड्या असू शकतात
+न फिसलने वाले जूते-चप्पल: घाट की सीढ़ियाँ गीली और फिसलन भरी हो सकती हैं
+
+Change my plan
+माझी योजना बदला
+मेरी योजना बदलें
+
+Day
+दिवस
+दिन
+
+Bathing place
+स्नानाचे ठिकाण
+स्नान की जगह
+
+How I come
+मी कसा/कशी येणार
+मैं कैसे आऊँगा/आऊँगी
+
+Get down here. Extra trains are planned, but no timetable is out yet.
+इथे उतरा. जादा गाड्यांचे नियोजन आहे, पण वेळापत्रक अजून आलेले नाही.
+यहाँ उतरें। अतिरिक्त रेलगाड़ियों की योजना है, पर समय-सारणी अभी नहीं आई है।
+
+Get down here. Trimbakeshwar is about 37–39 km away by road.
+इथे उतरा. त्र्यंबकेश्वर इथून रस्त्याने सुमारे 37–39 किमी आहे.
+यहाँ उतरें। त्र्यंबकेश्वर यहाँ से सड़क से लगभग 37–39 किमी है।
+
+Bus from the station
+स्थानकावरून बस
+स्टेशन से बस
+
+Buses from the railway stations are reported to be planned. Routes and times are not announced yet.
+रेल्वे स्थानकांवरून बस सोडण्याचे नियोजन असल्याचे वृत्त आहे. मार्ग आणि वेळा अजून जाहीर झालेल्या नाहीत.
+ख़बरों के अनुसार रेलवे स्टेशनों से बसें चलाने की योजना है। मार्ग और समय अभी घोषित नहीं हुए हैं।
+
+Your bus stop
+तुमचा बसथांबा
+आपका बस स्टॉप
+
+Ask your bus operator where the bus will stop on the snan day. Vehicles are kept away from the ghats that day.
+स्नानाच्या दिवशी बस कुठे थांबेल, ते बस चालवणाऱ्यांना विचारा. घाटांजवळ वाहने नेता येणार नाहीत.
+स्नान के दिन बस कहाँ रुकेगी, यह बस वालों से पूछ लें। घाटों के पास वाहन नहीं जा सकेंगे।
+
+Walk to the ghats
+घाटाकडे चालत जा
+घाट तक पैदल जाएँ
+
+Vehicles are kept away from the ghats on snan days, so plan to walk the last part.
+स्नानाच्या दिवशी वाहने घाटांपासून दूर ठेवली जातात, त्यामुळे शेवटचा टप्पा चालण्याची तयारी ठेवा.
+स्नान के दिनों में वाहन घाटों से दूर रखे जाते हैं, इसलिए आख़िरी हिस्सा पैदल चलने की तैयारी रखें।
+
+Go where the police send you
+पोलीस सांगतील तिथे जा
+पुलिस जहाँ भेजे, वहीं जाएँ
+
+They may direct you to a different ghat from the one you planned.
+तुम्ही ठरवलेल्या घाटाऐवजी ते तुम्हाला दुसऱ्या घाटावर पाठवू शकतात.
+वे आपको आपके तय किए घाट के बजाय किसी दूसरे घाट पर भेज सकते हैं।
+
+Go back the same way
+त्याच मार्गाने परत जा
+उसी रास्ते से लौटें
+
+Note the name and number of your parking before you leave it.
+गाडी लावल्यावर निघण्यापूर्वी पार्किंगचे नाव आणि क्रमांक लिहून घ्या.
+गाड़ी खड़ी करके निकलने से पहले पार्किंग का नाम और नंबर लिख लें।
+
+Leave the ghat after your bath
+स्नानानंतर घाट सोडा
+स्नान के बाद घाट छोड़ दें
+
+Others are waiting for your place. Follow the way out that is marked.
+इतर लोक तुमच्या जागेची वाट पाहत आहेत. बाहेर जाण्याच्या खुणांनुसार चला.
+दूसरे लोग आपकी जगह का इंतज़ार कर रहे हैं। बाहर जाने के निशानों पर चलें।
+
+Plans can change. Check before you leave:
+नियोजन बदलू शकते. निघण्यापूर्वी तपासा:
+योजना बदल सकती है। निकलने से पहले जाँच लें:
+
+Call for any emergency
+कोणत्याही आपत्कालीन वेळी फोन करा
+किसी भी आपात स्थिति में फ़ोन करें
+
+Ambulance
+रुग्णवाहिका
+एम्बुलेंस
+
+Child helpline
+मुलांसाठी हेल्पलाइन
+बच्चों की हेल्पलाइन
+
+Women’s helpline
+महिला हेल्पलाइन
+महिला हेल्पलाइन
+
+Health advice
+आरोग्य सल्ला
+स्वास्थ्य सलाह
+
+Fire
+अग्निशमन
+अग्निशमन
+
+Disaster control room
+आपत्ती नियंत्रण कक्ष
+आपदा नियंत्रण कक्ष
+
+Numbers from the Kumbh Mela Authority’s official FAQ.
+हे क्रमांक कुंभमेळा प्राधिकरणाच्या अधिकृत प्रश्नोत्तरांतून घेतले आहेत.
+ये नंबर कुंभ मेला प्राधिकरण के आधिकारिक प्रश्नोत्तर से लिए गए हैं।
+
+If you are lost
+तुम्ही हरवला असाल तर
+अगर आप खो गए हैं
+
+Show me where I am
+मी कुठे आहे ते दाखवा
+मैं कहाँ हूँ, दिखाएँ
+
+Police, volunteers and help desks at the Mela are there to help. Ask the nearest one.
+मेळ्यातील पोलीस, स्वयंसेवक आणि मदत कक्ष तुमच्या मदतीसाठी आहेत. जवळच्यांना विचारा.
+मेले में पुलिस, स्वयंसेवक और सहायता केंद्र आपकी मदद के लिए हैं। सबसे पास वाले से पूछें।
+
+Toilets, water and first aid
+शौचालय, पाणी आणि प्रथमोपचार
+शौचालय, पानी और प्राथमिक उपचार
+
+The Authority has not published where these will be. We will not guess. They will be on this map when it does.
+ही ठिकाणे कुठे असतील हे प्राधिकरणाने अजून जाहीर केलेले नाही. आम्ही अंदाज लावणार नाही. जाहीर झाल्यावर ती या नकाशावर दिसतील.
+ये जगहें कहाँ होंगी, यह प्राधिकरण ने अभी नहीं बताया है। हम अंदाज़ा नहीं लगाएँगे। घोषणा होने पर ये इस मानचित्र पर दिखेंगी।
+
+Parking, to Nashik
+पार्किंग, नाशिकला येताना
+पार्किंग, नासिक आते समय
+
+Parking, to Trimbakeshwar
+पार्किंग, त्र्यंबकेश्वरला येताना
+पार्किंग, त्र्यंबकेश्वर आते समय
+
+The way from here
+इथून येण्याचा मार्ग
+यहाँ से आने का रास्ता
+
+Nothing on this map matches that.
+या नकाशावर असे काही सापडले नाही.
+इस मानचित्र पर ऐसा कुछ नहीं मिला।
+
+Search on Google Maps
+गूगल मॅप्सवर शोधा
+गूगल मैप्स पर खोजें
+
+People often look for
+लोक नेहमी शोधतात
+लोग अक्सर खोजते हैं
+
+Maps, sound and lights
+नकाशे, आवाज आणि दिवे
+मानचित्र, आवाज़ और रोशनी
+
+Pull up or down
+वर किंवा खाली ओढा
+ऊपर या नीचे खींचें
+
+Sound
+आवाज
+आवाज़
+
+Evening
+संध्याकाळ
+शाम
+
+Closer
+जवळून
+पास से
+
+Farther
+लांबून
+दूर से
+
+Full map
+पूर्ण नकाशा
+पूरा मानचित्र
