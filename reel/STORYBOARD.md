@@ -1,32 +1,35 @@
-# NashikTourism.com reel: storyboard, version 3, "The Dot"
+# NashikTourism.com reel: "The Dot"
 
-30 s, 1080x1920, 30 fps, 96 BPM. One shape, four colours, words that act. No screen recordings.
+30 s, 1080x1920, 30 fps, 100 BPM: one beat is exactly 18 frames, so every landing sits on a frame and on a drum. One shape, four colours, words that act. No screen recordings.
 **Idea:** the dot of "कुठे?" (where?) becomes the dot of ".com". The question every family asks on Sunday, answered by the website.
 
-Rules: orange belongs to the dot alone. Purple, marigold and cream do everything else. Full colour appears only inside the dot, when it opens onto the site's own map.
-Lettering: Poppins Black, three offset layers. Every scene opens as a circle from where the dot lands.
+Rules: orange belongs to the dot (and the sun in the logo). Purple, marigold and cream do everything else. Full colour appears only when the dot opens onto the site's own map.
+Things arrive on the beat, they do not start on it. The dot follows gravity and never stalls. The map is one unbroken camera move. Frames are averaged from several moments (motion blur).
 
-| Time | The dot is | The word acts | Text |
+| Beats | Time | The dot is | Text |
 |---|---|---|---|
-| 0-2.5 | the dot of the question mark, then it falls off | leans and looks around | रविवारी कुठे जायचं? |
-| 2.5-3.75 | tarri in a misal bowl | shivers with heat | झणझणीत / Misal |
-| 3.75-5 | one grape, then a bunch | sways | द्राक्षं / Vineyards |
-| 5-6.25 | a ball hopping up the letters | is the staircase | TREK |
-| 6.25-7.5 | floats on the river | is the wave | गोदावरी |
-| 7.5-10 | swallows every word, lands as the dot of .com | shrinks into one place | सगळं एका ठिकाणी / NashikTourism.com |
-| 10-17.5 | a map pin, then a window onto the real map, then the traveller on the route | draws itself along the road | हा घ्या रस्ता! / Station to Ramkund |
-| 17.5-20 | hops 1, 2, 3 | numbers bounce, the day fills in | किती दिवस? |
-| 20-22.5 | the sun over the ghat | drops in like a splash | 2 ऑगस्ट 2027 / First Amrut Snan |
-| 22.5-25 | a stop light | slams to a halt | थांबा! / Check before you go. |
-| 25-30 | the dot of .com again, then still | holds | logo / NashikTourism.com / Plan your Nashik trip |
+| 0-4 | 0-2.4 | the dot of the question mark | रविवारी कुठे जायचं? |
+| 4-6 | 2.4-3.6 | tarri in a misal bowl | झणझणीत / Misal |
+| 6-8 | 3.6-4.8 | one grape, then a bunch | द्राक्षं / Vineyards |
+| 8-10 | 4.8-6 | climbs the letters | TREK |
+| 10-12 | 6-7.2 | floats on the river | गोदावरी |
+| 12-16 | 7.2-9.6 | swallows every word, lands in the address | सगळं एका ठिकाणी / NashikTourism.com |
+| 16-20 | 9.6-12 | a pin and a window onto the map; the full dhol pathak enters | हा घ्या रस्ता! |
+| 20-24 | 12-14.4 | the traveller on the route | स्टेशन ते रामकुंड / Follow the line. |
+| 24-28 | 14.4-16.8 | waits at Ramkund | Tap a place. / आता मराठीतही! |
+| 28-32 | 16.8-19.2 | hops 1, 2, 3 | किती दिवस? |
+| 32-36 | 19.2-21.6 | the sun over the ghat | 2 ऑगस्ट 2027 / First Amrut Snan |
+| 36-40 | 21.6-24 | the dot of "!"; the music stops too | थांबा! / Check before you go. |
+| 40-44 | 24-26.4 | bounces to the sun of the logo, then to .com | logo / NashikTourism.com / Plan your Nashik trip |
+| 44-50 | 26.4-30 | still | |
 
 Map data: "© OpenStreetMap contributors" stays on screen in the map scene. The Marathi needs a native reader's check.
 
 ## Sound
-Music and four effects were made by the owner in ElevenLabs. They are kept out of this public repository (`audio/` is ignored): put `music`, `bounce`, `pop`, `whoosh`, `bell` as 48 kHz stereo WAV in `audio/`.
-The track is exactly 96 BPM. Started from its first downbeat, its lift falls on 10.0 s (the map opens) and its last hit on 26.875 s (the dot lands in .com).
+`dot/music.py` writes the score: an original dhol-tasha piece, synthesised from drum, string and bell models (no samples), scored to the beats above.
+The owner's ElevenLabs bounce, pop and whoosh sit on the dot's landings; those files are kept out of this public repository (`audio/`: 48 kHz stereo WAV).
 
 ## Run
-From the repository root: `python3 -m http.server 8123`, then in `reel/`: `npm install`, `node dot/render.js 0 900 0.5 renders/film-silent.mp4` (use 1 for full size),
-`python3 dot/mix.py`, loudness to -14 LUFS with FFmpeg `loudnorm`, then join picture and sound. `node dot/at.js out.png 0 100 ...` shows single frames.
+From the repository root: `python3 -m http.server 8123`, then in `reel/`: `npm install`, `python3 dot/music.py` (numpy, scipy), `node dot/render.js 0 900 1 renders/film-silent.mp4 8`
+(size, then blur samples), `python3 dot/mix.py`, loudness with FFmpeg `loudnorm`, then join picture and sound. `node dot/at.js out.png 0 100 ...` shows single frames.
 Font: Poppins, SIL Open Font License.
