@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../fonts/fonts.css"><style>*{margin:0}#stage{position:relative;width:1080px;height:1920px;overflow:hidden}svg{position:absolute}svg text{font-family:Poppins}#grain{position:absolute;inset:0;background:url(grain.png);opacity:.6}</style><div id="stage"></div><script src="art.js"></script><script>
+(async()=>{await Promise.all([700,800,900].map(w=>document.fonts.load(`${w} 90px Poppins`,'नाशिक कुठे? N')));await document.fonts.ready;
+let b=rec(-30,-30,1140,1980,P);const cx=790,cy=1290;[[980,P2],[760,'#6B4C94'],[560,'#97698F'],[400,'#CC8A56'],[278,M]].forEach(([r,c])=>b+=cir(cx,cy+240,r,c));
+b+=pth('M-30 1580L90 1510H230L300 1560L470 1552L560 1505H720L820 1560L1110 1550V1980H-30Z',P2);
+b+=shikhara(196,1720,170,262,D,P2,0)+shikhara(312,1720,90,180,P,P3,0)+chhatri(408,1720,104,P,D,M3)+wada(-60,1720,170,200,P,D,D,M)+rec(148,1656,96,66,D)+pth('M172 1720V1688q24 -28 48 0V1720Z',M)+rec(-30,1716,1140,280,C2)+[0,1,2,3].map(i=>rec(-30,1716+i*62,1140,18,C)).join('');
+const s=205,k='कुठे',a='फिरायचं',f=940/(wide(a,1000,800)+520)*1000,X=70+wide(a,f,800)+f*.02,y3=1176;let t=txt('नाशिकमध्ये',70,618,940/wide('नाशिकमध्ये',1000,800)*1000*.98,C,800)+txt(k,70,862,s,M,800)+txt(a,70,y3,f,C,800)+hook(X,y3,f,C);const q=socket(X,y3,f);
+t+=txt('NashikTourism',70,1330,64,C,800)+cir(70+wide('NashikTourism',64,800)+13,1324,9,O)+txt('com',70+wide('NashikTourism',64,800)+27,1330,64,C,800);
+document.getElementById('stage').innerHTML=svg(`<g filter="url(#rough)">${b}</g>${t}`)+'<div id="grain"></div>'+svg(cir(q[0],q[1]+8,q[2]*1.25,O));document.title='ok'})()</script>

@@ -1,8 +1,0 @@
-@import "../fonts/fonts.css";
-*{box-sizing:border-box;margin:0;padding:0}body{background:#000}
-#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:#F2A71B}
-.a{position:absolute}.sc{position:absolute;inset:0;overflow:hidden}
-.k{position:absolute;white-space:nowrap;font-weight:900;line-height:1;letter-spacing:.012em}.k.dv{letter-spacing:0}.k span{display:inline-block;will-change:transform}
-.lb{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:64px;letter-spacing:-.02em}
-.top{z-index:10;pointer-events:none}.pn{position:absolute;display:flex;align-items:center;white-space:nowrap;background:#FCFAF7;color:#2D1B69;border-radius:60px;padding:14px 34px;font-weight:700;font-size:46px;line-height:1.2;letter-spacing:-.02em;box-shadow:0 9px 0 #2D1B69}
-.pn::after{content:"";position:absolute;left:50%;bottom:-20px;margin-left:-18px;border:18px solid transparent;border-bottom:0;border-top-color:#2D1B69}
