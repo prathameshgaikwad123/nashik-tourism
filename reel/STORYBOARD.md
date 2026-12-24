@@ -1,6 +1,6 @@
 # एका टिंबाची गोष्ट (the story of a little dot)
 
-NashikTourism.com reel, 24.5 s, 1080x1920, rendered at 60 fps, 120 BPM (49 beats). Status: style frames approved; first 8 seconds approved; full film animated (silent). **Now under review: smoother motion and the "4D" pop-out test (misal, map).** Music and sound come next.
+NashikTourism.com reel, 25 s, 1080x1920, rendered at 60 fps, 120 BPM (50 beats). Status: style frames approved; first 8 seconds approved; full film animated (silent). **Now under review: smoother motion and the "4D" pop-out test (misal, map).** Music and sound come next.
 
 - **Goal:** share it. A Nashikkar sends it to the friend who keeps asking where to go in Nashik.
 - **Audience:** the Nashikkar everyone asks. **Metaphor:** the dot that began the question becomes part of the answer.
@@ -37,7 +37,7 @@ Film: `python3 dot2/bake.py` (after any change to `film.js` or `part2.js`), `nod
 shows single moments, `node dot2/check.js` lists the fastest moments; stretch and size must change gradually there.
 
 ## Smoothness
-- The table above and the contact list below use the scene clock of the 22 s version. `WARP` in `film.js` says when each moment really happens; fast hops get about 1.5 times more frames, so the film is 24.5 s.
+- The table above and the contact list below use the scene clock of the 22 s version. `WARP` in `film.js` says when each moment really happens; fast hops get about 1.5 times more frames, so the film is 25 s.
 - `bake.py` eases the dot's contact point, size and shape over time, so it swells into a landing and never snaps. The TREK camera follows a time-averaged path and does not stop between hops.
 
 ## Pop-out ("4D") moments
