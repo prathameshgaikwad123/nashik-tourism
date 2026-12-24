@@ -8,7 +8,7 @@ const steps=(()=>{const s=[[1010,520],[1062,500],[1118,466],[1174,420],[1262,330
 const W7=()=>{let far=pth('M-60 1010V930L40 846H130L170 900L300 916L330 880H470L520 930H1140V1010Z',P2)+rec(-60,1000,1200,1100,P2);for(const[x,w,k]of[[560,60,54],[640,44,80],[-10,66,46],[62,48,70]])far+=rec(x,986-k,w,k+20,P)+poly([[x-6,986-k],[x+w+6,986-k],[x+w-4,970-k],[x+4,970-k]],P);far+=shikhara(152,990,74,150,P,P2,0);
  const r=rnd(12);for(let i=0;i<34;i++)r();let rip='';for(let i=0;i<30;i++)rip+=rec(r()*1080,1004+i*17,40+r()*150,5,P2,3);
  const town=wada(930,1010,240,300,P,D,D,M)+shikhara(780,1010,270,560,D,P2,0)+shikhara(652,1010,130,262,P,P3,0)+rec(700,900,170,112,D)+pth('M744 1012V950q41 -44 82 0V1012Z',M)+chhatri(566,1036,132,P,D,M3);
- return G('far7',ink('a7f',far))+cir(0,0,142,O,'id="set7"')+G('water7',rec(-100,984,1300,1100,P)+G('rip7',rip))+G('ref7','')+G('town7',G('flags7','')+ink('a7t',town))+G('ghat7',ink('a7s',steps)+txt('गोदाघाट',724,1246,60,P,800)+`<g id="sitA">${sitter(566,1186,1.02,P3,M,1)}</g><g id="sitB">${sitter(672,1186,.95,P2,M3,0)}</g>`+G('diya',''))};
+ return G('far7',ink('a7f',far))+cir(0,0,142,O,'id="set7"')+G('water7',rec(-100,984,1300,1100,P)+G('rip7',rip))+G('ref7','')+G('naav7','')+G('town7',G('flags7','')+ink('a7t',town))+G('ghat7',ink('a7s',steps)+txt('गोदाघाट',724,1246,60,P,800)+G('birds','')+G('diya',''))};
 // 8 the lanes
 const LZ=1.42,Lm=([x,y])=>[(x-1290)*LZ,(y-640)*LZ],Ls=p=>'M'+p.map(q=>Lm(q).map(f1).join(' ')).join('L'),J=[571,423];
 const HS=HOUSES.map(([x,y,s,t])=>{const[a,b]=Lm([x,y]);return{a,b,z:Math.min(s*LZ*.94,120),t,d:Math.hypot(a-J[0],b-J[1])}});
@@ -56,9 +56,11 @@ const play2=f=>{let d=null;
  // the town comes up like stage scenery, each layer with its own weight
  if(f>=258&&f<333){const go=in2(U(f,316,327.6)),yy=(a,b)=>1300*(1-out(U(f,a,b)));T('far7',`translate(0 ${yy(259,280)*.7+go*500})`);T('water7',`translate(0 ${yy(260,280)})`);T('town7',`translate(0 ${yy(263,284)+go*1500})`);T('ghat7',`translate(${go*1500} ${yy(266,286)})`);
   at('water7',{opacity:1});at('rip7',{transform:`translate(${f1(Math.sin(f*.05)*10)} 0)`,opacity:1-nite});
-  $('flags7').innerHTML=wave(780,349,95,f)+wave(652,699,44,f,.62);
-  T('sitB',`rotate(${-7*io(U(f,296,308))} 672 1186)`);T('sitA',`rotate(${2.5*io(U(f,299,309))} 566 1186)`);
-  $('diya').innerHTML=[[420,1330,0],[508,1338,2]].map(([x,y,p])=>ell(x,y,30,11,M2)+g(`translate(${x} ${y-6}) skewX(${f1(6*Math.sin(f*.31+p))}) scale(1 ${f1(10+Math.sin(f*.47+p))/10})`,flame(0,0,26))).join('');
+  $('flags7').innerHTML=wave(780,349,95,f);
+  // pigeons on the steps: each nods now and then, never together. The naav drifts in with the water and leaves to the left as the sun goes
+  {const nod=(a,b)=>[a,b].reduce((q,t)=>q+Math.sin(Math.PI*U(f,t,t+7))**2,0);$('birds').innerHTML=pigeon(546,1176,1.04,1,.45*nod(290,309))+pigeon(660,1176,.94,-1,.45*nod(299,340),P3,P2)+pigeon(908,1120,.88,-1,nod(304,340));
+   T('naav7',`translate(${f1(-900*in2(U(f,315,327)))} ${f1(1300*(1-out(U(f,260,280))))})`);$('naav7').innerHTML=naav(196+.55*(f-284),1108+2*Math.sin(f*.12),.92,f*.16)}
+  $('diya').innerHTML=[[462,1274,0],[552,1274,2]].map(([x,y,p])=>lamp(x,y,6*Math.sin(f*.31+p),1+.1*Math.sin(f*.47+p))).join('');
   // the sun goes under; its reflection pulls itself together
   const sink=in2(U(f,316,327));at('set7',{cx:SUN[0],cy:SUN[1]+sink*320,r:SUN[2]});vis('set7',f>=316);
   const pull=io(U(f,318,328)),grow=U(f,272,288),CC=[400,1160],R=54;let h='';if(f<328)REF.forEach((o,i)=>{const e=(i-8)/8.6*R,sh=Math.sin(f*.12+o.p)*(9+i*.7),w=mix(o.w*(1+.12*Math.sin(f*.09+o.p*2))*out(cl(grow*2.2-i*.07)),Math.sqrt(R*R-e*e),pull),x=mix(SUN[0]+o.dx+sh,CC[0],pull),y=mix(o.y,CC[1]+e,pull),q=mix(o.h,R/8,pull);if(w>1)h+=rec(x-w,y-q/2*pull,w*2,q,O,mix(8,2,pull))});T('ref7','');$('ref7').innerHTML=h;

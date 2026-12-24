@@ -25,3 +25,14 @@ const wada=(x,b,w,h,c,c2,hole,lit)=>{let o=rec(x,b-h,w,h,c)+poly([[x-w*.07,b-h],
 const sitter=(x,y,s,c,h,wrap)=>g(`translate(${x} ${y}) scale(${s})`,pth('M-46 0C-56 -58 -34 -104 0 -106C34 -104 56 -58 46 0Z',c)+cir(0,-126,24,D)+(wrap?pth('M-29 -128C-32 -164 32 -164 29 -128C12 -140 -12 -140 -29 -128Z',h)+cir(20,-146,9,h):cir(0,-112,13,D))+(wrap?'':lin('M-28 -92C-6 -58 16 -30 42 -14',h,11)));
 const svg=(h,z='')=>`<svg width="1080" height="1920" viewBox="0 0 1080 1920" ${z}><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.6"/></filter></defs>${h}</svg>`;
 const flame=(x,b,s)=>pth(`M${x} ${b}c${-s*.5} 0 ${-s*.42} ${-s*.6} 0 ${-s*1.15}c${s*.42} ${s*.55} ${s*.5} ${s*1.15} 0 ${s*1.15}Z`,M3);
+// river birds of the ghat: a pigeon standing on (x,y), beak to the right; nod 0..1 dips the head to peck
+const pigeon=(x,y,s,dir,nod,c=P2,w=P3)=>g(`translate(${f1(x)} ${f1(y)}) scale(${f1(s*dir*100)/100} ${s})`,lin('M-3 -16V-2M9 -16V-2M-3 -2h8M9 -2h8',M2,3.5)+g(`rotate(${f1(nod*44)} 4 -16)`,
+ pth('M-72 -13L-68 -25C-46 -40 -26 -58 -8 -66C2 -72 6 -80 10 -88H34C36 -76 46 -66 45 -46C43 -22 22 -11 0 -12C-22 -12 -44 -18 -72 -13Z',c)+pth('M10 -88C8 -78 2 -71 -8 -66C6 -56 30 -56 44 -58C42 -70 36 -78 34 -88Z',D)+cir(23,-93,12.5,D)+pth('M34 -97L46 -91L34 -88Z',M2)+cir(27,-95,2.6,C)
+ +pth('M14 -52C-4 -58 -26 -46 -58 -22C-30 -16 4 -20 14 -36C18 -42 18 -49 14 -52Z',w)+lin('M-20 -44L-30 -22M-6 -49L-13 -20',D,4.5)));
+// a wooden naav with its boatman at the oar; (x,y) is the middle of the waterline
+const naav=(x,y,s,row)=>{const a=Math.sin(row)*7;return g(`translate(${f1(x)} ${f1(y)}) scale(${s})`,
+ pth('M-150 -34C-104 -14 96 -14 152 -44C138 -4 104 16 58 18H-74C-114 16 -138 -4 -150 -34Z',D)+lin('M-150 -35C-104 -15 96 -15 152 -45',M,8)+lin('M-128 -8C-88 10 88 10 128 -14',P2,5)+lin('M-104 26H-22M8 32H92M-40 42H22',P3,4)
+ +g(`rotate(${f1(a*.5)} 30 -20)`,pth('M2 -20C-4 -52 6 -84 32 -88C58 -86 64 -52 62 -20Z',C)+pth('M8 -22C6 -34 40 -44 74 -30L78 -19H8Z',C2)+cir(33,-105,16,'#7D4A35')+pth('M15 -109L20 -126L48 -124L50 -109Z',C)+lin('M22 -70L-8 -52L-26 -56','#7D4A35',9))
+ +g(`rotate(${f1(a)} -10 -30)`,lin('M8 -62L-92 26',M2,7)+ell(-98,31,24,8,M2,-41)))};
+// clay lamp: bowl, rim, oil and a flame that leans with sw degrees and breathes with k
+const lamp=(x,y,sw,k)=>g(`translate(${x} ${y})`,pth('M-34 -20C-30 2 22 4 40 -22Z',M2)+ell(2,-21,37,7,M)+ell(-2,-21,26,4,M2)+g(`translate(20 -22) skewX(${f1(sw)}) scale(1 ${f1(k*100)/100})`,pth('M0 4C-22 4 -20 -24 0 -50C20 -24 22 4 0 4Z',M2)+pth('M0 1C-12 1 -11 -15 0 -31C11 -15 12 1 0 1Z',M3)));
