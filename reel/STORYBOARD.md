@@ -1,36 +1,36 @@
-# NashikTourism.com reel: "The Dot"
+# एका टिंबाची गोष्ट (the story of a little dot)
 
-30 s, 1080x1920, 30 fps, 100 BPM: one beat is exactly 18 frames, so every landing sits on a frame and on a drum. One shape, four colours, words that act. No screen recordings.
-**Idea:** the dot of "कुठे?" (where?) becomes the dot of ".com". The question every family asks on Sunday, answered by the website.
+NashikTourism.com reel, 22 s, 1080x1920, 30 fps, 120 BPM (one beat = 15 frames). Status: **style frames, waiting for the owner's approval. No animation yet.**
 
-Rules: orange belongs to the dot (and the sun in the logo). Purple, marigold and cream do everything else. Full colour appears only when the dot opens onto the site's own map.
-Things arrive on the beat, they do not start on it. The dot follows gravity and never stalls. The map is one unbroken camera move. Frames are averaged from several moments (motion blur).
+- **Goal:** share it. A Nashikkar sends it to the friend who keeps asking where to go in Nashik.
+- **Audience:** the Nashikkar everyone asks. **Metaphor:** the dot that began the question becomes part of the answer.
+- **Rules:** orange belongs to the dot. Flat inks, screen-print grain, no glow, no 3D. Words live in the scene (menu card, crate, step, street sign). Poppins for both scripts, always crisp.
+  Movement needs a reason; no repeated bounce; blur only on fast movement (at least 16 samples).
 
-| Beats | Time | The dot is | Text |
+| Frame | Time | What happens | Words |
 |---|---|---|---|
-| 0-4 | 0-2.4 | the dot of the question mark | रविवारी कुठे जायचं? |
-| 4-6 | 2.4-3.6 | tarri in a misal bowl | झणझणीत / Misal |
-| 6-8 | 3.6-4.8 | one grape, then a bunch | द्राक्षं / Vineyards |
-| 8-10 | 4.8-6 | climbs the letters | TREK |
-| 10-12 | 6-7.2 | floats on the river | गोदावरी |
-| 12-16 | 7.2-9.6 | swallows every word, lands in the address | सगळं एका ठिकाणी / NashikTourism.com |
-| 16-20 | 9.6-12 | a pin and a window onto the map; the music drops | हा घ्या रस्ता! |
-| 20-24 | 12-14.4 | the traveller on the route | स्टेशन ते रामकुंड / Follow the line. |
-| 24-28 | 14.4-16.8 | waits at Ramkund | Tap a place. / आता मराठीतही! |
-| 28-32 | 16.8-19.2 | hops 1, 2, 3 | किती दिवस? |
-| 32-36 | 19.2-21.6 | the sun over the ghat | 2 ऑगस्ट 2027 / First Amrut Snan |
-| 36-40 | 21.6-24 | the dot of "!"; the music stops too | थांबा! / Check before you go. |
-| 40-44 | 24-26.4 | bounces to the sun of the logo, then to .com | logo / NashikTourism.com / Plan your Nashik trip |
-| 44-50 | 26.4-30 | still | |
+| 1 | 0-1 | Empty cream. A friend's message, then a second one | भाऊ, नाशिकमध्ये कुठे फिरायचं? / आणि Google कर म्हणू नकोस |
+| 2 | 1-2 | Close-up: the dot looks around and escapes the question mark | |
+| 3 | 2-3.8 | Sinks into the misal, pause, shoots out | मिसळ पाव |
+| 4 | 3.8-5.5 | Hides among the grapes, a grape moves, caught | नाशिकची द्राक्षं |
+| 5 | 5.5-7.5 | T easy, R higher, E barely, misses K, pause | TREK |
+| 6 | 7.5-8 | Dramatic leap; the camera pulls back to the Pandavleni hill | TREK |
+| 7 | 8-10 | The dot is the sun over the ghats; almost still | गोदाघाट |
+| 8 | 10-12.5 | Lost in the lanes; left, back, right; freeze and silence from 12 s | पण जायचं कसं? |
+| 9 | 12.5-14 | Lands on Ramkund; the paper map unfolds | |
+| 10 | 14-17.5 | One tap on the site's real walk, five stops | पंचवटी पायी |
+| 11 | 17.5-20 | Becomes the dot of the address | NashikTourism.com / चला, नाशिक फिरूया! |
+| 12 | 20-22 | The address is the chat reply; the next friend asks; the dot jumps to the new question | loop to frame 1 |
 
-Map data: "© OpenStreetMap contributors" stays on screen in the map scene. The Marathi needs a native reader's check.
+## Checked on the live map (24 December 2026)
+- "पंचवटी पायी" (Temples tab) shows five numbered stops: Ramkund, Kapaleshwar, Kalaram, Sita Gufa, Naroshankar. Label names, order and line match the site. The film button is a larger drawing of that list entry.
+- Not shown, because the site does not offer it or it would mislead: parking at Ramkund (parking covers Kumbh arrival roads only) and walking times or distances (the site gives only a straight-line total).
+- Trimbakeshwar's closure and the snan date go in the caption.
+- "© OpenStreetMap contributors" stays on frames 8 to 10 (`data/lanes.js` holds the real lanes).
 
 ## Sound
-The owner turned down the first ElevenLabs track and a dhol-tasha score. `dot/styles.py` writes three modern candidates for the same film: `funk`, `afro`, `hiphop` (original, synthesised, no samples).
-Marks every score must hit: drop at beat 16, silence at 36, last hit at 44. The owner's ElevenLabs bounce, pop and whoosh sit low on the dot's landings; those files are kept out of this public
-repository (`audio/`: 48 kHz stereo WAV).
+Marimba, plucked strings, wood, soft bass and silence. No dholki, tabla or bansuri: the owner turned down traditional music. Must hit: silence 12-12.5, payoff 12.5, last landing 19-20, a small open ending that loops.
 
 ## Run
-From the repository root: `python3 -m http.server 8123`, then in `reel/`: `npm install`, `python3 dot/styles.py funk` (numpy, scipy), `node dot/render.js 0 900 1 renders/film-silent.mp4 8`
-(size, then blur samples), `python3 dot/mix.py funk`, loudness with FFmpeg `loudnorm`, then join picture and sound. `node dot/at.js out.png 0 100 ...` shows single frames.
-Font: Poppins, SIL Open Font License.
+From the repository root: `python3 -m http.server 8123`. In `reel/`: `npm install`, `node dot2/shot.js renders/v3 1` (all frames; add numbers for single ones), `dot2/board.html` is the overview.
+`dot/` is the earlier 30 s version, kept until this one replaces it. Font: Poppins, SIL Open Font License.
