@@ -1,48 +1,38 @@
-const f=new URLSearchParams(location.search).get('f'),S=document.getElementById('stage');
-const J=u=>fetch(u).then(r=>r.json());
-const glow=(w,l,{r=26,a=.5,box=[0,0,1080,1920]}={})=>{const c=el('canvas','abs',w.root,'left:0;top:0;mix-blend-mode:screen');c.width=1080;c.height=1920;const g=c.getContext('2d');for(const[x,y,t]of l){const p=w.at(x,y);if(p.x<-40||p.x>1120||p.y<box[1]||p.y>1960)continue;const R=r*w.c.s*p.k*(t==2?1.5:1),q=g.createRadialGradient(p.x,p.y,0,p.x,p.y,R);q.addColorStop(0,`rgba(255,214,140,${a})`);q.addColorStop(.25,`rgba(255,160,60,${a*.45})`);q.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=q;g.fillRect(p.x-R,p.y-R,2*R,2*R)}w.root.insertBefore(c,w.over);return c};
-const fog=(p,css)=>el('div','abs',p,'inset:0;background:'+css);
-const logo=(p,s)=>{const i=el('img','abs',p,s);i.src='../nashiktourism/logo-nav-320.webp';return i};
-const I={search:'<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg>',book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 6q-4-2.500-9-2v14q5-.5 9 2 4-2.500 9-2V4q-5-.5-9 2zM12 6v14"/></svg>',tick:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 13l5 5L20 6"/></svg>'};
-const homeUI=()=>`<div style="position:absolute;inset:0;width:412px;height:900px;background:linear-gradient(180deg,#5a4a86 0,#43246e 20%,#2f1048 48%,#2a0f42 100%)"></div>
-<div style="position:absolute;left:0;top:0;width:412px;height:280px;overflow:hidden;-webkit-mask:linear-gradient(#000 35%,transparent)"><img src="../nashiktourism/kumbh-mela-2027/map/img/t-p-ghat.webp" style="width:600px;margin-left:-90px;opacity:.0"></div>
-<div class="nav"><img src="../nashiktourism/logo-nav-320.webp"><span style="flex:1"></span><span style="margin-right:22px;height:24px">${I.search}</span><svg width="26" height="26" viewBox="0 0 26 26"><path d="M1 5h24M1 13h24M1 21h24"/></svg></div>
-<div style="position:absolute;left:16px;right:16px;top:150px"><div class="eyb">Independent · verified · current</div>
-<div style="margin-top:14px;border-left:3px solid #E8A030;padding-left:11px;font:800 33px/1.06 Montserrat;letter-spacing:-.03em;color:#fff;white-space:nowrap">The <span class="gr">Nashik–<br>Trimbakeshwar<br>Simhastha Kumbh<br>Mela</span>: what you need<br>to know, right now.</div>
-<div style="margin:16px 0 18px 12px;font:400 15.5px/1.45 Lato;color:rgba(255,255,255,.88)">Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela — and Nashik beyond it. Every fact with its source and the date we last checked it.</div>
-<div class="btn g">${I.book} Kumbh Mela 2027 guide &nbsp;→</div><div class="btn o" style="margin-top:9px">Nashik to Trimbakeshwar distance &nbsp;→</div>
-<div style="margin-top:12px;height:54px;background:#fff;border-radius:99px;display:flex;align-items:center;padding:0 6px 0 15px;font:400 16px Lato;color:#6b6b83"><span style="flex:1;white-space:nowrap;overflow:hidden">What are you looking for in Nashik?</span><span class="btn g" style="height:42px;border-radius:99px;padding:0 15px">Search</span></div>
-<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Kumbh parking</span><span class="chip">Kumbh 2027 dates</span><span class="chip">Kumbh accommodation</span></div></div>`;
-(async()=>{const PINS=await J('data/pins.json'),WAY=(await J('data/way.json'))[0],L=await J('../nashiktourism/kumbh-mela-2027/map/img/lights.json');
-const pn=(w,i,x,y,o={})=>pin(w,x,y,{name:PINS[i].t,svg:PINS[i].svg,pc:(PINS[i].pc.match(/--pc: (#\w+)/)||[])[1],...o});
-const nightSky='linear-gradient(180deg,#120a33 0,#24135a 14%,#4a2470 24%,#93406a 31%,#d8743f 36%,#f0a350 39%)';
-const route=(w,pts,z=1)=>{const d='M'+pts.map(a=>w.at(...a)).map(a=>a.x.toFixed(1)+' '+a.y.toFixed(1)).join('L'),r=el('div','abs');r.style.inset=0;r.innerHTML=`<svg width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#3a1a0055" stroke-width="${32*z}" transform="translate(0 7)"/><path d="${d}" stroke="#fff" stroke-width="${26*z}"/><path d="${d}" stroke="#e2560f" stroke-width="${12*z}" stroke-dasharray="${3*z} ${26*z}"/></svg>`;w.over.append(r)};
-const scrim=(a,b=.0)=>fog(S,`linear-gradient(180deg,rgba(26,15,64,${a}) 0,rgba(45,27,105,${a*.85}) 18%,rgba(45,27,105,0) 40%),linear-gradient(0deg,rgba(26,15,64,${b}),rgba(26,15,64,0) 26%)`);
-if(f=='1'||f=='5'){const e=f=='5';fog(S,nightSky);hills(S,e?520:540,['#7a3f74','#4b2862','#22134c']);
- const w=await new World(S,{night:1}).load();w.cam(e?{x:2230,y:1080,s:.72,tilt:46,fy:1390,P:1500}:{x:2320,y:1000,s:1.16,tilt:42,fy:1300,P:1500}).draw({fogA:1.2,fogB:e?1.72:1.62,fogC:[.2,.11,.33]});glow(w,L,{a:e?.2:.16,r:e?34:30,box:[0,e?900:860]});
- scrim(.35,.7);
- if(!e){txt(S,'नाशिक,<br>एका ठिकाणी.','dv',262,'font-size:152px;left:40px;right:40px;white-space:nowrap;text-shadow:0 6px 44px #120a33aa');txt(S,'All of Nashik. One place.','sub',676,'font-size:56px;color:#ffe6bd;text-shadow:0 2px 24px #120a33')}
- else{const c=el('div','abs',S,'left:350px;top:286px;width:380px;height:300px;border-radius:44px;background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(255,255,255,.9) 55%,rgba(236,230,255,.94));box-shadow:0 24px 60px #120a3366,inset 0 2px 0 #fff');logo(c,'left:46px;top:28px;width:288px');
-  txt(S,'NashikTourism.com','h',638,'font-size:95px;left:20px;right:20px;letter-spacing:-.035em;text-shadow:0 4px 40px #120a33cc');txt(S,'Plan your Nashik trip','sub',766,'font-size:56px;color:#ffd58f;text-shadow:0 2px 24px #120a33')}}
-if(f=='2'){fog(S,'linear-gradient(180deg,#3a2382,#8b5a8e 14%,#f0a868 27%,#ffdca6 33%)');hills(S,470,['#c08f96','#8f7a88','#7c8a66']);
- const w=await new World(S).load();w.cam({x:2260,y:1130,s:.74,tilt:44,rot:4,fy:1290}).draw({fogB:1.75});scrim(.95,.55);
- txt(S,'NashikTourism.com','h',286,'font-size:95px;left:20px;right:20px;letter-spacing:-.035em;text-shadow:0 4px 30px #1A0F4088');txt(S,'Nashik’s independent travel guide','sub',404,'font-size:48px;color:#ffd58f;text-shadow:0 2px 20px #1A0F40');
- const p=el('div','phone',S,'left:196px;top:536px;width:688px;height:1450px;transform:perspective(2200px) rotateY(-10deg) rotateX(6deg) rotateZ(1.5deg)');const s=el('div','scr',p);const u=el('div','ui',s,'transform:scale('+656/412+')');u.innerHTML=homeUI()}
-if(f=='3'){fog(S,'linear-gradient(180deg,#2D1B69 0,#5b3a86 14%,#e9a06a 28%,#ffd9a0 34%)');hills(S,500,['#c08f96','#8f7a88','#7c8a66']);
- const w=await new World(S).load();w.cam({x:2420,y:1290,s:.98,tilt:42,rot:-4,fy:1290}).draw({fogB:1.72});
- const q=WAY.slice(1).split('L').map(a=>a.split(' ').map(Number)),n=Math.round(q.length*.74);route(w,q.slice(0,n));
- const g=w.at(...q[n-1]);el('div','abs',w.over,`left:${g.x-84}px;top:${g.y-178}px;width:168px;height:199px;background:url(../nashiktourism/kumbh-mela-2027/map/img/walker.webp) 0 62.5%/2400% 900%;filter:drop-shadow(0 0 3px #fffdf8) drop-shadow(0 0 2px #fffdf8)`);
- pn(w,'ram',2205,800,{z:1.12});pn(w,'kal',2590,740,{z:.86});pn(w,'sta',2600,1600,{on:1,z:.9});
- scrim(.9,.4);
- txt(S,'Station to Ramkund?','h',290,'font-size:84px;text-shadow:0 4px 34px #2D1B69');txt(S,'Follow the line.','h',390,'font-size:84px;color:#ffd58f;text-shadow:0 4px 34px #2D1B69');
- el('div','abs',S,'left:28px;bottom:22px;font:500 21px Mukta;color:#fffd').textContent='Map data © OpenStreetMap contributors'}
-if(f=='4'){fog(S,'linear-gradient(180deg,#2D1B69 0,#5b3a86 18%,#e9a06a 36%,#ffd9a0 44%)');hills(S,560,['#c08f96','#8f7a88','#7c8a66']);
- const w=await new World(S).load();w.cam({x:2150,y:1260,s:.74,tilt:40,rot:-3,fy:1430}).draw({fogB:1.9});scrim(1,.3);
- pn(w,'ram',2150,815,{z:.86});pn(w,'kal',2610,745,{z:.76});pn(w,'pan',1840,1770,{z:.95});
- txt(S,'1, 2 or 3 days?','h',286,'font-size:112px');txt(S,'Your plan is ready.','sub',420,'font-size:56px;color:#ffd58f');
- const c=el('div','card abs',S,'left:72px;width:936px;top:540px;padding:40px 44px 42px');
- const row=(i,t,n)=>`<div style="display:flex;gap:24px;align-items:center;margin-top:24px"><i style="width:6px;height:54px;border-radius:4px;background:#E8621A"></i><div style="font:700 41px/1.2 Poppins;letter-spacing:-.02em"><span style="color:#A94611">${t}</span>&ensp;${n}</div></div>`;
- c.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px"><span class="pill">1 day</span><span class="pill on">2 days</span><span class="pill">3 days</span></div>
- <div style="display:flex;align-items:center;gap:22px;margin-top:38px"><b style="background:#2D1B69;color:#fff;border-radius:9px;padding:12px 18px;font:700 30px/1 Poppins">Day 1</b><span style="font:700 46px/1 Poppins;letter-spacing:-.02em">The sacred city</span></div>
- ${row(1,'5:30 AM','Ramkund Ghat')}${row(2,'8:00 AM','Kalaram Temple')}${row(3,'10:00 AM','Pandavleni Caves')}`}
+const f=new URLSearchParams(location.search).get('f'),S=document.getElementById('stage'),C={mar:'#F2A71B',pur:'#2D1B69',saf:'#E8621A',cre:'#FCFAF7',vin:'#0F6948',ink:'#1A0F40'};
+const IMG='../nashiktourism/kumbh-mela-2027/map/img/',J=u=>fetch(u).then(r=>r.json());
+const el=(html,cls,css,p=S)=>{const e=document.createElement('div');e.className='a '+cls;e.style.cssText=css;e.innerHTML=html;p.append(e);return e};
+const pic=(src,css,p=S)=>{const i=new Image;i.src=src;i.className='a';i.style.cssText=css;p.append(i);return i};
+// marigold toran, like the one on the map page's own menu sheet
+const toran=(y,p=S,n=5,alt='#F2A71B')=>{const c=document.createElement('canvas');c.className='a';c.width=1080;c.height=220;c.style.cssText=`left:0;top:${y}px`;const g=c.getContext('2d'),w=1080/n,ball=(x,y,r,i)=>{g.fillStyle=i%2?alt:'#E8621A';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#0002';g.beginPath();g.arc(x+r*.18,y+r*.22,r*.55,0,7);g.fill()};
+ for(let k=0;k<n;k++)for(let i=0;i<=16;i++){const t=i/16;ball(k*w+t*w,18+Math.sin(t*Math.PI)*46,13,i)}for(let k=0;k<=n;k++){for(const s of[-1,1]){g.fillStyle='#0F6948';g.beginPath();g.ellipse(k*w+s*15,34,9,26,-s*.45,0,7);g.fill()}for(let i=0;i<5;i++)ball(k*w,44+i*21,11.5-i*.6,i)}p.append(c)};
+(async()=>{const PINS=await J('data/pins.json'),WAY=(await J('data/way.json'))[0].slice(1).split('L').map(a=>a.split(' ').map(Number));
+if(f=='1'){S.style.background=C.mar;
+ el('नाशिक','dv',`left:0;right:0;top:262px;text-align:center;font-size:304px;color:${C.pur}`);
+ pic('photos/kalaram-cut.png','left:-214px;top:540px;width:1250px');
+ el('एका','dv','left:64px;top:700px;font-size:118px;color:#fff');el('ठिकाणी.','dv','left:566px;top:700px;font-size:118px;color:#fff')}
+if(f=='2'){S.style.background=C.cre;
+ el('Nashik','w',`left:58px;top:268px;font-size:272px;color:${C.pur}`);el('Tourism','w',`left:58px;top:506px;font-size:246px;color:${C.saf}`);el('.com','w',`left:58px;top:724px;font-size:246px;color:${C.pur}`);
+ pic('photos/pandavleni-hill-cut.png','left:-420px;top:1390px;width:1580px');
+ const p=el('<div></div>','phone','left:420px;top:1010px;width:600px;height:1300px').firstChild;const u=el(HOME,'','left:0;top:0;width:412px;transform-origin:0 0;transform:scale('+564/412+')',p);
+ el('Independent<br>guide to<br>Nashik','s',`left:64px;top:1030px;font-size:52px;color:${C.pur}`)}
+if(f=='3'){const s=1.2,cx=2430,cy=1085,X=x=>540+(x-cx)*s,Y=y=>1210+(y-cy)*s,m=el('','','inset:0');
+ for(let r=0;r<4;r++)for(let c=0;c<4;c++)pic(IMG+'h'+r+c+'.webp',`left:${X(-1200+c*1250)}px;top:${Y(-300+r*750)}px;width:${1250*s+1}px;height:${750*s+1}px`,m);
+ const n=Math.round(WAY.length*.76),d='M'+WAY.slice(0,n).map(a=>X(a[0]).toFixed(1)+' '+Y(a[1]).toFixed(1)).join('L');
+ el(`<svg width="1080" height="1920" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#2D1B69" stroke-width="40"/><path d="${d}" stroke="#F2A71B" stroke-width="26"/><path d="${d}" stroke="#E8621A" stroke-width="22" stroke-dasharray=".1 34"/></svg>`,'','inset:0');
+ const g=WAY[n-1];el('','',`left:${X(g[0])-125}px;top:${Y(g[1])-262}px;width:250px;height:296px;background:url(${IMG}walker.webp) 0 62.5%/2400% 900%`);
+ const pn=(i,x,y,o='')=>{const e=el(PINS[i].svg+`<span>${PINS[i].t}</span>`,'pin '+o,`left:${X(x)}px;top:${Y(y)}px;--pc:${PINS[i].pc.match(/#\w+/)[0]}`);return e};
+ pn('ram',2150,790);pn('kal',2640,790);pn('sta',2600,1590,'on');
+ el('','',`left:0;right:0;top:0;height:560px;background:${C.pur}`);toran(548);S.append(...document.querySelectorAll('.pin'));
+ el('स्टेशन ते रामकुंड?','dv','left:62px;top:276px;font-size:112px;color:#fff');el('Follow the line.','w',`left:62px;top:416px;font-size:96px;color:${C.mar}`);
+ el('Map data © OpenStreetMap contributors','','left:26px;bottom:20px;font:500 21px Poppins;color:#1A1A2E;background:#fffc;padding:4px 12px;border-radius:6px')}
+if(f=='4'){S.style.background=C.saf;
+ el('How many days?','w','left:62px;top:284px;font-size:108px;color:#fff');
+ const q=(n,x,on)=>{el(n,'w',`left:${x}px;top:432px;width:312px;height:372px;border-radius:44px;background:${on?C.pur:'#fff2'};color:${on?C.mar:'#fff'};font-size:340px;line-height:372px;text-align:center`)};q('1',62);q('2',384,1);q('3',706);
+ el('Day 1. The sacred city','s','left:62px;top:868px;font-size:64px;color:#fff');
+ [['5:30 AM','Ramkund at dawn'],['8:00 AM','Kalaram Temple'],['10:00 AM','Pandavleni Caves']].forEach(([a,b],i)=>{el('','',`left:62px;right:62px;top:${980+i*92}px;height:4px;background:#fff5`);el(a,'s',`left:62px;top:${1002+i*92}px;font-size:48px;color:${C.ink}`);el(b,'s',`left:342px;top:${1002+i*92}px;font-size:48px;color:#fff`)});
+ pic('photos/pandavleni-cut.png','left:-60px;top:1322px;width:1200px')}
+if(f=='5'){S.style.background=C.cre;
+ pic('../nashiktourism/logo-nav-320.webp','left:350px;top:282px;width:379px');
+ el('Nashik<br>Tourism<br>.com','w',`left:0;right:0;text-align:center;top:640px;font-size:212px;color:${C.pur}`);el('Plan your Nashik trip','s',`left:0;right:0;text-align:center;top:1236px;font-size:68px;color:${C.saf}`);
+ el('','',`left:0;right:0;top:1500px;bottom:0;background:${C.mar}`);pic('photos/kalaram-cut.png','left:240px;top:1372px;width:600px');toran(1494,S,5,'#FCFAF7')}
 window.READY=1})();
