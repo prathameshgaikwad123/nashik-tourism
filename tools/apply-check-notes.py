@@ -72,7 +72,7 @@ def apply(html):
     lang = m.group(1) if m else "en"
     if lang not in TEXT:
         lang = "en"
-    if "st-not_verified" not in html:
+    if "st-not_verified" not in html or "data-status-box" in html:   # the Kumbh hub lists its unconfirmed items in its own box
         return html
     notes = []
     def one(b):

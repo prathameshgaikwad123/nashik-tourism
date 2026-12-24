@@ -53,12 +53,12 @@ def arrangements_sentence():
 def hub_lede(ids=SNAN_DATES):
     s = summary(ids)
     lead = "A guide to the Simhastha Kumbh Mela (%s) at Nashik and Trimbakeshwar. " % DEVANAGARI
-    tail = "Every fact here shows how sure we are and where it comes from."
+    tail = "One list shows what is confirmed and what is not, with sources."
     if s["all"] and not arrangements_open():
         return lead + tail
     if s["all"]:
         return lead + "The Mela dates are verified; other arrangements are still being confirmed. " + tail
-    return lead + "Dates and arrangements are still being confirmed, so every fact here shows how sure we are and where it comes from."
+    return lead + "Dates and arrangements are still being confirmed. " + tail
 
 
 def arrangements_open():
