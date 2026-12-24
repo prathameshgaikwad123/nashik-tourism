@@ -1,0 +1,6 @@
+@import "../fonts/fonts.css";
+*{box-sizing:border-box;margin:0;padding:0}body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:#F2A71B}
+.a{position:absolute}.sc{position:absolute;inset:0;overflow:hidden}
+.k{position:absolute;white-space:nowrap;font-weight:900;line-height:1;letter-spacing:.012em}.k.dv{letter-spacing:0}.k span{display:inline-block;will-change:transform}
+.lb{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:64px;letter-spacing:-.02em}

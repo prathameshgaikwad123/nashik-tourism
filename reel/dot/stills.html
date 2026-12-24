@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="dot.css"><div id="stage"></div><script>
+const S=document.getElementById('stage'),f=new URLSearchParams(location.search).get('f'),P='#2D1B69',D='#1A0F40',M='#F2A71B',O='#E8621A',C='#FCFAF7',IMG='../../nashiktourism/kumbh-mela-2027/map/img/';
+const el=(c,css,p=S,h='')=>{const e=document.createElement('div');e.className=c;e.style.cssText=css;e.innerHTML=h;p.append(e);return e},off=(b,c,d)=>{const l=[];for(let i=2;i<=d;i+=2)l.push(`${i}px ${i}px 0 ${b}`);for(let i=d+2;i<=2*d;i+=2)l.push(`${i}px ${i}px 0 ${c}`);return l.join(',')};
+const w=(t,x,y,s,[a,b,c],d)=>{const e=el('k'+(/[\u0900-\u097f]/.test(t)?' dv':''),`left:${x}px;top:${y}px;font-size:${s}px;color:${a};text-shadow:${off(b,c,d)}`,S,t);if(x=='m')e.style.left=535-e.offsetWidth/2+'px';return e};
+document.fonts.load('900 90px Poppins','कुठे N').then(async()=>{await document.fonts.load('700 90px Poppins','कुठे N');
+if(f=='map'){S.style.background=P;w('हा घ्या रस्ता!','m',262,150,[C,M,D],10);
+ el('a',`left:${540-150}px;top:1010px;width:300px;height:300px;background:${O};transform:rotate(45deg)`);
+ const L=el('a',`left:90px;top:470px;width:900px;height:760px`);const R=el('a',`left:${540-405}px;top:440px;width:810px;height:810px;border-radius:50%;border:30px solid ${O};overflow:hidden;background:#cfd8a0`);const s=.86,cx=2400,cy=1170,X=x=>375+(x-cx)*s,Y=y=>375+(y-cy)*s;
+ for(let r=0;r<4;r++)for(let c=0;c<4;c++){const i=new Image;i.src=IMG+'h'+r+c+'.webp';i.className='a';i.style.cssText=`left:${X(-1200+c*1250)}px;top:${Y(-300+r*750)}px;width:${1250*s+1}px;height:${750*s+1}px`;R.append(i)}
+ const q=(await(await fetch('../data/way.json')).json())[0].slice(1).split('L').map(a=>a.split(' ').map(Number)),d='M'+q.map(a=>X(a[0])+' '+Y(a[1])).join('L');el('a','inset:0',R,`<svg width="750" height="750" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="${P}" stroke-width="34"/><path d="${d}" stroke="${C}" stroke-width="22"/></svg>`);
+ const e=q.at(-1);el('a',`left:${X(e[0])-34}px;top:${Y(e[1])-34}px;width:68px;height:68px;border-radius:50%;background:${O};border:8px solid ${C}`,R);L.remove();
+ el('a',`left:26px;bottom:20px;font-weight:500;font-size:21px;color:${C}`,S,'Map data © OpenStreetMap contributors')}
+if(f=='days'){S.style.background=M;w('किती दिवस?','m',262,176,[C,P,D],11);el('a',`left:330px;top:500px;width:420px;height:420px;border-radius:50%;background:${O}`);w('1',110,520,370,[P,C,P],16);w('2',425,520,370,[C,P,D],16);w('3',755,520,370,[P,C,P],16);
+ [['5:30','Ramkund at dawn'],['8:00','Kalaram Temple'],['10:00','Pandavleni Caves']].forEach(([a,b],i)=>{el('a',`left:72px;top:${990+i*88}px;font-weight:700;font-size:56px;color:${C}`,S,a);el('a',`left:270px;top:${990+i*88}px;font-weight:700;font-size:56px;letter-spacing:-.02em;color:${P}`,S,b)})}
+await Promise.all([...document.images].map(i=>i.decode()));window.READY=1})</script>

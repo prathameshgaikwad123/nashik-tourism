@@ -1,0 +1,5 @@
+// node dot/render.js <from> <to> <scale> <out.mp4> [frames,to,keep]
+const {chromium}=require('playwright'),{execFileSync}=require('child_process'),fs=require('fs');(async()=>{const[a,b,k,o]=[+process.argv[2],+process.argv[3],+process.argv[4],process.argv[5]],D='renders/dot';fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D,{recursive:true});
+const br=await chromium.launch(),p=await br.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:k});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://127.0.0.1:8123/reel/dot/index.html');await p.waitForFunction('window.READY===1',null,{timeout:15000});
+for(let n=a;n<b;n++){await p.evaluate(n=>{seek(n)},n);await p.screenshot({path:`${D}/${String(n).padStart(5,'0')}.jpg`,type:'jpeg',quality:93})}await br.close();
+if(o)execFileSync('ffmpeg',['-y','-loglevel','error','-framerate','30','-start_number',''+a,'-i',D+'/%05d.jpg','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',o])})()

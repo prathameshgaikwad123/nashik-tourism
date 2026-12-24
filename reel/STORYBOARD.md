@@ -1,30 +1,28 @@
-# NashikTourism.com reel: storyboard, version 2
+# NashikTourism.com reel: storyboard, version 3, "The Dot"
 
-30 s, 1080x1920, 30 fps, 96 BPM (one bar = 2.5 s, cuts on bar lines). Flat 2D only: no 3D, no gradients, no AI pictures.
-Idea: "one place", shown literally. A poster of Nashik shrinks into a phone, and the phone is NashikTourism.com.
-Look: real photographs cut out on flat brand colours, very large Poppins, and the site's own painted map kept flat as on the site.
+30 s, 1080x1920, 30 fps, 96 BPM. One shape, four colours, words that act. No screen recordings.
+**Idea:** the dot of "कुठे?" (where?) becomes the dot of ".com". The question every family asks on Sunday, answered by the website.
 
-| Time | Picture | On-screen text |
-|---|---|---|
-| 0-2.2 | Tight on the carved stone of Kalaram Temple, snaps back, the word rises behind the spire | नाशिक / एका ठिकाणी. |
-| 2.2-7.5 | The poster shrinks into a phone. Name lands line by line, Pandavleni hill rises, homepage scrolls in | Nashik Tourism .com / Independent guide to Nashik |
-| 7.5-15 | The map fills the screen under a marigold toran. Pins drop, a marigold line runs from the station to Ramkund, the pilgrim follows, the Ramkund card opens, pins turn to Marathi | स्टेशन ते रामकुंड? / Follow the line. / आता मराठीतही. |
-| 15-17.5 | Weekend: full-frame real photos, one per beat | या वीकेंडला कुठे? |
-| 17.5-20 | 1, 2, 3 tapped on the beat, the day fills in, the real cave front below | How many days? / Day 1. The sacred city |
-| 20-22.5 | Kumbh hub: the date as the whole picture | First Amrut Snan / 2 August 2027 |
-| 22.5-25 | A real update card with its Confirmed mark | निघण्याआधी पाहा. / Check before you go. |
-| 25-30 | Logo, address, the temple under the toran. Still for more than 3 s | logo / NashikTourism.com / Plan your Nashik trip |
+Rules: orange belongs to the dot alone. Purple, marigold and cream do everything else. Full colour appears only inside the dot, when it opens onto the site's own map.
+Lettering: Poppins Black, three offset layers. Every scene opens as a circle from where the dot lands.
 
-## Photos (credit lines go in the caption)
-| File | Source | Licence |
-|---|---|---|
-| `photos/kalaram-cut.png` | "Kalaram Temple (Back side view), Panchavati, Nashik", K. Venkataramana, Wikimedia Commons | CC0 |
-| `photos/pandavleni-cut.png` | "Pandavleni Cave Nashik 07", Surajpanad, https://commons.wikimedia.org/wiki/File:Pandavleni_Cave_Nashik_07.jpg | CC BY 3.0, credit needed |
-| `photos/pandavleni-hill-cut.png` | "Pandav Gufa, Nashik - panoramio (92)", Udaykumar PR, https://commons.wikimedia.org/wiki/File:Pandav_Gufa,_Nashik_-_panoramio_(92).jpg | CC BY 3.0, credit needed |
+| Time | The dot is | The word acts | Text |
+|---|---|---|---|
+| 0-2.5 | the dot of the question mark, then it falls off | leans and looks around | रविवारी कुठे जायचं? |
+| 2.5-3.75 | tarri in a misal bowl | shivers with heat | झणझणीत / Misal |
+| 3.75-5 | one grape, then a bunch | sways | द्राक्षं / Vineyards |
+| 5-6.25 | a ball hopping up the letters | is the staircase | TREK |
+| 6.25-7.5 | floats on the river | is the wave | गोदावरी |
+| 7.5-10 | swallows every word, lands as the dot of .com | shrinks into one place | सगळं एका ठिकाणी / NashikTourism.com |
+| 10-17.5 | a map pin, then a window onto the real map, then the traveller on the route | draws itself along the road | हा घ्या रस्ता! / Station to Ramkund |
+| 17.5-20 | hops 1, 2, 3 | numbers bounce, the day fills in | किती दिवस? |
+| 20-22.5 | the sun over the ghat | drops in like a splash | 2 ऑगस्ट 2027 / First Amrut Snan |
+| 22.5-25 | a stop light | slams to a halt | थांबा! / Check before you go. |
+| 25-30 | the dot of .com again, then still | holds | logo / NashikTourism.com / Plan your Nashik trip |
 
-All three were cut out and colour-corrected. Bystanders were cropped out. Map: "© OpenStreetMap contributors" stays on screen.
-Not used, rights unclear: the two `steptodown.com` photos and the two Unsplash photos of the site.
+Map data: "© OpenStreetMap contributors" stays on screen in the map scene. The Marathi needs a native reader's check.
 
 ## Run
-From the repository root: `python3 -m http.server 8123`, then in `reel/`: `npm install`, `node shot.js 1 2 3 4 5` (frames), `node render.js 0 150 0.667 renders/motion-test.mp4` (motion).
-Fonts: Poppins for all film text; the phone homepage keeps the site's Montserrat and Lato. SIL Open Font License.
+From the repository root: `python3 -m http.server 8123`, then in `reel/`: `npm install`, `node dot/render.js 0 360 0.667 renders/the-dot-test.mp4`, `node dot/still.js`.
+Version 2 (photo collage) is kept in `film.js`, `frames.js` and `photos/`; photo licences: Kalaram Temple by K. Venkataramana, CC0; "Pandavleni Cave Nashik 07" by Surajpanad and
+"Pandav Gufa, Nashik - panoramio (92)" by Udaykumar PR, both CC BY 3.0, Wikimedia Commons, cut out and colour-corrected. Font: Poppins, SIL Open Font License.
