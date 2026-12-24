@@ -1,0 +1,2 @@
+// node dot2/cover.js : the cover image -> final/cover.png
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('http://127.0.0.1:8123/reel/dot2/cover.html');await p.waitForFunction("document.title=='ok'");await p.waitForTimeout(300);await p.screenshot({path:__dirname+'/../final/cover.png'});await b.close()})()
