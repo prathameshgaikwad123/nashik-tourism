@@ -3,9 +3,9 @@
 "Amrit Snan" on the English Kumbh hub, the spelling most people search for.
 
 Shared parts (countdown, calendar download, embed box, facts, visitor answers) say "Amrut Snan", the Authority's spelling, on
-every other page. This pass gives the hub one spelling whatever part a phrase came from. It keeps the two places that name the
-other spelling ("written Amrut Snan") and the change log's record of the official "term Amrut Snan". URLs and file names
-use hyphens and are never touched. Idempotent; runs after everything that writes to the hub.
+every other page. This pass covers the hub's <head> (search text and JSON-LD) and <main> only, so the site-wide countdown bar is
+untouched. It keeps "Amrut Snan" in the official calendar's name, in the spelling note and in change-log records of the
+official term. URLs and file names use hyphens and are never touched. Idempotent; runs after everything that writes to the hub.
 
 Usage:  python3 tools/apply-hub-spelling.py
 """
@@ -17,11 +17,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt.paths import ROOT  # noqa: E402
 
 HUB = "/kumbh-mela-2027/"
-SPELLING = re.compile(r"(?<!written )(?<!term )Amrut Snan")
+SPELLING = re.compile(r"(?<!official )(?<!writes )(?<!written )(?<!term )Amrut Snan")
+PARTS = re.compile(r"<head>.*?</head>|<main\b.*?</main>", re.S)
 
 
 def apply(html):
-    return SPELLING.sub("Amrit Snan", html)
+    return PARTS.sub(lambda m: SPELLING.sub("Amrit Snan", m.group(0)), html)
 
 
 def main():
@@ -32,7 +33,7 @@ def main():
     if after != before:
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(after)
-    print("hub spelling: %d phrase(s) updated" % len(SPELLING.findall(before)))
+    print("hub spelling: %s" % ("updated" if after != before else "already up to date"))
 
 
 if __name__ == "__main__":

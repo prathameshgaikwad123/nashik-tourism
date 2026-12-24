@@ -1,6 +1,7 @@
-"""The Kumbh hub: search wording, the dates table right after the quick answer, and one box for unconfirmed items."""
+"""The Kumbh hub: search wording, the dates table right after the quick answer, and a badge on every fact."""
 import html as htmllib
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -34,13 +35,24 @@ class HubSearch(unittest.TestCase):
         self.assertEqual(desc, kumbh.hub_description(render.facts_index()))
         self.assertLessEqual(len(desc), 155)
 
-    def test_first_mention_gives_all_names_then_one_spelling(self):
-        body = MAIN[MAIN.index("</h1>"):]
-        first = body.index("Amrit Snan")
-        self.assertTrue(body[first:].startswith("Amrit Snan (also written Amrut Snan, earlier called Shahi Snan)"))
-        self.assertEqual(spelling.SPELLING.findall(HUB), [])
+    def test_amrit_everywhere_except_the_official_name_and_the_note(self):
+        self.assertIn("Amrit Snan is a common spelling.", MAIN)
+        self.assertIn("mainly writes Amrut Snan, and these bathing days were traditionally called Shahi Snan", MAIN)
+        self.assertIn(">official Amrut Snan calendar</a>", MAIN)
+        self.assertEqual(spelling.SPELLING.findall(MAIN), [])
         self.assertEqual(spelling.apply(HUB), HUB)
-        self.assertIn("/kumbh-mela-2027/amrut-snan-dates.ics", HUB)   # addresses keep their spelling
+        self.assertIn("/kumbh-mela-2027/amrut-snan-dates.ics", MAIN)   # addresses keep their spelling
+
+    def test_the_sitewide_bar_is_not_changed(self):
+        bar = '<div class="kumbh-strip">to the first Amrut Snan</div>'
+        self.assertEqual(spelling.apply("<head></head>" + bar + "<main>x</main>"), "<head></head>" + bar + "<main>x</main>")
+
+    def test_faq_schema_equals_the_visible_faq(self):
+        nodes = [n for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', HUB, re.S) for n in json.loads(b).get("@graph", [])]
+        faq = next(n for n in nodes if n["@type"] == "FAQPage")
+        shown = re.findall(r'<summary>(.*?)</summary><div class="faq-answer"><p>(.*?)</p></div>', MAIN[MAIN.index('id="faqs"'):], re.S)
+        self.assertEqual([(q["name"], q["acceptedAnswer"]["text"]) for q in faq["mainEntity"]],
+                         [(render.plain(q), render.plain(a)) for q, a in shown])
 
     def test_dates_table_follows_the_quick_answer(self):
         qa, dates, table = MAIN.index("data-quick-answer"), MAIN.index('id="dates"'), MAIN.index('<table class="key-facts">')
@@ -49,25 +61,11 @@ class HubSearch(unittest.TestCase):
         self.assertLess(table, MAIN.index('id="at-a-glance"'))
         self.assertEqual(MAIN[qa:dates].count("<section"), 1)          # only the dates section itself opens in between
 
-    def test_every_unverified_item_is_in_the_box_or_labelled(self):
+    def test_every_fact_keeps_its_own_badge(self):
         facts = render.facts_index()
-        self.assertEqual(MAIN.count("data-status-box"), 1)
-        i = MAIN.index("data-status-box")
-        box = MAIN[i:MAIN.index("</div>", i)]
-        for fid, name in kumbh.GROUPED_FACTS:
-            status = facts[fid]["status"]
-            row = next((r for r in re.findall(r"<li>.*?</li>", box) if htmllib.escape(name) in r), None)
-            if status == "verified":
-                self.assertIsNone(row, fid)
-            else:
-                self.assertIn(render.FACT_BADGES[status][1], row or "", fid)
-        for fid in kumbh.SAFETY_FACTS:
-            self.assertTrue(kumbh.chip(facts[fid]), fid)
-            self.assertIn(kumbh.chip(facts[fid]), MAIN, fid)
-
-    def test_an_unlisted_unverified_fact_stops_the_build(self):
-        with self.assertRaises(SystemExit):
-            kumbh.chip({"id": "kumbh.new", "status": "reported"})
+        for fid in ("kumbh.pass.general", "kumbh.portal.status", "kumbh.entry.charge", "kumbh.parking.official", "kumbh.parking.plan",
+                    "kumbh.health.plan", "kumbh.devplan.amount", "kumbh.attendance.estimate", "kumbh.rail.invest"):
+            self.assertIn(render.fact_card(facts[fid]).replace("Amrut Snan", "Amrit Snan"), MAIN, fid)
 
 
 if __name__ == "__main__":
