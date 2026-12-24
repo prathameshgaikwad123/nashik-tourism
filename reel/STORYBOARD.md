@@ -1,6 +1,6 @@
 # एका टिंबाची गोष्ट (the story of a little dot)
 
-NashikTourism.com reel, 22 s, 1080x1920, 30 fps, 120 BPM (one beat = 15 frames). Status: **style frames, waiting for the owner's approval. No animation yet.**
+NashikTourism.com reel, 22 s, 1080x1920, 30 fps, 120 BPM (one beat = 15 frames). Status: style frames approved; **seconds 0-8.8 animated (silent), waiting for the owner's approval.**
 
 - **Goal:** share it. A Nashikkar sends it to the friend who keeps asking where to go in Nashik.
 - **Audience:** the Nashikkar everyone asks. **Metaphor:** the dot that began the question becomes part of the answer.
@@ -33,4 +33,10 @@ Marimba, plucked strings, wood, soft bass and silence. No dholki, tabla or bansu
 
 ## Run
 From the repository root: `python3 -m http.server 8123`. In `reel/`: `npm install`, `node dot2/shot.js renders/v3 1` (all frames; add numbers for single ones), `dot2/board.html` is the overview.
+Film: `node dot2/render.js 1 <frames dir>` then `python3 dot2/join.py <frames dir> out.mp4` (numpy, Pillow, FFmpeg). `node dot2/at.js out.jpg .2 12 60 62 200-220/11` shows single moments,
+`node dot2/check.js` lists every moment where the dot jumps or leaves the frame (only the squashes at contact should appear).
+
+## How the first 8 seconds connect (no cuts)
+Push into the "?" -> the dot leaves, then falls through its own empty hole -> misal; steam becomes the vineyard sky -> falls from the grapes past the hill crest -> TREK; close-ups and the full mountain are one drawing.
+Contacts (frame): message 12, pop 53, splash 75, eruption 104, grapes 120, falls 150, T 165, R 176, E 191, hits K 208, back on E 217, crumb 223, leap 232, summit 240.
 `dot/` is the earlier 30 s version, kept until this one replaces it. Font: Poppins, SIL Open Font License.
