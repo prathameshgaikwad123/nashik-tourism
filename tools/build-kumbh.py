@@ -33,7 +33,7 @@ CSS = """    .k-sec h2 { font-family: var(--font-display); font-size: clamp(1.3r
     .answer a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
     .k-answer { padding-bottom: 0; } .k-answer .quick-answer { margin-bottom: var(--s-5); }
     .status-notice ul { margin: var(--s-2) 0 var(--s-2) 1.2rem; }
-    @media (max-width: 719px) { #dates .key-facts tbody th { white-space: normal; min-width: 8rem; } #dates .key-facts td:nth-child(2) { min-width: 9.5rem; } }
+    @media (max-width: 719px) { #dates .key-facts { table-layout: fixed; width: 56rem; } #dates .key-facts tbody th { white-space: normal; } #dates .key-facts thead th:nth-child(1) { width: 9.5rem; } #dates .key-facts thead th:nth-child(2) { width: 11rem; } #dates .key-facts thead th:nth-child(3) { width: 11rem; } }
     .glance { display: grid; gap: var(--s-3); grid-template-columns: minmax(0, 1fr); }
     .glance .answer { margin: 0; }
     .date-rows { list-style: none; display: grid; gap: var(--s-3); }
