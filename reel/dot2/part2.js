@@ -17,7 +17,8 @@ const plen=p=>p.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-p[i][0],q[1]-p[i][1])
 const W8=()=>{let h=rec(-1500,-1500,4200,5000,P),l='';for(let i=-20;i<90;i++)l+=lin(`M-900 ${i*34}H2000`,'#352376',3);l+=RIVER.map(p=>pth(Ls(p)+'Z',P2)).join('');for(const[c,p]of LANES)l+=lin(Ls(p),D,[34,30,38,50][c]||34);for(const[c,p]of LANES)l+=lin(Ls(p),P3,[16,15,22,32][c]||16);
  const roof=(z)=>rec(-z/2+5,-z/2+7,z,z,D)+rec(-z/2,-z/2,z,z/2,M)+rec(-z/2,0,z,z/2,M2)+[-.3,-.1,.1,.3].map(k=>lin(`M${f1(k*z)} ${f1(-z*.44)}V${f1(z*.44)}`,'#B87404',z*.03)).join('')+lin(`M${f1(-z/2)} 0H${f1(z/2)}`,M3,z*.06);
  const s=112,b='कसं',X=140+wide(b,s,800)+8,sign=ink('a8s',rec(84,742,810,330,D,26)+rec(72,728,810,330,C,26)+rec(90,746,774,294,P,16)+rec(102,758,750,270,'none',10,`stroke="${C}" stroke-width="4"`)+[[118,774],[836,774],[118,1012],[836,1012]].map(q=>cir(...q,9,M)).join(''))+txt('पण जायचं',140,880,s,C,800)+txt(b,140,1000,s,M,800)+hook(X,1000,s,M)+cir(...socket(X,1000,s),M);
- return`<g id="w8">${h}<g clip-path="url(#lit)">${ink('a8',l)}</g>${HS.map((q,i)=>`<g transform="translate(${f1(q.a)} ${f1(q.b)}) rotate(${q.t})"><g id="hs${i}">${roof(q.z)}</g></g>`).join('')}${G('trail','')}</g>${G('sign',sign)}`};
+ return`<rect id="mat8" width="1080" height="1920" fill="${M}"/><rect id="cs8" fill="${M2}"/><rect id="cb8" fill="${C}" rx="6"/><g clip-path="url(#cut8)"><g id="w8">${h}<g clip-path="url(#lit)">${ink('a8',l)}</g>${HS.map((q,i)=>`<g transform="translate(${f1(q.a)} ${f1(q.b)}) rotate(${q.t})"><g id="hs${i}">${roof(q.z)}</g></g>`).join('')}${G('trail','')}</g></g>${G('sign',sign)}`};
+const CARD=[90,330,900,1010],BAR=34;
 // 9, 10 the painted map: city units -> screen. The sheet is 830 x 1475 units, folded 4 by 5
 const SH=[2050,357,830,1475],STOP=[['रामकुंड',2205,920],['कपालेश्वर मंदिर',2442,735],['काळाराम मंदिर',2580,850],['सीता गुफा',2760,795],['नारोशंकर मंदिर',2475,1090]];
 let SHEET;const load2=async()=>{const c=document.createElement('canvas'),k=2;c.width=SH[2]*k;c.height=SH[3]*k;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.filter='contrast(1.05) saturate(1.06)';await Promise.all([...Array(16)].map((_,i)=>new Promise(ok=>{const m=new Image;m.onload=()=>{x.drawImage(m,(i%4*1250-1200-SH[0])*k,((i>>2)*750-300-SH[1])*k,1250*k,750*k);ok()};m.src=`../../nashiktourism/kumbh-mela-2027/map/img/h${i>>2}${i%4}.webp`})));x.filter='none';x.strokeStyle=C;x.lineWidth=44;x.strokeRect(0,0,c.width,c.height);SHEET=c};
@@ -34,7 +35,7 @@ const paint=f=>{const c=$('map'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0
 const GRN='#0F6B4A',pillW=t=>wide(t,38,700)+92;
 const LAB=[[-1,66,40],[0,-62,-20],[0,70,-60],[0,-62,0],[1,-6,252]].map(([,dy,dx])=>[dx,dy]);
 const LAYER=()=>{const pill=(n,t)=>{const w=pillW(t);return rec(-w/2,-34,w,68,C,34)+rec(-w/2+5,-29,w-10,58,GRN,29)+cir(-w/2+36,0,23,C)+txt(n,-w/2+36,13,36,GRN,800,'text-anchor="middle"')+txt(t,-w/2+70,13,38,C,700)};
- const by=1066;return G('route','')+STOP.map((q,i)=>`<g id="pl${i}">${pill(i+1,q[0])}</g>`).join('')+G('btn',rec(80,by+12,724,128,D,64,'opacity=".35"')+G('btnT',rec(72,by,724,128,C,64)+rec(82,by+10,704,108,P,54,'id="btnF"')+txt('पंचवटी पायी',216,by+84,70,C,800)+cir(146,by+64,40,C)+cir(151,by+40,9,P)+lin(`M149 ${by+57}L146 ${by+72}L134 ${by+90}M146 ${by+72}L158 ${by+90}M132 ${by+68}L149 ${by+57}L162 ${by+68}`,P,8)))+G('osm',rec(588,1206,420,42,C,10)+txt('© OpenStreetMap contributors',604,1235,25,P,600))+G('fx','')+`<path id="pin" fill="${C}"/>`};
+ const by=1066;return G('route','')+STOP.map((q,i)=>`<g id="pl${i}">${pill(i+1,q[0])}</g>`).join('')+G('btn',rec(80,by+12,724,128,D,64,'opacity=".35"')+G('btnT',rec(72,by,724,128,C,64)+rec(82,by+10,704,108,P,54,'id="btnF"')+txt('पंचवटी पायी',216,by+84,70,C,800)+cir(146,by+64,40,C)+cir(151,by+40,9,P)+lin(`M149 ${by+57}L146 ${by+72}L134 ${by+90}M146 ${by+72}L158 ${by+90}M132 ${by+68}L149 ${by+57}L162 ${by+68}`,P,8)))+G('osm',rec(540,1206,420,42,C,10)+txt('© OpenStreetMap contributors',556,1235,25,P,600))+G('fx','')+`<path id="pin" fill="${C}"/>`};
 // 11 the address, 12 the reply
 let A;const W11=()=>{const w=['Nashik','Tourism'],k=w.map(t=>936/wide(t,1000)*1000),x=66,y1=590,y2=y1+k[1]*.98+20,y3=y2+k[0]*.86,r=k[0]*.158,cx=x+r+6,cxm=x+r*2+34;A={k,x,y1,y2,y3,r,cx,L:[]};
  const s=688/((wide(w[0],1000)+wide(w[1],1000)+wide('com',1000))/1000+.33),u=278,b=574,w0=wide(w[0],s),w1=wide(w[1],s);A.s=s;A.in=[[u,b,s/k[0]],[u+w0,b,s/k[1]],[u+w0+w1+.33*s,b,s/k[0]]];A.dotIn=[u+w0+w1+.165*s,b-.105*s,.115*s];
@@ -63,19 +64,20 @@ const play2=f=>{let d=null;
   const pull=io(U(f,318,328)),grow=U(f,272,288),CC=[400,1160],R=54;let h='';if(f<328)REF.forEach((o,i)=>{const e=(i-8)/8.6*R,sh=Math.sin(f*.12+o.p)*(9+i*.7),w=mix(o.w*(1+.12*Math.sin(f*.09+o.p*2))*out(cl(grow*2.2-i*.07)),Math.sqrt(R*R-e*e),pull),x=mix(SUN[0]+o.dx+sh,CC[0],pull),y=mix(o.y,CC[1]+e,pull),q=mix(o.h,R/8,pull);if(w>1)h+=rec(x-w,y-q/2*pull,w*2,q,O,mix(8,2,pull))});T('ref7','');$('ref7').innerHTML=h;
   if(f>=316)d=f<328?[0,0,0,1,0]:[400,1160,54*(1+spring(f,328,.1,6,4)),1,0]}
  // ---- lost
- const on8=f>=328&&f<384;vis('w8',on8);vis('sign',f>=341&&f<384);const z8=Math.exp(mix(Math.log(2.2),0,io(U(f,329,355)))),
-  c8=k=>{const u=io(U(f,329,355)),a=TR3[0][0];return[mix(400-a[0]*2.2,0,u),mix(1160-a[1]*2.2,0,u)]};
+ const on8=f>=328&&f<384;const cu8=io(U(f,335,354)),bx8=[0,0,1080,1920].map((v,i)=>mix(v,CARD[i],cu8)),bw8=BAR*Math.min(1,cu8*3);vis('w8',on8);['mat8','cs8','cb8'].forEach(i=>vis(i,on8&&cu8>0&&(i!='cb8'||f<375)));if(on8){at('cc8',{x:bx8[0],y:bx8[1],width:bx8[2],height:bx8[3]});at('cb8',{x:bx8[0]-bw8,y:bx8[1]-bw8,width:bx8[2]+2*bw8,height:bx8[3]+2*bw8});at('cs8',{x:bx8[0]-bw8+24*cu8,y:bx8[1]-bw8+34*cu8,width:bx8[2]+2*bw8,height:bx8[3]+2*bw8})}vis('sign',f>=341&&f<384);const z8=Math.exp(mix(Math.log(2.2),Math.log(.86),io(U(f,329,355)))),
+  c8=k=>{const u=io(U(f,329,355)),a=TR3[0][0];return[mix(400-a[0]*2.2,75.6,u),mix(1160-a[1]*2.2,196,u)]};
  if(on8){const ff=Math.min(f,355),[ox,oy]=c8(),q8=(p)=>[ox+p[0]*z8,oy+p[1]*z8];T('w8',`translate(${ox} ${oy}) scale(${z8})`);at('litC',{cx:491,cy:643,r:30+2100*Math.pow(U(ff,329,348),1.6)});
   HS.forEach((q,i)=>{const a=330+Math.min(17,q.d/70);T('hs'+i,`scale(${Math.max(0,back(U(ff,a,a+6)))})`)});
   // up to the crossing; left, stop, no; right, stop, no
   const seg=[[330,335,0,0,1],[336.5,340.5,1,0,1],[343,345.5,1,1,0],[345.5,349.5,2,0,1],[351.5,354.5,2,1,0]];let p=TR3[0][0],m=[0,0,0],an=0,st=1;for(const[a,b,k,x,y]of seg)if(ff>=a){const u=mix(x,y,io(U(ff,a,b))),w=walk(TR3[k],u);p=w[w.length-1];m[k]=Math.max(m[k],y>x?u:1);if(ff<b){const v=walk(TR3[k],cl(u+.02*(y>x?1:-1)));const q=v[v.length-1];an=Math.atan2(q[1]-p[1],q[0]-p[0])*57.3;st=1+.26*Math.sin(U(ff,a,b)*3.1416)}}
   if(ff>=340.5&&ff<343){st=1-.12*Math.sin(U(ff,340.5,343)*6.28);an=0}
   $('trail').innerHTML=TR3.map((t,k)=>m[k]>.02?lin('M'+walk(t,m[k]).map(q=>q.map(f1).join(' ')).join('L'),O,13,'stroke-dasharray="1 27"'):'').join('');
-  const s=q8(p);d=[s[0],s[1]-6*z8,54,st,an];
-  const dr=U(ff,341,346);T('sign',`translate(0 ${-1300*(1-in2(dr))}) rotate(${-4+(ff<346?6*(1-dr):0)+spring(ff,346,3.4,6,3.4)} 480 760)`);
-  if(f>=366.5&&f<369){const u=io(U(f,366.5,369));d[3]=1+.42*u;d[4]=0;d[1]+=54*(1-1/d[3])}
-  if(f>=369&&f<375){const u=U(f,369,375),a=[571,417];d=[mix(a[0],540,u),mix(a[1],868,u)-4*250*u*(1-u),54+110*4*u*(1-u)*.8+8*u,1+.24*Math.abs(1-2*u),90]}}
+  const s=q8(p);d=[s[0],s[1]-6*z8,54*mix(1,.9,io(U(f,329,355))),st,an];
+  const dr=U(ff,341,346);T('sign',`translate(${75.6-62} ${196-1300*(1-in2(dr))}) scale(.86) rotate(${-4+(ff<346?6*(1-dr):0)+spring(ff,346,3.4,6,3.4)} 480 760)`);
+  if(f>=366.5&&f<369){const u=io(U(f,366.5,369));d[3]=1+.42*u;d[4]=0;d[1]+=48.6*(1-1/d[3])}
+  if(f>=369&&f<375){const u=U(f,369,375),a=[566.7,554.6];d=[mix(a[0],540,u),mix(a[1],868,u)-4*330*u*(1-u),48.6+150*4*u*(1-u)*.9+13.4*u,1+.24*Math.abs(1-2*u),90]}}
  // ---- it lands, the map opens
+ {let b='';if(f>=375&&f<394){const t=f-375,q=46*t+3.2*t*t,X=CARD[0]-BAR,Y=CARD[1]-BAR,W=CARD[2]+2*BAR,H=CARD[3]+2*BAR,bar=(x,y,w,h,dx,dy,a)=>g(`translate(${f1(x+w/2+dx*q)} ${f1(y+h/2+dy*q)}) rotate(${f1(a*Math.min(t,16))})`,rec(-w/2+14,-h/2+20,w,h,D,3,'opacity=".45"')+rec(-w/2,-h/2,w,h,C,3));b=bar(X,Y,W*.56,BAR,-.35,-1,-3.4)+bar(X+W*.56,Y,W*.44,BAR,.5,-.95,4.6)+bar(X,Y+H-BAR,W*.4,BAR,-.6,1,5)+bar(X+W*.4,Y+H-BAR,W*.6,BAR,.3,1,-3)+bar(X,Y,BAR,H*.5,-1,-.3,-5.5)+bar(X,Y+H*.5,BAR,H*.5,-1,.35,4)+bar(X+W-BAR,Y,BAR,H*.62,1,-.2,4.4)+bar(X+W-BAR,Y+H*.62,BAR,H*.38,1,.5,-6)}$('bars').innerHTML=b}
  vis('w9',f>=375&&f<518);if(f>=375&&f<518){at('shockC',{r:f<390?20+out(U(f,374.6,384))*1500:4000});T('rays',`rotate(${(f-375)*.35} 540 930)`)}
  paint(f);const v=view(f),stp=i=>v.at(STOP[i][1],STOP[i][2]);let fx='';vis('osm',f>=334&&f<520);
  if(f>=375&&f<390)for(const[a,w]of[[375,24],[378,12]]){const u=U(f,a,a+11);if(u>0&&u<1){const q=stp(0);fx+=cir(q[0],q[1],70+out(u)*430,'none',`stroke="${C}" stroke-width="${f1(w*(1-u))}"`)}}
@@ -100,6 +102,7 @@ const play2=f=>{let d=null;
   got=f<440?0:f<446?1:f<455?1+U(f,446,455):f<461?2:f<470?2+U(f,461,470):f<475?3:f<484?3+U(f,475,484):f<489?4:f<498?4+U(f,489,498):5}
  vis('route',f>=440&&f<518);if(f>=440&&f<518){const P5=[0,1,2,3,4].map(stp),n=Math.min(5,Math.floor(got)),pp=P5.slice(0,n);if(got<5&&got>n){const u=got-n;pp.push([mix(P5[n-1][0],P5[n][0],u),mix(P5[n-1][1],P5[n][1],u)])}const D1='M'+pp.map(q=>q.map(f1).join(' ')).join('L');let h=pp.length>1?lin(D1,C,26)+lin(D1,O,11,'stroke-dasharray="1 23"'):'';for(let i=0;i<n;i++){const k=back(U(f,HT[i+1]-.5,HT[i+1]+4)),w=U(f,501+i*2.4,509+i*2.4);h+=cir(...P5[i],19*k,C)+cir(...P5[i],11*k,GRN);if(w>0&&w<1)fx+=cir(...P5[i],22+out(w)*52,'none',`stroke="${C}" stroke-width="${f1(11*(1-w))}"`);const j=U(f,HT[i+1],HT[i+1]+9);if(j>0&&j<1)fx+=cir(...P5[i],20+out(j)*74,'none',`stroke="${C}" stroke-width="${f1(13*(1-j))}"`)}$('route').innerHTML=h}
  STOP.forEach((q,i)=>{const a=HT[i+1];vis('pl'+i,f>=a&&f<524);if(f<a||f>=524)return;const s=f<516?back(U(f,a,a+6)):1-inn(U(f,516+i*.5,521+i*.5)),c=stp(i),w=pillW(q[0]),x=Math.max(72+w/2,Math.min(1008-w/2,c[0]+LAB[i][0])),y=c[1]+LAB[i][1],k=.02*Math.sin(U(f,501+i*2.4,509+i*2.4)*3.14)*3;T('pl'+i,`translate(${f1(mix(c[0],x,cl(s)))} ${f1(mix(c[1],y,cl(s)))}) scale(${Math.max(0,s)*(1+k)})`)});
+ if(f>=369&&f<375){const u=U(f,369,375),h=4*u*(1-u);fx+=ell(mix(566,540,u)+20+h*60,mix(566,890,u)+26+h*130,60+h*70,(60+h*70)*.8,D,0,`opacity="${f1((.5-.2*h)*10)/10}"`)}
  $('fx').innerHTML=fx;
  // ---- the map folds up behind it; the address is waiting
  vis('w11',f>=517);if(f>=517){const {k,y3,r,cx,comR}=A,gy=y3-r*.93,rx=905,out11=inn(U(f,603,612));
