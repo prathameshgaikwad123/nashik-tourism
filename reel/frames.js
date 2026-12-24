@@ -21,7 +21,7 @@ const scrim=(a,b=.0)=>fog(S,`linear-gradient(180deg,rgba(26,15,64,${a}) 0,rgba(4
 if(f=='1'||f=='5'){const e=f=='5';fog(S,nightSky);hills(S,e?520:540,['#7a3f74','#4b2862','#22134c']);
  const w=await new World(S,{night:1}).load();w.cam(e?{x:2230,y:1080,s:.72,tilt:46,fy:1390,P:1500}:{x:2320,y:1000,s:1.16,tilt:42,fy:1300,P:1500}).draw({fogA:1.2,fogB:e?1.72:1.62,fogC:[.2,.11,.33]});glow(w,L,{a:e?.2:.16,r:e?34:30,box:[0,e?900:860]});
  scrim(.35,.7);
- if(!e){txt(S,'नाशिक,<br>एका ठिकाणी.','dv',262,'font-size:158px;left:40px;right:40px;white-space:nowrap;text-shadow:0 6px 44px #120a33aa');txt(S,'All of Nashik. One place.','sub',676,'font-size:56px;color:#ffe6bd;text-shadow:0 2px 24px #120a33')}
+ if(!e){txt(S,'नाशिक,<br>एका ठिकाणी.','dv',262,'font-size:152px;left:40px;right:40px;white-space:nowrap;text-shadow:0 6px 44px #120a33aa');txt(S,'All of Nashik. One place.','sub',676,'font-size:56px;color:#ffe6bd;text-shadow:0 2px 24px #120a33')}
  else{const c=el('div','abs',S,'left:350px;top:286px;width:380px;height:300px;border-radius:44px;background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(255,255,255,.9) 55%,rgba(236,230,255,.94));box-shadow:0 24px 60px #120a3366,inset 0 2px 0 #fff');logo(c,'left:46px;top:28px;width:288px');
   txt(S,'NashikTourism.com','h',638,'font-size:95px;left:20px;right:20px;letter-spacing:-.035em;text-shadow:0 4px 40px #120a33cc');txt(S,'Plan your Nashik trip','sub',766,'font-size:56px;color:#ffd58f;text-shadow:0 2px 24px #120a33')}}
 if(f=='2'){fog(S,'linear-gradient(180deg,#3a2382,#8b5a8e 14%,#f0a868 27%,#ffdca6 33%)');hills(S,470,['#c08f96','#8f7a88','#7c8a66']);
@@ -41,8 +41,8 @@ if(f=='4'){fog(S,'linear-gradient(180deg,#2D1B69 0,#5b3a86 18%,#e9a06a 36%,#ffd9
  pn(w,'ram',2150,815,{z:.86});pn(w,'kal',2610,745,{z:.76});pn(w,'pan',1840,1770,{z:.95});
  txt(S,'1, 2 or 3 days?','h',286,'font-size:112px');txt(S,'Your plan is ready.','sub',420,'font-size:56px;color:#ffd58f');
  const c=el('div','card abs',S,'left:72px;width:936px;top:540px;padding:40px 44px 42px');
- const row=(i,t,n)=>`<div style="display:flex;gap:24px;align-items:center;margin-top:24px"><i style="width:6px;height:54px;border-radius:4px;background:#E8621A"></i><div style="font:800 41px/1.2 Montserrat;letter-spacing:-.02em"><span style="color:#A94611">${t}</span>&ensp;${n}</div></div>`;
+ const row=(i,t,n)=>`<div style="display:flex;gap:24px;align-items:center;margin-top:24px"><i style="width:6px;height:54px;border-radius:4px;background:#E8621A"></i><div style="font:700 41px/1.2 Poppins;letter-spacing:-.02em"><span style="color:#A94611">${t}</span>&ensp;${n}</div></div>`;
  c.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px"><span class="pill">1 day</span><span class="pill on">2 days</span><span class="pill">3 days</span></div>
- <div style="display:flex;align-items:center;gap:22px;margin-top:38px"><b style="background:#2D1B69;color:#fff;border-radius:9px;padding:12px 18px;font:800 30px/1 Montserrat">Day 1</b><span style="font:800 46px/1 Montserrat;letter-spacing:-.02em">The sacred city</span></div>
+ <div style="display:flex;align-items:center;gap:22px;margin-top:38px"><b style="background:#2D1B69;color:#fff;border-radius:9px;padding:12px 18px;font:700 30px/1 Poppins">Day 1</b><span style="font:700 46px/1 Poppins;letter-spacing:-.02em">The sacred city</span></div>
  ${row(1,'5:30 AM','Ramkund Ghat')}${row(2,'8:00 AM','Kalaram Temple')}${row(3,'10:00 AM','Pandavleni Caves')}`}
 window.READY=1})();

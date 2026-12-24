@@ -24,4 +24,4 @@ Left out because the rights are unclear: `steptodown.com803697` (Panchavati), `s
 
 ## Run
 From the repository root: `python3 -m http.server 8123`, then in `reel/`: `node shot.js 1 2 3 4 5`. Needs Playwright. Reads the site's images in place; changes nothing in the site.
-Fonts: Montserrat, Lato, Mukta, Baloo 2, Noto Sans Devanagari, Patrick Hand SC (SIL Open Font License).
+Fonts: all film text, Marathi and English, is Poppins. The homepage on the phone and the map pins keep the lettering the site really uses (Montserrat, Lato, Patrick Hand SC, Baloo 2). All SIL Open Font License.

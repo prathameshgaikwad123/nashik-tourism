@@ -3,7 +3,7 @@
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#1A0F40;font-family:Montserrat,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
 .abs{position:absolute}.world{position:absolute;inset:0;overflow:hidden}.plane{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}.plane img{display:block;max-width:none}.over{position:absolute;inset:0}
 .t{position:absolute;left:72px;right:72px;text-align:center}
-.dv{font-family:"Noto Sans Devanagari";font-weight:800;line-height:1.22;letter-spacing:0}.h{font-weight:800;letter-spacing:-.025em;line-height:1.06}.sub{font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.t{font-family:Poppins}.dv{font-weight:700;line-height:1.24;letter-spacing:0}.h{font-weight:700;letter-spacing:-.022em;word-spacing:.04em;line-height:1.06}.sub{font-weight:500;letter-spacing:-.01em;line-height:1.25}
 /* map pin, from the map page */
 .pin{position:absolute;display:flex;align-items:center;gap:12px;white-space:nowrap;background:#fffdf8;color:#2D1B69;border-radius:60px;padding:9px 30px 9px 9px;font:44px/1 "Patrick Hand SC";box-shadow:0 4px 0 #cfc4ac,0 12px 30px #3a2e2055;transform-origin:50% 100%}
 .pin svg{width:62px;height:62px;border-radius:50%;padding:11px;background:var(--pc);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -23,6 +23,6 @@
 .chip{display:inline-flex;align-items:center;height:44px;padding:0 15px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);font:600 12.5px/1 Montserrat;color:#fff}
 .ok{display:inline-flex;align-items:center;gap:.5em;background:#E3F3EC;border:1px solid #9FD0BB;color:#0F5A3E;font-weight:700;border-radius:99px}
 .card{background:#fff;border:1px solid rgba(58,46,32,.14);border-radius:28px;box-shadow:0 30px 80px rgba(26,15,64,.28);color:#1A1A2E}
-.pill{display:inline-flex;align-items:center;justify-content:center;height:92px;border-radius:99px;border:2.5px solid rgba(58,46,32,.24);font:700 36px/1 Montserrat;color:#5A5140;background:#fff}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:92px;border-radius:99px;border:2.5px solid rgba(58,46,32,.24);font:600 36px/1 Poppins;color:#5A5140;background:#fff}
 .pill.on{background:#2D1B69;border-color:#2D1B69;color:#fff}
 .gr{background:linear-gradient(100deg,#ffd27a,#E8A030);-webkit-background-clip:text;color:transparent}
