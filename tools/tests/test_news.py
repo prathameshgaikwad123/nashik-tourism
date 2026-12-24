@@ -222,9 +222,14 @@ class SimhasthaTitles(unittest.TestCase):
             title = re.search(r"<title>(.*?)</title>", h, re.S).group(1)
             h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))
             self.assertLessEqual(len(title), 60, title)
+            self.assertIn("Kumbh Mela", re.sub(r"\s+", " ", h1), p)
+            if p == "/kumbh-mela-2027/":      # owner's wording (24 Dec 2026): "Amrit Snan" in the title and heading; Simhastha stays in the intro
+                self.assertIn("Kumbh Mela 2027: Amrit Snan Dates", title)
+                self.assertIn("Kumbh Mela 2027: Amrit Snan Dates", re.sub(r"\s+", " ", h1))
+                self.assertIn("Simhastha Kumbh Mela", h[h.index("</h1>"):h.index("</section>", h.index("</h1>"))])
+                continue
             self.assertIn("Simhastha Kumbh Mela", title, p)
             self.assertIn("Simhastha", h1, p)
-            self.assertIn("Kumbh Mela", re.sub(r"\s+", " ", h1), p)
 
     def test_devanagari_appears_once_in_each_intro(self):
         for p in self.PAGES:

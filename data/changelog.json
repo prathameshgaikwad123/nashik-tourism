@@ -1176,6 +1176,12 @@
       "path": "/privacy/",
       "type": "updated",
       "summary": "Described what the Kumbh map keeps in the browser, and that a visitor’s location stays on their device."
+    },
+    {
+      "date": "2026-12-24",
+      "path": "/kumbh-mela-2027/",
+      "type": "updated",
+      "summary": "The page now says Amrit Snan (also written Amrut Snan, earlier called Shahi Snan), the dates table follows the quick answer, and unconfirmed items are grouped in one box. No date or fact changed."
     }
   ]
 }

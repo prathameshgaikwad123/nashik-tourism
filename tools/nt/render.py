@@ -178,11 +178,12 @@ def fact_inline(fid, facts=None, flag=True):
     return '<span class="fact" data-fact="%s">%s%s</span>' % (esc(fid), val, flag_html)
 
 
-def fact_card(f, sources=None):
-    """A fully attributed fact: value, status, source, dates, notes, alternatives."""
+def fact_card(f, sources=None, status=True):
+    """A fully attributed fact: value, status, source, dates, notes, alternatives.
+    status=False leaves out the label and the "awaiting" row: only for a page that lists the item in its own status box."""
     rows = []
     rows.append('<div class="fc-head"><p class="fc-label">%s</p>%s</div>'
-                % (esc(f["fact"]), fact_badge(f["status"], f.get("verifiedAt"))))
+                % (esc(f["fact"]), fact_badge(f["status"], f.get("verifiedAt")) if status else ""))
     rows.append('<p class="fc-value">%s</p>' % fact_value_html(f))
     alts = f.get("alternatives") or []
     if alts:
@@ -198,7 +199,7 @@ def fact_card(f, sources=None):
     meta = ["<dt>Source</dt><dd>%s</dd>" % fact_source_html(f)]
     if f.get("verifiedAt"):
         meta.append("<dt>Verified</dt><dd>%s</dd>" % time_tag(f["verifiedAt"]))
-    else:
+    elif status:
         meta.append("<dt>Verified</dt><dd>Awaiting an editor&rsquo;s check</dd>")
     if f.get("lastCheckedAt"):
         meta.append("<dt>Last checked</dt><dd>%s</dd>" % time_tag(f["lastCheckedAt"]))

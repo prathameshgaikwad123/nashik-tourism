@@ -69,6 +69,7 @@ STEPS = [
     ("apply-check-notes.py", "plain-words 'Check before you go' treatment: drops chips that repeat a caveat, adds the closing note"),
     ("build-news-sitemap.py", "news-sitemap.xml (updates published in the last 48 hours)"),
     ("visitor_questions.py", "visitor answers and question directory"),
+    ("apply-hub-spelling.py", "one spelling, Amrit Snan, on the English Kumbh hub"),
     ("build-search.py", "search index and /search/"),
     ("build-sitemap.py", "sitemap.xml"),
     ("build-seo-files.py", "robots.txt, _redirects, llms.txt, llms-full.txt, IndexNow key"),
