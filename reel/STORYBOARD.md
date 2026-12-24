@@ -22,7 +22,11 @@ Lettering: Poppins Black, three offset layers. Every scene opens as a circle fro
 
 Map data: "© OpenStreetMap contributors" stays on screen in the map scene. The Marathi needs a native reader's check.
 
+## Sound
+Music and four effects were made by the owner in ElevenLabs. They are kept out of this public repository (`audio/` is ignored): put `music`, `bounce`, `pop`, `whoosh`, `bell` as 48 kHz stereo WAV in `audio/`.
+The track is exactly 96 BPM. Started from its first downbeat, its lift falls on 10.0 s (the map opens) and its last hit on 26.875 s (the dot lands in .com).
+
 ## Run
-From the repository root: `python3 -m http.server 8123`, then in `reel/`: `npm install`, `node dot/render.js 0 360 0.667 renders/the-dot-test.mp4`, `node dot/still.js`.
-Version 2 (photo collage) is kept in `film.js`, `frames.js` and `photos/`; photo licences: Kalaram Temple by K. Venkataramana, CC0; "Pandavleni Cave Nashik 07" by Surajpanad and
-"Pandav Gufa, Nashik - panoramio (92)" by Udaykumar PR, both CC BY 3.0, Wikimedia Commons, cut out and colour-corrected. Font: Poppins, SIL Open Font License.
+From the repository root: `python3 -m http.server 8123`, then in `reel/`: `npm install`, `node dot/render.js 0 900 0.5 renders/film-silent.mp4` (use 1 for full size),
+`python3 dot/mix.py`, loudness to -14 LUFS with FFmpeg `loudnorm`, then join picture and sound. `node dot/at.js out.png 0 100 ...` shows single frames.
+Font: Poppins, SIL Open Font License.
