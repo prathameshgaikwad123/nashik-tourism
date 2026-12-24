@@ -1,6 +1,6 @@
-// एका टिंबाची गोष्ट, seconds 0-8.8. seek(frame) draws any moment, also between frames (the renderer averages those for motion blur).
+// एका टिंबाची गोष्ट, 22 seconds. Seconds 8.4 on are in part2.js. seek(frame) draws any moment, also between frames (the renderer averages those for motion blur).
 // Four worlds, one dot. Each world hands the dot to the next without a cut.
-const END=264,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,u)=>a+(b-a)*u,U=(f,a,b)=>cl((f-a)/(b-a));
+const END=660,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,u)=>a+(b-a)*u,U=(f,a,b)=>cl((f-a)/(b-a));
 const io=u=>u*u*u*(u*(6*u-15)+10),out=u=>1-Math.pow(1-u,3),inn=u=>u*u*u,in2=u=>u*u,back=u=>1+2.4*Math.pow(u-1,3)+1.4*Math.pow(u-1,2);
 const spring=(f,a,amp,per,dec)=>f<a?0:amp*Math.sin((f-a)/per*6.283)*Math.exp(-(f-a)/dec); // a hit at frame a, then a dying wobble
 const keys=(f,K)=>{for(let i=1;i<K.length;i++)if(f<K[i][0]){const a=K[i-1],b=K[i];return mix(a[1],b[1],(b[2]||io)(U(f,a[0],b[0])))}return K[K.length-1][1]};
@@ -14,7 +14,7 @@ const S1=104,Y1=982,ask1='कुठे फिरायचं',X1=134+wide(ask1,S
 const t2='आणि Google कर म्हणू नकोस',w2=wide(t2,46,600);
 const bub=rec(76,700,880,392,P,54)+pth('M82 1022Q80 1098 42 1108Q120 1112 168 1082Z',P);
 const laugh=g(`translate(${120+w2+58} 1178) rotate(12) scale(.7)`,cir(0,0,50,M)+pth('M-31 6Q0 -4 31 6Q28 40 0 40Q-28 40 -31 6Z',P)+pth('M-27 8Q0 0 27 8L25 16Q0 9 -25 16Z',C)+lin('M-34 -10Q-22 -24 -11 -9M11 -9Q22 -24 34 -10',P,7)+pth('M-40 -2C-62 6 -66 28 -50 30C-36 30 -36 10 -40 -2ZM40 -2C62 6 66 28 50 30C36 30 36 10 40 -2Z',P3));
-const W1=G('w1',rec(-3000,-3000,8000,8000,C)+G('bubArt',ink('b1',bub))+G('bubFlat',rec(76,700,880,392,P,54))+txt('भाऊ,',134,822,72,C,600)+txt('नाशिकमध्ये',134+wide('भाऊ, ',72,600)+6,822,72,C,600)+txt(ask1,134,Y1,S1,C,800)+ell(Q[0],Q[1],Q[2]*.97,Q[2]*.97,D,0,'id="hole1"')+G('hook',hook(X1,Y1,S1,C))+G('msg2',ink('b2',rec(76,1116,w2+176,126,C2,56))+txt(t2,120,1195,46,P,600)+laugh));
+const W1=G('w1',G('w1bg',rec(-3000,-3000,8000,8000,C))+G('bubArt',ink('b1',bub))+G('bubFlat',rec(76,700,880,392,P,54))+txt('भाऊ,',134,822,72,C,600)+txt('नाशिकमध्ये',134+wide('भाऊ, ',72,600)+6,822,72,C,600)+txt(ask1,134,Y1,S1,C,800)+ell(Q[0],Q[1],Q[2]*.97,Q[2]*.97,D,0,'id="hole1"')+G('hook',hook(X1,Y1,S1,C))+G('msg2',ink('b2',rec(76,1116,w2+176,126,C2,56))+txt(t2,120,1195,46,P,600)+laugh));
 
 // ---------- world 3: misal, from above
 const MX=664,MY=1090;const W3=(()=>{const r=rnd(5),X=MX,Y=MY;let h='',b='';for(let i=-14;i<26;i++)h+=lin(`M${i*120-300} -320l2580 2580M${i*120+300} -320l-2580 2580`,M2,7);for(let i=-8;i<18;i++)for(let j=-8;j<26;j++)h+=g(`translate(${i*120+60} ${j*120+40}) rotate(45)`,rec(-15,-15,30,30,C));
@@ -46,7 +46,7 @@ const W4=(()=>{let h=pth('M-60 2050V1050L120 1000L190 890H392L450 990L640 1030L7
 const LT=[['T',50,1000,262],['R',262,856,262],['E',494,712,262],['K',708,568,330]];
 const W5=(()=>{const r=rnd(3);const lines=[[-460,1010,720],[232,866,246],[466,722,222],[676,578,760]];
  const night=rec(-1400,-2600,4000,6000,M)+pth('M-700 1500L-260 860H-60L60 940L200 880H420L560 760H700L900 640L1100 700V1500Z',M2);
- const day=rec(-1400,-2600,4000,6000,C)+G('rings',cir(0,0,760,'#FBEFD2')+cir(0,0,520,'#FCE3AE')+cir(0,0,300,M3))+ink('a5h',pth('M-60 900L60 780H220L270 860L360 884L420 800H520L590 900L1140 960V1300H-60Z',M3)+pth('M-60 1010L120 930L300 960L340 900H480L560 1000L1140 1060V1400H-60Z',M));
+ const day=G('c5',rec(-1400,-2600,4000,6000,C))+G('rings',cir(0,0,760,'#FBEFD2')+cir(0,0,520,'#FCE3AE')+cir(0,0,300,M3))+ink('a5h',pth('M-60 900L60 780H220L270 860L360 884L420 800H520L590 900L1140 960V1300H-60Z',M3)+pth('M-60 1010L120 930L300 960L340 900H480L560 1000L1140 1060V1400H-60Z',M));
  let h=pth('M-460 2050V1010H250L262 866H476L488 722H690L702 578H1440V2050Z',P);lines.forEach(([x,y,w])=>{for(let k=0;k<w/22-1;k++){const a=x+18+k*22+r()*6;h+=lin(`M${f1(a)} ${y+18}V${f1(y+60+r()*46)}`,k%3?D:P2,7)}h+=lin(`M${x+4} ${y}H${x+w-6}`,P3,13)});
  h+=pth('M-460 1230Q200 1080 420 1110T760 980T1440 800V1100Q800 1180 560 1210T-460 1360Z',P2);
  const cv=(x,y,n,s,id)=>{const w=n*92*s,q=rnd(n*7+3);let o=pth(`M${x-70*s} ${y+176*s}L${x-84*s} ${y+20*s}L${x-40*s} ${y-60*s}L${x+w*.3} ${y-92*s}L${x+w*.7} ${y-78*s}L${x+w+40*s} ${y-64*s}L${x+w+92*s} ${y+30*s}L${x+w+70*s} ${y+176*s}Z`,P2)+rec(x-22*s,y-6*s,w+44*s,150*s,D);for(let k=0;k<w/20+4;k++){const X=x-52*s+k*20*s;o+=lin(`M${f1(X)} ${f1(y-(50+q()*14)*s)}V${f1(y-(30-q()*14)*s)}`,k%3?P:P3,5*s)}o+=lin(`M${x-34*s} ${y-6*s}H${x+w+34*s}`,P3,9*s);
@@ -54,9 +54,12 @@ const W5=(()=>{const r=rnd(3);const lines=[[-460,1010,720],[232,866,246],[466,72
   for(let i=0;i<=n;i++){const X=x+i*92*s;o+=poly([[X-15*s,y],[X+15*s,y],[X+9*s,y+26*s],[X-9*s,y+26*s]],P3)+rec(X-9*s,y+20*s,18*s,104*s,P3)+ell(X,y+34*s,15*s,9*s,C2)+rec(X-17*s,y+118*s,34*s,26*s,C2)}return o+rec(x-60*s,y+142*s,w+120*s,18*s,C2)};
  h+=cv(96,1232,3,.9,0)+cv(520,1186,4,1.05,1)+cv(1010,1120,2,.9,2);let st='';for(let i=0;i<31;i++){const y=1950-i*19,x=360+i*12,w=230-i*4.4;st+=`<g id="st${i}">${rec(x-w/2,y,w,12,i%2?C:C2)}</g>`}
  const tree=([x,y,s],i)=>`<g transform="translate(${x} ${y+s*1.3})"><g id="tr${i}">${lin(`M0 0V${-s*1.3}`,D,s*.2)+cir(0,-s*1.3,s,P2)+cir(-s*.3,-s*1.6,s*.42,P3)}</g></g>`;
- return`<g id="w5">${night}<g clip-path="url(#dawn)">${day}</g>${LT.map(([c,x,y,s],i)=>`<g id="L${i}">${txt(c,x,y,s,C,900,`stroke="${P}" stroke-width="0" paint-order="stroke" id="LL${i}"`)}</g>`).join('')}${ink('a5',h)}${st}${[[60,1230,34],[930,1010,30],[1030,1300,40],[60,1500,54],[840,1420,46],[720,1560,60],[960,1600,66]].map(tree).join('')}${G('chips','')}</g>`})();
+ return`<g id="w5">${G('n5',night)}<g clip-path="url(#dawn)">${day}</g>${LT.map(([c,x,y,s],i)=>`<g id="L${i}">${txt(c,x,y,s,C,900,`stroke="${P}" stroke-width="0" paint-order="stroke" id="LL${i}"`)}</g>`).join('')}${ink('a5',h)}${st}${[[60,1230,34],[930,1010,30],[1030,1300,40],[60,1500,54],[840,1420,46],[720,1560,60],[960,1600,66]].map(tree).join('')}${G('chips','')}</g>`})();
 
-$('stage').innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>${RGH('rough',3.4)}<clipPath id="iris"><circle id="irisC" r="3000"/></clipPath><clipPath id="soup"><circle cx="${MX}" cy="${MY}" r="292"/></clipPath><clipPath id="dawn"><circle id="dawnC" cx="846" cy="300" r="0"/></clipPath></defs>${W5+W1+W3}${G('steam','')}${W4}<ellipse id="sh" fill="${D}" opacity="0"/><ellipse id="dot" fill="${O}"/></svg><div id="grain"></div>`;
+const W9=(()=>{let ray='';for(let i=0;i<28;i++){const a=i/28*6.283;ray+=poly([[540+Math.cos(a-.045)*300,930+Math.sin(a-.045)*300],[540+Math.cos(a)*1700,930+Math.sin(a)*1700],[540+Math.cos(a+.045)*300,930+Math.sin(a+.045)*300]],P2)}return`<g id="w9" clip-path="url(#shock)">${rec(0,0,1080,1920,P)}${G('rays',ray)}</g>`})();
+/*PART2*/
+await load2();
+$('stage').innerHTML=`<svg id="A" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>${RGH('rough',3.4)}<clipPath id="iris"><circle id="irisC" r="3000"/></clipPath><clipPath id="soup"><circle cx="${MX}" cy="${MY}" r="292"/></clipPath><clipPath id="dawn"><circle id="dawnC" cx="846" cy="300" r="0"/></clipPath><clipPath id="lit"><circle id="litC" r="0"/></clipPath><clipPath id="shock"><circle id="shockC" cx="540" cy="930" r="0"/></clipPath><clipPath id="line"><rect x="0" y="1104" width="1080" height="142"/></clipPath></defs>${G('sky7','')+W5+G('f7',W7())+W8()+W9+W11()+W1+W3}${G('steam','')}${W4}</svg><canvas id="map" width="1080" height="1920"></canvas><svg width="1080" height="1920" viewBox="0 0 1080 1920">${LAYER()}<ellipse id="dot" fill="${O}"/></svg><div id="grain"></div>`;
 
 // ---------- the dot's places on the letters (world 5 units): cap height .7
 const top5=i=>LT[i][2]-.698*LT[i][3],r5=27,PL=[[134,top5(0)-r5],[338,top5(1)-r5],[512,top5(2)-r5+1],[566,top5(2)-r5],[LT[3][1]+LT[3][3]*.058-r5*.8,top5(3)+34],[566,top5(2)-r5],[846,286]];
@@ -78,12 +81,12 @@ const acting5=f=>{let p,st=1,an=90,r=r5;const go=(a,b,A,B,h)=>{p=hop(f,a,b,A,B,h
  return[p[0],p[1],r,st,an]};
 const cam5=f=>{const z=2.5;const A=[172,814],B=[374,676],E=[628,566];let x=keys(f,[[168,A[0]],[180,B[0]],[186,B[0]],[198,E[0]],[231,E[0]],[241,540]]),y=keys(f,[[168,A[1]],[180,B[1]],[186,B[1]],[198,E[1]],[231,E[1]],[241,960]]),k=Math.exp(keys(f,[[231,Math.log(z)],[241,0]]));y+=spring(f,217,5,5,3)+spring(f,240,-13,6,4);x+=spring(f,208.5,-3,4,2);return[x,y,k*(1+.018*out(U(f,241,264)))]};
 
-let CAM=0;
+const scr6=f=>{const k=cam5(f),a=acting5(Math.max(f,251));return[540+(a[0]-k[0])*k[2],960+(PL[6][1]-k[1])*k[2],50*k[2]]};
 window.seek=f=>{let d=[0,0,0,1,0],gx=0,gy=0,sh=null; // the dot on screen, and how far the paper has moved
- const on=[f<74,f>=60&&f<114,f>=109&&f<165.5,f>=149.5];['w1','w3','w4','w5'].forEach((w,i)=>vis(w,on[i]));vis('steam',f>=97&&f<116);
+ const on=[f<74,f>=60&&f<114,f>=109&&f<165.5,f>=149.5&&f<282];['w1','w3','w4','w5'].forEach((w,i)=>vis(w,on[i]));vis('steam',f>=97&&f<116);
  // ----- 1, 2
  const u1=io(U(f,31,46)),z=Math.exp(u1*Math.log(Z2)),c1=[FX*(1-z),FY*(1-z)],q1=[Q[0]*z+c1[0],Q[1]*z+c1[1]];
- if(on[0]){const m=back(U(f,12,19));T('msg2',f<12?'scale(0)':`translate(76 1179) scale(${m}) translate(-76 -1179)`);vis('msg2',f>=12);vis('bubArt',z<3);vis('bubFlat',z>=3);
+ if(on[0]){vis('w1bg',true);const m=back(U(f,12,19));T('msg2',f<12?'scale(0)':`translate(76 1179) scale(${m}) translate(-76 -1179)`);vis('msg2',f>=12);vis('bubArt',z<3);vis('bubFlat',z>=3);
   const pop=f>=53,sag=pop?1:0;T('hook',`translate(${sag*1.8*out(U(f,53,58))} ${sag*(-2.4*out(U(f,53,57)))}) rotate(${(pop?-5*out(U(f,53,57)):0)+spring(f,55,3.2,8,6)-1.6*Math.sin(U(f,49,53)*3.14)} ${X1+.2*S1} ${Y1-.27*S1})`);at('hole1',{opacity:f>=52?1:0});
   // it glances one way, then the other, squats, and is out
   let x=0,y=0,s=1;const R0=Q[2]*z;x+=keys(f,[[36,0],[39,-.2],[43,-.2],[46,.26],[49,.26],[51.5,-.06]])*R0;s=1+.3*io(U(f,49,52.6));
@@ -128,12 +131,13 @@ window.seek=f=>{let d=[0,0,0,1,0],gx=0,gy=0,sh=null; // the dot on screen, and h
   // stone chips from the corner of the K; the last one lands on its head
   let c='';if(f>=208.5&&f<240){const K0=[LT[3][1]+20,top5(3)+20],t=f-208.5;[[-3.2,-8,9],[-1.8,-10.5,6.5],[-4.6,-5,5],[-1.1,-6,7]].forEach(([vx,vy,z],i)=>{const x=K0[0]+vx*t*1.7,y=K0[1]+vy*t+.95*t*t;if(y<760)c+=g(`translate(${f1(x)} ${f1(y)}) rotate(${f1(t*(24+i*9))})`,poly([[-z,-z*.6],[z*.4,-z],[z,z*.3],[-z*.2,z]].map(q=>[q[0]*1.5,q[1]*1.5]),C))});
    const u=t/15,h0=PL[5][1]-r5;if(f<223.5){c+=g(`translate(${f1(mix(K0[0],PL[5][0]+4,u))} ${f1(mix(K0[1],h0-10,u)-4*150*u*(1-u))}) rotate(${f1(t*31)})`,poly([[-13,-8],[5,-13],[13,5],[-3,12]],C))}else{const v=f-223.5;c+=g(`translate(${f1(PL[5][0]+4-v*7)} ${f1(h0-10-v*7+1.15*v*v)}) rotate(${f1(-v*29)})`,poly([[-13,-8],[5,-13],[13,5],[-3,12]],C))}}
-  $('chips').innerHTML=c;gx=(540-k5[0]*k5[2]);gy=960-k5[1]*k5[2]+2000}
+  $('chips').innerHTML=c;gx=(540-k5[0]*k5[2]);gy=960-k5[1]*k5[2]+2000;['n5','c5','rings'].forEach(i=>vis(i,f<252));if(f>=252){const dn=in2(U(f,256,276))*1900;$('w5').setAttribute('transform',`translate(0 ${dn}) `+$('w5').getAttribute('transform'))}}
  if(f>=150&&f<165){const g0=rot(...GAP,sw),u=U(f,150,165),q=scr(...PL[0]),k=io(u);d=[mix(g0[0],q[0],k),mix(g0[1]+22,q[1],k)+300*Math.sin(3.1416*Math.pow(u,.8)),mix(90,r5*2.5,k),1.3-.06*u,90]}
  if(f>=165){const[x,y,r,s,a]=acting5(f),q=scr(x,y);d=[q[0],q[1],r*k5[2],s,a]}
+ {const e=play2(f);if(e)d=e}
  // -----
  at('dot',{cx:f1(d[0]),cy:f1(d[1]),rx:f1(d[2]*d[3]),ry:f1(d[2]/d[3]),transform:`rotate(${f1(d[4])} ${f1(d[0])} ${f1(d[1])})`});
- $('grain').style.backgroundPosition=`${Math.round(gx)}px ${Math.round(gy-pan)}px`;window.DOT=d;return 1};
+ $('grain').style.backgroundPosition=`${Math.round(gx)}px ${Math.round(f<252?gy-pan:0)}px`;window.DOT=d;return 1};
 // how far things move on screen in one frame: tells the renderer how many moments to average
-window.speed=f=>{const g1=()=>[DOT[0],DOT[1],DOT[2]],c=x=>{const k=cam5(x);return x>=165?[540-k[0]*k[2],960-k[1]*k[2],k[2]*900]:x>=149.5?[0,2000*io(U(x,150,165.4)),0]:x>=109&&x<121?[0,1500*out(U(x,109,120)),0]:x<47?[Math.exp(io(U(x,31,46))*Math.log(Z2))*170,0,0]:x>=60&&x<75?[Math.exp(inn(U(x,60,73.5))*2.75)*180,0,0]:x>=104&&x<116?[(x-104)*90,0,0]:[0,0,0]};seek(f);const a=g1(),p=c(f);seek(f+.5);const b=g1(),q=c(f+.5);return Math.max(Math.hypot(b[0]-a[0],b[1]-a[1])+Math.abs(b[2]-a[2]),Math.hypot(q[0]-p[0],q[1]-p[1])+Math.abs(q[2]-p[2]))};
+window.speed=f=>{const g1=()=>[DOT[0],DOT[1],DOT[2]],c=x=>{const k=cam5(x);return x>=252?[x<284?1900*in2(U(x,256,276))+1300*out(U(x,260,284)):x<333?1500*in2(U(x,316,327.6)):x<375?900*io(U(x,329,355))+1300*in2(U(x,341,346)):x<415?(view(x).s)*900:x<517?0:x<545?600*U(x,517,535):x<620?700*io(U(x,606,618)):1180*io(U(x,637,650)),0,0]:x>=165?[540-k[0]*k[2],960-k[1]*k[2],k[2]*900]:x>=149.5?[0,2000*io(U(x,150,165.4)),0]:x>=109&&x<121?[0,1500*out(U(x,109,120)),0]:x<47?[Math.exp(io(U(x,31,46))*Math.log(Z2))*170,0,0]:x>=60&&x<75?[Math.exp(inn(U(x,60,73.5))*2.75)*180,0,0]:x>=104&&x<116?[(x-104)*90,0,0]:[0,0,0]};seek(f);const a=g1(),p=c(f);seek(f+.5);const b=g1(),q=c(f+.5);return Math.max(Math.hypot(b[0]-a[0],b[1]-a[1])+Math.abs(b[2]-a[2]),Math.hypot(q[0]-p[0],q[1]-p[1])+Math.abs(q[2]-p[2]))};
 window.END=END;seek(0);window.READY=1})();

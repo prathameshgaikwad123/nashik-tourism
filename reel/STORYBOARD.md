@@ -1,6 +1,6 @@
 # एका टिंबाची गोष्ट (the story of a little dot)
 
-NashikTourism.com reel, 22 s, 1080x1920, 30 fps, 120 BPM (one beat = 15 frames). Status: style frames approved; **seconds 0-8.8 animated (silent), waiting for the owner's approval.**
+NashikTourism.com reel, 22 s, 1080x1920, 30 fps, 120 BPM (one beat = 15 frames). Status: style frames approved; first 8 seconds approved; **full 22 s animated (silent), waiting for the owner's approval.** Music and sound come next.
 
 - **Goal:** share it. A Nashikkar sends it to the friend who keeps asking where to go in Nashik.
 - **Audience:** the Nashikkar everyone asks. **Metaphor:** the dot that began the question becomes part of the answer.
@@ -36,7 +36,11 @@ From the repository root: `python3 -m http.server 8123`. In `reel/`: `npm instal
 Film: `node dot2/render.js 1 <frames dir>` then `python3 dot2/join.py <frames dir> out.mp4` (numpy, Pillow, FFmpeg). `node dot2/at.js out.jpg .2 12 60 62 200-220/11` shows single moments,
 `node dot2/check.js` lists every moment where the dot jumps or leaves the frame (only the squashes at contact should appear).
 
-## How the first 8 seconds connect (no cuts)
+## How the scenes connect (no cuts)
 Push into the "?" -> the dot leaves, then falls through its own empty hole -> misal; steam becomes the vineyard sky -> falls from the grapes past the hill crest -> TREK; close-ups and the full mountain are one drawing.
 Contacts (frame): message 12, pop 53, splash 75, eruption 104, grapes 120, falls 150, T 165, R 176, E 191, hits K 208, back on E 217, crumb 223, leap 232, summit 240.
+The rings round the dot on the peak turn into the dusk sky, the town rises -> the sun sinks, its reflection gathers into the dot -> dark water becomes the lanes -> freeze -> it slams down and the paper map unfolds
+-> the map folds away -> the address -> the address shrinks into the chat reply -> next chat -> the dot lands in the new question mark. Frame 659 and frame 0 are identical, pixel for pixel.
+Contacts: lifts off 254, stillness 284-316, crossing 335, wrong turns 340 and 350, sign 346, **freeze 355-367**, lands on the map 375, tap 425, stops 440 / 455 / 470 / 484 / 498, address landing 535, peek 550, its place 570,
+Marathi line 577, reply 618, swipe 637, new question mark 655. `part2.js` holds everything after 8.4 s.
 `dot/` is the earlier 30 s version, kept until this one replaces it. Font: Poppins, SIL Open Font License.

@@ -24,3 +24,4 @@ const wada=(x,b,w,h,c,c2,hole,lit)=>{let o=rec(x,b-h,w,h,c)+poly([[x-w*.07,b-h],
 // a person seated on the steps, seen from behind
 const sitter=(x,y,s,c,h,wrap)=>g(`translate(${x} ${y}) scale(${s})`,pth('M-46 0C-56 -58 -34 -104 0 -106C34 -104 56 -58 46 0Z',c)+cir(0,-126,24,D)+(wrap?pth('M-29 -128C-32 -164 32 -164 29 -128C12 -140 -12 -140 -29 -128Z',h)+cir(20,-146,9,h):cir(0,-112,13,D))+(wrap?'':lin('M-28 -92C-6 -58 16 -30 42 -14',h,11)));
 const svg=(h,z='')=>`<svg width="1080" height="1920" viewBox="0 0 1080 1920" ${z}><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.6"/></filter></defs>${h}</svg>`;
+const flame=(x,b,s)=>pth(`M${x} ${b}c${-s*.5} 0 ${-s*.42} ${-s*.6} 0 ${-s*1.15}c${s*.42} ${s*.55} ${s*.5} ${s*1.15} 0 ${s*1.15}Z`,M3);
