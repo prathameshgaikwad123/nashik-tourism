@@ -198,8 +198,7 @@ def build(path, *, title, h1, lede, description, quick_html, body, faq_pairs, si
     org = aeo.organization_ld()
     org["name"] = aeo.seo()["organization"]["name"]
     html = pagekit.render(path, title, description, head + "\n" + article, crumbs=cr, jsonld=[art, faq_ld, org], raw_title=True,
-                          page_type="WebPage", modified=mod, published=PUBLISHED, lang="mr",
-                          og_alt="संध्याकाळच्या वेळी नाशिकमधील गोदावरी नदीकाठ")
+                          page_type="WebPage", modified=mod, published=PUBLISHED, lang="mr")
     html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />', 1)
     pagekit.write(path, html)
     return html
