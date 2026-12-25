@@ -111,13 +111,15 @@ def ld_block(html, path, meta):
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
     headline = aeo.plain(h1.group(1)) if h1 else aeo.plain(re.search(r"<title>(.*?)</title>", html, re.S).group(1))
     desc = meta_content(html, "description") or ""
+    from nt import pagekit
     image = meta_content(html, "og:image", "property")
+    if image == pagekit.SHARE_IMAGE:      # the shared link preview is for link previews only
+        image = pagekit.OG_DEFAULT
     modified = aeo.modified_for(path, meta)
     graph = [aeo.article_ld(path, headline, desc, meta["published"], modified, image)]
     crumbs = visible_breadcrumb(html)
     if crumbs:
-        from nt.pagekit import breadcrumb_ld
-        graph.append(breadcrumb_ld(crumbs, path))
+        graph.append(pagekit.breadcrumb_ld(crumbs, path))
     faq = aeo.extract_faq(html)
     if faq:
         graph.append(aeo.faq_ld(faq, path))

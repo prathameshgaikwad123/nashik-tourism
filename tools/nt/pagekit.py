@@ -20,6 +20,15 @@ OG_DEFAULT = ("https://res.cloudinary.com/duhuxaukd/image/upload/"
               "f_auto,q_auto,c_fill,g_auto,w_1200,h_630/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg")
 OG_ALT = "The Godavari riverfront at Nashik at dusk"
 
+# The link preview (og:image / twitter:image) of every page without its own picture. OG_DEFAULT stays the photograph
+# that structured data names: an illustration with words on it is for link previews only.
+SHARE_IMAGE = SITE + "/img/share/river-of-lamps.jpg"
+SHARE_ALT = {
+    "en": "Illustration of lamps floating on the Godavari beside stone temples at dusk, with the words: Nashik is calling",
+    "hi": "चित्र: शाम के समय गोदावरी नदी में तैरते दीये और किनारे पर पत्थर के मंदिर",
+    "mr": "चित्र: संध्याकाळी गोदावरी नदीत तरंगणारे दिवे आणि काठावरील दगडी मंदिरे",
+}
+
 # Montserrat and Lato carry no Devanagari. Marathi pages (and only those) load a Devanagari-capable family,
 # and style.css re-points --font-display / --font-body at it under :lang(mr).
 FONTS_URL = "https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap"
@@ -81,8 +90,8 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
            raw_title=False, preload_css=None, lang="en", og_size=(1200, 630)):
     url = SITE + path
     full_title = title if raw_title or "NashikTourism" in title else "%s – NashikTourism.com" % title
-    og = og_image or OG_DEFAULT
-    alt = og_alt or OG_ALT
+    og = og_image or SHARE_IMAGE
+    alt = og_alt or (OG_ALT if og_image else SHARE_ALT.get(lang, SHARE_ALT["en"]))
     graph = [{
         "@type": page_type, "@id": url + "#webpage", "url": url,
         "name": name or title, "description": description,

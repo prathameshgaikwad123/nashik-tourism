@@ -28,7 +28,7 @@ import sys
 from html import unescape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import render, store  # noqa: E402
+from nt import pagekit, render, store  # noqa: E402
 from nt.paths import ROOT, SITE  # noqa: E402
 
 CLD = "https://res.cloudinary.com/duhuxaukd/image/upload"
@@ -84,9 +84,10 @@ def fix_head(html, path, posts):
     if not (t and d and c):
         return html
     slug = path.strip("/").split("/")[-1]
-    image = og_image_for(slug, posts) or "https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,w_1200,h_630/v1775450543/rishu-bhosale-LO0KOsgTEA0-unsplash_hqa4n3.jpg"
+    own = og_image_for(slug, posts)
+    image = own or pagekit.SHARE_IMAGE
     # An explicit description of a page's own share image always wins (the conditional used to bind first, so a guide listed in posts.json lost it).
-    alt = HERO_OG_ALT.get(slug) or ("Nashik, Maharashtra" if slug not in posts else render.esc(re.sub(r"\s*\|.*$", "", unescape(t.group(1))).strip()))
+    alt = HERO_OG_ALT.get(slug) or (pagekit.SHARE_ALT["en"] if not own else "Nashik, Maharashtra" if slug not in posts else render.esc(re.sub(r"\s*\|.*$", "", unescape(t.group(1))).strip()))
     kind = "article" if path.startswith("/blog/") and path != "/blog/" else "website"
     # drop every existing og:/twitter: tag and the previous block, then insert one complete block
     html = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n?\s*", "", html, flags=re.S)

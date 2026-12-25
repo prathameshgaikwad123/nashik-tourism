@@ -41,7 +41,7 @@ ORDER = ["/", "/kumbh-mela-2027/", "/updates/", "/nashik-now/", "/events/", "/tr
 
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import i18n  # noqa: E402
+from nt import i18n, pagekit  # noqa: E402
 
 
 def url_for(path):
@@ -60,7 +60,7 @@ def page_images(html, limit=8):
     og = re.search(r'<meta property="og:image" content="([^"]+)"', html)
     for u in ([og.group(1)] if og else []) + re.findall(r'<img[^>]+\bsrc="(https://[^"]+)"', body):
         u = unescape(u)
-        if u not in found and "rishu-bhosale-LO0KOsgTEA0" not in u:   # site-wide default share image
+        if u not in found and u != pagekit.SHARE_IMAGE and "rishu-bhosale-LO0KOsgTEA0" not in u:   # site-wide default images
             found.append(u)
     return found[:limit]
 

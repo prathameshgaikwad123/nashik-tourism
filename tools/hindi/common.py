@@ -195,8 +195,7 @@ def build(path, *, title, h1, lede, description, quick_html, body, faq_pairs, si
     org = aeo.organization_ld()
     robots = "index, follow, max-image-preview:large" if i18n.hindi_live() else "noindex, follow"
     html = pagekit.render(path, title, description, head + "\n" + article, crumbs=cr, jsonld=[art, faq_ld, org], raw_title=True,
-                          page_type="WebPage", modified=mod, published=PUBLISHED, lang="hi", robots=robots,
-                          og_alt="शाम के समय नाशिक में गोदावरी नदी का किनारा")
+                          page_type="WebPage", modified=mod, published=PUBLISHED, lang="hi", robots=robots)
     html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />', 1)
     pagekit.write(path, html)
     return html
