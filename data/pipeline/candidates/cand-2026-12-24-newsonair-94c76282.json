@@ -1,0 +1,34 @@
+{
+  "id": "cand-2026-12-24-newsonair-94c76282",
+  "createdAt": "2026-12-24T11:28:13.067876+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "PM Modi assures farmers of uninterrupted availability of essential commodities including fertiliz...",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "accommodation-availability"
+    ]
+  },
+  "excerpt": "PM Modi assures farmers of uninterrupted availability of essential commodities including fertiliz...\nPrime Minister Narendra Modi has assured farmers that the government is working round the clock to ensure the uninterrupted availability of essential commodities, including fertilisers, despite global disruptions caused by the ongoing conflict in the Gulf region. Mr Modi was addressing the 'Samriddh Kisan, Viksit Bharat Sankalp Rally' at Hapur in Uttar Pradesh, on National Farmers' Day, marking the birth anniversary of former Prime Minister Chaudhary Charan Singh today. He accused the Congress a...\nHM Amit Shah to attend ground-breaking ceremony of Asia’s first Telecom Manufacturing Zone ...\nCentre defers implementation of proposed MDR framework for UPI transactions\nIndia condemns Pakistan’s airstrikes on Afghan territory, saying airstrikes violate international...\nIMD issues orange alert for very dense fog in Uttar Pradesh\nLok Sabha to resume discussion on three GST Amendment Bills today\nNational PESA Day to be commemorated in New Delhi, marking 30 years of the Act\nPM Modi assures farmers of uninterrupted availability of essential commodities including fertilizers despite Gulf cris",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

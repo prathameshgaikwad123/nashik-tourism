@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-25-newsonair-9682e49e",
+  "createdAt": "2026-12-25T11:24:34.294371+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "Nation pays homage to former PM Atal Bihari Vajpayee on his 102nd birth anniversary today",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Nation pays homage to former PM Atal Bihari Vajpayee on his 102nd birth anniversary today\nThe Nation pays homage to former Prime Minister and Bharat Ratna Atal Bihari Vajpayee on his 102nd birth anniversary today. The day is observed nationwide as Good Governance Day (Sushasan Diwas) to honour his legacy as a statesman, orator, and poet, while promoting transparency and citizen-centric administration.\nGovernance is not just about administration, but about making life better for every citizen. Bharat Ratna Atal Bihari Vajpayee's leadership exemplified the principles of good governanc...\n3 hours ago | International\nChristmas being celebrated across the world today\nCentre proposes stricter accountability for online platforms to curb digital harms\nUnion Cabinet approves two new railway lines in Odisha in Public-Private Partnership mode\nIndia takes unassailable 2-0 lead against Sri Lanka in three-match series\nPresident, Vice President and Prime Minister pays tribute to former PM Atal Bihari Vajpayee at his samadhi, Sadaiv Atal\nGovt closely monitoring situation of Nicaragua-flagged oil tanker MT AL TARF: Sarbananda Sonowal\nPM Modi pays tributes to Bharat Ratna Mahamana Pandit Madan Mohan",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

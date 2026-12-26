@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-25-freepressjournal-a7359a23",
+  "createdAt": "2026-12-25T11:24:34.294371+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Pune: NGT Impleads MoEFCC, CPCB And ISMT In Plea Alleging Illegal Expansion And Dumping Of Over 4 Lakh Metric Tonnes Of Slag By Kirloskar Ferrous",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Pune: NGT Impleads MoEFCC, CPCB And ISMT In Plea Alleging Illegal Expansion And Dumping Of Over 4 Lakh Metric Tonnes Of Slag By Kirloskar Ferrous\nPune Excluded From PM-eBus Sewa Due To Population Limit; Maharashtra Deploys Only 278 Of 1,609 Sanctioned Electric Buses\nBeed Shuts Down As Maratha Quota Stir Intensifies, Manoj Jarange Refuses Medical Treatment\n'Don't Mess With Me': Manoj Jarange Slams Vikhe Patil, Demands His Removal As Maratha Panel Chief\n'200 Cases Registered Against You In Delhi': 69-Year-Old Pune Woman Loses ₹15 Lakh To Cyber Fraudsters Posing As ED Officials\n₹92.54 Crore Bank Of Maharashtra Cyber Fraud: Pune Police Detain 16, Trace Cash Withdrawals Of Nearly ₹51 Crore Across 13 States And UTs\nPune: Over 1.21 Lakh Cantonment Voters Listed Under ASDD Category, Asked To Submit Enumeration Forms By December 31\nAs many as 1,21,543 Pune Cantonment voters have been included in the ASDD list under the Special... Read More\nJalgaon: Drought Conference To Mark 90th Anniversary Of Historic Faizpur Congress Session\nThe Faizpur Congress Session was held in December 1936 and marked the first time the party organised... Read More\nNashik: Dinkar Patil Faces Fresh Extortion Case Ove",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

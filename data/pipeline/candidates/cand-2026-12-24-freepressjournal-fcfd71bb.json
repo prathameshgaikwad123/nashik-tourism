@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-24-freepressjournal-fcfd71bb",
+  "createdAt": "2026-12-24T11:28:13.067876+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "No Thursday Water Cut In Pune On December 24 For Datta Jayanti, Christmas",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "No Thursday Water Cut In Pune On December 24 For Datta Jayanti, Christmas\n'NIMA POWER 2026 To Boost Nashik’s Industrial Growth': Collector Ayush Prasad\nNine JICA-Funded Sewage Treatment Plants To Be Operational By March 2027, Pune To Treat 86% Of Sewage\nPMC Approves ₹9.9 Crore Bridge Repair Works In Pune Lok Sabha Constituency\nPMC Attaches 79 Sinhgad Society Properties Over ₹310 Crore Tax Dues In 6 Days\nPMC Clears ₹29 Lakh AI Surveillance Project, 16 Cameras To Monitor 300 Metre FC Road Stretch For Footpath Encroachments\nParth Pawar Flags Aviation Safety Lapses, Seeks Answers On Ajit Pawar Crash Probe In Rajya Sabha\nSpeaking during Zero Hour in the Rajya Sabha, Parth Pawar said repeated aircraft accidents had... Read More\nSupriya Sule Urges Centre To Adopt Maharashtra Slum Rehabilitation Model For Delhi\nSpeaking during the Lok Sabha discussion on the National Capital Territory of Delhi Laws (Special... Read More\nPune: Hinjawadi, Maan, Pirangut To Get 3 Sewage Treatment Plants; PMRDA Floats ₹234-Crore Tender\nThe project will cover Hinjawadi, Marunji, Maan, Bhoirwadi, Lavale and Pirangut. It is intended to... Read More\nJalgaon: Sarangkheda Horse Fair Begins Today; 2,500 Horses Arrive",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
