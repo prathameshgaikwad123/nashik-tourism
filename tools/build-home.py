@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
-Generate the homepage (index.html): compact discovery layout with verified utilities.
+Generate the homepage (index.html): one flow in the Godavari theme.
 
     Header
-    Search Nashik                 <- hero: the question, a search box, popular searches
+    Nashik                        <- hero, four trip tools and the explorer (templates/home/godavari.html, /godavari/home.*)
     NASHIK — LIVE band            <- only during the live Kumbh phase (data-driven)
-    Nashik Now                    <- weather, latest update, next event — each with a timestamp
-    Kumbh 2027                    <- phase-aware: standard / live / reduced
-    What are you looking for?     <- eight real questions, each showing how well we can answer it
-    Latest updates
-    Explore Nashik                <- preserved from the previous homepage
-    Plan your trip                <- preserved
-    Latest guides                 <- generated from posts.json, as before
-    About / Trust                 <- preserved, plus the river story
+    Kumbh Mela                    <- the ONE Kumbh section: guide, countdown, and the dates while the phase calls for them
+    Nashik now                    <- live verified updates, next event, weather, each with a timestamp
+    What are you looking for?     <- search box, then eight real questions with how well we can answer each
+    Places to visit
+    Plan your trip / how long
+    Latest guides                 <- generated from posts.json
+    About Nashik / the river / trust / advertising
     Footer
 
-The discovery band follows the compact hero, with original repository imagery.
-All source-checked modules, phase behavior and existing editorial sections remain.
-Homepage-specific presentation lives in tools/templates/home/.
+Each subject appears once: tools/tests/test_home_layout.py fails if a second Kumbh, places, updates or advertising
+section comes back. Section styles live in tools/templates/home/home.css.
 """
 import importlib.util
 import json
@@ -26,7 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
-from nt import aeo, content, countdown, lifecycle, pagekit, render, statuslang, store  # noqa: E402
+from nt import aeo, content, countdown, lifecycle, pagekit, render, statuslang  # noqa: E402
 from nt.paths import ROOT, SITE  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,22 +58,15 @@ def intent_tiles(facts):
     return "".join('<li><a class="intent-tile" href="%s"><span class="it-q">%s</span><span class="it-a">%s</span></a></li>' % (h, q, a) for q, a, h in tiles)
 
 
-def now_strip(built):
-    updates = content.live_updates(limit=1)
+def now_section():
+    """Live verified updates (never an empty box: the archive is offered instead) beside the next event and the weather."""
+    ups = content.live_updates(limit=3)
+    lst = ('<div class="update-list">%s</div>' % "".join(render.update_card(u, tag="h4", compact=True) for u in ups)) if ups else \
+        '<div class="empty-state"><h4>No live updates right now</h4><p>We publish an update only after an editor checks its source. See the <a href="/updates/archive/">archive</a> or <a href="/sources/">where to check for yourself</a>.</p></div>'
     upcoming, _ = content.events()
     nxt = upcoming[0] if upcoming else None
-    if updates:
-        u = updates[0]
-        upd = """<a class="now-card" href="/updates/#u-%s" style="text-decoration:none;">
-        <p class="nc-label">Latest update</p><p class="nc-main">%s</p>
-        <p class="nc-sub">%s</p><p class="nc-stamp">%s &middot; Source: %s &middot; Last checked %s</p></a>""" % (
-            render.esc(u["id"]), render.esc(u["title"]), render.update_badge(render.effective_status(u)),
-            "Published " + render.esc(render.fmt_date(u["publishedAt"], short=True)), render.esc(u["sourceName"]), render.esc(render.fmt_date(u["lastCheckedAt"], short=True)))
-    else:
-        upd = """<div class="now-card"><p class="nc-label">Latest update</p><p class="nc-main">No live updates</p>
-        <p class="nc-sub">Nothing is published as live right now.</p><a class="nc-link" href="/updates/">Updates and archive</a></div>"""
     if nxt:
-        ev = """<a class="now-card" href="/events/#e-%s" style="text-decoration:none;">
+        ev = """<a class="now-card" href="/events/#e-%s">
         <p class="nc-label">Next event</p><p class="nc-main">%s</p>
         <p class="nc-sub">%s &middot; %s</p><p class="nc-stamp">%s &middot; Last checked %s</p></a>""" % (
             render.esc(nxt["id"]), render.esc(nxt["title"]), render.esc(render.fmt_date(nxt["date"], weekday=True)), render.esc(nxt["location"]),
@@ -86,54 +77,37 @@ def now_strip(built):
         <p class="nc-sub">We list an event only with a named source.</p><a class="nc-link" href="/events/">Events</a></div>"""
     wx = """<div class="now-card"><p class="nc-label">Weather in Nashik</p>
         <div data-weather="compact" aria-live="polite"><p class="nc-sub">Loading the weather. Official forecasts: <a class="nc-link" href="https://mausam.imd.gov.in/" rel="noopener noreferrer">IMD</a>.</p></div></div>"""
-    return """<section class="sec sec-alt" aria-labelledby="now-h"><div class="inner">
-    <h2 class="sec-title" id="now-h">Nashik now</h2>
-    <p class="sec-sub">What is happening, with the time each item was last checked.</p>
-    <div class="now-grid">%s%s%s</div>
-    <p class="link-row"><a class="btn btn-outline" href="/nashik-now/">Open Nashik Now</a></p>
-  </div></section>""" % (wx, upd, ev)
+    return """<section class="home-sec home-now" aria-labelledby="now-h">
+  <h2 class="section-title" id="now-h">Nashik now</h2>
+  <p class="section-sub">What is happening, with the time each item was last checked.</p>
+  <div class="home-now-grid">
+    <div>
+      <h3 class="home-now-h" id="up-h">Latest updates</h3>
+      %s
+      <p class="link-row"><a class="btn btn-outline" href="/updates/">All updates</a><a class="btn btn-outline" href="/nashik-now/">Open Nashik Now</a></p>
+    </div>
+    <div class="home-now-side">%s%s</div>
+  </div>
+</section>""" % (lst, ev, wx)
 
 
-def kumbh_block(prof, facts):
+def kumbh_dates(prof, facts):
+    """The four dates and the caveat, shown in the phases where they help someone travelling (site.js flips data-phase-id on the day)."""
     def d(fid, label):
         f = facts[fid]
         return '<li><span class="kc-d">%s</span><span class="kc-l">%s &middot; %s</span></li>' % (
             render.esc(f["display"].replace("Monday ", "").replace("Tuesday ", "").replace("Saturday ", "").replace("Sunday ", "")),
             render.esc(label), render.esc(render.FACT_BADGES[f["status"]][1]))
-    top = """<section class="sec" data-phase-id="preparation mela_open peak extended"%s aria-labelledby="k-h"><div class="inner">
-    <div class="kumbh-card">
-      <p class="kc-kicker">Simhastha Kumbh Mela 2026&ndash;28 &middot; %s</p>
-      <h2 id="k-h">Kumbh Mela 2027</h2>
-      <p>The Simhastha comes to Nashik and Trimbakeshwar. %s</p>
-      <ul class="kc-dates">%s</ul>
-      <p class="kc-caveat">Check with the official authority before travelling. <a class="lb-link" href="/kumbh-mela-2027/#dates">What is confirmed, and what is not</a></p>
-      <div class="kc-actions">
-        <a class="btn btn-primary" href="/kumbh-mela-2027/">Kumbh hub</a>
-        <a class="btn btn-secondary" href="/kumbh-mela-2027/map/">Kumbh map</a>
-        <a class="btn btn-secondary" href="/kumbh-mela-2027/live-updates/">Live updates</a>
-        <a class="btn btn-secondary" href="/kumbh-mela-2027/#passes">Passes: what is known</a>
-      </div>
-    </div></div></section>""" % ("" if prof["id"] in ("preparation", "mela_open", "peak", "extended") else " hidden",
-                                  render.esc(prof["label"]), statuslang.dates_card_sentence(),
-                                  d("kumbh.mela.opening", "Mela opens") + d("kumbh.snan.1", "1st Amrut Snan") + d("kumbh.snan.2", "2nd Amrut Snan") + d("kumbh.snan.3.nashik", "3rd Amrut Snan (Nashik)"))
-    reduced = """<section class="sec sec-stone" data-phase-id="post_kumbh evergreen"%s aria-labelledby="kr-h"><div class="inner">
-    <h2 class="sec-title" id="kr-h">Kumbh Mela: guides and history</h2>
-    <p class="sec-sub">The Simhastha is part of Nashik&rsquo;s story. Our Kumbh guides and the record of what was announced remain available.</p>
+    active = prof["id"] in ("preparation", "mela_open", "peak", "extended")
+    top = """<ul class="kc-dates" aria-label="Main dates" data-phase-id="preparation mela_open peak extended"%s>%s</ul>""" % (
+        "" if active else " hidden",
+        d("kumbh.mela.opening", "Mela opens") + d("kumbh.snan.1", "1st Amrut Snan") + d("kumbh.snan.2", "2nd Amrut Snan") + d("kumbh.snan.3.nashik", "3rd Amrut Snan (Nashik)"))
+    reduced = """<section class="home-sec" data-phase-id="post_kumbh evergreen"%s aria-labelledby="kr-h">
+    <h2 class="section-title" id="kr-h">Kumbh Mela: guides and history</h2>
+    <p class="section-sub">The Simhastha is part of Nashik&rsquo;s story. Our Kumbh guides and the record of what was announced remain available.</p>
     <p class="link-row"><a class="btn btn-outline" href="/kumbh-mela-2027/">Kumbh hub</a><a class="btn btn-outline" href="/updates/archive/">Update archive</a></p>
-  </div></section>""" % ("" if prof["id"] in ("post_kumbh", "evergreen") else " hidden")
+</section>""" % ("" if prof["id"] in ("post_kumbh", "evergreen") else " hidden")
     return top, reduced
-
-
-def latest_updates_block():
-    ups = content.live_updates(limit=3)
-    lst = ('<div class="update-list">%s</div>' % "".join(render.update_card(u, tag="h3", compact=True) for u in ups)) if ups else \
-        '<div class="empty-state"><h3>No live updates right now</h3><p>We publish an update only after an editor checks its source. See the <a href="/updates/archive/">archive</a> or <a href="/sources/">where to check for yourself</a>.</p></div>'
-    return """<section class="sec" aria-labelledby="up-h"><div class="inner">
-    <h2 class="sec-title" id="up-h">Latest updates</h2>
-    <p class="sec-sub">Verified notices, each with its source and when it was last checked.</p>
-    %s
-    <p class="link-row"><a class="btn btn-outline" href="/updates/">All updates</a><a class="btn btn-outline" href="/updates/feed.xml">Feed</a></p>
-  </div></section>""" % lst
 
 
 def guides_cards():
@@ -145,35 +119,38 @@ def guides_cards():
     return "\n".join(bhg.build_card(p, featured=(i == 0)) for i, p in enumerate(posts[:3]))
 
 
-HOME_CSS_EXTRA = """    .home-hero { background-color: var(--dark); }
-    .hh-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: 0 0 var(--s-5); }
-    .home-hero .kc-count { margin: var(--s-5) 0 0; }
-    .home-hero h2 em { font-style: normal; color: var(--accent-warm); }
-    .section-eyebrow { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--saffron-deep); margin-bottom: 0.6rem; }
-    .section-title { font-family: var(--font-display); font-size: clamp(1.5rem, 5.4vw, 2.6rem); font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
-    .section-sub { font-size: 1rem; color: var(--muted); max-width: 52ch; line-height: 1.7; margin-bottom: 2rem; }
-    .trust-sec { background: var(--light); }
-    .trust-more { margin-top: var(--s-6); }
-    .trust-more a { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }"""
-
-
 def main():
     facts = render.facts_index()
     prof = lifecycle.profile()
-    built = store.now()
+    k_dates, k_reduced = kumbh_dates(prof, facts)
+    book = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>'
+    pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-12A7 7 0 1 0 5 9c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>'
+    kumbh = """<section class="home-sec home-hero" aria-labelledby="home-kumbh-heading">
+  <div class="home-kumbh-card">
+    <div>
+      <h2 id="home-kumbh-heading">The <em>Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</em>: what you need to know, right now.</h2>
+      <p class="hh-sub">Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela &mdash; and Nashik beyond it. Every fact with its source and the date we last checked it.</p>
+      <p class="hh-cta"><a class="btn btn-primary" href="/kumbh-mela-2027/">%(book)sKumbh Mela 2027 guide</a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/">%(pin)sNashik to Trimbakeshwar distance</a></p>
+    </div>
+    %(count)s
+    %(dates)s
+    <p class="kc-note">%(marked)s Check with the official authority before travelling.</p>
+    <p class="kc-links"><a href="/kumbh-mela-2027/#dates">What is confirmed, and what is not</a><a href="/kumbh-mela-2027/live-updates/">Live updates</a><a href="/kumbh-mela-2027/#passes">Passes: what is known</a></p>
+  </div>
+</section>""" % {"count": countdown.module_html("en"), "dates": k_dates, "marked": statuslang.dates_card_sentence(), "book": book, "pin": pin}
+    kb = importlib.util.spec_from_file_location("bk", os.path.join(HERE, "build-kumbh.py"))
+    bk = importlib.util.module_from_spec(kb)
+    kb.loader.exec_module(bk)
+    live_band = bk.live_band(prof)
 
-    k_top, k_reduced = kumbh_block(prof, facts)
-    hero = """<section class="home-hero" aria-labelledby="home-kumbh-heading">
-  <div class="hh-inner">
-    <p class="hh-eyebrow">Independent &middot; verified &middot; current</p>
-    <h2 id="home-kumbh-heading">The <em>Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</em>: what you need to know, right now.</h2>
-    <p class="hh-sub">Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela &mdash; and Nashik beyond it. Every fact with its source and the date we last checked it.</p>
-    <p class="hh-cta"><a class="btn btn-primary" href="/kumbh-mela-2027/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>Kumbh Mela 2027 guide <span aria-hidden="true">&rarr;</span></a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-12A7 7 0 1 0 5 9c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Nashik to Trimbakeshwar distance <span aria-hidden="true">&rarr;</span></a></p>
+    intent = """<section class="home-sec home-ask" aria-labelledby="intent-h">
+    <h2 class="section-title" id="intent-h">What are you looking for?</h2>
+    <p class="section-sub">Search the whole guide, or start with the questions people ask first. Each one says how well we can answer it today.</p>
     <form class="hh-form" role="search" action="/search/" method="get">
-      <label class="hh-label" for="hh-q">What are you looking for in Nashik?</label>
+      <label class="sr-only" for="hh-q">What are you looking for in Nashik?</label>
       <div class="hh-search">
-        <input id="hh-q" name="q" type="search" placeholder="What are you looking for in Nashik? (e.g. Trimbakeshwar timing, Kumbh dates)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
-        <button type="submit" aria-label="Search"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span class="hh-btn-label">Search</span></button>
+        <input id="hh-q" name="q" type="search" placeholder="Trimbakeshwar timing, Kumbh dates, parking" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+        <button type="submit" aria-label="Search">%s<span class="hh-btn-label">Search</span></button>
       </div>
     </form>
     <ul class="hh-try" aria-label="Popular searches">
@@ -182,29 +159,13 @@ def main():
       <li><a href="/search/?q=Kumbh+accommodation">Kumbh accommodation</a></li>
       <li><a href="/search/?q=Kumbh+2027+dates">Kumbh 2027 dates</a></li>
     </ul>
-    %(count)s
-    %(social)s
-  </div>
-</section>""" % {"social": chrome.social_html("hh-social"), "count": countdown.module_html("en")}
-    kb = importlib.util.spec_from_file_location("bk", os.path.join(HERE, "build-kumbh.py"))
-    bk = importlib.util.module_from_spec(kb)
-    kb.loader.exec_module(bk)
-    live_band = bk.live_band(prof)
-
-    intent = """<section class="sec" aria-labelledby="intent-h"><div class="inner">
-    <h2 class="sec-title" id="intent-h">What are you looking for?</h2>
-    <p class="sec-sub">The questions people ask first &mdash; each tile says how well we can answer it today.</p>
     <ul class="intent-grid">%s</ul>
-  </div></section>""" % intent_tiles(facts)
+</section>""" % (chrome.SEARCH_ICON, intent_tiles(facts))
 
-    guides_hdr = """<section class="blog-sec" aria-labelledby="guides-h">
-  <div class="blog-hdr">
-    <div>
-      <p class="section-eyebrow">Travel Guides</p>
-      <h2 class="section-title" id="guides-h" style="margin-bottom:0.2rem;">Latest guides &amp; tips</h2>
-      <p class="section-sub">Longer guides to the city. Each shows how current it is.</p>
-    </div>
-    <a href="/blog/" class="view-all">View all guides <span aria-hidden="true">&rarr;</span></a>
+    guides_hdr = """<section class="home-sec home-guides" aria-labelledby="guides-h">
+  <div class="home-head">
+    <h2 class="section-title" id="guides-h">Latest guides &amp; tips</h2>
+    <a href="/blog/" class="home-more">View all guides <span aria-hidden="true">&rarr;</span></a>
   </div>
   <div class="blog-grid">
     %s
@@ -220,13 +181,13 @@ def main():
 </section>""", 1)
 
     body = "\n".join([
-        live_band, tpl("godavari.html"), hero, tpl("explore.html"), now_strip(built), k_top, intent, latest_updates_block(),
+        live_band, tpl("godavari.html"), kumbh, now_section(), intent, tpl("explore.html"),
         tpl("plan.html"), tpl("dur.html"), guides_hdr, k_reduced,
         tpl("about.html"), tpl("split.html"), trust, tpl("partnership.html"),
         '<script type="application/json" id="nt-phases">%s</script>' % json.dumps(lifecycle.client_payload()).replace("</", "<\\/"),
         '<script src="/now.js" defer></script>'])
 
-    css = HOME_CSS_EXTRA + "\n" + open(os.path.join(TPL, "home.css"), encoding="utf-8").read()
+    css = open(os.path.join(TPL, "home.css"), encoding="utf-8").read()
     ld = [
         aeo.organization_ld(),
         aeo.website_ld(),
@@ -238,8 +199,8 @@ def main():
     html = pagekit.render(
         "/", "Nashik Tourism: what you need to know about Nashik right now",
         "Plan a Nashik trip with temple and vineyard guides, transport options, local updates and official Simhastha Kumbh Mela 2027 dates.",
-        body, css=css, jsonld=ld, raw_title=True, page_type="WebPage", defer_fonts=True,
-        extra_head='<link rel="preload" as="image" href="/godavari/ghats.webp" fetchpriority="high" />'
+        body, css=css, jsonld=ld, raw_title=True, page_type="WebPage",
+        extra_head='<link rel="preload" as="image" href="/godavari/ghats-phone.webp" media="(max-width: 740px)" fetchpriority="high" />'
         '<link rel="stylesheet" href="/godavari/home.css" />'
         '<script defer src="/godavari/home.js"></script>' +
         '<link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />')

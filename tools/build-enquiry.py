@@ -22,7 +22,7 @@ CONSENT = ("I agree that NashikTourism.com may share these details with up to th
 
 CSS = """    .enq { max-width: 720px; }
     .enq .field { display: grid; gap: 6px; margin-bottom: var(--s-4); }
-    .enq label, .enq legend { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .enq label, .enq legend { font-family: var(--font-display); font-weight:600; font-size: 0.90rem; color: var(--ink); }
     .enq .opt { font-weight: 400; color: var(--stone-ink); }
     .enq input[type=text], .enq input[type=tel], .enq input[type=email], .enq input[type=number], .enq select { width: 100%; min-height: 48px; padding: 0 var(--s-3); border: 1.5px solid var(--border-strong); border-radius: var(--r-md); background: #fff; font: inherit; color: var(--ink); }
     .enq input:focus-visible, .enq select:focus-visible, .enq .consent input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -85,7 +85,7 @@ def form_html(action=None):
   %(dates)s
   %(budget)s
   %(stay)s
-  <fieldset hidden id="sf-review" style="min-width:0;border:1px solid #cec3e6;border-radius:12px;padding:16px">
+  <fieldset hidden id="sf-review" style="min-width:0;border:1px solid var(--border-strong);border-radius:12px;padding:16px">
     <legend>Ask about saved stays (optional)</legend>
     <p>Tick the places you want to include in your enquiry. Availability and prices need confirmation.</p>
     %(choices)s

@@ -25,35 +25,31 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About NashikTourism.com","url":"https://nashiktourism.com/about/","description":"Independent travel guide to Nashik and Kumbh Mela 2027","publisher":{"@type":"Organization","name":"NashikTourism.com","url":"https://nashiktourism.com","logo":{"@type":"ImageObject","url":"https://nashiktourism.com/logo-purple.png"}}}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap" />
+  <link rel="preload" as="font" type="font/woff2" href="/godavari/google-sans-latin-wght-normal.woff2" crossorigin />
+  <meta name="theme-color" content="#4D1E57" />
 <link rel="stylesheet" href="/style.css"/>
   <style>
-    .about-hero{background:var(--dark);padding:8rem 5vw 5rem}
-    .about-hero h1{font-family:var(--font-display);font-size:clamp(1.5rem,7.6vw,3.5rem);overflow-wrap:break-word;font-weight:900;color:var(--accent-warm);letter-spacing:-.02em;margin-bottom:.75rem}
-    .about-hero p{color:rgba(255,255,255,.5);max-width:560px;font-size:1rem;line-height:1.7}
     .about-wrap{max-width:860px;margin:0 auto;padding:4rem 5vw}
-    .about-wrap h2{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--ink);margin:2.5rem 0 1rem;letter-spacing:-.01em}
+    .about-wrap h2{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--ink);margin:2.5rem 0 1rem;letter-spacing:-.01em}
     .about-wrap p{font-size:1rem;color:var(--body-clr);line-height:1.85;margin-bottom:1.1rem}
     .about-wrap ul{margin:.5rem 0 1.2rem 1.4rem}
-    .about-wrap li{font-size:.95rem;color:var(--body-clr);line-height:1.75;margin-bottom:.4rem}
+    .about-wrap li{font-size:0.95rem;color:var(--body-clr);line-height:1.75;margin-bottom:.4rem}
     .mission-strip{background:var(--primary);color:white;padding:2.5rem 2rem;border-radius:10px;margin:2.5rem 0;text-align:center}
-    .mission-strip h3, .mission-strip h2{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--accent-warm);margin-bottom:.75rem;letter-spacing:.02em}
+    .mission-strip h3, .mission-strip h2{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--accent-warm);margin-bottom:.75rem;letter-spacing:.02em}
     .mission-strip p{font-size:1rem;color:rgba(255,255,255,.75);margin:0;line-height:1.7;font-style:italic;max-width:600px;margin:0 auto}
     .values-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
     .value-card{background:white;border:1px solid var(--border);border-radius:8px;padding:1.5rem}
     .value-card .icon{font-size:1.5rem;margin-bottom:.6rem}
-    .value-card h4{font-family:var(--font-display);font-size:.85rem;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
-    .value-card p{font-size:.85rem;color:var(--muted);margin:0;line-height:1.6}
+    .value-card h4{font-family:var(--font-display);font-size:0.90rem;font-weight:600;color:var(--primary);margin-bottom:.4rem}
+    .value-card p{font-size:0.90rem;color:var(--muted);margin:0;line-height:1.6}
     .team-card{background:white;border:1px solid var(--border);border-radius:10px;padding:2rem;margin:2rem 0;display:flex;gap:1.5rem;align-items:flex-start}
-    .team-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--saffron));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.4rem;font-weight:900;color:white;flex-shrink:0}
-    .team-info h4{font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:.2rem}
-    .team-info .role{font-size:.75rem;font-family:var(--font-display);font-weight:600;color:var(--saffron-deep);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.6rem}
-    .team-info p{font-size:.875rem;color:var(--muted);margin:0;line-height:1.6}
+    .team-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--saffron));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:white;flex-shrink:0}
+    .team-info h4{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:.2rem}
+    .team-info .role{font-size:0.90rem;font-family:var(--font-display);font-weight:600;color:var(--saffron-deep);margin-bottom:.6rem}
+    .team-info p{font-size:0.88rem;color:var(--muted);margin:0;line-height:1.6}
     .contact-cta{background:var(--light);border-radius:10px;padding:2rem;text-align:center;margin:2.5rem 0}
-    .contact-cta h3, .contact-cta h2{font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:.5rem}
-    .contact-cta p{font-size:.875rem;color:var(--muted);margin-bottom:1.25rem}
+    .contact-cta h3, .contact-cta h2{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem}
+    .contact-cta p{font-size:0.88rem;color:var(--muted);margin-bottom:1.25rem}
     @media(max-width:768px){.values-grid{grid-template-columns:1fr}.team-card{flex-direction:column}}
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nashiktourism.com/"},{"@type":"ListItem","position":2,"name":"About this site","item":"https://nashiktourism.com/about/"}]}</script>
@@ -66,7 +62,6 @@
 <script>try{if(sessionStorage.getItem('nt-strip-off')==='1')document.documentElement.classList.add('strip-off')}catch(e){}</script><div class="kumbh-strip" id="kumbhStrip" role="region" aria-label="Kumbh Mela countdown"><div class="ks-inner"><span class="ks-label"><span class="ks-dot" aria-hidden="true"></span>Simhastha Kumbh 2026&ndash;28</span><span class="ks-count"><strong data-countdown="2027-08-02" data-lang="en">219 days</strong> to the first Amrut Snan</span> <span class="ks-status"><span class="st st-fact st-verified"><span class="st-i" aria-hidden="true">✓</span>Verified 22 Nov 2026</span></span><a class="ks-advertise" href="/advertise/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 14-5v14L3 14zM7 15l2 5M20 9v6"/></svg><span>Advertise with us</span></a><a class="ks-link" href="/kumbh-mela-2027/">Kumbh hub</a><button class="ks-close" type="button" id="kumbhStripClose" aria-label="Dismiss the Kumbh Mela bar"><span aria-hidden="true">&times;</span></button></div></div>
 <nav class="nav solid" id="mainNav" aria-label="Primary">
   <div class="nav-inner">
-    <span class="nav-glass" aria-hidden="true"></span>
     <a href="/" class="nav-logo">
       <img src="/logo-nav-240.webp" srcset="/logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="Nashik Tourism" width="95" height="80" />
     </a>
@@ -149,6 +144,7 @@
       </li>
     </ul>
     <div class="nav-tools">
+      <a href="/plan-your-trip/" class="nav-cta">Plan my trip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
       <a href="/search/" class="nav-search" id="searchOpen" aria-label="Search Nashik" aria-haspopup="dialog" aria-controls="searchDialog"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span class="nav-search-label">Search</span></a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>

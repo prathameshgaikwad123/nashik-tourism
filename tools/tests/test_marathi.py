@@ -13,7 +13,9 @@ TOOLS = os.path.normpath(os.path.join(HERE, ".."))
 REPO = os.path.normpath(os.path.join(TOOLS, ".."))
 ROOT = os.path.join(REPO, "nashiktourism")
 sys.path.insert(0, TOOLS)
+sys.path.insert(0, HERE)
 
+import themefonts  # noqa: E402
 from nt import i18n  # noqa: E402
 
 SITE = "https://nashiktourism.com"
@@ -88,7 +90,7 @@ class LangAttribute(unittest.TestCase):
             h = read(mr)
             self.assertIn('<html lang="mr">', h)
             self.assertIn('content="mr_IN"', h)
-            self.assertIn("Noto+Sans+Devanagari", head_of(h), "Devanagari-capable font must load on Marathi pages")
+            themefonts.assert_devanagari_ready(self, h, mr)
 
     def test_english_pages_stay_english(self):
         for en, _mr in i18n.PAIRS:
@@ -156,7 +158,7 @@ class MarathiContent(unittest.TestCase):
                     self.assertIn('href="%s"' % other, h, "%s -> %s" % (mr, other))
 
     def test_no_link_bleed_into_the_english_graph(self):
-        asset = re.compile(r"\.(webp|png|ico|js|css|json|xml|txt|webmanifest)$")
+        asset = re.compile(r"\.(webp|png|ico|js|css|json|xml|txt|webmanifest|woff2)$")
         for en, mr in i18n.PAIRS:
             h = read(mr)
             # Only this accommodation guide may direct readers to the existing

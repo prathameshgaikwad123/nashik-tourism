@@ -91,6 +91,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    ok('keyboard opens all stays without scripts',await list.getAttribute('open')!==null && total>=20 && await list.locator('.sf-row:visible').count()===total);
    await summary.press('Space');
    ok('keyboard closes native stay list',await list.getAttribute('open')===null);
+   await p.evaluate(()=>document.fonts.ready.then(()=>true));   // a late font swap would move the target between measuring and clicking
    const target=await summary.evaluate(el=>{
      el.scrollIntoView({block:'center',behavior:'instant'});
      const r=el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
@@ -180,42 +181,31 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
      });
      ok('homepage '+w+'px: saved guide and 3-day planner',await p.locator('#plan[open] .day').count()===3 && await p.locator('#saved .entry').count()===1 && await p.locator('#quote[href$="#trip-enquiry"]').count()===1);
      await p.keyboard.press('Escape');
+     if(w===1440){
+       ok('homepage 1440px: the header link opens the planner here',await p.locator('#mainNav .nav-cta').evaluate(a=>{a.click();return location.pathname==='/' && document.querySelector('#plan').open;}));
+       await p.keyboard.press('Escape');
+     }
    }
-   const hero=await p.locator('.home-hero').boundingBox();
-   const overview=await p.locator('.home-overview').boundingBox();
-   const explore=await p.locator('.home-overview .explore-sec').boundingBox();
-   const panel=await p.locator('.home-kumbh-quick').boundingBox();
-   const highlights=await p.locator('.home-highlights').boundingBox();
-   const cards=await p.locator('.home-overview .xcard').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
-   ok('homepage '+w+'px: four featured destinations and one retained cave card',cards.length===4 && await p.locator('.home-more-grid .xcard[href="/discover-nashik/pandavleni-caves/"]').count()===1);
-   ok('homepage '+w+'px: discovery immediately follows hero',overview.y>=hero.y+hero.height-2 && overview.y-hero.y-hero.height<65);
-   ok('homepage '+w+'px: Kumbh panel '+(w>1050?'alongside grid':'below grid'),
-      w>1050 ? panel.x>=explore.x+explore.width-2 && Math.abs(panel.y-explore.y)<3 : panel.y>=explore.y+explore.height-2);
-   ok('homepage '+w+'px: correct destination grid columns',w<=600 ? Math.abs(cards[0].y-cards[1].y)<3 && cards[2].y>cards[0].y+50 : cards.every(r=>Math.abs(r.y-cards[0].y)<3));
-   ok('homepage '+w+'px: highlights follow overview',highlights.y>=overview.y+overview.height-2 && await p.locator('.home-highlight-grid a').count()===4);
+   const box=async sel=>p.locator(sel).boundingBox();
+   const order=['#hero','#explore','.home-hero','.home-now','.home-ask','.home-places','.plan-sec','.dur-sec','.home-guides','.about-sec','.split-sec','.trust-sec','.home-partnership'];
+   const boxes=[]; for(const sel of order){ ok('homepage '+w+'px: exactly one '+sel,await p.locator(sel).count()===1); boxes.push(await box(sel)); }
+   ok('homepage '+w+'px: sections follow one another in one flow, none overlapping',boxes.every((r,i)=>!i||r.y>=boxes[i-1].y+boxes[i-1].height-2));
+   const edge=await p.evaluate(()=>['#story','#dock','#explore','.home-now','.home-ask','.home-places','.home-guides'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().left)));
+   ok('homepage '+w+'px: hero, trip tools and sections share one left edge',Math.max(...edge.slice(1))-Math.min(...edge.slice(1))<=2 && Math.abs(edge[0]-edge[1])<=(w>=1550?24:2),edge.join(','));
+   const cards=await p.locator('.home-places .xcard').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
+   ok('homepage '+w+'px: five destination cards in two rows (four on a phone)',cards.length===5 && new Set(cards.map(r=>Math.round(r.y))).size===(w<=740?4:2),cards.map(r=>Math.round(r.y)).join(','));
    ok('homepage '+w+'px: no overflow and search remains functional',await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && document.querySelector('.hh-form').getAttribute('action')==='/search/' && document.querySelector('#hh-q').name==='q'));
-   ok('homepage '+w+'px: original dynamic modules and editorial sections retained',await p.locator('[data-countdown-module]').count()>=1 && await p.locator('[data-weather]').count()===1 && await p.locator('#nt-phases').count()===1 && await p.locator('#up-h,#intent-h,#guides-h,#trust-h,#partnership-h').count()===5);
-   const fit = await p.locator('.home-overview .xcard').evaluateAll(els=>els.map(e=>{
-     const h=e.querySelector('h3'), tag=e.querySelector('.xtag'), word=e.querySelector('.home-place-word');
-     const hr=h.getBoundingClientRect(), tr=tag.getBoundingClientRect(), card=e.getBoundingClientRect();
-     const r=document.createRange(); r.selectNodeContents(h); const titleRects=[...r.getClientRects()].filter(x=>x.width>0);
-     const wr=document.createRange(); if(word) wr.selectNodeContents(word);
-     return {fits:titleRects.every(x=>x.left>=hr.left-1 && x.right<=hr.right+1 && x.bottom<=card.bottom+1),wordFits:!word||[...wr.getClientRects()].every(x=>x.right<=hr.right+1),tagTop:tr.top,tagBottom:tr.bottom,tagFits:tr.left>=card.left && tr.right<=card.right+1,tagHeight:tr.height,cardTop:card.top};
+   ok('homepage '+w+'px: dynamic modules and editorial sections present',await p.locator('[data-countdown-module]').count()===1 && await p.locator('[data-weather]').count()===1 && await p.locator('#nt-phases').count()===1 && await p.locator('#up-h,#intent-h,#guides-h,#trust-h,#partnership-h').count()===5);
+   const fit = await p.locator('.home-places .xcard').evaluateAll(els=>els.map(e=>{
+     const card=e.getBoundingClientRect(), inside=n=>{const r=document.createRange();r.selectNodeContents(n);return [...r.getClientRects()].filter(x=>x.width>0).every(x=>x.left>=card.left && x.right<=card.right+1 && x.top>=card.top && x.bottom<=card.bottom+1);};
+     return inside(e.querySelector('h3')) && inside(e.querySelector('.xtag'));
    }));
-   ok('homepage '+w+'px: titles and tags stay within their cards, including Trimbakeshwar', fit.every(x=>x.fits&&x.wordFits&&x.tagFits));
-   if(w<=600) ok('homepage '+w+'px: mobile capsule rows line up',Math.abs(fit[0].tagTop-fit[1].tagTop)<2 && Math.abs(fit[2].tagTop-fit[3].tagTop)<2 && fit.every(x=>Math.abs(x.tagHeight-28)<2));
-   const moreCards=p.locator('.home-more-grid .home-more-link');
-   ok('homepage '+w+'px: both utility cards have disclosed images', await moreCards.count()===2 && await moreCards.locator('.home-more-illustration').count()===2);
-   for(const img of await moreCards.locator('img').all()){
-     await img.scrollIntoViewIfNeeded(); await img.evaluate(e=>e.decode());
-     ok('homepage '+w+'px: utility card image loads',await img.evaluate(e=>e.naturalWidth>0 && new URL(e.currentSrc).origin===location.origin));
-   }
-   const ad=p.locator('.home-desktop-partnership');
-   ok('homepage '+w+'px: desktop-only advertising strip', (await ad.isVisible())===(w>=1024));
-   if(w>=1024){const ab=await ad.boundingBox(), mb=await p.locator('.home-more-explore').boundingBox();ok('homepage '+w+'px: ad immediately follows More to Explore',ab.y>=mb.y+mb.height-2 && ab.y-mb.y-mb.height<40 && await ad.locator('a[href="/advertise/"]').count()===1);}
-   if(w>=1024) ok('homepage '+w+'px: reference advertising CTA has white lettering and gold gradient',await ad.locator('.btn').evaluate(e=>{const s=getComputedStyle(e);return s.color==='rgb(255, 255, 255)' && s.backgroundImage.includes('246, 171, 45') && s.backgroundImage.includes('199, 87, 12') && s.borderRadius==='10px';}));
-   ok('homepage '+w+'px: original lower advertising remains',await p.locator('.home-partnership a[href="/advertise/"]').count()===1);
-   ok('homepage '+w+'px: all four reference gold CTAs share the gradient, white text and finish', await p.locator('.home-hero .hh-cta .btn-primary, .home-hero .hh-search button, .home-kumbh-quick .home-gold-btn, .home-desktop-partnership .home-gold-btn').evaluateAll(es=>es.length===4 && es.every(e=>{const s=getComputedStyle(e);return s.color==='rgb(255, 255, 255)' && s.backgroundImage.includes('246, 171, 45') && s.backgroundImage.includes('199, 87, 12') && s.borderTopColor==='rgb(239, 180, 91)' && s.textShadow!=='none' && s.boxShadow.includes('inset');})));
+   ok('homepage '+w+'px: titles and tags stay within their cards, including Trimbakeshwar', fit.every(Boolean));
+   ok('homepage '+w+'px: one advertising panel, with both links',await p.locator('.home-partnership a[href="/advertise/"]').count()===1 && await p.locator('.home-partnership a[href="/advertise/#list-your-property"]').count()===1);
+   ok('homepage '+w+'px: main actions are marigold on the plum panels and plum on paper',await p.evaluate(()=>{
+     const bg=s=>getComputedStyle(document.querySelector(s)).backgroundColor, fg=s=>getComputedStyle(document.querySelector(s)).color;
+     return ['.home-hero .btn-primary','.home-partnership .btn-white'].every(s=>bg(s)==='rgb(255, 191, 82)'&&fg(s)==='rgb(52, 19, 54)') && bg('.hh-search button')==='rgb(77, 30, 87)' && fg('.hh-search button')==='rgb(255, 255, 255)'; }));
+   ok('homepage '+w+'px: '+(w<=740?'phone':'full')+' hero picture is the one downloaded',await p.locator('#scene').evaluate((e,phone)=>e.currentSrc.includes('ghats-phone')===phone,w<=740));
    await c.close();
  }
 
@@ -327,6 +317,10 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    const shown=()=>p.$eval('.nav-menu > li:has(.dropdown) .dropdown',e=>{const s=getComputedStyle(e);return s.visibility==='visible'&&+s.opacity>0;});
    ok('chevrons stay hidden on the desktop bar (by design)', await p.$$eval('.chevron-btn',els=>els.every(e=>getComputedStyle(e).display==='none')));
    ok('dropdown hidden initially', !(await shown()));
+   { const link=p.locator('.nav-menu > li > a').nth(2); await link.hover(); await p.waitForTimeout(450);
+     const pill=await p.locator('.nav-pill').boundingBox(), l=await link.boundingBox();
+     ok('the hover highlight sits behind the hovered item, not over the logo', Math.abs(pill.x-l.x)<=2 && Math.abs(pill.width-l.width)<=2 && Math.abs(pill.y-l.y)<=4, JSON.stringify([pill,l]));
+     await p.mouse.move(700,700); await p.waitForTimeout(450); }
    await p.focus('.nav-menu > li:has(.dropdown) > a'); await p.waitForTimeout(450);
    ok('keyboard focus on the top link opens its dropdown', await shown());
    await p.focus('.nav-menu > li:has(.dropdown) .dropdown a'); await p.waitForTimeout(250);
@@ -473,7 +467,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  // ── Shared editorial typography, casing and conversion CTA consistency.
  console.log('\nEDITORIAL UI POLISH /');
  const polishPages=[
-   ['/', ['.hh-eyebrow','.xtag','.home-overview .home-dest-title h3','.plan-sec .section-eyebrow'], ['.home-hero .hh-cta .btn-primary','.home-partnership a.btn-white[href="/advertise/"]']],
+   ['/', ['.xtag','.home-places h3','.kc-title','.bmeta'], ['.hh-search button']],
    ['/blog/', ['.gmeta','.rlink','.chip'], []],
    ['/discover-nashik/', ['.dest-card .dc-kicker','.dest-card .rlink','.qa-label'], []],
    ['/kumbh-mela-2027/', ['.ph-eyebrow','.answer .a-q','.kc-title'], ['#main .btn-primary']],
@@ -493,7 +487,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
      }
      for(const sel of buttons){
        const el=p.locator(sel).first();
-       ok('editorial '+w+'px '+url+' '+sel+': consistent primary gold CTA',await el.count()>0 && await el.evaluate(e=>{const s=getComputedStyle(e);return s.color==='rgb(255, 255, 255)' && s.backgroundImage.includes('246, 171, 45') && s.backgroundImage.includes('199, 87, 12') && s.textShadow!=='none';}));
+       ok('editorial '+w+'px '+url+' '+sel+': consistent plum primary action',await el.count()>0 && await el.evaluate(e=>{const s=getComputedStyle(e);return s.color==='rgb(255, 255, 255)' && s.backgroundColor==='rgb(77, 30, 87)' && s.backgroundImage==='none';}));
      }
      ok('editorial '+w+'px '+url+': normal navigation and no horizontal overflow',
        await p.evaluate(()=>getComputedStyle(document.querySelector('.nav-menu > li > a')).textTransform==='none' && document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
@@ -502,7 +496,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    const disclosure=p.locator('.sponsored-label').first();
    ok('editorial '+w+'px: sponsored disclosure styling retained',await disclosure.count()>0 && await disclosure.evaluate(e=>getComputedStyle(e).textTransform==='uppercase'));
    await p.goto(B+'/',{waitUntil:'load'});
-   ok('editorial '+w+'px: only duplicate homepage eyebrow hidden',await p.locator('.home-overview .section-eyebrow').isHidden() && await p.locator('#explore-h').isVisible() && await p.locator('#guides-h').isVisible());
+   ok('editorial '+w+'px: homepage section headings visible, no decorative eyebrow above them',await p.locator('#main .section-eyebrow').count()===0 && await p.locator('#explore-h').isVisible() && await p.locator('#guides-h').isVisible());
    await c.close();
  }
 

@@ -22,8 +22,8 @@ AREAS = {"panchavati": "Panchavati / Ramkund", "trimbakeshwar": "Trimbakeshwar",
 TYPES = {"dharamshala_ashram": "Dharamshala or ashram", "budget_hotel": "Budget hotel", "mid_hotel": "Mid-range hotel", "premium_hotel": "Premium hotel", "tent_city": "Tent city"}
 REQUIRED = ("id", "name", "area", "type", "blurb", "url", "sponsor")
 CSS = """    .listing { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-2); }
-    .listing + .listing { margin-top: var(--s-4); } .listing h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; margin: 0; }
-    .listing .meta { color: var(--stone-ink); font-size: 0.88rem; } .listing .sb-note { font-size: 0.82rem; color: var(--stone-ink); margin: 0; }"""
+    .listing + .listing { margin-top: var(--s-4); } .listing h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight:600; margin: 0; }
+    .listing .meta { color: var(--stone-ink); font-size: 0.88rem; } .listing .sb-note { font-size: 0.90rem; color: var(--stone-ink); margin: 0; }"""
 
 
 def load():

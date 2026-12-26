@@ -29,11 +29,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#2D1B69" />
+  <meta name="theme-color" content="#4D1E57" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap" />
+  <link rel="preload" as="font" type="font/woff2" href="/godavari/google-sans-latin-wght-normal.woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
   <link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />
   <link rel="alternate" type="application/feed+json" title="NashikTourism.com verified updates" href="/updates/feed.json" />
@@ -87,11 +85,11 @@
     .legend > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
     .legend dd { color: var(--body-clr); font-size: 0.92rem; line-height: 1.5; flex: 1 1 14rem; }
     .how-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); }
-    .how-box summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; color: var(--ink); }
+    .how-box summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; font-family: var(--font-display); font-size: 0.95rem; font-weight:600; color: var(--ink); }
     .feed-links { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
-    .feed-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+    .feed-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-size: 0.90rem; font-weight:600; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
     .update-figure { margin: 0 0 var(--s-5); } .update-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-lg); }
-    .group-h { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--ink); margin: var(--s-8) 0 var(--s-3); }
+    .group-h { font-family: var(--font-display); font-size: 1.1rem; font-weight:600; color: var(--ink); margin: var(--s-8) 0 var(--s-3); }
   </style>
 </head>
 <body>
@@ -102,7 +100,6 @@
 <script>try{if(sessionStorage.getItem('nt-strip-off')==='1')document.documentElement.classList.add('strip-off')}catch(e){}</script><div class="kumbh-strip" id="kumbhStrip" role="region" aria-label="Kumbh Mela countdown"><div class="ks-inner"><span class="ks-label"><span class="ks-dot" aria-hidden="true"></span>Simhastha Kumbh 2026&ndash;28</span><span class="ks-count"><strong data-countdown="2027-08-02" data-lang="en">219 days</strong> to the first Amrut Snan</span> <span class="ks-status"><span class="st st-fact st-verified"><span class="st-i" aria-hidden="true">✓</span>Verified 22 Nov 2026</span></span><a class="ks-advertise" href="/advertise/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 14-5v14L3 14zM7 15l2 5M20 9v6"/></svg><span>Advertise with us</span></a><a class="ks-link" href="/kumbh-mela-2027/">Kumbh hub</a><button class="ks-close" type="button" id="kumbhStripClose" aria-label="Dismiss the Kumbh Mela bar"><span aria-hidden="true">&times;</span></button></div></div>
 <nav class="nav solid" id="mainNav" aria-label="Primary">
   <div class="nav-inner">
-    <span class="nav-glass" aria-hidden="true"></span>
     <a href="/" class="nav-logo">
       <img src="/logo-nav-240.webp" srcset="/logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="Nashik Tourism" width="95" height="80" />
     </a>
@@ -185,6 +182,7 @@
       </li>
     </ul>
     <div class="nav-tools">
+      <a href="/plan-your-trip/" class="nav-cta">Plan my trip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
       <a href="/search/" class="nav-search" id="searchOpen" aria-label="Search Nashik" aria-haspopup="dialog" aria-controls="searchDialog"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span class="nav-search-label">Search</span></a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>

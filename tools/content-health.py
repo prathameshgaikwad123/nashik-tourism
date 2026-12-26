@@ -211,11 +211,11 @@ def write_html(r):
 
     html = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Content health</title>
-<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:1rem;background:#FCFAF7;color:#1A1A2E;max-width:1100px;margin-inline:auto}
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:1rem;background:#FFFCF6;color:#301634;max-width:1100px;margin-inline:auto}
 h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:2rem}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
 .c{background:#fff;border:1px solid #ddd;border-radius:8px;padding:.7rem}.c b{display:block;font-size:1.6rem}.c span{font-size:.78rem;color:#5A5140}
-.w{overflow-x:auto}table{border-collapse:collapse;width:100%%;font-size:.88rem;background:#fff}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left;vertical-align:top}th{background:#2D1B69;color:#fff}
-.w:focus-visible{outline:3px solid #2D1B69}</style></head><body><main><h1>Content health</h1><p>Generated %s. Source of truth: <code>data/</code>. Run <code>python3 tools/content-health.py</code> to refresh.</p>
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%%;font-size:.88rem;background:#fff}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left;vertical-align:top}th{background:#4D1E57;color:#fff}
+.w:focus-visible{outline:3px solid #4D1E57}</style></head><body><main><h1>Content health</h1><p>Generated %s. Source of truth: <code>data/</code>. Run <code>python3 tools/content-health.py</code> to refresh.</p>
 <div class="g">%s</div>
 %s%s%s%s%s%s%s</main></body></html>""" % (
         esc(r["generatedAt"]), cards,

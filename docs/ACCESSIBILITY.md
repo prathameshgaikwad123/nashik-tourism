@@ -8,7 +8,7 @@ Target: WCAG 2.2 level AA on every page, designed from a 320 px phone upward.
 |---|---|
 | Structure | One `<h1>` per page, no skipped heading levels (`tools/seo-check.py` warns on skips), landmarks `header` / `nav` / `main#main` / `footer`, skip link first in every page |
 | Keyboard | Every control is a real link or button. Dropdown triggers are buttons with `aria-expanded` + `aria-controls`; Escape closes menu, dropdowns and the search dialog; focus returns to the opener |
-| Focus | 3 px indigo ring (13.7:1 on cream) and a gold ring on dark surfaces (8.8:1). Sticky headers use `scroll-margin-top` so a focused element is never hidden under them (2.4.11) |
+| Focus | 3 px plum ring (12.5:1 on cream) and a gold ring on dark surfaces (10.6:1). Sticky headers use `scroll-margin-top` so a focused element is never hidden under them (2.4.11) |
 | Search | Native `<dialog>` (focus trap, Esc, inert page). Arrow keys move through real links; results are announced in a live region |
 | Menu | Closed menu is `visibility:hidden`, so it is out of the tab order and the accessibility tree |
 | Touch targets | Primary controls 44 × 44 px; outbound source links padded to 44 px; nothing below the WCAG 2.5.8 24 px minimum |

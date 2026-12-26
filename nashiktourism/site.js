@@ -88,8 +88,6 @@
       var wideMq = window.matchMedia('(min-width: 1200px)');
       var menu = $('.nav-menu', bar), pill = $('.nav-pill', bar);
       var links = $$('.nav-menu > li > a', bar);
-      var active = null;
-      links.forEach(function (a) { if (a.classList.contains('active')) active = a; });
 
       function moveTo(el) {
         if (!pill || !menu || !wideMq.matches) return;
@@ -99,8 +97,7 @@
         pill.style.opacity = '1';
       }
       function rest() {
-        if (!pill) return;
-        if (active) moveTo(active); else pill.style.opacity = '0';
+        if (pill) pill.style.opacity = '0';   // the current section keeps its own underline (style.css)
       }
       if (pill && menu) {
         links.forEach(function (a) {

@@ -46,7 +46,7 @@ KM_STATION = "37\u201339 km"
 CSS = bc1.CSS + """
     .spons-fig { margin: 0 0 1.25rem; }
     .spons-fig img { margin: 0; }
-    .spons-fig figcaption { font-size: 0.82rem; color: #5d5a66; margin-top: 0.4rem; }"""
+    .spons-fig figcaption { font-size: 0.90rem; color: #5d5a66; margin-top: 0.4rem; }"""
 CSS_LIVE = bc1.CSS_LIVE + CSS[len(bc1.CSS):]
 
 BODY = """

@@ -30,6 +30,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
+from nt.pagekit import FONT_PRELOAD, THEME_META  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      "..", "nashiktourism"))
@@ -38,11 +39,8 @@ URL = SITE + "/disclaimer/"
 TITLE = "Disclaimer"
 META = "Learn how NashikTourism.com is funded, why it is independent and where to confirm travel details and Kumbh arrangements before your visit."
 
-CSS = """    .doc-hero { background: var(--dark); padding: 8rem var(--gutter) 3.5rem; }
-    .doc-hero h1 { font-family:var(--font-display); font-size:var(--t-h1); font-weight:900; color:#fff; letter-spacing:var(--ls-display); line-height:1.08; margin:0.4rem 0 0.9rem; }
-    .doc-hero .lede { color:var(--on-dark); font-size:1.05rem; line-height:var(--lh-body); max-width:60ch; }
-    .doc { max-width:760px; margin:0 auto; padding:var(--s-16) var(--gutter) var(--s-20); }
-    .doc h2 { font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:var(--ink); letter-spacing:var(--ls-heading); margin:var(--s-12) 0 var(--s-4); padding-bottom:var(--s-3); border-bottom:2px solid var(--border); }
+CSS = """    .doc { max-width:760px; margin:0 auto; padding:var(--s-16) var(--gutter) var(--s-20); }
+    .doc h2 { font-family:var(--font-display); font-size:1.25rem; font-weight:600; color:var(--ink); letter-spacing:var(--ls-heading); margin:var(--s-12) 0 var(--s-4); padding-bottom:var(--s-3); border-bottom:2px solid var(--border); }
     .doc h2:first-of-type { margin-top:0; }
     .doc p { font-size:1rem; color:var(--body-clr); line-height:var(--lh-prose); margin-bottom:var(--s-4); }
     .doc ul { margin:0 0 var(--s-5) 1.3rem; }
@@ -51,7 +49,7 @@ CSS = """    .doc-hero { background: var(--dark); padding: 8rem var(--gutter) 3.
     .doc a:hover { color:var(--saffron-deep); }
     .doc-note { background:var(--stone); border-left:3px solid var(--saffron-deep); border-radius:0 var(--r-lg) var(--r-lg) 0; padding:var(--s-5) var(--s-6); margin:var(--s-6) 0; }
     .doc-note p:last-child { margin-bottom:0; }
-    @media(max-width:640px){ .doc-hero{padding:7.5rem var(--gutter) 2.5rem;} }"""
+    @media(max-width:640px){ }"""
 
 BODY = """
   <section class="doc-hero">
@@ -117,11 +115,9 @@ HEAD = """<!DOCTYPE html>
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#2D1B69" />
+  %(theme)s
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap" />
+  %(font_preload)s
   <link rel="stylesheet" href="/style.css" />
 
   <script type="application/ld+json">
@@ -165,7 +161,7 @@ HEAD = """<!DOCTYPE html>
 
 
 def main():
-    html = (HEAD % {"title": TITLE, "meta": META, "url": URL, "site": SITE,
+    html = (HEAD % {"title": TITLE, "meta": META, "url": URL, "site": SITE, "font_preload": FONT_PRELOAD, "theme": THEME_META,
                     "css": CSS, "nav": chrome.nav_html("/disclaimer/")}
             + BODY + "\n</main>\n\n" + chrome.footer_html("/disclaimer/")
             + "\n\n" + chrome.SITE_JS + "\n</body>\n</html>\n")

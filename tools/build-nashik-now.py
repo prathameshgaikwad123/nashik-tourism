@@ -18,13 +18,13 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt import content, lifecycle, pagekit, render, store, visit_status  # noqa: E402
 
-CSS = """    .now-sec h2 { font-family: var(--font-display); font-size: clamp(1.2rem, 4vw, 1.5rem); font-weight: 800; letter-spacing: var(--ls-heading); color: var(--ink); margin-bottom: var(--s-1); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
+CSS = """    .now-sec h2 { font-family: var(--font-display); font-size: clamp(1.2rem, 4vw, 1.5rem); font-weight:600; letter-spacing: var(--ls-heading); color: var(--ink); margin-bottom: var(--s-1); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
     .now-sec .none { color: var(--stone-ink); line-height: 1.6; background: var(--white); border: 1px dashed var(--border-strong); border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); }
     .now-sec .none a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
     .wx-fallback { color: var(--body-clr); line-height: 1.6; }
     .wx-fallback a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
     .emerg { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); background: var(--white); border: 1px solid var(--border-strong); border-left: 4px solid var(--saffron-deep); border-radius: 0 var(--r-lg) var(--r-lg) 0; padding: var(--s-4) var(--s-5); }
-    .emerg strong { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: var(--ink); }
+    .emerg strong { font-family: var(--font-display); font-size: 1.5rem; font-weight:600; color: var(--ink); }
     .emerg p { flex: 1 1 14rem; font-size: 0.92rem; line-height: 1.5; color: var(--body-clr); }"""
 
 CSS += visit_status.CSS

@@ -29,11 +29,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#2D1B69" />
+  <meta name="theme-color" content="#4D1E57" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap" />
+  <link rel="preload" as="font" type="font/woff2" href="/godavari/google-sans-latin-wght-normal.woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
 
   <script type="application/ld+json">
@@ -79,30 +77,30 @@
     #main > .page-head h1 { max-width: 28ch; }
     #main > .page-head .ph-lede { max-width: 70ch; }
     #main > .page-head .signup-row { margin-top: var(--s-5); }
-    #main > .page-head .hero-meta { margin-top: var(--s-4); font-size: .85rem; color: var(--on-dark); }
+    #main > .page-head .hero-meta { margin-top: var(--s-4); font-size: 0.90rem; color: var(--on-dark); }
     .advertise-page .sec { padding: var(--s-8) var(--gutter); }
     .advertise-page .sec-title { font-size: clamp(1.35rem, 4vw, 1.8rem); }
     .advertise-page .sec-sub { margin-bottom: var(--s-4); max-width: 76ch; }
     .advertise-page .adv-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--s-3); margin: var(--s-3) 0 0; }
     .advertise-page .adv-card h3 { line-height: 1.35; }
     .advertise-page .adv-card p { color: var(--body-clr); line-height: var(--lh-body); }
-    .advertise-page .mini { display: block; margin-bottom: var(--s-1); color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .advertise-page .mini { display: block; margin-bottom: var(--s-1); color: var(--muted); font-size: 0.90rem; font-weight:600; }
     .advertise-page .offer { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-6); align-items: center; background: var(--primary); border-radius: var(--r-lg); padding: var(--s-6); color: var(--white); margin-top: var(--s-4); }
     .advertise-page .offer h3 { font-family: var(--font-display); font-size: 1.35rem; color: var(--white); margin: var(--s-1) 0 var(--s-2); }
-    .advertise-page .offer p { color: var(--on-dark); font-size: .94rem; line-height: 1.55; }
+    .advertise-page .offer p { color: var(--on-dark); font-size: 0.94rem; line-height: 1.55; }
     .advertise-page .offer .mini { color: var(--accent-warm); }
     .advertise-page .offer .btn { margin-top: var(--s-3); }
-    .advertise-page .offer ul { padding-left: 1.2rem; font-size: .9rem; line-height: 1.6; }
+    .advertise-page .offer ul { padding-left: 1.2rem; font-size: 0.90rem; line-height: 1.6; }
     .advertise-page .offer li { margin: var(--s-1) 0; }
     .advertise-page .offer :focus-visible, .advertise-page .signup-block :focus-visible { outline-color: var(--focus); }
     .advertise-page .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
-    .advertise-page .compact-note { font-size: .88rem; color: var(--stone-ink); margin-top: var(--s-3); line-height: 1.6; }
+    .advertise-page .compact-note { font-size: 0.88rem; color: var(--stone-ink); margin-top: var(--s-3); line-height: 1.6; }
     .advertise-page .audience-list { list-style: none; padding: 0; margin: var(--s-3) 0; }
-    .advertise-page .audience-list li { padding: var(--s-2) 0; border-bottom: 1px solid var(--border); font-size: .93rem; }
+    .advertise-page .audience-list li { padding: var(--s-2) 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
     .advertise-page .audience-list strong { display: block; color: var(--ink); }
     .advertise-page .report { min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); }
     .advertise-page .report h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: var(--s-2); }
-    .advertise-page .report p, .advertise-page .report li { font-size: .92rem; }
+    .advertise-page .report p, .advertise-page .report li { font-size: 0.92rem; }
     .advertise-page .report ul { padding-left: 1.2rem; margin: var(--s-2) 0; }
     .advertise-page .report li { margin: var(--s-1) 0; }
     .advertise-page .report a, .advertise-page .faq a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
@@ -111,16 +109,16 @@
     .advertise-page .adv-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
     .advertise-page .property { border-top: 1px solid var(--border); padding-top: var(--s-4); margin-top: var(--s-5); display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
     .advertise-page .property h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: var(--s-1); }
-    .advertise-page .property p { font-size: .92rem; max-width: 72ch; }
+    .advertise-page .property p { font-size: 0.92rem; max-width: 72ch; }
     .advertise-page .property .btn { flex-shrink: 0; }
     .advertise-page .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-4); }
-    .advertise-page .stepno { display: block; font-weight: 800; font-size: .8rem; color: var(--primary); margin-bottom: var(--s-1); }
+    .advertise-page .stepno { display: block; font-weight:600; font-size: 0.90rem; color: var(--primary); margin-bottom: var(--s-1); }
     .advertise-page .signup-block { margin: var(--s-4) 0 0; }
     .advertise-page .signup-block h2 { font-size: 1.35rem; color: var(--white); }
     .advertise-page .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0 var(--s-6); }
     .advertise-page .faq details { border-bottom: 1px solid var(--border); padding: var(--s-3) 0; min-width: 0; }
-    .advertise-page .faq summary { cursor: pointer; font-weight: 700; font-size: .95rem; color: var(--ink); min-height: var(--tap); align-content: center; }
-    .advertise-page .faq p { margin-top: var(--s-2); font-size: .9rem; max-width: var(--measure); }
+    .advertise-page .faq summary { cursor: pointer; font-weight:600; font-size: 0.95rem; color: var(--ink); min-height: var(--tap); align-content: center; }
+    .advertise-page .faq p { margin-top: var(--s-2); font-size: 0.90rem; max-width: var(--measure); }
     .advertise-page .faq .embed-code { overflow-wrap: anywhere; }
     .advertise-page [id] { scroll-margin-top: calc(var(--nav-top) + var(--s-4)); }
     @media (max-width: 760px) {
@@ -141,7 +139,6 @@
 <script>try{if(sessionStorage.getItem('nt-strip-off')==='1')document.documentElement.classList.add('strip-off')}catch(e){}</script><div class="kumbh-strip" id="kumbhStrip" role="region" aria-label="Kumbh Mela countdown"><div class="ks-inner"><span class="ks-label"><span class="ks-dot" aria-hidden="true"></span>Simhastha Kumbh 2026&ndash;28</span><span class="ks-count"><strong data-countdown="2027-08-02" data-lang="en">219 days</strong> to the first Amrut Snan</span> <span class="ks-status"><span class="st st-fact st-verified"><span class="st-i" aria-hidden="true">✓</span>Verified 22 Nov 2026</span></span><a class="ks-advertise" href="/advertise/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 14-5v14L3 14zM7 15l2 5M20 9v6"/></svg><span>Advertise with us</span></a><a class="ks-link" href="/kumbh-mela-2027/">Kumbh hub</a><button class="ks-close" type="button" id="kumbhStripClose" aria-label="Dismiss the Kumbh Mela bar"><span aria-hidden="true">&times;</span></button></div></div>
 <nav class="nav solid" id="mainNav" aria-label="Primary">
   <div class="nav-inner">
-    <span class="nav-glass" aria-hidden="true"></span>
     <a href="/" class="nav-logo">
       <img src="/logo-nav-240.webp" srcset="/logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="Nashik Tourism" width="95" height="80" />
     </a>
@@ -224,6 +221,7 @@
       </li>
     </ul>
     <div class="nav-tools">
+      <a href="/plan-your-trip/" class="nav-cta">Plan my trip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
       <a href="/search/" class="nav-search" id="searchOpen" aria-label="Search Nashik" aria-haspopup="dialog" aria-controls="searchDialog"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span class="nav-search-label">Search</span></a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>

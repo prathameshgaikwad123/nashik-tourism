@@ -12,7 +12,9 @@ TOOLS = os.path.normpath(os.path.join(HERE, ".."))
 REPO = os.path.normpath(os.path.join(TOOLS, ".."))
 ROOT = os.path.join(REPO, "nashiktourism")
 sys.path.insert(0, TOOLS)
+sys.path.insert(0, HERE)
 
+import themefonts  # noqa: E402
 from nt import i18n  # noqa: E402
 
 SITE = "https://nashiktourism.com"
@@ -44,7 +46,7 @@ class AwaitingProofread(unittest.TestCase):
             self.assertIn('<meta name="robots" content="noindex, follow"', h)
             self.assertEqual(re.findall(r'<link rel="canonical" href="([^"]+)"', head(h)), [SITE + p])
             self.assertEqual(alternates(h), [], "a noindex Hindi page carries no hreflang: " + p)
-            self.assertIn("Noto+Sans+Devanagari", head(h))
+            themefonts.assert_devanagari_ready(self, h, p)
             self.assertIn('"inLanguage": "hi"', h)
 
     def test_not_in_sitemap_llms_or_the_other_languages_hreflang(self):
@@ -133,6 +135,10 @@ class Published(unittest.TestCase):
 class HindiContent(unittest.TestCase):
     ALLOWED = {"EN", "NashikTourism.com"}
 
+    def test_devanagari_font_loads(self):          # published or not
+        for p in i18n.HI_PATHS:
+            themefonts.assert_devanagari_ready(self, read(p), p)
+
     def text(self, h):
         h = re.sub(r"<script.*?</script>|<style.*?</style>", "", h, flags=re.S)
         return htmllib.unescape(re.sub(r"<[^>]+>", " ", h[h.index("<header>"):h.rindex("</footer>")]))
@@ -171,7 +177,7 @@ class HindiContent(unittest.TestCase):
         self.assertEqual(i18n.hi_date("2027-08-02", weekday=True), "सोमवार, 2 अगस्त 2027")
 
     def test_each_page_links_to_the_other_four_and_nothing_else_english_but_its_twins_and_the_form(self):
-        asset = re.compile(r"\.(webp|png|ico|js|css|json|xml|txt|webmanifest)$")
+        asset = re.compile(r"\.(webp|png|ico|js|css|json|xml|txt|webmanifest|woff2)$")
         for cl in i18n.CLUSTERS:
             h = read(cl["hi"])
             for other in i18n.HI_PATHS:

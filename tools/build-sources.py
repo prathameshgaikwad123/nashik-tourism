@@ -49,9 +49,9 @@ def main():
         crumbs=[("Home", "/"), ("Sources", None)], eyebrow="Sources")
     css = """    .src-table { list-style: none; display: grid; gap: var(--s-3); }
     .src-row { display: grid; gap: var(--s-1); background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); }
-    .src-name { font-family: var(--font-display); font-weight: 800; font-size: 1rem; line-height: 1.3; overflow-wrap: anywhere; }
+    .src-name { font-family: var(--font-display); font-weight:600; font-size: 1rem; line-height: 1.3; overflow-wrap: anywhere; }
     .src-name a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
-    .src-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: 0.82rem; color: var(--stone-ink); }
+    .src-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: 0.90rem; color: var(--stone-ink); }
     .src-scope { font-size: 0.92rem; line-height: 1.5; color: var(--body-clr); }"""
     body = head + """
 <section class="sec"><div class="inner">

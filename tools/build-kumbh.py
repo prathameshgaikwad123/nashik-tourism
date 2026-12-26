@@ -25,18 +25,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt import aeo, content, kumbhcal, lifecycle, pagekit, render, statuslang, store  # noqa: E402
 import chrome  # noqa: E402
 
-CSS = """    .k-sec h2 { font-family: var(--font-display); font-size: clamp(1.3rem, 4.6vw, 1.9rem); font-weight: 800; letter-spacing: var(--ls-heading); line-height: var(--lh-heading); color: var(--ink); margin-bottom: var(--s-2); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
-    .k-sec h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; color: var(--ink); margin: var(--s-5) 0 var(--s-2); }
+CSS = """    .k-sec h2 { font-family: var(--font-display); font-size: clamp(1.3rem, 4.6vw, 1.9rem); font-weight:600; letter-spacing: var(--ls-heading); line-height: var(--lh-heading); color: var(--ink); margin-bottom: var(--s-2); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
+    .k-sec h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight:600; color: var(--ink); margin: var(--s-5) 0 var(--s-2); }
     .answer { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 0 var(--r-lg) var(--r-lg) 0; padding: var(--s-4) var(--s-5); margin-bottom: var(--s-5); }
-    .answer .a-q { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--saffron-deep); margin-bottom: var(--s-1); }
+    .answer .a-q { font-family: var(--font-display); font-size: 0.90rem; font-weight:600; color: var(--saffron-deep); margin-bottom: var(--s-1); }
     .answer p { color: var(--ink); line-height: 1.6; font-size: 1rem; margin: 0; }
     .answer a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
     .glance { display: grid; gap: var(--s-3); grid-template-columns: minmax(0, 1fr); }
     .glance .answer { margin: 0; }
     .date-rows { list-style: none; display: grid; gap: var(--s-3); }
     .date-rows li { display: grid; gap: var(--s-2); background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); }
-    .dr-l { font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stone-ink); }
-    .dr-d { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; letter-spacing: var(--ls-heading); color: var(--ink); line-height: 1.25; }
+    .dr-l { font-family: var(--font-display); font-size: 0.90rem; font-weight:600; color: var(--stone-ink); }
+    .dr-d { font-family: var(--font-display); font-size: 1.2rem; font-weight:600; letter-spacing: var(--ls-heading); color: var(--ink); line-height: 1.25; }
     .dr-n { font-size: 0.86rem; color: var(--stone-ink); line-height: 1.5; }
     .loc-grid { display: grid; gap: var(--s-4); }
     .loc { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); }
@@ -47,8 +47,8 @@ CSS = """    .k-sec h2 { font-family: var(--font-display); font-size: clamp(1.3r
     .guide-links { list-style: none; display: grid; gap: var(--s-3); }
     .guide-links a { display: block; background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); min-height: var(--tap); }
     .guide-links a:hover { border-color: var(--primary); }
-    .gl-k { display: block; font-family: var(--font-display); font-size: 0.64rem; font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--saffron-deep); }
-    .gl-t { display: block; font-family: var(--font-display); font-size: 0.98rem; font-weight: 800; line-height: 1.3; color: var(--ink); margin-top: 2px; }
+    .gl-k { display: block; font-family: var(--font-display); font-size: 0.86rem; font-weight:600; color: var(--saffron-deep); }
+    .gl-t { display: block; font-family: var(--font-display); font-size: 0.98rem; font-weight:600; line-height: 1.3; color: var(--ink); margin-top: 2px; }
     .gl-d { display: block; font-size: 0.86rem; line-height: 1.5; color: var(--muted-strong); margin-top: 2px; }
     @media (min-width: 720px) { .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } .loc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .date-rows li { grid-template-columns: 14rem minmax(0, 1fr); align-items: start; } .guide-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .guide-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }"""

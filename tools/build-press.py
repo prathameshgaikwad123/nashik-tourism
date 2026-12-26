@@ -18,7 +18,7 @@ from nt.render import esc, fmt_date  # noqa: E402
 
 PATH = "/press/"
 CSS = """    .doc { max-width: 820px; margin: 0 auto; padding: var(--s-10) var(--gutter) var(--s-16); }
-    .doc h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--ink); margin: var(--s-10) 0 var(--s-3); }
+    .doc h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight:600; color: var(--ink); margin: var(--s-10) 0 var(--s-3); }
     .doc p, .doc li { color: var(--body-clr); line-height: var(--lh-prose); }
     .doc a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }"""
 

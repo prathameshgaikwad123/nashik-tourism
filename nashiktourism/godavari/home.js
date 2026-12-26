@@ -3,6 +3,8 @@
   const controls = document.querySelector("#nt-controls");
   document.querySelector("#mainNav .nav-tools").prepend(controls);
   controls.hidden = false;
+  // The header link goes to /plan-your-trip/ everywhere; here it opens the planner in place.
+  const ask = document.querySelector("#mainNav .nav-cta");
   document.querySelector("#nt-river").classList.add("interactive");
   const base = "https://nashiktourism.com",
     $ = (q) => document.querySelector(q),
@@ -15,7 +17,7 @@
     "M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15",
     "M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zM10 17V7h3a3 3 0 010 6h-3",
   ];
-  const ask = "/kumbh-mela-2027/plan-my-trip/#trip-enquiry";
+  const enquiry = "/kumbh-mela-2027/plan-my-trip/#trip-enquiry";
   const tools = [
     "/blog/where-to-stay-nashik-kumbh-mela/#stay-finder",
     "/kumbh-mela-2027/plan-my-trip/#trip-budget",
@@ -349,7 +351,8 @@
     all("#languages button").forEach((b) =>
       b.setAttribute("aria-pressed", b.lang === lang),
     );
-    $("#ask").innerHTML = t.nav[3] + arrow;
+    ask.innerHTML = t.nav[3] + arrow;
+    ask.lang = lang;
     $("#phoneAsk").innerHTML = t.nav[3] + arrow;
     $("#dock").innerHTML = tools
       .map(
@@ -379,7 +382,7 @@
     );
     $(".river-end small").textContent = t.note;
     $("#help").innerHTML = features[lang][10] + arrow;
-    linkTo($("#help"), ask);
+    linkTo($("#help"), enquiry);
     scene();
     picks();
   }
@@ -499,7 +502,7 @@
     });
     all(".badgeCount").forEach((el) => el.remove());
     if (shortlist.size)
-      for (const el of all("#ask,#phoneAsk"))
+      for (const el of [ask, $("#phoneAsk")])
         el.insertAdjacentHTML(
           "beforeend",
           '<span class="badgeCount">' + num(shortlist.size) + "</span>",
@@ -598,7 +601,7 @@
         }),
     );
     $("#quote").innerHTML = t[11] + arrow;
-    linkTo($("#quote"), ask);
+    linkTo($("#quote"), enquiry);
     $("#share").innerHTML = duplicate + t[10];
     $("#response").replaceChildren();
   }
@@ -644,8 +647,15 @@
     "beforeend",
     '<button id="myPlan" class="button" hidden></button>',
   );
-  all("#myPlan,#ask,#phoneAsk,#itineraries").forEach(
-    (b) => (b.onclick = openPlan),
-  );
+  ask.setAttribute("role", "button");
+  ask.setAttribute("aria-haspopup", "dialog");
+  ask.onkeydown = (e) => {
+    if (e.key === " ") ask.onclick(e);
+  };
+  for (const b of [ask, ...all("#myPlan,#phoneAsk,#itineraries")])
+    b.onclick = (e) => {
+      e.preventDefault();
+      openPlan();
+    };
   render();
 })();
