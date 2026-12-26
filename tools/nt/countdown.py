@@ -119,7 +119,7 @@ def module_html(lang="en", cls="kc-count"):
     if lang == "hi":
         title, none = "अगले अमृत स्नान तक", "तारीख अभी तय नहीं। सत्यापित या रिपोर्ट की गई तारीख मिलते ही उलटी गिनती यहाँ दिखेगी।"
     elif lang == "mr":
-        title, none = "पुढील अमृत स्नानापर्यंत", "अमृत स्नानाची तारीख अद्याप निश्चित नाही. पडताळलेली तारीख जाहीर होताच ती येथे दिसेल."
+        title, none = "पुढील अमृत स्नानापर्यंत", "अमृत स्नानाची तारीख अद्याप निश्चित नाही. पडताळलेली किंवा स्रोतांनुसार तारीख उपलब्ध झाल्यावर उलटगणती येथे दिसेल."
     else:
         title, none = "Countdown to the Amrut Snan", "Date not yet confirmed. The countdown appears here once a verified or reported date is available."
     if not t:

@@ -1279,6 +1279,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
   --ls-heading: 0; --ls-eyebrow: 0;
 }
 html:is(:lang(mr), :lang(hi)) body { line-height: 1.8; }
+html:is(:lang(mr), :lang(hi)) body * { letter-spacing: 0; }   /* also beats the page-level heading styles */
 :is(:lang(mr), :lang(hi)) h1, :is(:lang(mr), :lang(hi)) h2, :is(:lang(mr), :lang(hi)) h3, :is(:lang(mr), :lang(hi)) h4, :is(:lang(mr), :lang(hi)) .mm-t, :is(:lang(mr), :lang(hi)) .nav-menu > li > a, :is(:lang(mr), :lang(hi)) .ph-eyebrow, :is(:lang(mr), :lang(hi)) .qa-label { letter-spacing: 0; text-transform: none; line-height: 1.4; }
 :is(:lang(mr), :lang(hi)) .nav-menu > li > a, :is(:lang(mr), :lang(hi)) .dropdown a, :is(:lang(mr), :lang(hi)) .mm-list a, :is(:lang(mr), :lang(hi)) .lang-toggle { letter-spacing: 0; text-transform: none; }
 :is(:lang(mr), :lang(hi)) .article-body p, :is(:lang(mr), :lang(hi)) .article-body li { line-height: 1.85; }

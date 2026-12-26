@@ -1,0 +1,1613 @@
+{
+ "_about": "Hindi and Marathi for the homepage language buttons. Keyed by the exact English text: when the English changes, the old translation stops matching and the page shows the new English, never a stale translation. text = fixed wording (tests require it to be complete); notices = updates and guide cards, which come and go (English is shown until a row exists); blocks = sentences with links inside, by data-t id. tools/build-home-lang.py turns this into /godavari/home-lang.json.",
+ "text": [
+  {
+   "en": "Skip to content",
+   "hi": "सीधे सामग्री पर जाएँ",
+   "mr": "थेट मजकुराकडे जा"
+  },
+  {
+   "en": "Simhastha Kumbh 2026–28",
+   "hi": "सिंहस्थ कुंभ मेला 2026–28",
+   "mr": "सिंहस्थ कुंभमेळा 2026–28"
+  },
+  {
+   "en": "to the first Amrut Snan",
+   "hi": "· पहला अमृत स्नान",
+   "mr": "पहिल्या अमृत स्नानाला"
+  },
+  {
+   "en": "to the second Amrut Snan",
+   "hi": "· दूसरा अमृत स्नान",
+   "mr": "दुसऱ्या अमृत स्नानाला"
+  },
+  {
+   "en": "to the third Amrut Snan (Nashik)",
+   "hi": "· तीसरा अमृत स्नान (नाशिक)",
+   "mr": "तिसऱ्या अमृत स्नानाला (नाशिक)"
+  },
+  {
+   "en": "to the third Amrut Snan (Trimbakeshwar)",
+   "hi": "· तीसरा अमृत स्नान (त्र्यंबकेश्वर)",
+   "mr": "तिसऱ्या अमृत स्नानाला (त्र्यंबकेश्वर)"
+  },
+  {
+   "en": "Amrut Snan date not yet confirmed",
+   "hi": "अमृत स्नान की तारीख की पुष्टि अभी बाकी",
+   "mr": "अमृत स्नानाची तारीख अद्याप निश्चित नाही"
+  },
+  {
+   "en": "Date not yet confirmed. The countdown appears here once a verified or reported date is available.",
+   "hi": "तारीख की पुष्टि अभी बाकी है। सत्यापित या स्रोतों में बताई गई तारीख मिलते ही उलटी गिनती यहाँ दिखेगी।",
+   "mr": "अमृत स्नानाची तारीख अद्याप निश्चित नाही. पडताळलेली किंवा स्रोतांनुसार तारीख उपलब्ध झाल्यावर उलटगणती येथे दिसेल."
+  },
+  {
+   "en": "Advertise with us",
+   "hi": "हमारे साथ विज्ञापन दें",
+   "mr": "आमच्याकडे जाहिरात करा"
+  },
+  {
+   "en": "Kumbh hub",
+   "hi": "कुंभ मार्गदर्शिका",
+   "mr": "कुंभ मार्गदर्शक"
+  },
+  {
+   "en": "Kumbh Hub",
+   "hi": "कुंभ मार्गदर्शिका",
+   "mr": "कुंभ मार्गदर्शक"
+  },
+  {
+   "en": "Discover",
+   "hi": "घूमें",
+   "mr": "फिरा"
+  },
+  {
+   "en": "Trimbakeshwar Temple",
+   "hi": "त्र्यंबकेश्वर मंदिर",
+   "mr": "त्र्यंबकेश्वर मंदिर"
+  },
+  {
+   "en": "Panchavati & Ramkund",
+   "hi": "पंचवटी और रामकुंड",
+   "mr": "पंचवटी आणि रामकुंड"
+  },
+  {
+   "en": "Sula Vineyards",
+   "hi": "सुला वाइनयार्ड्स",
+   "mr": "सुला वाइनयार्ड्स"
+  },
+  {
+   "en": "Pandavleni Caves",
+   "hi": "पांडवलेणी गुफाएँ",
+   "mr": "पांडवलेणी"
+  },
+  {
+   "en": "All destinations",
+   "hi": "सभी जगहें",
+   "mr": "सर्व ठिकाणे"
+  },
+  {
+   "en": "All Destinations",
+   "hi": "सभी जगहें",
+   "mr": "सर्व ठिकाणे"
+  },
+  {
+   "en": "Igatpuri",
+   "hi": "इगतपुरी",
+   "mr": "इगतपुरी"
+  },
+  {
+   "en": "Bhandardara",
+   "hi": "भंडारदरा",
+   "mr": "भंडारदरा"
+  },
+  {
+   "en": "Plan Your Trip",
+   "hi": "यात्रा योजना",
+   "mr": "सहल नियोजन"
+  },
+  {
+   "en": "Trip planner",
+   "hi": "यात्रा की योजना बनाएँ",
+   "mr": "सहलीचे नियोजन करा"
+  },
+  {
+   "en": "1, 2 & 3-day itineraries",
+   "hi": "1, 2 और 3 दिन की योजनाएँ",
+   "mr": "1, 2 आणि 3 दिवसांची नियोजने"
+  },
+  {
+   "en": "Transport hub",
+   "hi": "आने-जाने की जानकारी",
+   "mr": "प्रवासाची माहिती"
+  },
+  {
+   "en": "Transport Hub",
+   "hi": "आने-जाने की जानकारी",
+   "mr": "प्रवासाची माहिती"
+  },
+  {
+   "en": "Nashik to Trimbakeshwar distance",
+   "hi": "नाशिक से त्र्यंबकेश्वर की दूरी",
+   "mr": "नाशिक ते त्र्यंबकेश्वर अंतर"
+  },
+  {
+   "en": "Nashik to Trimbakeshwar Distance",
+   "hi": "नाशिक से त्र्यंबकेश्वर की दूरी",
+   "mr": "नाशिक ते त्र्यंबकेश्वर अंतर"
+  },
+  {
+   "en": "Nashik to Trimbakeshwar",
+   "hi": "नाशिक से त्र्यंबकेश्वर",
+   "mr": "नाशिक ते त्र्यंबकेश्वर"
+  },
+  {
+   "en": "Accessible Nashik",
+   "hi": "सुगम्य नाशिक",
+   "mr": "सुलभता माहिती"
+  },
+  {
+   "en": "Best time to visit",
+   "hi": "घूमने का सही समय",
+   "mr": "भेट देण्याची योग्य वेळ"
+  },
+  {
+   "en": "Best Time to Visit",
+   "hi": "घूमने का सही समय",
+   "mr": "भेट देण्याची योग्य वेळ"
+  },
+  {
+   "en": "Budget guide",
+   "hi": "खर्च की जानकारी",
+   "mr": "खर्चाची माहिती"
+  },
+  {
+   "en": "Kumbh 2027",
+   "hi": "कुंभ 2027",
+   "mr": "कुंभ 2027"
+  },
+  {
+   "en": "Kumbh Mela",
+   "hi": "कुंभ मेला",
+   "mr": "कुंभमेळा"
+  },
+  {
+   "en": "Dates & calendar",
+   "hi": "तिथियाँ और कैलेंडर",
+   "mr": "तारखा आणि दिनदर्शिका"
+  },
+  {
+   "en": "Dates & Calendar",
+   "hi": "तिथियाँ और कैलेंडर",
+   "mr": "तारखा आणि दिनदर्शिका"
+  },
+  {
+   "en": "Live updates",
+   "hi": "ताज़ा अपडेट",
+   "mr": "ताज्या घडामोडी"
+  },
+  {
+   "en": "Live Updates",
+   "hi": "ताज़ा अपडेट",
+   "mr": "ताज्या घडामोडी"
+  },
+  {
+   "en": "How to reach",
+   "hi": "कैसे पहुँचें",
+   "mr": "कसे पोहोचायचे"
+  },
+  {
+   "en": "How to Reach",
+   "hi": "कैसे पहुँचें",
+   "mr": "कसे पोहोचायचे"
+  },
+  {
+   "en": "Where to stay",
+   "hi": "कहाँ ठहरें",
+   "mr": "कुठे राहावे"
+  },
+  {
+   "en": "Where to Stay",
+   "hi": "कहाँ ठहरें",
+   "mr": "कुठे राहावे"
+  },
+  {
+   "en": "What to pack",
+   "hi": "साथ क्या रखें",
+   "mr": "सोबत काय घ्यावे"
+  },
+  {
+   "en": "What to Pack",
+   "hi": "साथ क्या रखें",
+   "mr": "सोबत काय घ्यावे"
+  },
+  {
+   "en": "Figures & sources",
+   "hi": "आँकड़े और स्रोत",
+   "mr": "आकडे आणि स्रोत"
+  },
+  {
+   "en": "Updates",
+   "hi": "अपडेट",
+   "mr": "घडामोडी"
+  },
+  {
+   "en": "Latest updates",
+   "hi": "ताज़ा अपडेट",
+   "mr": "ताज्या घडामोडी"
+  },
+  {
+   "en": "Latest Updates",
+   "hi": "ताज़ा अपडेट",
+   "mr": "ताज्या घडामोडी"
+  },
+  {
+   "en": "Nashik Now",
+   "hi": "नाशिक में आज",
+   "mr": "नाशिकमध्ये आज"
+  },
+  {
+   "en": "Nashik now",
+   "hi": "नाशिक में आज",
+   "mr": "नाशिकमध्ये आज"
+  },
+  {
+   "en": "Archive",
+   "hi": "पुराने अपडेट",
+   "mr": "जुन्या घडामोडी"
+  },
+  {
+   "en": "Update archive",
+   "hi": "पुराने अपडेट",
+   "mr": "जुन्या घडामोडी"
+  },
+  {
+   "en": "Update Archive",
+   "hi": "पुराने अपडेट",
+   "mr": "जुन्या घडामोडी"
+  },
+  {
+   "en": "Guides",
+   "hi": "गाइड",
+   "mr": "मार्गदर्शक"
+  },
+  {
+   "en": "All Travel Guides",
+   "hi": "सभी यात्रा गाइड",
+   "mr": "सर्व प्रवास मार्गदर्शक"
+  },
+  {
+   "en": "All travel guides",
+   "hi": "सभी यात्रा गाइड",
+   "mr": "सर्व प्रवास मार्गदर्शक"
+  },
+  {
+   "en": "Kumbh Mela Guides",
+   "hi": "कुंभ मेला गाइड",
+   "mr": "कुंभमेळा मार्गदर्शक"
+  },
+  {
+   "en": "Planning & Budget",
+   "hi": "योजना और खर्च",
+   "mr": "नियोजन आणि खर्च"
+  },
+  {
+   "en": "Nashik Place Guides",
+   "hi": "नाशिक की जगहों के गाइड",
+   "mr": "नाशिकमधील ठिकाणांचे मार्गदर्शक"
+  },
+  {
+   "en": "Getting There & Around",
+   "hi": "पहुँचना और घूमना",
+   "mr": "पोहोचणे आणि फिरणे"
+  },
+  {
+   "en": "Events",
+   "hi": "कार्यक्रम",
+   "mr": "कार्यक्रम"
+  },
+  {
+   "en": "About",
+   "hi": "परिचय",
+   "mr": "आमच्याविषयी"
+  },
+  {
+   "en": "About this site",
+   "hi": "इस साइट के बारे में",
+   "mr": "या संकेतस्थळाविषयी"
+  },
+  {
+   "en": "About This Site",
+   "hi": "इस साइट के बारे में",
+   "mr": "या संकेतस्थळाविषयी"
+  },
+  {
+   "en": "Editorial policy",
+   "hi": "संपादकीय नीति",
+   "mr": "संपादकीय धोरण"
+  },
+  {
+   "en": "Editorial Policy",
+   "hi": "संपादकीय नीति",
+   "mr": "संपादकीय धोरण"
+  },
+  {
+   "en": "Our sources",
+   "hi": "हमारे स्रोत",
+   "mr": "आमचे स्रोत"
+  },
+  {
+   "en": "Our Sources",
+   "hi": "हमारे स्रोत",
+   "mr": "आमचे स्रोत"
+  },
+  {
+   "en": "Disclaimer",
+   "hi": "अस्वीकरण",
+   "mr": "अस्वीकरण"
+  },
+  {
+   "en": "Contact",
+   "hi": "संपर्क",
+   "mr": "संपर्क"
+  },
+  {
+   "en": "Search",
+   "hi": "खोजें",
+   "mr": "शोधा"
+  },
+  {
+   "en": "Temples, ghats, vineyards",
+   "hi": "मंदिर, घाट, अंगूर के बाग",
+   "mr": "मंदिरे, घाट, द्राक्षबागा"
+  },
+  {
+   "en": "Plan",
+   "hi": "योजना",
+   "mr": "नियोजन"
+  },
+  {
+   "en": "Itineraries & how to reach",
+   "hi": "यात्रा योजनाएँ और रास्ते",
+   "mr": "सहलींचे नियोजन आणि मार्ग"
+  },
+  {
+   "en": "Dates, ghats, what to expect",
+   "hi": "तिथियाँ, घाट और ज़रूरी जानकारी",
+   "mr": "तारखा, घाट आणि आवश्यक माहिती"
+  },
+  {
+   "en": "Verified, with sources",
+   "hi": "सत्यापित, स्रोत सहित",
+   "mr": "पडताळलेल्या, स्रोतांसह"
+  },
+  {
+   "en": "What’s on, and when",
+   "hi": "क्या है और कब",
+   "mr": "कोणते कार्यक्रम, कधी"
+  },
+  {
+   "en": "Weather & today’s notices",
+   "hi": "मौसम और आज की सूचनाएँ",
+   "mr": "हवामान आणि आजच्या सूचना"
+  },
+  {
+   "en": "Advertising & brand partnerships",
+   "hi": "विज्ञापन और ब्रांड साझेदारी",
+   "mr": "जाहिराती आणि ब्रँड भागीदारी"
+  },
+  {
+   "en": "More",
+   "hi": "और",
+   "mr": "आणखी"
+  },
+  {
+   "en": "What are you looking for in Nashik?",
+   "hi": "नाशिक में आप क्या खोज रहे हैं?",
+   "mr": "नाशिकमध्ये तुम्ही काय शोधत आहात?"
+  },
+  {
+   "en": "Search destinations, guides, updates, events and answers",
+   "hi": "जगहें, गाइड, अपडेट, कार्यक्रम और उत्तर खोजें",
+   "mr": "ठिकाणे, मार्गदर्शक, घडामोडी, कार्यक्रम आणि उत्तरे शोधा"
+  },
+  {
+   "en": "Popular searches",
+   "hi": "लोग अक्सर यह खोजते हैं",
+   "mr": "नेहमी शोधले जाणारे विषय"
+  },
+  {
+   "en": "Trimbakeshwar timing",
+   "hi": "त्र्यंबकेश्वर का समय",
+   "mr": "त्र्यंबकेश्वरच्या वेळा"
+  },
+  {
+   "en": "Kumbh parking",
+   "hi": "कुंभ पार्किंग",
+   "mr": "कुंभ पार्किंग"
+  },
+  {
+   "en": "Nashik airport",
+   "hi": "नाशिक हवाई अड्डा",
+   "mr": "नाशिक विमानतळ"
+  },
+  {
+   "en": "Ramkund",
+   "hi": "रामकुंड",
+   "mr": "रामकुंड"
+  },
+  {
+   "en": "Kumbh 2027 dates",
+   "hi": "कुंभ 2027 की तिथियाँ",
+   "mr": "कुंभ 2027 च्या तारखा"
+  },
+  {
+   "en": "Nashik events",
+   "hi": "नाशिक के कार्यक्रम",
+   "mr": "नाशिकमधील कार्यक्रम"
+  },
+  {
+   "en": "Kumbh accommodation",
+   "hi": "कुंभ में ठहरना",
+   "mr": "कुंभमेळ्यात निवास"
+  },
+  {
+   "en": "Nashik — Live",
+   "hi": "नाशिक — लाइव",
+   "mr": "नाशिक — लाइव्ह"
+  },
+  {
+   "en": "Latest:",
+   "hi": "ताज़ा:",
+   "mr": "ताजी घडामोड:"
+  },
+  {
+   "en": "Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela — and Nashik beyond it. Every fact with its source and the date we last checked it.",
+   "hi": "सिंहस्थ कुंभ मेले की तिथियाँ, घाट, पहुँचने के रास्ते और ठहरने की जगहें, और कुंभ के अलावा का नाशिक भी। हर जानकारी के साथ उसका स्रोत और आख़िरी जाँच की तारीख दी गई है।",
+   "mr": "सिंहस्थ कुंभमेळ्याच्या तारखा, घाट, पोहोचण्याचे मार्ग आणि राहण्याची ठिकाणे, आणि कुंभमेळ्यापलीकडचे नाशिकही. प्रत्येक माहितीसोबत तिचा स्रोत आणि आम्ही ती शेवटची कधी तपासली ते दिले आहे."
+  },
+  {
+   "en": "Kumbh Mela 2027 guide",
+   "hi": "कुंभ मेला 2027 मार्गदर्शिका",
+   "mr": "कुंभमेळा 2027 मार्गदर्शक"
+  },
+  {
+   "en": "Countdown to the Amrut Snan",
+   "hi": "अगले अमृत स्नान तक",
+   "mr": "पुढील अमृत स्नानापर्यंत"
+  },
+  {
+   "en": "Mela opens",
+   "hi": "मेला शुरू",
+   "mr": "मेळा सुरू"
+  },
+  {
+   "en": "1st Amrut Snan",
+   "hi": "पहला अमृत स्नान",
+   "mr": "पहिले अमृत स्नान"
+  },
+  {
+   "en": "2nd Amrut Snan",
+   "hi": "दूसरा अमृत स्नान",
+   "mr": "दुसरे अमृत स्नान"
+  },
+  {
+   "en": "3rd Amrut Snan (Nashik)",
+   "hi": "तीसरा अमृत स्नान (नाशिक)",
+   "mr": "तिसरे अमृत स्नान (नाशिक)"
+  },
+  {
+   "en": "First Amrut Snan",
+   "hi": "पहला अमृत स्नान",
+   "mr": "पहिले अमृत स्नान"
+  },
+  {
+   "en": "Second Amrut Snan",
+   "hi": "दूसरा अमृत स्नान",
+   "mr": "दुसरे अमृत स्नान"
+  },
+  {
+   "en": "Third Amrut Snan (Nashik)",
+   "hi": "तीसरा अमृत स्नान (नाशिक)",
+   "mr": "तिसरे अमृत स्नान (नाशिक)"
+  },
+  {
+   "en": "Third Amrut Snan (Trimbakeshwar)",
+   "hi": "तीसरा अमृत स्नान (त्र्यंबकेश्वर)",
+   "mr": "तिसरे अमृत स्नान (त्र्यंबकेश्वर)"
+  },
+  {
+   "en": "Third Amrut Snan — Nashik",
+   "hi": "तीसरा अमृत स्नान: नाशिक",
+   "mr": "तिसरे अमृत स्नान: नाशिक"
+  },
+  {
+   "en": "Third Amrut Snan — Trimbakeshwar",
+   "hi": "तीसरा अमृत स्नान: त्र्यंबकेश्वर",
+   "mr": "तिसरे अमृत स्नान: त्र्यंबकेश्वर"
+  },
+  {
+   "en": "Simhastha Kumbh Mela concludes: Dhwajavatarana (flag-lowering)",
+   "hi": "सिंहस्थ कुंभ मेले का समापन: ध्वजावतरण",
+   "mr": "सिंहस्थ कुंभमेळ्याची सांगता: ध्वजावतरण"
+  },
+  {
+   "en": "Ramkund, Nashik and Kushavarta, Trimbakeshwar",
+   "hi": "रामकुंड, नाशिक और कुशावर्त, त्र्यंबकेश्वर",
+   "mr": "रामकुंड, नाशिक आणि कुशावर्त, त्र्यंबकेश्वर"
+  },
+  {
+   "en": "Ramtirth (Ramkund), Nashik",
+   "hi": "रामतीर्थ (रामकुंड), नाशिक",
+   "mr": "रामतीर्थ (रामकुंड), नाशिक"
+  },
+  {
+   "en": "Kushavarta Tirth, Trimbakeshwar",
+   "hi": "कुशावर्त तीर्थ, त्र्यंबकेश्वर",
+   "mr": "कुशावर्त तीर्थ, त्र्यंबकेश्वर"
+  },
+  {
+   "en": "Ramkund, Nashik and Kushavarta Tirtha, Trimbakeshwar",
+   "hi": "रामकुंड, नाशिक और कुशावर्त तीर्थ, त्र्यंबकेश्वर",
+   "mr": "रामकुंड, नाशिक आणि कुशावर्त तीर्थ, त्र्यंबकेश्वर"
+  },
+  {
+   "en": "Passes, roads and other arrangements are still being confirmed.",
+   "hi": "पास, सड़कों और दूसरी व्यवस्थाओं की पुष्टि अभी बाकी है।",
+   "mr": "पास, रस्ते आणि इतर व्यवस्थांची पुष्टी अजून बाकी आहे."
+  },
+  {
+   "en": "Passes, roads and other arrangements are marked Verified.",
+   "hi": "पास, सड़कों और दूसरी व्यवस्थाओं की जानकारी सत्यापित है।",
+   "mr": "पास, रस्ते आणि इतर व्यवस्थांची माहिती पडताळलेली आहे."
+  },
+  {
+   "en": "These dates are not yet confirmed; each one shows how sure we are.",
+   "hi": "इन तिथियों की अभी पुष्टि नहीं हुई है; हर तिथि के साथ लिखा है कि वह कितनी पक्की है।",
+   "mr": "या तारखांची अजून पुष्टी झालेली नाही; प्रत्येक तारखेसोबत ती किती पक्की आहे ते दिले आहे."
+  },
+  {
+   "en": "Check with the official authority before travelling.",
+   "hi": "यात्रा से पहले आधिकारिक प्राधिकरण से जाँच लें।",
+   "mr": "प्रवासापूर्वी अधिकृत प्राधिकरणाकडे खात्री करा."
+  },
+  {
+   "en": "What is confirmed, and what is not",
+   "hi": "क्या पक्का है और क्या नहीं",
+   "mr": "काय निश्चित आहे आणि काय नाही"
+  },
+  {
+   "en": "Passes: what is known",
+   "hi": "पास: अब तक क्या पता है",
+   "mr": "पास: आतापर्यंत काय माहीत आहे"
+  },
+  {
+   "en": "What is happening, with the time each item was last checked.",
+   "hi": "अभी क्या चल रहा है, और हर जानकारी आख़िरी बार कब जाँची गई।",
+   "mr": "सध्या काय सुरू आहे, आणि प्रत्येक माहिती शेवटची कधी तपासली."
+  },
+  {
+   "en": "Government",
+   "hi": "सरकार",
+   "mr": "शासन"
+  },
+  {
+   "en": "Transport",
+   "hi": "परिवहन",
+   "mr": "वाहतूक"
+  },
+  {
+   "en": "Temple",
+   "hi": "मंदिर",
+   "mr": "मंदिर"
+  },
+  {
+   "en": "Weather",
+   "hi": "मौसम",
+   "mr": "हवामान"
+  },
+  {
+   "en": "Safety",
+   "hi": "सुरक्षा",
+   "mr": "सुरक्षा"
+  },
+  {
+   "en": "Kumbh",
+   "hi": "कुंभ",
+   "mr": "कुंभ"
+  },
+  {
+   "en": "Confirmed",
+   "hi": "पुष्टि हुई",
+   "mr": "पुष्टी झाली"
+  },
+  {
+   "en": "Developing",
+   "hi": "जानकारी आ रही है",
+   "mr": "माहिती येत आहे"
+  },
+  {
+   "en": "Changed",
+   "hi": "बदलाव",
+   "mr": "बदल"
+  },
+  {
+   "en": "Cancelled",
+   "hi": "रद्द",
+   "mr": "रद्द"
+  },
+  {
+   "en": "Archived",
+   "hi": "पुराना",
+   "mr": "जुनी नोंद"
+  },
+  {
+   "en": "Source",
+   "hi": "स्रोत",
+   "mr": "स्रोत"
+  },
+  {
+   "en": "Published",
+   "hi": "प्रकाशित",
+   "mr": "प्रकाशित"
+  },
+  {
+   "en": "Updated",
+   "hi": "अपडेट किया",
+   "mr": "अद्ययावत"
+  },
+  {
+   "en": "Verified",
+   "hi": "सत्यापित",
+   "mr": "पडताळले"
+  },
+  {
+   "en": "Reported by sources",
+   "hi": "स्रोतों के अनुसार",
+   "mr": "स्रोतांनुसार"
+  },
+  {
+   "en": "Check before you go",
+   "hi": "जाने से पहले जाँच लें",
+   "mr": "जाण्यापूर्वी तपासा"
+  },
+  {
+   "en": "Sources differ",
+   "hi": "स्रोतों में मतभेद",
+   "mr": "स्रोतांत मतभेद"
+  },
+  {
+   "en": "Last checked",
+   "hi": "आख़िरी जाँच",
+   "mr": "शेवटची तपासणी"
+  },
+  {
+   "en": "Expires",
+   "hi": "सूचना की अवधि समाप्त",
+   "mr": "सूचनेची मुदत संपते"
+  },
+  {
+   "en": "Awaiting an editor’s check",
+   "hi": "संपादक की जाँच बाकी",
+   "mr": "संपादकांची तपासणी बाकी"
+  },
+  {
+   "en": "NashikTourism.com editorial team",
+   "hi": "NashikTourism.com संपादकीय टीम",
+   "mr": "NashikTourism.com संपादकीय चमू"
+  },
+  {
+   "en": "No live updates right now",
+   "hi": "अभी कोई ताज़ा अपडेट नहीं",
+   "mr": "सध्या कोणतीही ताजी घडामोड नाही"
+  },
+  {
+   "en": "All updates",
+   "hi": "सभी अपडेट",
+   "mr": "सर्व घडामोडी"
+  },
+  {
+   "en": "Open Nashik Now",
+   "hi": "नाशिक में आज: पूरी जानकारी",
+   "mr": "नाशिकमध्ये आज: सविस्तर"
+  },
+  {
+   "en": "Next event",
+   "hi": "अगला कार्यक्रम",
+   "mr": "पुढील कार्यक्रम"
+  },
+  {
+   "en": "None listed",
+   "hi": "अभी कोई कार्यक्रम दर्ज नहीं",
+   "mr": "सध्या यादीत काही नाही"
+  },
+  {
+   "en": "We list an event only with a named source.",
+   "hi": "हम वही कार्यक्रम देते हैं जिसका स्रोत बताया गया हो।",
+   "mr": "ज्यांचा स्रोत दिलेला आहे असेच कार्यक्रम आम्ही देतो."
+  },
+  {
+   "en": "Weather in Nashik",
+   "hi": "नाशिक का मौसम",
+   "mr": "नाशिकचे हवामान"
+  },
+  {
+   "en": "Loading the weather. Official forecasts:",
+   "hi": "मौसम की जानकारी आ रही है। आधिकारिक पूर्वानुमान:",
+   "mr": "हवामानाची माहिती येत आहे. अधिकृत अंदाज:"
+  },
+  {
+   "en": "What are you looking for?",
+   "hi": "आप क्या खोज रहे हैं?",
+   "mr": "तुम्ही काय शोधत आहात?"
+  },
+  {
+   "en": "Search the whole guide, or start with the questions people ask first. Each one says how well we can answer it today.",
+   "hi": "पूरी साइट में खोजें, या उन सवालों से शुरू करें जो लोग सबसे पहले पूछते हैं। हर सवाल के साथ लिखा है कि आज हम उसका कितना पक्का उत्तर दे सकते हैं। खोज अंग्रेज़ी में चलती है।",
+   "mr": "संपूर्ण संकेतस्थळावर शोधा, किंवा लोक सर्वात आधी विचारतात त्या प्रश्नांपासून सुरुवात करा. प्रत्येक प्रश्नासोबत आज आम्ही त्याचे किती खात्रीशीर उत्तर देऊ शकतो ते लिहिले आहे. शोध इंग्रजीत चालतो."
+  },
+  {
+   "en": "Trimbakeshwar timings?",
+   "hi": "त्र्यंबकेश्वर का समय?",
+   "mr": "त्र्यंबकेश्वरच्या वेळा?"
+  },
+  {
+   "en": "See what we know, and how sure we are.",
+   "hi": "देखें कि हमें क्या पता है और वह कितना पक्का है।",
+   "mr": "आम्हाला काय माहीत आहे आणि ते किती पक्के आहे ते पाहा."
+  },
+  {
+   "en": "How do I reach Nashik?",
+   "hi": "नाशिक कैसे पहुँचें?",
+   "mr": "नाशिकला कसे पोहोचायचे?"
+  },
+  {
+   "en": "Air, train, bus and road, with official sources.",
+   "hi": "हवाई जहाज़, ट्रेन, बस और सड़क, आधिकारिक स्रोतों के साथ।",
+   "mr": "विमान, रेल्वे, बस आणि रस्ता, अधिकृत स्रोतांसह."
+  },
+  {
+   "en": "When are the Kumbh dates?",
+   "hi": "कुंभ की तिथियाँ कब हैं?",
+   "mr": "कुंभमेळ्याच्या तारखा कधी आहेत?"
+  },
+  {
+   "en": "Do I need a Kumbh pass?",
+   "hi": "क्या कुंभ के लिए पास चाहिए?",
+   "mr": "कुंभमेळ्यासाठी पास लागतो का?"
+  },
+  {
+   "en": "General-visitor pass",
+   "hi": "आम यात्रियों का पास",
+   "mr": "सर्वसामान्य यात्रेकरूंसाठी पास"
+  },
+  {
+   "en": "Kumbh parking and roads?",
+   "hi": "कुंभ में पार्किंग और सड़कें?",
+   "mr": "कुंभमेळ्यातील पार्किंग आणि रस्ते?"
+  },
+  {
+   "en": "Parking plan",
+   "hi": "पार्किंग योजना",
+   "mr": "पार्किंग नियोजन"
+  },
+  {
+   "en": "Where should I stay?",
+   "hi": "कहाँ ठहरें?",
+   "mr": "कुठे राहावे?"
+  },
+  {
+   "en": "Areas and options, and how to book.",
+   "hi": "इलाके, विकल्प और बुकिंग का तरीका।",
+   "mr": "परिसर, पर्याय आणि बुकिंग कसे करावे."
+  },
+  {
+   "en": "Is it accessible?",
+   "hi": "क्या जगहें दिव्यांगों के लिए सुगम्य हैं?",
+   "mr": "दिव्यांग आणि ज्येष्ठांसाठी सोयीचे आहे का?"
+  },
+  {
+   "en": "Access status of each place, honestly marked.",
+   "hi": "हर जगह की सुगम्यता की स्थिति, जैसी है वैसी।",
+   "mr": "प्रत्येक ठिकाणाच्या सुलभतेची स्थिती, जशी आहे तशी."
+  },
+  {
+   "en": "What’s on?",
+   "hi": "क्या कार्यक्रम हैं?",
+   "mr": "कोणते कार्यक्रम आहेत?"
+  },
+  {
+   "en": "Events, each with its source.",
+   "hi": "कार्यक्रम, हर एक अपने स्रोत के साथ।",
+   "mr": "कार्यक्रम, प्रत्येक त्याच्या स्रोतासह."
+  },
+  {
+   "en": "Places to visit",
+   "hi": "घूमने की जगहें",
+   "mr": "पाहण्यासारखी ठिकाणे"
+  },
+  {
+   "en": "All places to visit in Nashik",
+   "hi": "नाशिक में घूमने की सभी जगहें",
+   "mr": "नाशिकमधील पाहण्यासारखी सर्व ठिकाणे"
+  },
+  {
+   "en": "Jyotirlinga · Spiritual",
+   "hi": "ज्योतिर्लिंग · आध्यात्मिक",
+   "mr": "ज्योतिर्लिंग · आध्यात्मिक"
+  },
+  {
+   "en": "One of the twelve Jyotirlingas, in the hills near the source of the Godavari.",
+   "hi": "बारह ज्योतिर्लिंगों में से एक, गोदावरी के उद्गम के पास की पहाड़ियों में।",
+   "mr": "बारा ज्योतिर्लिंगांपैकी एक, गोदावरीच्या उगमाजवळच्या डोंगरांत."
+  },
+  {
+   "en": "Heritage · Ghats",
+   "hi": "विरासत · घाट",
+   "mr": "वारसा · घाट"
+  },
+  {
+   "en": "The old riverside quarter and its bathing ghats on the Godavari.",
+   "hi": "गोदावरी किनारे का पुराना इलाका और उसके स्नान घाट।",
+   "mr": "गोदावरीकाठचा जुना परिसर आणि तेथील स्नानघाट."
+  },
+  {
+   "en": "Wine · Leisure · Illustration",
+   "hi": "वाइन · सैर · सांकेतिक चित्र",
+   "mr": "वाइन · विरंगुळा · प्रतीकात्मक चित्र"
+  },
+  {
+   "en": "Tours and tastings in the hills outside the city.",
+   "hi": "शहर के बाहर की पहाड़ियों में टूर और वाइन टेस्टिंग।",
+   "mr": "शहराबाहेरील टेकड्यांमध्ये टूर आणि वाइन टेस्टिंग."
+  },
+  {
+   "en": "Nature · Weekend · Illustration",
+   "hi": "प्रकृति · वीकेंड · सांकेतिक चित्र",
+   "mr": "निसर्ग · वीकेंड · प्रतीकात्मक चित्र"
+  },
+  {
+   "en": "Hill country and reservoirs, greenest through the monsoon.",
+   "hi": "पहाड़ियाँ और जलाशय, बरसात में सबसे हरे-भरे।",
+   "mr": "डोंगर आणि जलाशय, पावसाळ्यात सर्वात हिरवेगार."
+  },
+  {
+   "en": "History · Heritage",
+   "hi": "इतिहास · विरासत",
+   "mr": "इतिहास · वारसा"
+  },
+  {
+   "en": "Rock-cut chambers carved into the hillside above the city.",
+   "hi": "शहर के ऊपर पहाड़ी में तराशी गई गुफाएँ।",
+   "mr": "शहराजवळच्या डोंगरात कोरलेली लेणी."
+  },
+  {
+   "en": "Plan your trip",
+   "hi": "यात्रा की योजना बनाएँ",
+   "mr": "सहलीचे नियोजन करा"
+  },
+  {
+   "en": "The questions most people ask first, each answered in a full guide.",
+   "hi": "जो सवाल लोग सबसे पहले पूछते हैं, हर एक का जवाब पूरे गाइड में।",
+   "mr": "बहुतेक लोक आधी विचारतात ते प्रश्न, प्रत्येकाचे उत्तर सविस्तर मार्गदर्शकात."
+  },
+  {
+   "en": "Train, bus, flight and road routes from Mumbai, Pune and Delhi.",
+   "hi": "मुंबई, पुणे और दिल्ली से ट्रेन, बस, हवाई जहाज़ और सड़क के रास्ते।",
+   "mr": "मुंबई, पुणे आणि दिल्लीहून रेल्वे, बस, विमान आणि रस्त्याचे मार्ग."
+  },
+  {
+   "en": "When should I visit?",
+   "hi": "कब जाएँ?",
+   "mr": "कधी जावे?"
+  },
+  {
+   "en": "How the seasons change the city, and which months suit which trip.",
+   "hi": "मौसम के साथ शहर कैसे बदलता है, और किस यात्रा के लिए कौन-से महीने अच्छे हैं।",
+   "mr": "ऋतूनुसार शहर कसे बदलते, आणि कोणत्या सहलीसाठी कोणते महिने योग्य आहेत."
+  },
+  {
+   "en": "How many days are enough?",
+   "hi": "कितने दिन काफ़ी हैं?",
+   "mr": "किती दिवस पुरेसे आहेत?"
+  },
+  {
+   "en": "A worked two-day itinerary covering the temples, caves and vineyards.",
+   "hi": "मंदिर, गुफाओं और अंगूर के बागों की दो दिन की पूरी योजना।",
+   "mr": "मंदिरे, लेणी आणि द्राक्षबागा यांचे दोन दिवसांचे संपूर्ण नियोजन."
+  },
+  {
+   "en": "Which areas suit which trip, from Panchavati to the vineyard side.",
+   "hi": "पंचवटी से अंगूर के बागों तक, किस यात्रा के लिए कौन-सा इलाका ठीक है।",
+   "mr": "पंचवटीपासून द्राक्षबागांपर्यंत, कोणत्या सहलीसाठी कोणता परिसर योग्य आहे."
+  },
+  {
+   "en": "What will it cost?",
+   "hi": "कितना खर्च आएगा?",
+   "mr": "किती खर्च येईल?"
+  },
+  {
+   "en": "A budget breakdown for travel, stay, food and getting around.",
+   "hi": "आने-जाने, ठहरने, खाने और शहर में घूमने का खर्च अलग-अलग।",
+   "mr": "प्रवास, निवास, जेवण आणि शहरात फिरण्याचा खर्च वेगवेगळा."
+  },
+  {
+   "en": "What should I actually see?",
+   "hi": "असल में क्या देखें?",
+   "mr": "नक्की काय पाहावे?"
+  },
+  {
+   "en": "Fifteen places worth your time, temples and vineyards to quieter corners.",
+   "hi": "देखने लायक पंद्रह जगहें, मंदिरों और अंगूर के बागों से लेकर शांत कोनों तक।",
+   "mr": "वेळ द्यावा अशी पंधरा ठिकाणे, मंदिरे आणि द्राक्षबागांपासून शांत जागांपर्यंत."
+  },
+  {
+   "en": "One day, two days or three?",
+   "hi": "एक दिन, दो दिन या तीन?",
+   "mr": "एक दिवस, दोन दिवस की तीन?"
+  },
+  {
+   "en": "Two nights is the honest answer — our own itinerary says one day is enough only to touch the surface. Pick the length of your trip and we will show you a suggested itinerary built from it.",
+   "hi": "सच कहें तो दो रातें रखें। एक दिन में बस ऊपरी झलक ही मिलती है, यह हमारी अपनी यात्रा योजना भी कहती है। अपने दिन चुनें और हम उसी हिसाब से सुझाई गई योजना दिखाएँगे।",
+   "mr": "खरे सांगायचे तर दोन रात्री ठेवा. एका दिवसात फक्त वरवरची ओळख होते, असे आमचे स्वतःचे नियोजनही सांगते. तुमचे दिवस निवडा आणि त्यानुसार सुचवलेले नियोजन आम्ही दाखवू."
+  },
+  {
+   "en": "1 day",
+   "hi": "1 दिन",
+   "mr": "1 दिवस"
+  },
+  {
+   "en": "2 days",
+   "hi": "2 दिन",
+   "mr": "2 दिवस"
+  },
+  {
+   "en": "3 days",
+   "hi": "3 दिन",
+   "mr": "3 दिवस"
+  },
+  {
+   "en": "The sacred city, or the temple and the vineyards",
+   "hi": "पवित्र नगरी, या मंदिर और अंगूर के बाग",
+   "mr": "पवित्र नगरी, किंवा मंदिर आणि द्राक्षबागा"
+  },
+  {
+   "en": "The full published itinerary, hour by hour",
+   "hi": "पूरी प्रकाशित योजना, घंटे-दर-घंटे",
+   "mr": "संपूर्ण प्रकाशित नियोजन, तासानुसार"
+  },
+  {
+   "en": "Both days, plus the Western Ghats",
+   "hi": "दोनों दिन, साथ में पश्चिमी घाट",
+   "mr": "दोन्ही दिवस, सोबत पश्चिम घाट"
+  },
+  {
+   "en": "Latest guides & tips",
+   "hi": "नए गाइड और सुझाव",
+   "mr": "नवे मार्गदर्शक आणि सूचना"
+  },
+  {
+   "en": "View all guides",
+   "hi": "सभी गाइड देखें",
+   "mr": "सर्व मार्गदर्शक पाहा"
+  },
+  {
+   "en": "Read the guide",
+   "hi": "गाइड पढ़ें",
+   "mr": "मार्गदर्शक वाचा"
+  },
+  {
+   "en": "Kumbh Mela: guides and history",
+   "hi": "कुंभ मेला: गाइड और इतिहास",
+   "mr": "कुंभमेळा: मार्गदर्शक आणि इतिहास"
+  },
+  {
+   "en": "The Simhastha is part of Nashik’s story. Our Kumbh guides and the record of what was announced remain available.",
+   "hi": "सिंहस्थ नाशिक की कहानी का हिस्सा है। हमारे कुंभ गाइड और उस समय की घोषणाओं का रिकॉर्ड यहाँ उपलब्ध है।",
+   "mr": "सिंहस्थ हा नाशिकच्या कथेचा भाग आहे. आमचे कुंभ मार्गदर्शक आणि त्या वेळच्या घोषणांची नोंद येथे उपलब्ध आहे."
+  },
+  {
+   "en": "What is Nashik known for?",
+   "hi": "नाशिक किसलिए जाना जाता है?",
+   "mr": "नाशिक कशासाठी ओळखले जाते?"
+  },
+  {
+   "en": "Nashik is a city in Maharashtra, India, built along the banks of the Godavari river. It is known for four quite different things — and most people arrive for one of them, then find themselves staying for the others.",
+   "hi": "नाशिक महाराष्ट्र का एक शहर है, जो गोदावरी नदी के किनारे बसा है। यह चार बिल्कुल अलग बातों के लिए जाना जाता है। ज़्यादातर लोग इनमें से एक के लिए आते हैं और बाकी के लिए रुक जाते हैं।",
+   "mr": "नाशिक हे महाराष्ट्रातील गोदावरी नदीच्या काठी वसलेले शहर आहे. ते चार अगदी वेगळ्या गोष्टींसाठी ओळखले जाते. बहुतेक लोक त्यांपैकी एकीसाठी येतात आणि उरलेल्यांसाठी थांबतात."
+  },
+  {
+   "en": "A pilgrimage city on the Godavari",
+   "hi": "गोदावरी किनारे की तीर्थनगरी",
+   "mr": "गोदावरीकाठची तीर्थनगरी"
+  },
+  {
+   "en": "One of the four Kumbh Mela cities",
+   "hi": "कुंभ मेले के चार शहरों में से एक",
+   "mr": "कुंभमेळ्याच्या चार शहरांपैकी एक"
+  },
+  {
+   "en": "The centre of India's wine country",
+   "hi": "भारत की वाइन का केंद्र",
+   "mr": "भारतातील वाइन उद्योगाचे केंद्र"
+  },
+  {
+   "en": "A green escape into the Western Ghats",
+   "hi": "पश्चिमी घाट की हरियाली",
+   "mr": "पश्चिम घाटातील हिरवाई"
+  },
+  {
+   "en": "Everything here follows the river",
+   "hi": "यहाँ सब कुछ नदी के साथ चलता है",
+   "mr": "येथे सारे काही नदीसोबत वाहते"
+  },
+  {
+   "en": "Explore all destinations",
+   "hi": "सभी जगहें देखें",
+   "mr": "सर्व ठिकाणे पाहा"
+  },
+  {
+   "en": "Why trust this guide",
+   "hi": "इस गाइड पर भरोसा क्यों करें",
+   "mr": "या मार्गदर्शकावर विश्वास का ठेवावा"
+  },
+  {
+   "en": "Independent",
+   "hi": "स्वतंत्र",
+   "mr": "स्वतंत्र"
+  },
+  {
+   "en": "NashikTourism.com is an independent travel guide. We are not a government body, not an official tourism authority, and not affiliated with any temple trust or state department.",
+   "hi": "NashikTourism.com एक स्वतंत्र यात्रा गाइड है। हम न सरकारी संस्था हैं, न आधिकारिक पर्यटन प्राधिकरण, और न ही किसी मंदिर ट्रस्ट या राज्य विभाग से जुड़े हैं।",
+   "mr": "NashikTourism.com हे स्वतंत्र प्रवास मार्गदर्शक आहे. आम्ही सरकारी संस्था नाही, अधिकृत पर्यटन प्राधिकरण नाही, आणि कोणत्याही मंदिर ट्रस्ट किंवा राज्य शासनाच्या विभागाशी संलग्न नाही."
+  },
+  {
+   "en": "Editorial",
+   "hi": "संपादकीय",
+   "mr": "संपादकीय"
+  },
+  {
+   "en": "Our guides are written to be genuinely useful to travellers and pilgrims. Where we link to a booking site, it is because we think it is the practical option — not because a listing was paid for.",
+   "hi": "हमारे गाइड यात्रियों और श्रद्धालुओं के सचमुच काम आने के लिए लिखे जाते हैं। जहाँ हम किसी बुकिंग साइट का लिंक देते हैं, वह इसलिए कि हमें वह व्यावहारिक विकल्प लगता है, इसलिए नहीं कि उस लिस्टिंग के लिए पैसे दिए गए हैं।",
+   "mr": "आमचे मार्गदर्शक प्रवासी आणि भाविकांना खरोखर उपयोगी पडावेत म्हणून लिहिले जातात. आम्ही एखाद्या बुकिंग साइटची लिंक देतो ती आम्हाला तो व्यावहारिक पर्याय वाटतो म्हणून, त्या लिस्टिंगसाठी कोणी पैसे दिले म्हणून नाही."
+  },
+  {
+   "en": "Check before you travel",
+   "hi": "यात्रा से पहले जाँच लें",
+   "mr": "प्रवासापूर्वी तपासा"
+  },
+  {
+   "en": "Timings, fees and festival arrangements change, and Kumbh Mela plans in particular are still being finalised. Please confirm details with official sources close to your travel date.",
+   "hi": "समय, शुल्क और त्योहार की व्यवस्थाएँ बदलती रहती हैं, और ख़ासकर कुंभ मेले की योजनाएँ अभी तय हो रही हैं। यात्रा की तारीख के आसपास आधिकारिक स्रोतों से जानकारी पक्की कर लें।",
+   "mr": "वेळा, शुल्क आणि उत्सवकाळातील व्यवस्था बदलत राहतात, आणि विशेषतः कुंभमेळ्याचे नियोजन अजून अंतिम होत आहे. प्रवासाच्या तारखेच्या जवळ अधिकृत स्रोतांकडून माहितीची खात्री करा."
+  },
+  {
+   "en": "Timings, fees and festival arrangements change. Please confirm details with official sources close to your travel date.",
+   "hi": "समय, शुल्क और त्योहार की व्यवस्थाएँ बदलती रहती हैं। यात्रा की तारीख के आसपास आधिकारिक स्रोतों से जानकारी पक्की कर लें।",
+   "mr": "वेळा, शुल्क आणि उत्सवकाळातील व्यवस्था बदलत राहतात. प्रवासाच्या तारखेच्या जवळ अधिकृत स्रोतांकडून माहितीची खात्री करा."
+  },
+  {
+   "en": "How we verify what we publish",
+   "hi": "हम जानकारी कैसे जाँचते हैं",
+   "mr": "आम्ही माहिती कशी पडताळतो"
+  },
+  {
+   "en": "Your brand. Their next destination.",
+   "hi": "आपका ब्रांड। उनकी अगली मंज़िल।",
+   "mr": "तुमचा ब्रँड. त्यांचे पुढचे ठिकाण."
+  },
+  {
+   "en": "Connect with travellers exploring Nashik, pilgrims planning Kumbh 2027 and visitors discovering local experiences.",
+   "hi": "नाशिक घूमने वाले यात्रियों, कुंभ 2027 की तैयारी कर रहे श्रद्धालुओं और स्थानीय अनुभव खोजने वालों तक पहुँचें।",
+   "mr": "नाशिक फिरणारे प्रवासी, कुंभ 2027 ची तयारी करणारे भाविक आणि स्थानिक अनुभव शोधणारे पाहुणे यांच्यापर्यंत पोहोचा."
+  },
+  {
+   "en": "Year-round partnerships",
+   "hi": "साल भर की साझेदारी",
+   "mr": "वर्षभराची भागीदारी"
+  },
+  {
+   "en": "Kumbh 2027 campaigns",
+   "hi": "कुंभ 2027 विज्ञापन अभियान",
+   "mr": "कुंभ 2027 मोहिमा"
+  },
+  {
+   "en": "Business listings",
+   "hi": "व्यवसाय की लिस्टिंग",
+   "mr": "व्यवसायांची यादी"
+  },
+  {
+   "en": "List your property",
+   "hi": "अपनी प्रॉपर्टी जोड़ें",
+   "mr": "तुमचे निवासस्थळ नोंदवा"
+  },
+  {
+   "en": "Nashik Tourism",
+   "hi": "नाशिक टूरिज़्म",
+   "mr": "नाशिक टूरिझम"
+  },
+  {
+   "en": "An independent, continuously verified guide to Nashik — the Godavari ghats, Trimbakeshwar, the vineyards, the Western Ghats and Simhastha Kumbh Mela 2026–28.",
+   "hi": "नाशिक का एक स्वतंत्र, लगातार जाँचा जाने वाला गाइड: गोदावरी के घाट, त्र्यंबकेश्वर, अंगूर के बाग, पश्चिमी घाट और सिंहस्थ कुंभ मेला 2026–28।",
+   "mr": "नाशिकचे स्वतंत्र, सतत पडताळले जाणारे मार्गदर्शक: गोदावरीचे घाट, त्र्यंबकेश्वर, द्राक्षबागा, पश्चिम घाट आणि सिंहस्थ कुंभमेळा 2026–28."
+  },
+  {
+   "en": "Follow us",
+   "hi": "हमें फ़ॉलो करें",
+   "mr": "आम्हाला फॉलो करा"
+  },
+  {
+   "en": "WhatsApp channel",
+   "hi": "WhatsApp चैनल",
+   "mr": "WhatsApp चॅनेल"
+  },
+  {
+   "en": "Site navigation",
+   "hi": "साइट मेन्यू",
+   "mr": "संकेतस्थळाचा मेनू"
+  },
+  {
+   "en": "Nashik Road Station to Trimbakeshwar",
+   "hi": "नाशिक रोड स्टेशन से त्र्यंबकेश्वर",
+   "mr": "नाशिक रोड स्थानक ते त्र्यंबकेश्वर"
+  },
+  {
+   "en": "Trimbakeshwar to Ramkund",
+   "hi": "त्र्यंबकेश्वर से रामकुंड",
+   "mr": "त्र्यंबकेश्वर ते रामकुंड"
+  },
+  {
+   "en": "Shirdi to Trimbakeshwar",
+   "hi": "शिरडी से त्र्यंबकेश्वर",
+   "mr": "शिर्डी ते त्र्यंबकेश्वर"
+  },
+  {
+   "en": "Airport to Trimbakeshwar",
+   "hi": "हवाई अड्डे से त्र्यंबकेश्वर",
+   "mr": "विमानतळ ते त्र्यंबकेश्वर"
+  },
+  {
+   "en": "Trimbakeshwar to Sula",
+   "hi": "त्र्यंबकेश्वर से सुला",
+   "mr": "त्र्यंबकेश्वर ते सुला"
+  },
+  {
+   "en": "What It Costs",
+   "hi": "कितना खर्च आएगा",
+   "mr": "किती खर्च येईल"
+  },
+  {
+   "en": "Passes & Registration",
+   "hi": "पास और पंजीकरण",
+   "mr": "पास आणि नोंदणी"
+  },
+  {
+   "en": "Right Now",
+   "hi": "अभी",
+   "mr": "सध्या"
+  },
+  {
+   "en": "Privacy",
+   "hi": "गोपनीयता",
+   "mr": "गोपनीयता"
+  },
+  {
+   "en": "Privacy choices",
+   "hi": "गोपनीयता के विकल्प",
+   "mr": "गोपनीयतेचे पर्याय"
+  },
+  {
+   "en": "Press",
+   "hi": "प्रेस",
+   "mr": "माध्यमांसाठी"
+  },
+  {
+   "en": "Advertise",
+   "hi": "विज्ञापन दें",
+   "mr": "जाहिरात करा"
+  },
+  {
+   "en": "Sitemap",
+   "hi": "साइटमैप",
+   "mr": "साइटमॅप"
+  },
+  {
+   "en": "© 2026 NashikTourism.com — an independent travel guide. Not affiliated with any government body or official tourism authority.",
+   "hi": "© 2026 NashikTourism.com — स्वतंत्र यात्रा गाइड। किसी सरकारी संस्था या आधिकारिक पर्यटन प्राधिकरण से संबद्ध नहीं।",
+   "mr": "© 2026 NashikTourism.com — स्वतंत्र प्रवास मार्गदर्शक. कोणत्याही सरकारी संस्थेशी किंवा अधिकृत पर्यटन प्राधिकरणाशी संलग्न नाही."
+  },
+  {
+   "en": "Made with ♥ for Nashik",
+   "hi": "नाशिक के लिए ♥ से बनाया गया",
+   "mr": "नाशिकसाठी ♥ ने तयार केले"
+  },
+  {
+   "en": "Kumbh Mela countdown",
+   "hi": "कुंभ मेले की उलटी गिनती",
+   "mr": "कुंभमेळा उलटगणती"
+  },
+  {
+   "en": "Dismiss the Kumbh Mela bar",
+   "hi": "कुंभ मेले की पट्टी बंद करें",
+   "mr": "कुंभमेळा पट्टी बंद करा"
+  },
+  {
+   "en": "Primary",
+   "hi": "मुख्य मेन्यू",
+   "mr": "मुख्य मेनू"
+  },
+  {
+   "en": "Search Nashik",
+   "hi": "नाशिक में खोजें",
+   "mr": "नाशिकमध्ये शोधा"
+  },
+  {
+   "en": "Open menu",
+   "hi": "मेन्यू खोलें",
+   "mr": "मेनू उघडा"
+  },
+  {
+   "en": "Close menu",
+   "hi": "मेन्यू बंद करें",
+   "mr": "मेनू बंद करा"
+  },
+  {
+   "en": "Close search",
+   "hi": "खोज बंद करें",
+   "mr": "शोध बंद करा"
+  },
+  {
+   "en": "Try “Trimbakeshwar timing”",
+   "hi": "अंग्रेज़ी में लिखें, जैसे Trimbakeshwar timing",
+   "mr": "इंग्रजीत लिहा, जसे Trimbakeshwar timing"
+  },
+  {
+   "en": "Trimbakeshwar timing, Kumbh dates, parking",
+   "hi": "अंग्रेज़ी में लिखें, जैसे Trimbakeshwar timing",
+   "mr": "इंग्रजीत लिहा, जसे Trimbakeshwar timing"
+  },
+  {
+   "en": "Kumbh live status",
+   "hi": "कुंभ की ताज़ा स्थिति",
+   "mr": "कुंभमेळ्याची ताजी स्थिती"
+  },
+  {
+   "en": "Main dates",
+   "hi": "मुख्य तिथियाँ",
+   "mr": "मुख्य तारखा"
+  },
+  {
+   "en": "Trimbakeshwar Temple set against the Brahmagiri hills",
+   "hi": "ब्रह्मगिरि पहाड़ियों के सामने त्र्यंबकेश्वर मंदिर",
+   "mr": "ब्रह्मगिरी डोंगरांच्या पार्श्वभूमीवर त्र्यंबकेश्वर मंदिर"
+  },
+  {
+   "en": "Steps leading down to Ramkund on the Godavari at Panchavati",
+   "hi": "पंचवटी में गोदावरी के रामकुंड तक उतरती सीढ़ियाँ",
+   "mr": "पंचवटीतील गोदावरीच्या रामकुंडाकडे उतरणाऱ्या पायऱ्या"
+  },
+  {
+   "en": "Illustrative sunset vineyard with rows of vines, a winery building and a sun emblem",
+   "hi": "सांकेतिक चित्र: सूर्यास्त में अंगूर की कतारें, वाइनरी की इमारत और सूरज का चिह्न",
+   "mr": "प्रतीकात्मक चित्र: सूर्यास्ताच्या वेळी द्राक्षवेलींच्या रांगा, वायनरीची इमारत आणि सूर्यचिन्ह"
+  },
+  {
+   "en": "Illustrative monsoon landscape with misty green hills, waterfalls and a lake",
+   "hi": "सांकेतिक चित्र: बरसात में धुंध भरी हरी पहाड़ियाँ, झरने और झील",
+   "mr": "प्रतीकात्मक चित्र: पावसाळ्यातील धुक्याने वेढलेले हिरवे डोंगर, धबधबे आणि तलाव"
+  },
+  {
+   "en": "Rock-cut facades of the Pandavleni Caves near Nashik",
+   "hi": "नाशिक के पास पांडवलेणी गुफाओं का चट्टान में तराशा मुखभाग",
+   "mr": "नाशिकजवळील पांडवलेणीचे कातळात कोरलेले दर्शनी भाग"
+  },
+  {
+   "en": "Stone steps leading down to the Godavari at Ramkund in Panchavati",
+   "hi": "पंचवटी के रामकुंड में गोदावरी तक उतरती पत्थर की सीढ़ियाँ",
+   "mr": "पंचवटीतील रामकुंडावर गोदावरीकडे उतरणाऱ्या दगडी पायऱ्या"
+  },
+  {
+   "en": "Follow Nashik Tourism",
+   "hi": "नाशिक टूरिज़्म को फ़ॉलो करें",
+   "mr": "नाशिक टूरिझमला फॉलो करा"
+  },
+  {
+   "en": "Nashik Tourism on Facebook (opens in a new tab)",
+   "hi": "Facebook पर नाशिक टूरिज़्म (नए टैब में खुलेगा)",
+   "mr": "Facebook वर नाशिक टूरिझम (नवीन टॅबमध्ये उघडेल)"
+  },
+  {
+   "en": "Nashik Tourism on Instagram (opens in a new tab)",
+   "hi": "Instagram पर नाशिक टूरिज़्म (नए टैब में खुलेगा)",
+   "mr": "Instagram वर नाशिक टूरिझम (नवीन टॅबमध्ये उघडेल)"
+  },
+  {
+   "en": "Footer",
+   "hi": "फ़ुटर मेन्यू",
+   "mr": "तळाचा मेनू"
+  },
+  {
+   "en": "Food & Culture",
+   "hi": "खानपान और संस्कृति",
+   "mr": "खाद्यसंस्कृती"
+  },
+  {
+   "en": "History & Heritage",
+   "hi": "इतिहास और विरासत",
+   "mr": "इतिहास आणि वारसा"
+  },
+  {
+   "en": "Hotels",
+   "hi": "होटल",
+   "mr": "हॉटेल"
+  },
+  {
+   "en": "International Travel",
+   "hi": "अंतरराष्ट्रीय यात्रा",
+   "mr": "आंतरराष्ट्रीय प्रवास"
+  },
+  {
+   "en": "Nashik Guides",
+   "hi": "नाशिक गाइड",
+   "mr": "नाशिक मार्गदर्शक"
+  },
+  {
+   "en": "Nature & Adventure",
+   "hi": "प्रकृति और रोमांच",
+   "mr": "निसर्ग आणि साहस"
+  },
+  {
+   "en": "Planning",
+   "hi": "योजना",
+   "mr": "नियोजन"
+  },
+  {
+   "en": "Seasons & Events",
+   "hi": "मौसम और कार्यक्रम",
+   "mr": "ऋतू आणि कार्यक्रम"
+  },
+  {
+   "en": "Travel Guide",
+   "hi": "यात्रा गाइड",
+   "mr": "प्रवास मार्गदर्शक"
+  },
+  {
+   "en": "Travel Tips",
+   "hi": "यात्रा सुझाव",
+   "mr": "प्रवासाच्या सूचना"
+  },
+  {
+   "en": "Nashik Tourism: what you need to know about Nashik right now",
+   "hi": "नाशिक टूरिज़्म: नाशिक के बारे में अभी जो जानना ज़रूरी है",
+   "mr": "नाशिक टूरिझम: नाशिकविषयी सध्या काय माहीत असावे"
+  }
+ ],
+ "notices": [
+  {
+   "en": "Trimbakeshwar temple closed to devotees until 31 January 2027",
+   "hi": "त्र्यंबकेश्वर मंदिर 31 जनवरी 2027 तक श्रद्धालुओं के लिए बंद",
+   "mr": "त्र्यंबकेश्वर मंदिर 31 जानेवारी 2027 पर्यंत भाविकांसाठी बंद"
+  },
+  {
+   "en": "The Shri Trimbakeshwar Devasthan Trust says that, under an order dated 2 December 2026 by the Collector of Nashik as Chairman of the District Disaster Management Authority, Shri Trimbakeshwar Temple is closed to all devotees from 5 December 2026 to 31 January 2027. Do not plan a darshan visit in this period, and check the Trust's notice before you travel.",
+   "hi": "श्री त्र्यंबकेश्वर देवस्थान ट्रस्ट के अनुसार, नाशिक के कलेक्टर ने ज़िला आपदा प्रबंधन प्राधिकरण के अध्यक्ष के रूप में 2 दिसंबर 2026 को आदेश दिया, जिसके तहत श्री त्र्यंबकेश्वर मंदिर 5 दिसंबर 2026 से 31 जनवरी 2027 तक सभी श्रद्धालुओं के लिए बंद है। इस अवधि में दर्शन की योजना न बनाएँ, और निकलने से पहले ट्रस्ट की सूचना देख लें।",
+   "mr": "श्री त्र्यंबकेश्वर देवस्थान ट्रस्टने दिलेल्या माहितीनुसार, जिल्हा आपत्ती व्यवस्थापन प्राधिकरणाचे अध्यक्ष म्हणून नाशिकच्या जिल्हाधिकाऱ्यांनी 2 डिसेंबर 2026 रोजी काढलेल्या आदेशानुसार श्री त्र्यंबकेश्वर मंदिर 5 डिसेंबर 2026 ते 31 जानेवारी 2027 या काळात सर्व भाविकांसाठी बंद आहे. या काळात दर्शनाचे नियोजन करू नका, आणि निघण्यापूर्वी ट्रस्टची सूचना पाहा."
+  },
+  {
+   "en": "Shri Trimbakeshwar Devasthan Trust: notice on its website citing the Nashik Collector's order of 2 December 2026",
+   "hi": "श्री त्र्यंबकेश्वर देवस्थान ट्रस्ट: वेबसाइट पर सूचना, नाशिक कलेक्टर के 2 दिसंबर 2026 के आदेश के हवाले से",
+   "mr": "श्री त्र्यंबकेश्वर देवस्थान ट्रस्ट: नाशिक जिल्हाधिकाऱ्यांच्या 2 डिसेंबर 2026 च्या आदेशाचा उल्लेख असलेली संकेतस्थळावरील सूचना"
+  },
+  {
+   "en": "We removed an unsourced Kumbh infrastructure figure",
+   "hi": "हमने कुंभ के बुनियादी ढाँचे का एक बिना स्रोत वाला आँकड़ा हटाया",
+   "mr": "कुंभमेळ्याच्या पायाभूत सुविधांविषयीचा स्रोत नसलेला एक आकडा आम्ही काढून टाकला"
+  },
+  {
+   "en": "Earlier versions of our Kumbh Mela guide quoted a single government infrastructure figure that we could not trace to an official source. We have removed it. Government development figures for the Simhastha are published at several different scales, so the Kumbh guide now lists each reported figure with what it counts and where it comes from.",
+   "hi": "हमारे कुंभ मेला गाइड के पुराने संस्करणों में सरकारी बुनियादी ढाँचे का एक आँकड़ा था, जिसका आधिकारिक स्रोत हमें नहीं मिला। हमने उसे हटा दिया है। सिंहस्थ के सरकारी विकास कार्यों के आँकड़े अलग-अलग पैमानों पर प्रकाशित होते हैं, इसलिए अब गाइड में हर रिपोर्ट किए गए आँकड़े के साथ लिखा है कि उसमें क्या गिना गया है और वह कहाँ से आया है।",
+   "mr": "आमच्या कुंभमेळा मार्गदर्शकाच्या आधीच्या आवृत्त्यांमध्ये शासकीय पायाभूत सुविधांचा एक आकडा होता, ज्याचा अधिकृत स्रोत आम्हाला सापडला नाही. आम्ही तो काढून टाकला आहे. सिंहस्थासाठीच्या शासकीय विकासकामांचे आकडे वेगवेगळ्या प्रमाणांवर प्रकाशित होतात, म्हणून आता मार्गदर्शकात वृत्तांत आलेल्या प्रत्येक आकड्यासोबत तो कशाचा आहे आणि कुठून आला आहे ते दिले आहे."
+  },
+  {
+   "en": "Harihar Fort Trek: Closure, Steps and Safety",
+   "hi": "हरिहर किला ट्रेक: बंद का आदेश, सीढ़ियाँ और सुरक्षा",
+   "mr": "हरिहर गड ट्रेक: बंदी, पायऱ्या आणि सुरक्षितता"
+  },
+  {
+   "en": "Harihar Fort near Trimbakeshwar was closed to tourists by a forest order in August 2026. What reports say, why the steps are risky and what to check first.",
+   "hi": "त्र्यंबकेश्वर के पास का हरिहर किला अगस्त 2026 में वन विभाग के आदेश से पर्यटकों के लिए बंद किया गया था। रिपोर्टें क्या कहती हैं, सीढ़ियाँ जोखिम भरी क्यों हैं और पहले क्या जाँचें।",
+   "mr": "त्र्यंबकेश्वरजवळचा हरिहर गड ऑगस्ट 2026 मध्ये वन विभागाच्या आदेशाने पर्यटकांसाठी बंद करण्यात आला होता. वृत्ते काय सांगतात, पायऱ्या धोकादायक का आहेत आणि आधी काय तपासावे."
+  },
+  {
+   "en": "Sita Gufa Nashik: Ramayana Story and Visit Tips",
+   "hi": "सीता गुफा नाशिक: रामायण की कथा और जाने के सुझाव",
+   "mr": "सीता गुंफा नाशिक: रामायणातील कथा आणि भेटीसाठी सूचना"
+  },
+  {
+   "en": "Sita Gufa in Panchavati, Nashik: the Ramayana tradition, what district and state tourism pages say, and practical notes on its narrow staircase.",
+   "hi": "पंचवटी, नाशिक की सीता गुफा: रामायण की परंपरा, ज़िला और राज्य के पर्यटन पन्ने क्या कहते हैं, और उसकी संकरी सीढ़ियों के बारे में काम की बातें।",
+   "mr": "पंचवटी, नाशिक येथील सीता गुंफा: रामायणाची परंपरा, जिल्हा आणि राज्य पर्यटनाची पाने काय सांगतात, आणि तेथील अरुंद जिन्याविषयी उपयुक्त माहिती."
+  },
+  {
+   "en": "Gangapur Dam Nashik: Boating Status and Sunset",
+   "hi": "गंगापुर बाँध नाशिक: बोटिंग की स्थिति और सूर्यास्त",
+   "mr": "गंगापूर धरण नाशिक: बोटिंगची स्थिती आणि सूर्यास्त"
+  },
+  {
+   "en": "Gangapur Dam near Nashik: the MTDC boat club was reported closed in November 2026. What the sources say, what is unconfirmed, and how to plan safely.",
+   "hi": "नाशिक के पास का गंगापुर बाँध: नवंबर 2026 में एमटीडीसी बोट क्लब बंद होने की रिपोर्ट थी। स्रोत क्या कहते हैं, किसकी पुष्टि नहीं हुई, और सुरक्षित योजना कैसे बनाएँ।",
+   "mr": "नाशिकजवळचे गंगापूर धरण: नोव्हेंबर 2026 मध्ये एमटीडीसी बोट क्लब बंद असल्याचे वृत्त होते. स्रोत काय सांगतात, कशाची पुष्टी झालेली नाही, आणि सुरक्षित नियोजन कसे करावे."
+  }
+ ],
+ "blocks": {
+  "kumbh-heading": {
+   "hi": "<em>नाशिक–त्र्यंबकेश्वर सिंहस्थ कुंभ मेला</em>: अभी जो जानना ज़रूरी है।",
+   "mr": "<em>नाशिक–त्र्यंबकेश्वर सिंहस्थ कुंभमेळा</em>: सध्या काय माहीत असावे."
+  },
+  "about-pilgrimage": {
+   "hi": "<a href=\"/discover-nashik/panchavati/\">पंचवटी</a> के मंदिरों और घाटों पर साल भर श्रद्धालु आते हैं, और <a href=\"/discover-nashik/trimbakeshwar/\">त्र्यंबकेश्वर</a>, जो बारह ज्योतिर्लिंगों में से एक है, पश्चिम की पहाड़ियों में गोदावरी के उद्गम के पास है।",
+   "mr": "<a href=\"/discover-nashik/panchavati/\">पंचवटी</a>तील मंदिरे आणि घाटांवर वर्षभर भाविक येतात, आणि बारा ज्योतिर्लिंगांपैकी एक असलेले <a href=\"/discover-nashik/trimbakeshwar/\">त्र्यंबकेश्वर</a> पश्चिमेकडील डोंगरांत, गोदावरीच्या उगमाजवळ आहे."
+  },
+  "about-kumbh": {
+   "hi": "नाशिक उन चार शहरों में है जहाँ बारी-बारी से कुंभ मेला लगता है। अगला <a href=\"/kumbh-mela-2027/\">सिंहस्थ कुंभ मेला</a> नाशिक और त्र्यंबकेश्वर में है, और शहर अभी उसकी तैयारी कर रहा है।",
+   "mr": "आळीपाळीने कुंभमेळा भरणाऱ्या चार शहरांपैकी नाशिक एक आहे. पुढील <a href=\"/kumbh-mela-2027/\">सिंहस्थ कुंभमेळा</a> नाशिक आणि त्र्यंबकेश्वर येथे आहे, आणि शहर सध्या त्याची तयारी करत आहे."
+  },
+  "about-wine": {
+   "hi": "शहर के आसपास की पहाड़ियाँ भारत के वाइन उद्योग का केंद्र हैं। कई वाइनरी, जिनमें जानी-मानी <a href=\"/discover-nashik/sula-vineyards/\">सुला</a> भी है, अपने बाग और तहख़ाने टूर और टेस्टिंग के लिए खोलती हैं।",
+   "mr": "शहराभोवतीच्या टेकड्या भारतातील वाइन उद्योगाचे केंद्र आहेत. <a href=\"/discover-nashik/sula-vineyards/\">सुला</a>सारख्या परिचित नावांसह अनेक वायनरी आपल्या द्राक्षबागा आणि वाइन सेलर पर्यटकांसाठी टूर आणि टेस्टिंगकरिता खुले करतात."
+  },
+  "about-ghats": {
+   "hi": "<a href=\"/discover-nashik/igatpuri/\">इगतपुरी</a> और <a href=\"/discover-nashik/bhandardara/\">भंडारदरा</a> पास की पहाड़ियों में हैं और बरसात में गहरे हरे हो जाते हैं। इसीलिए मुंबई और पुणे के लोग वीकेंड पर अक्सर नाशिक आते हैं।",
+   "mr": "<a href=\"/discover-nashik/igatpuri/\">इगतपुरी</a> आणि <a href=\"/discover-nashik/bhandardara/\">भंडारदरा</a> जवळच्या डोंगरांत आहेत आणि पावसाळ्यात गर्द हिरवे होतात. म्हणूनच मुंबई-पुण्याचे अनेक जण वीकेंडला नाशिकला येतात."
+  },
+  "river-1": {
+   "hi": "गोदावरी <a href=\"/discover-nashik/trimbakeshwar/\">त्र्यंबकेश्वर</a> की पहाड़ियों से निकलती है, जहाँ बारह ज्योतिर्लिंगों में से एक है। वहाँ से वह मैदान में उतरकर शहर के पुराने इलाके <a href=\"/discover-nashik/panchavati/\">पंचवटी</a> से गुज़रती है, जहाँ रामकुंड के घाट पानी तक उतरते हैं।",
+   "mr": "गोदावरी <a href=\"/discover-nashik/trimbakeshwar/\">त्र्यंबकेश्वर</a>च्या डोंगरांत, बारा ज्योतिर्लिंगांपैकी एकाजवळ उगम पावते. तेथून ती सपाट प्रदेशात उतरून शहराच्या जुन्या भागातून, <a href=\"/discover-nashik/panchavati/\">पंचवटी</a>तून वाहते, जेथे रामकुंडाचे घाट पाण्यात उतरतात."
+  },
+  "river-2": {
+   "hi": "नदी के इसी हिस्से के कारण सिंहस्थ कुंभ मेला नाशिक में लगता है। स्नान त्र्यंबकेश्वर के कुशावर्त से नीचे रामकुंड तक गोदावरी के साथ चलता है। और शहर के आसपास की पहाड़ियों में रोका गया यही पानी <a href=\"/discover-nashik/sula-vineyards/\">अंगूर के बागों</a> और <a href=\"/discover-nashik/igatpuri/\">पश्चिमी घाट</a> के जलाशयों का आधार है।",
+   "mr": "नदीच्या याच भागामुळे सिंहस्थ कुंभमेळा नाशिकला भरतो. त्र्यंबकेश्वरच्या कुशावर्तापासून खाली रामकुंडापर्यंत स्नाने गोदावरीच्या काठाने होतात. आणि शहराभोवतीच्या डोंगरांत अडवलेले हेच पाणी <a href=\"/discover-nashik/sula-vineyards/\">द्राक्षबागांचा</a> आणि <a href=\"/discover-nashik/igatpuri/\">पश्चिम घाटातील</a> जलाशयांचा आधार आहे."
+  }
+ },
+ "weather": {
+  "codes": {
+   "0": {
+    "en": "Clear sky",
+    "hi": "साफ़ आसमान",
+    "mr": "निरभ्र आकाश"
+   },
+   "1": {
+    "en": "Mainly clear",
+    "hi": "ज़्यादातर साफ़",
+    "mr": "बहुतांश निरभ्र"
+   },
+   "2": {
+    "en": "Partly cloudy",
+    "hi": "आंशिक बादल",
+    "mr": "अंशतः ढगाळ"
+   },
+   "3": {
+    "en": "Overcast",
+    "hi": "बादल छाए हैं",
+    "mr": "ढगाळ"
+   },
+   "45": {
+    "en": "Fog",
+    "hi": "कोहरा",
+    "mr": "धुके"
+   },
+   "48": {
+    "en": "Freezing fog",
+    "hi": "पाले वाला कोहरा",
+    "mr": "गोठणारे धुके"
+   },
+   "51": {
+    "en": "Light drizzle",
+    "hi": "हल्की फुहार",
+    "mr": "हलकी रिमझिम"
+   },
+   "53": {
+    "en": "Drizzle",
+    "hi": "फुहार",
+    "mr": "रिमझिम"
+   },
+   "55": {
+    "en": "Heavy drizzle",
+    "hi": "तेज़ फुहार",
+    "mr": "जोरदार रिमझिम"
+   },
+   "61": {
+    "en": "Light rain",
+    "hi": "हल्की बारिश",
+    "mr": "हलका पाऊस"
+   },
+   "63": {
+    "en": "Rain",
+    "hi": "बारिश",
+    "mr": "पाऊस"
+   },
+   "65": {
+    "en": "Heavy rain",
+    "hi": "तेज़ बारिश",
+    "mr": "मुसळधार पाऊस"
+   },
+   "80": {
+    "en": "Light showers",
+    "hi": "हल्की बौछारें",
+    "mr": "हलक्या सरी"
+   },
+   "81": {
+    "en": "Showers",
+    "hi": "बौछारें",
+    "mr": "सरी"
+   },
+   "82": {
+    "en": "Heavy showers",
+    "hi": "तेज़ बौछारें",
+    "mr": "जोरदार सरी"
+   },
+   "95": {
+    "en": "Thunderstorm",
+    "hi": "गरज के साथ बारिश",
+    "mr": "मेघगर्जनेसह पाऊस"
+   },
+   "96": {
+    "en": "Thunderstorm with hail",
+    "hi": "गरज और ओलों के साथ बारिश",
+    "mr": "मेघगर्जना आणि गारांसह पाऊस"
+   }
+  },
+  "feels": {
+   "hi": "महसूस होता तापमान: {t}।",
+   "mr": "जाणवणारे तापमान: {t}."
+  },
+  "model": {
+   "hi": "मॉडल पर आधारित, आधिकारिक पूर्वानुमान नहीं।",
+   "mr": "मॉडेलवर आधारित, अधिकृत अंदाज नाही."
+  },
+  "updated": {
+   "hi": "अपडेट: {t}",
+   "mr": "अद्ययावत: {t}"
+  },
+  "fail": {
+   "hi": "मौसम की जानकारी अभी उपलब्ध नहीं है। ",
+   "mr": "हवामानाची माहिती सध्या उपलब्ध नाही. "
+  },
+  "imd": {
+   "hi": "भारत मौसम विज्ञान विभाग देखें",
+   "mr": "भारतीय हवामान विभाग पाहा"
+  }
+ },
+ "anchors": {
+  "/kumbh-mela-2027/": {
+   "dates": {
+    "hi": "tithiyan",
+    "mr": "tarkha"
+   },
+   "passes": {
+    "hi": "pass",
+    "mr": "pass"
+   },
+   "parking-roads": {
+    "hi": "parking",
+    "mr": "parking"
+   },
+   "stay": {
+    "hi": "rukne",
+    "mr": "nivas"
+   },
+   "what-to-pack": {
+    "hi": "saman",
+    "mr": "pack"
+   },
+   "figures": {
+    "hi": "aankde",
+    "mr": "aakde"
+   }
+  }
+ },
+ "note": {
+  "hi": "कुंभ मेले की मुख्य जानकारी हिन्दी में है। बाकी गाइड अभी अंग्रेज़ी में खुलेंगे।",
+  "mr": "कुंभमेळ्याची मुख्य माहिती मराठीत आहे. इतर मार्गदर्शक सध्या इंग्रजीत उघडतील."
+ }
+}
