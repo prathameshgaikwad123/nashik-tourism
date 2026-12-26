@@ -186,7 +186,8 @@ class HomepageHero(unittest.TestCase):
         self.hero = self.h[self.h.index('<section class="home-hero"'):self.h.index("</section>", self.h.index('<section class="home-hero"'))]
 
     def test_headline_names_the_simhastha(self):
-        self.assertRegex(re.search(r"<h1[^>]*>(.*?)</h1>", self.hero, re.S).group(1), r"Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela")
+        self.assertEqual(re.findall(r"<h1[^>]*>(.*?)</h1>", self.h, re.S), ["Nashik"])
+        self.assertRegex(re.search(r"<h2[^>]*>(.*?)</h2>", self.hero, re.S).group(1), r"Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela")
 
     def test_subhead_keeps_the_source_and_date_promise(self):
         self.assertIn("Every fact with its source and the date we last checked it", self.hero)
