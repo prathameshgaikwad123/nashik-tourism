@@ -71,6 +71,7 @@ def render():
 </div>
 <div class="sf-actions">{''.join(f'<label><input type="checkbox" value="{f}"> {f}</label>' for f in ('Parking','Food','Lift'))}
 <button type="button" id="sf-reset">Clear filters</button></div>
+<a hidden id="sf-ask" href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Enquire about saved stays →</a>
 <div class="sf-actions"><strong id="sf-count" role="status"></strong><button type="button" id="sf-saved" aria-pressed="false">Saved (0)</button></div>
 </div>
 <small>Online sources checked {checked} (separate from the article update date). These are online listings, not directly contacted properties or confirmed Kumbh bookings. Listing links are third-party booking pages; area-directory links are not individual property pages. Facilities are as listed online, not guaranteed on Snan days; a lift alone does not confirm step-free access. This comparison is independent of our paid listings.</small>
@@ -83,5 +84,5 @@ def render():
 <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">Check official-source parking and approach routes →</a><br>
 <a href="/kumbh-mela-2027/plan-my-trip/#trip-budget">Estimate your trip budget →</a><br>
 <a href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Enquire about a Kumbh stay →</a>
-<small id="sf-local" hidden>Your shortlist clears on reload. Enquiries do not include saved stays.</small></div>
+<small id="sf-local" hidden>Saved stays remain in this tab. Choose which to include on the enquiry form.</small></div>
 </section>'''
