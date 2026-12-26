@@ -183,7 +183,7 @@ class ThemeAndBand(unittest.TestCase):
 class HomepageHero(unittest.TestCase):
     def setUp(self):
         self.h = read("/")
-        self.hero = self.h[self.h.index('<section class="home-hero"'):self.h.index("</section>", self.h.index('<section class="home-hero"'))]
+        self.hero = self.h[self.h.index('<section class="home-sec home-hero"'):self.h.index("</section>", self.h.index('<section class="home-sec home-hero"'))]
 
     def test_headline_names_the_simhastha(self):
         self.assertEqual(re.findall(r"<h1[^>]*>(.*?)</h1>", self.h, re.S), ["Nashik"])
@@ -192,13 +192,20 @@ class HomepageHero(unittest.TestCase):
     def test_subhead_keeps_the_source_and_date_promise(self):
         self.assertIn("Every fact with its source and the date we last checked it", self.hero)
 
-    def test_ctas_search_box_and_chips(self):
+    def test_ctas(self):
         self.assertRegex(self.hero, r'class="btn btn-primary" href="/kumbh-mela-2027/"')
         self.assertRegex(self.hero, r'class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/"')
-        self.assertIn('role="search"', self.hero)
-        self.assertIn("/search/?q=Kumbh+accommodation", self.hero)
-        self.assertNotIn("Nashik airport", self.hero)
-        self.assertEqual(self.hero.count('<li><a href="/search/?q='), 4, "still four quick-chips")
+
+    def test_search_box_and_chips(self):
+        """The search box moved out of the Kumbh section into 'What are you looking for?', beside the questions it belongs with."""
+        start = self.h.index('<section class="home-sec home-ask"')
+        ask = self.h[start:self.h.index("</section>", start)]
+        self.assertIn('role="search" action="/search/"', ask)
+        self.assertIn('name="q"', ask)
+        self.assertIn("/search/?q=Kumbh+accommodation", ask)
+        self.assertNotIn("Nashik airport", ask)
+        self.assertEqual(ask.count('<li><a href="/search/?q='), 4, "still four quick-chips")
+        self.assertEqual(ask.count('class="intent-tile"'), 8)
 
     def test_hero_countdown_uses_the_data_date(self):
         want = countdown_date()

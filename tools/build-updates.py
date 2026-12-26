@@ -35,11 +35,11 @@ CSS = """    .legend { display: grid; gap: var(--s-3); margin-top: var(--s-4); }
     .legend > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
     .legend dd { color: var(--body-clr); font-size: 0.92rem; line-height: 1.5; flex: 1 1 14rem; }
     .how-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); }
-    .how-box summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; color: var(--ink); }
+    .how-box summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; font-family: var(--font-display); font-size: 0.95rem; font-weight:600; color: var(--ink); }
     .feed-links { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
-    .feed-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+    .feed-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-size: 0.90rem; font-weight:600; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
     .update-figure { margin: 0 0 var(--s-5); } .update-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-lg); }
-    .group-h { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--ink); margin: var(--s-8) 0 var(--s-3); }"""
+    .group-h { font-family: var(--font-display); font-size: 1.1rem; font-weight:600; color: var(--ink); margin: var(--s-8) 0 var(--s-3); }"""
 
 FEED_HEAD = ('<link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />\n'
              '  <link rel="alternate" type="application/feed+json" title="NashikTourism.com verified updates" href="/updates/feed.json" />')

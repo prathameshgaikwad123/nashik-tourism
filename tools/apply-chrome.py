@@ -13,9 +13,12 @@ WHAT IT TOUCHES — deliberately narrow:
   * inline <script> blocks that only carry nav/hamburger/dropdown/reveal
     behaviour, plus <script src="/nav.js">    -> removed, replaced by /site.js
   * adds <script src="/site.js" defer>        -> once, before </body>
+  * three things in the <head>, so hand-written pages match the generated ones: Google Fonts links and
+    preconnects are removed, the self-hosted font is preloaded once (Devanagari too on Marathi and Hindi
+    pages), and theme-color is the brand colour (all three defined in nt/pagekit.py)
 
 WHAT IT NEVER TOUCHES:
-  * anything inside <main>, the <head>, page-level <style>, or JSON-LD
+  * anything inside <main>, the rest of the <head>, page-level <style>, or JSON-LD
   * (analytics) it does own the analytics block: nt/analytics.py's block replaces the old hard-coded
     GA snippet, and analytics.sitewide in data/site-config.json adds it to the remaining pages,
     except analytics.excludePaths (the embeddable widget).
@@ -32,7 +35,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
-from nt import analytics, store  # noqa: E402
+from nt import analytics, pagekit, store  # noqa: E402
 from nt.paths import STANDALONE  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -43,6 +46,14 @@ FOOTER_RE = re.compile(r"<footer>.*?</footer>", re.S)
 NAVJS_RE = re.compile(r'[ \t]*<script src="/nav\.js"[^>]*></script>\n?')
 SITEJS_RE = re.compile(r'[ \t]*<script src="/site\.js"[^>]*></script>\n?')
 INLINE_RE = re.compile(r"[ \t]*<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>\n?", re.S)
+
+# The font and colour lines of the <head>.
+GOOGLE_FONTS_RE = re.compile(r'[ \t]*<link\b[^>]*\bhref="(?:https?:)?//fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>[ \t]*\n?')
+EMPTY_NOSCRIPT_RE = re.compile(r"[ \t]*<noscript>\s*</noscript>[ \t]*\n?")
+FONT_PRELOAD_RE = re.compile(r'[ \t]*<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="font")[^>]*>[ \t]*\n?')
+THEME_RE = re.compile(r'<meta\b[^>]*\bname="theme-color"[^>]*>')
+STYLESHEET_RE = re.compile(r'[ \t]*<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="(?:[^"]*/)?style\.css")[^>]*>')
+LANG_RE = re.compile(r'<html\b[^>]*\blang="([a-z]+)')
 
 
 def page_path(full):
@@ -112,8 +123,42 @@ def is_chrome_script(body, page):
     return True
 
 
+def normalise_head(html):
+    """Self-hosted font preload(s) and theme-color; no Google Fonts. Idempotent, and a no-op on a head pagekit built."""
+    head, sep, rest = html.partition("</head>")
+    if not sep:
+        return html
+    new = GOOGLE_FONTS_RE.sub("", head)
+    if new != head:
+        new = EMPTY_NOSCRIPT_RE.sub("", new)      # the wrapper of a deferred fonts stylesheet
+
+    lang = LANG_RE.search(new)
+    wanted = pagekit.font_preloads(lang.group(1) if lang else "en")
+    if [m.strip() for m in FONT_PRELOAD_RE.findall(new)] != wanted:
+        new = FONT_PRELOAD_RE.sub("", new)
+        new = insert_before_stylesheet(new, wanted)
+
+    if THEME_RE.search(new):
+        new = THEME_RE.sub(lambda _: pagekit.THEME_META, new)
+    else:
+        new = insert_before_stylesheet(new, [pagekit.THEME_META])
+    return new + sep + rest
+
+
+def insert_before_stylesheet(head, tags):
+    """Before the style.css link (two guides use a relative href), or at the end of the head of a page without one."""
+    block = "".join("  %s\n" % t for t in tags)
+    m = STYLESHEET_RE.search(head)
+    return head[:m.start()] + block + head[m.start():] if m else head + block
+
+
 def apply(html, page):
     notes = []
+
+    before = html
+    html = normalise_head(html)
+    if html != before:
+        notes.append("head")
 
     new_header = "<header>\n%s\n</header>" % chrome.nav_html(page)
     html, n = HEADER_RE.subn(lambda _: new_header, html, count=1)

@@ -23,7 +23,7 @@ CREDIT = 'Source: <a href="%s">NashikTourism.com</a>' % CREDIT_URL            # 
 IDS = ["kumbh.snan.1", "kumbh.snan.2", "kumbh.snan.3.nashik", "kumbh.snan.3.trimbak"]
 HEIGHT = 470
 
-CSS = """    :root { --ink:#1f1b2e; --muted:#5c566b; --line:#e3dff0; --brand:#2D1B69; --bg:#fff; }
+CSS = """    :root { --ink:#301634; --muted:#6B5A66; --line:#EADFD3; --brand:#4D1E57; --bg:#fff; }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
     .card { max-width: 480px; margin: 0 auto; padding: 14px 16px 12px; border: 1px solid var(--line); border-top: 5px solid #E8731A; border-radius: 10px; }

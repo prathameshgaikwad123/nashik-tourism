@@ -18,8 +18,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt import content, enums, event_schema, pagekit, render, store  # noqa: E402
 from nt.paths import SITE  # noqa: E402
 
-CSS = """    .group-h { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--ink); margin: var(--s-8) 0 var(--s-3); }
-    .earlier summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--ink); }
+CSS = """    .group-h { font-family: var(--font-display); font-size: 1.1rem; font-weight:600; color: var(--ink); margin: var(--s-8) 0 var(--s-3); }
+    .earlier summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; font-family: var(--font-display); font-size: 1rem; font-weight:600; color: var(--ink); }
     .earlier .event-list { margin-top: var(--s-4); }"""
 
 

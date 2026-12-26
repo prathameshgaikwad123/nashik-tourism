@@ -29,14 +29,17 @@ SHARE_ALT = {
     "mr": "चित्र: संध्याकाळी गोदावरी नदीत तरंगणारे दिवे आणि काठावरील दगडी मंदिरे",
 }
 
-# Montserrat and Lato carry no Devanagari. Marathi pages (and only those) load a Devanagari-capable family,
-# and style.css re-points --font-display / --font-body at it under :lang(mr).
-FONTS_URL = "https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap"
-FONTS = '<link rel="stylesheet" href="%s" />' % FONTS_URL
-# Does not block first paint: text renders in the metric-matched fallbacks (style.css), then swaps.
-DEFERRED_FONTS = ('<link rel="stylesheet" href="%s" media="print" onload="this.media=\'all\'" />\n'
-                  '  <noscript>%s</noscript>' % (FONTS_URL, FONTS))
-DEVANAGARI_FONT = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" />')
+# Google Sans is self-hosted and declared in style.css, split by unicode-range. The preloads only start the download early;
+# Marathi and Hindi pages preload the Devanagari file too. tools/apply-chrome.py keeps every hand-written head in step with these.
+FONT_PRELOAD = '<link rel="preload" as="font" type="font/woff2" href="/godavari/google-sans-latin-wght-normal.woff2" crossorigin />'
+DEVANAGARI_PRELOAD = '<link rel="preload" as="font" type="font/woff2" href="/godavari/google-sans-devanagari-wght-normal.woff2" crossorigin />'
+THEME_COLOR = "#4D1E57"      # --primary in style.css
+THEME_META = '<meta name="theme-color" content="%s" />' % THEME_COLOR
+
+
+def font_preloads(lang="en"):
+    """The font preload tags a page in `lang` carries, in order."""
+    return [FONT_PRELOAD, DEVANAGARI_PRELOAD] if lang in ("mr", "hi") else [FONT_PRELOAD]
 
 
 def ga_enabled(path=None):
@@ -85,7 +88,7 @@ def page_head(title, lede=None, crumbs=None, eyebrow=None, extra="", bc_label="B
 
 
 def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, og_image=None,
-           og_alt=None, robots="index, follow, max-image-preview:large", extra_head="", defer_fonts=False,
+           og_alt=None, robots="index, follow, max-image-preview:large", extra_head="",
            analytics=True, page_type="WebPage", modified=None, published=None, name=None,
            raw_title=False, preload_css=None, lang="en", og_size=(1200, 630)):
     url = SITE + path
@@ -109,8 +112,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
     ld = ld.replace("</", "<\\/")
 
     mr = lang == "mr"
-    font_head = DEVANAGARI_FONT if lang in ("mr", "hi") else ""
-    extra_head = "\n  ".join(x for x in (font_head, extra_head, aeo.bing_meta(), aeo.analytics_head()) if x)
+    extra_head = "\n  ".join(x for x in (extra_head, aeo.bing_meta(), aeo.analytics_head()) if x)
     style = "\n  <style>\n%s\n  </style>" % css if css else ""
     scripts = chrome.SITE_JS + ("\n\n" + chrome.GA if (analytics and ga_enabled(path)) else "")
     return """<!DOCTYPE html>
@@ -144,10 +146,8 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#2D1B69" />
+  %(theme)s
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   %(fonts)s
   <link rel="stylesheet" href="/style.css" />%(extra_head)s
 
@@ -173,7 +173,7 @@ def render(path, title, description, body, *, crumbs=None, css="", jsonld=None, 
 </body>
 </html>
 """ % {"lang": lang, "locale": {"mr": "mr_IN", "hi": "hi_IN"}.get(lang, "en_IN"), "title": esc(full_title), "desc": esc(description), "url": url, "robots": robots,
-       "og": esc(og), "alt": esc(alt), "ogw": og_size[0], "ogh": og_size[1], "fonts": DEFERRED_FONTS if defer_fonts else FONTS, "extra_head": ("\n  " + extra_head) if extra_head else "",
+       "og": esc(og), "alt": esc(alt), "ogw": og_size[0], "ogh": og_size[1], "theme": THEME_META, "fonts": "\n  ".join(font_preloads(lang)), "extra_head": ("\n  " + extra_head) if extra_head else "",
        "ld": ld, "style": style, "nav": chrome.nav_html(path), "body": body,
        "footer": chrome.footer_html(path), "scripts": scripts}
 

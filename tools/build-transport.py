@@ -22,11 +22,11 @@ GROUPS = [("reach", "How to reach Nashik", "The four ways in, and what we know a
 
 CSS = """    .tsec { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
     .tsec + .tsec { margin-top: var(--s-4); }
-    .tsec h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: var(--ls-heading); color: var(--ink); margin-bottom: var(--s-2); }
+    .tsec h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight:600; letter-spacing: var(--ls-heading); color: var(--ink); margin-bottom: var(--s-2); }
     .tsec .t-sum { color: var(--body-clr); line-height: var(--lh-body); max-width: 68ch; margin-bottom: var(--s-4); }
-    .tsec h4 { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--stone-ink); margin: var(--s-5) 0 var(--s-2); }
+    .tsec h4 { font-family: var(--font-display); font-size: 0.90rem; font-weight:600; color: var(--stone-ink); margin: var(--s-5) 0 var(--s-2); }
     .t-live { list-style: none; display: grid; gap: var(--s-2); }
-    .t-none { color: var(--stone-ink); font-size: 0.9rem; }"""
+    .t-none { color: var(--stone-ink); font-size: 0.90rem; }"""
 
 
 def fact_li(fid, facts):

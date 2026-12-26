@@ -17,7 +17,7 @@ from nt import pagekit, render, store  # noqa: E402
 CSS = """    .a-table th, .a-table td { text-align: left; vertical-align: top; }
     .a-places { list-style: none; display: grid; gap: var(--s-3); }
     .a-place { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-2); }
-    .a-place h3 { font-family: var(--font-display); font-size: 1.02rem; font-weight: 800; color: var(--ink); }
+    .a-place h3 { font-family: var(--font-display); font-size: 1.02rem; font-weight:600; color: var(--ink); }
     .a-place h3 a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
     .a-place p { font-size: 0.92rem; line-height: 1.55; color: var(--body-clr); }
     .a-legend { display: grid; gap: var(--s-3); }
@@ -25,7 +25,7 @@ CSS = """    .a-table th, .a-table td { text-align: left; vertical-align: top; }
     .a-legend dd { flex: 1 1 15rem; font-size: 0.92rem; line-height: 1.5; color: var(--body-clr); }
     .a-topics { display: grid; gap: var(--s-4); }
     .a-topic { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
-    .a-topic h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-bottom: var(--s-1); }
+    .a-topic h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight:600; color: var(--ink); margin-bottom: var(--s-1); }
     .a-topic p { font-size: 0.95rem; line-height: 1.6; color: var(--body-clr); margin-bottom: var(--s-2); }
     .a-topic .t-facts, .a-topic .t-links { margin-top: var(--s-3); }
     .a-ask { margin: var(--s-4) 0 0 1.3rem; } .a-ask li { color: var(--body-clr); line-height: 1.6; margin-bottom: var(--s-2); }"""

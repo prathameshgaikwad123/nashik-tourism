@@ -110,6 +110,9 @@ SECTION_OF_PREFIX = [
 SEARCH_ICON = ('<svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
                '<path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>')
 
+ARROW_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+              '<path d="M4 12h16M13 5l7 7-7 7"/></svg>')
+
 
 # Social profiles. One definition, used by the footer (every page, the mobile
 # home for these links) and by the home hero (desktop only).
@@ -254,7 +257,6 @@ def nav_html_loc(page):
     return countdown.strip_html(lang) + """
 <nav class="nav solid" id="mainNav" aria-label="%(menu)s">
   <div class="nav-inner">
-    <span class="nav-glass" aria-hidden="true"></span>
     <a href="%(hub)s" class="nav-logo">
       <img src="/logo-nav-240.webp" srcset="/logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="%(logo_alt)s" width="95" height="80" />
     </a>
@@ -370,7 +372,6 @@ def nav_html(page="/"):
     return countdown.strip_html("en") + """
 <nav class="nav solid" id="mainNav" aria-label="Primary">
   <div class="nav-inner">
-    <span class="nav-glass" aria-hidden="true"></span>
     <a href="/" class="nav-logo">
       <img src="/logo-nav-240.webp" srcset="/logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="Nashik Tourism" width="95" height="80" />
     </a>
@@ -379,7 +380,8 @@ def nav_html(page="/"):
 %(items)s
     </ul>
     <div class="nav-tools">
-      %(toggle)s<a href="/search/" class="nav-search" id="searchOpen" aria-label="Search Nashik" aria-haspopup="dialog" aria-controls="searchDialog">%(icon)s<span class="nav-search-label">Search</span></a>
+      %(toggle)s<a href="/plan-your-trip/" class="nav-cta">Plan my trip %(arrow)s</a>
+      <a href="/search/" class="nav-search" id="searchOpen" aria-label="Search Nashik" aria-haspopup="dialog" aria-controls="searchDialog">%(icon)s<span class="nav-search-label">Search</span></a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -423,7 +425,7 @@ def nav_html(page="/"):
       <li><a href="/search/?q=Nashik+events">Nashik events</a></li>
     </ul>
   </div>
-</dialog>""" % {"items": items, "tiles": tiles, "more": more, "icon": SEARCH_ICON, "advertise_tile": advertise_tile,
+</dialog>""" % {"items": items, "tiles": tiles, "more": more, "icon": SEARCH_ICON, "arrow": ARROW_ICON, "advertise_tile": advertise_tile,
        "toggle": lang_toggle(page), "toggle_menu": lang_toggle(page, in_menu=True)}
 
 

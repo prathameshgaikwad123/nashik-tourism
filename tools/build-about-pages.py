@@ -18,7 +18,7 @@ from nt.paths import DATA, SITE  # noqa: E402
 from nt.render import esc, fmt_date  # noqa: E402
 
 CSS = """    .doc { max-width: 760px; margin: 0 auto; padding: var(--s-10) var(--gutter) var(--s-16); }
-    .doc h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--ink); margin: var(--s-10) 0 var(--s-3); padding-bottom: var(--s-2); border-bottom: 2px solid var(--border); }
+    .doc h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight:600; color: var(--ink); margin: var(--s-10) 0 var(--s-3); padding-bottom: var(--s-2); border-bottom: 2px solid var(--border); }
     .doc p, .doc li { color: var(--body-clr); line-height: var(--lh-prose); }
     .doc ul { margin: 0 0 var(--s-4) 1.3rem; }
     .doc a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }"""
@@ -90,30 +90,30 @@ ADVERTISE_CSS = """
     #main > .page-head h1 { max-width: 28ch; }
     #main > .page-head .ph-lede { max-width: 70ch; }
     #main > .page-head .signup-row { margin-top: var(--s-5); }
-    #main > .page-head .hero-meta { margin-top: var(--s-4); font-size: .85rem; color: var(--on-dark); }
+    #main > .page-head .hero-meta { margin-top: var(--s-4); font-size: 0.90rem; color: var(--on-dark); }
     .advertise-page .sec { padding: var(--s-8) var(--gutter); }
     .advertise-page .sec-title { font-size: clamp(1.35rem, 4vw, 1.8rem); }
     .advertise-page .sec-sub { margin-bottom: var(--s-4); max-width: 76ch; }
     .advertise-page .adv-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--s-3); margin: var(--s-3) 0 0; }
     .advertise-page .adv-card h3 { line-height: 1.35; }
     .advertise-page .adv-card p { color: var(--body-clr); line-height: var(--lh-body); }
-    .advertise-page .mini { display: block; margin-bottom: var(--s-1); color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .advertise-page .mini { display: block; margin-bottom: var(--s-1); color: var(--muted); font-size: 0.90rem; font-weight:600; }
     .advertise-page .offer { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-6); align-items: center; background: var(--primary); border-radius: var(--r-lg); padding: var(--s-6); color: var(--white); margin-top: var(--s-4); }
     .advertise-page .offer h3 { font-family: var(--font-display); font-size: 1.35rem; color: var(--white); margin: var(--s-1) 0 var(--s-2); }
-    .advertise-page .offer p { color: var(--on-dark); font-size: .94rem; line-height: 1.55; }
+    .advertise-page .offer p { color: var(--on-dark); font-size: 0.94rem; line-height: 1.55; }
     .advertise-page .offer .mini { color: var(--accent-warm); }
     .advertise-page .offer .btn { margin-top: var(--s-3); }
-    .advertise-page .offer ul { padding-left: 1.2rem; font-size: .9rem; line-height: 1.6; }
+    .advertise-page .offer ul { padding-left: 1.2rem; font-size: 0.90rem; line-height: 1.6; }
     .advertise-page .offer li { margin: var(--s-1) 0; }
     .advertise-page .offer :focus-visible, .advertise-page .signup-block :focus-visible { outline-color: var(--focus); }
     .advertise-page .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
-    .advertise-page .compact-note { font-size: .88rem; color: var(--stone-ink); margin-top: var(--s-3); line-height: 1.6; }
+    .advertise-page .compact-note { font-size: 0.88rem; color: var(--stone-ink); margin-top: var(--s-3); line-height: 1.6; }
     .advertise-page .audience-list { list-style: none; padding: 0; margin: var(--s-3) 0; }
-    .advertise-page .audience-list li { padding: var(--s-2) 0; border-bottom: 1px solid var(--border); font-size: .93rem; }
+    .advertise-page .audience-list li { padding: var(--s-2) 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
     .advertise-page .audience-list strong { display: block; color: var(--ink); }
     .advertise-page .report { min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); }
     .advertise-page .report h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: var(--s-2); }
-    .advertise-page .report p, .advertise-page .report li { font-size: .92rem; }
+    .advertise-page .report p, .advertise-page .report li { font-size: 0.92rem; }
     .advertise-page .report ul { padding-left: 1.2rem; margin: var(--s-2) 0; }
     .advertise-page .report li { margin: var(--s-1) 0; }
     .advertise-page .report a, .advertise-page .faq a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
@@ -122,16 +122,16 @@ ADVERTISE_CSS = """
     .advertise-page .adv-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
     .advertise-page .property { border-top: 1px solid var(--border); padding-top: var(--s-4); margin-top: var(--s-5); display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
     .advertise-page .property h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: var(--s-1); }
-    .advertise-page .property p { font-size: .92rem; max-width: 72ch; }
+    .advertise-page .property p { font-size: 0.92rem; max-width: 72ch; }
     .advertise-page .property .btn { flex-shrink: 0; }
     .advertise-page .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-4); }
-    .advertise-page .stepno { display: block; font-weight: 800; font-size: .8rem; color: var(--primary); margin-bottom: var(--s-1); }
+    .advertise-page .stepno { display: block; font-weight:600; font-size: 0.90rem; color: var(--primary); margin-bottom: var(--s-1); }
     .advertise-page .signup-block { margin: var(--s-4) 0 0; }
     .advertise-page .signup-block h2 { font-size: 1.35rem; color: var(--white); }
     .advertise-page .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0 var(--s-6); }
     .advertise-page .faq details { border-bottom: 1px solid var(--border); padding: var(--s-3) 0; min-width: 0; }
-    .advertise-page .faq summary { cursor: pointer; font-weight: 700; font-size: .95rem; color: var(--ink); min-height: var(--tap); align-content: center; }
-    .advertise-page .faq p { margin-top: var(--s-2); font-size: .9rem; max-width: var(--measure); }
+    .advertise-page .faq summary { cursor: pointer; font-weight:600; font-size: 0.95rem; color: var(--ink); min-height: var(--tap); align-content: center; }
+    .advertise-page .faq p { margin-top: var(--s-2); font-size: 0.90rem; max-width: var(--measure); }
     .advertise-page .faq .embed-code { overflow-wrap: anywhere; }
     .advertise-page [id] { scroll-margin-top: calc(var(--nav-top) + var(--s-4)); }
     @media (max-width: 760px) {

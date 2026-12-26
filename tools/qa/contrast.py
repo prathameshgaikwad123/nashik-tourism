@@ -83,7 +83,7 @@ def main():
             ("white on saffron-deep-h (hover)", "#FFFFFF", "var(--saffron-deep-h)")]
     for n, fg, bg in dark:
         rows.append((n, fg, bg, 4.5))
-    ui = [("focus ring (indigo) on cream", "var(--focus-ring)", "var(--cream)"), ("focus ring (gold) on dark", "var(--focus)", "var(--dark)"),
+    ui = [("focus ring (plum) on cream", "var(--focus-ring)", "var(--cream)"), ("focus ring (gold) on dark", "var(--focus)", "var(--dark)"),
           ("search field border (primary) on white", "var(--primary)", "var(--white)"),
           ("pressed chip fill (primary) vs unpressed chip (white)", "var(--primary)", "var(--white)")]
     for n, fg, bg in ui:

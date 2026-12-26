@@ -27,12 +27,10 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#2D1B69" />
+  <meta name="theme-color" content="#4D1E57" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://res.cloudinary.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Lato:wght@300;400;700&display=swap" />
+  <link rel="preload" as="font" type="font/woff2" href="/godavari/google-sans-latin-wght-normal.woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
 
   <script type="application/ld+json">
@@ -59,15 +57,12 @@
   }
   </script>
   <style>
-    .hub-hero { background: var(--dark); padding: 9rem 5vw 3.5rem; }
-    .hub-hero h1 { font-family:var(--font-display); font-size:clamp(2rem,5vw,3.5rem); font-weight:900; color:white; letter-spacing:-0.025em; line-height:1.08; margin:0.4rem 0 0.9rem; }
-    .hub-hero .lede { color: var(--on-dark); font-size:1.05rem; line-height:1.7; max-width:620px; }
     .plan-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border-top:1px solid var(--border); max-width:1140px; }
     .prow { display:flex; align-items:baseline; gap:1rem; padding:1.2rem 0.5rem 1.2rem 0; border-bottom:1px solid var(--border); transition:background 0.18s, padding-left 0.18s; }
     .prow:hover { background:var(--light); padding-left:0.75rem; }
-    .prow-num { font-family:var(--font-display); font-size:0.72rem; font-weight:800; color:var(--saffron-deep); letter-spacing:0.06em; flex-shrink:0; min-width:1.6rem; }
+    .prow-num { font-family:var(--font-display); font-size:0.90rem; font-weight:600; color:var(--saffron-deep); letter-spacing:0.06em; flex-shrink:0; min-width:1.6rem; }
     .prow-txt { flex:1 1 auto; }
-    .prow-txt h3 { font-family:var(--font-display); font-size:1.02rem; font-weight:800; color:var(--ink); letter-spacing:-0.01em; margin-bottom:0.15rem; }
+    .prow-txt h3 { font-family:var(--font-display); font-size:1.02rem; font-weight:600; color:var(--ink); letter-spacing:-0.01em; margin-bottom:0.15rem; }
     .prow-txt p { font-size:0.88rem; color:var(--muted-strong); line-height:1.55; }
     .prow-go { margin-left:auto; align-self:center; color:var(--primary); font-size:1.1rem; flex-shrink:0; transition:transform 0.18s; }
     .prow:hover .prow-go { transform:translateX(4px); }
@@ -77,31 +72,31 @@
     .planner { background:var(--cream); }
     .planner-controls { display:flex; flex-direction:column; gap:var(--s-5); margin-bottom:var(--s-10); padding:var(--s-6); background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg); max-width:var(--wrap); }
     .pc-group { display:flex; align-items:center; gap:var(--s-4); flex-wrap:wrap; }
-    .pc-label { font-family:var(--font-display); font-size:var(--t-eyebrow); font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--stone-ink); flex:0 0 190px; }
-    .pc-hint { font-size:0.82rem; color:var(--muted); }
+    .pc-label { font-family:var(--font-display); font-size:var(--t-eyebrow); font-weight:600; color:var(--stone-ink); flex:0 0 190px; }
+    .pc-hint { font-size:0.90rem; color:var(--muted); }
     .plans { display:flex; flex-direction:column; gap:var(--s-8); max-width:var(--wrap); }
     .plan { background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--s-8); }
     .plan-head { border-bottom:2px solid var(--border); padding-bottom:var(--s-4); margin-bottom:var(--s-6); }
-    .plan-kicker { font-family:var(--font-display); font-size:0.66rem; font-weight:700; letter-spacing:var(--ls-eyebrow); text-transform:uppercase; color:var(--saffron-deep); margin-bottom:var(--s-2); }
-    .plan-head h2 { font-family:var(--font-display); font-size:clamp(1.2rem,2.2vw,1.6rem); font-weight:800; color:var(--ink); letter-spacing:var(--ls-heading); margin-bottom:var(--s-3); }
+    .plan-kicker { font-family:var(--font-display); font-size:0.86rem; font-weight:600; color:var(--saffron-deep); margin-bottom:var(--s-2); }
+    .plan-head h2 { font-family:var(--font-display); font-size:clamp(1.2rem,2.2vw,1.6rem); font-weight:600; color:var(--ink); letter-spacing:var(--ls-heading); margin-bottom:var(--s-3); }
     .plan-note { font-size:0.92rem; color:var(--body-clr); line-height:var(--lh-body); max-width:72ch; }
     .plan-note em { color:var(--ink); }
     .itin-day { margin-bottom:var(--s-8); }
     .itin-day:last-of-type { margin-bottom:0; }
-    .itin-day h3 { font-family:var(--font-display); font-size:1.05rem; font-weight:800; color:var(--ink); margin-bottom:var(--s-4); display:flex; align-items:baseline; gap:var(--s-3); }
-    .day-n { font-size:0.64rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#fff; background:var(--primary); border-radius:var(--r-sm); padding:0.25rem 0.5rem; }
+    .itin-day h3 { font-family:var(--font-display); font-size:1.05rem; font-weight:600; color:var(--ink); margin-bottom:var(--s-4); display:flex; align-items:baseline; gap:var(--s-3); }
+    .day-n { font-size:0.86rem; font-weight:600; color:#fff; background:var(--primary); border-radius:var(--r-sm); padding:0.25rem 0.5rem; }
     .itin-part { display:grid; grid-template-columns:110px minmax(0,1fr); gap:var(--s-4); padding:var(--s-4) 0; border-top:1px solid var(--border); }
-    .itin-part h4 { font-family:var(--font-display); font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone-ink); padding-top:0.2rem; }
+    .itin-part h4 { font-family:var(--font-display); font-size:0.86rem; font-weight:600; color:var(--stone-ink); padding-top:0.2rem; }
     .itin-slots { list-style:none; margin:0; display:flex; flex-direction:column; gap:var(--s-4); }
     .sl { margin:0; }
     .sl-link { display:block; border-left:2px solid var(--border); padding-left:var(--s-4); margin-left:-2px; transition:border-color var(--dur) var(--ease); }
     .sl-link:hover { border-left-color:var(--saffron-deep); }
-    .sl-when { font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:var(--ink); margin-bottom:0.3rem !important; }
-    .sl-meta { display:flex; gap:var(--s-3); flex-wrap:wrap; font-family:var(--font-display); font-size:0.66rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted-strong); margin-bottom:0.35rem !important; }
+    .sl-when { font-family:var(--font-display); font-size:0.95rem; font-weight:600; color:var(--ink); margin-bottom:0.3rem !important; }
+    .sl-meta { display:flex; gap:var(--s-3); flex-wrap:wrap; font-family:var(--font-display); font-size:0.86rem; font-weight:600; color:var(--muted-strong); margin-bottom:0.35rem !important; }
     .sl-cat { color:var(--saffron-deep); }
-    .sl-note { font-size:0.9rem !important; color:var(--body-clr); line-height:1.6; margin:0 !important; }
+    .sl-note { font-size:0.90rem !important; color:var(--body-clr); line-height:1.6; margin:0 !important; }
     .sl-link .rlink { margin-top:var(--s-2); }
-    .plan-src { margin-top:var(--s-6); padding-top:var(--s-4); border-top:1px solid var(--border); font-size:0.85rem; color:var(--muted); }
+    .plan-src { margin-top:var(--s-6); padding-top:var(--s-4); border-top:1px solid var(--border); font-size:0.90rem; color:var(--muted); }
     .plan-src a { color:var(--primary); text-decoration:underline; text-underline-offset:2px; }
     @media(max-width:760px){
       .pc-label { flex:1 1 100%; }
@@ -112,7 +107,7 @@
     .checklist { max-width:760px; }
     .checklist li { margin-bottom:0.7rem; color:var(--body-clr); line-height:1.7; }
     @media(min-width:769px){ .plan-list > .prow:nth-child(odd){padding-right:2.5rem;} .plan-list > .prow:nth-child(even){padding-left:2.5rem;} }
-    @media(max-width:768px){ .plan-list{grid-template-columns:1fr;} .hub-hero{padding:7.5rem 5vw 2.5rem;} }
+    @media(max-width:768px){ .plan-list{grid-template-columns:1fr;} }
   </style>
 <link rel="stylesheet" href="/visitor-questions.css" />
 <script src="/visitor-questions.js" defer></script>
@@ -125,7 +120,6 @@
 <script>try{if(sessionStorage.getItem('nt-strip-off')==='1')document.documentElement.classList.add('strip-off')}catch(e){}</script><div class="kumbh-strip" id="kumbhStrip" role="region" aria-label="Kumbh Mela countdown"><div class="ks-inner"><span class="ks-label"><span class="ks-dot" aria-hidden="true"></span>Simhastha Kumbh 2026&ndash;28</span><span class="ks-count"><strong data-countdown="2027-08-02" data-lang="en">219 days</strong> to the first Amrut Snan</span> <span class="ks-status"><span class="st st-fact st-verified"><span class="st-i" aria-hidden="true">✓</span>Verified 22 Nov 2026</span></span><a class="ks-advertise" href="/advertise/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 14-5v14L3 14zM7 15l2 5M20 9v6"/></svg><span>Advertise with us</span></a><a class="ks-link" href="/kumbh-mela-2027/">Kumbh hub</a><button class="ks-close" type="button" id="kumbhStripClose" aria-label="Dismiss the Kumbh Mela bar"><span aria-hidden="true">&times;</span></button></div></div>
 <nav class="nav solid" id="mainNav" aria-label="Primary">
   <div class="nav-inner">
-    <span class="nav-glass" aria-hidden="true"></span>
     <a href="/" class="nav-logo">
       <img src="/logo-nav-240.webp" srcset="/logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="Nashik Tourism" width="95" height="80" />
     </a>
@@ -208,6 +202,7 @@
       </li>
     </ul>
     <div class="nav-tools">
+      <a href="/plan-your-trip/" class="nav-cta">Plan my trip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
       <a href="/search/" class="nav-search" id="searchOpen" aria-label="Search Nashik" aria-haspopup="dialog" aria-controls="searchDialog"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span class="nav-search-label">Search</span></a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>

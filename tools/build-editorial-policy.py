@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nt import pagekit, render, risk, store  # noqa: E402
 
 CSS = """    .pol { max-width: 760px; margin: 0 auto; }
-    .pol h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; letter-spacing: var(--ls-heading); color: var(--ink); margin: var(--s-10) 0 var(--s-3); padding-bottom: var(--s-2); border-bottom: 2px solid var(--border); scroll-margin-top: calc(var(--nav-h) + var(--s-4)); }
+    .pol h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight:600; letter-spacing: var(--ls-heading); color: var(--ink); margin: var(--s-10) 0 var(--s-3); padding-bottom: var(--s-2); border-bottom: 2px solid var(--border); scroll-margin-top: calc(var(--nav-h) + var(--s-4)); }
     .pol h2:first-of-type { margin-top: 0; }
     .pol p, .pol li { color: var(--body-clr); line-height: var(--lh-prose); font-size: 1rem; }
     .pol p { margin-bottom: var(--s-4); }
@@ -30,7 +30,7 @@ CSS = """    .pol { max-width: 760px; margin: 0 auto; }
     .pol .legend dd { flex: 1 1 14rem; font-size: 0.95rem; line-height: 1.5; }
     .pol .clog { list-style: none; margin-left: 0; display: grid; gap: var(--s-3); }
     .pol .clog li { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-3) var(--s-4); }
-    .pol .clog time { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--stone-ink); display: block; }"""
+    .pol .clog time { font-family: var(--font-display); font-size: 0.90rem; font-weight:600; color: var(--stone-ink); display: block; }"""
 
 FACT_MEANING = [
     ("verified", "An editor has read the official source we link to and it supports the statement. The date is shown."),
