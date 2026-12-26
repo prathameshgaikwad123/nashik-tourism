@@ -159,6 +159,28 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    const c=await ctx(b,w,900,w<=600), p=await c.newPage();
    p.on('pageerror',e=>errs.push('home layout '+w+': '+e.message));
    await p.goto(B+'/',{waitUntil:'load'});
+   await p.locator('#scene').evaluate(img=>img.decode());
+   ok('homepage '+w+'px: Godavari image and four trip tools',await p.locator('#dock a[href]').count()===4 && await p.locator('#scene').isVisible());
+   for(const lang of ['hi','mr','en']){
+     await p.locator('#languages button[lang="'+lang+'"]').evaluate(el=>el.click());
+     ok('homepage '+w+'px: '+lang+' language and navigation fit',await p.evaluate(l=>{
+       const rect=s=>document.querySelector(s).getBoundingClientRect();
+       const menu=rect('#mainNav .nav-menu'),logo=rect('#mainNav .nav-logo'),tools=rect('#mainNav .nav-tools');
+       return document.querySelector('#nt-river').lang===l && rect('#languages').width>0 &&
+         tools.right<=innerWidth+1 && logo.right<=tools.left && (!menu.width||(menu.left>=logo.right && menu.right<=tools.left)) &&
+         document.documentElement.scrollWidth<=innerWidth+1;
+     },lang));
+   }
+   if(w===390 || w===1440){
+     await p.evaluate(()=>{
+       document.querySelectorAll('#categories button')[1].click();
+       document.querySelector('#picks .save').click();
+       document.querySelector('#itineraries').click();
+       document.querySelector('#durations button:last-child').click();
+     });
+     ok('homepage '+w+'px: saved guide and 3-day planner',await p.locator('#plan[open] .day').count()===3 && await p.locator('#saved .entry').count()===1 && await p.locator('#quote[href$="#trip-enquiry"]').count()===1);
+     await p.keyboard.press('Escape');
+   }
    const hero=await p.locator('.home-hero').boundingBox();
    const overview=await p.locator('.home-overview').boundingBox();
    const explore=await p.locator('.home-overview .explore-sec').boundingBox();
