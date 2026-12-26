@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-23-freepressjournal-7f0c2c22",
+  "createdAt": "2026-12-23T11:25:25.627809+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Latur News: 2 Chakur Panchayat Samiti Employees Killed In Head-On Collision Between Car & MSRTC Bus Near Ashta Village",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Latur News: 2 Chakur Panchayat Samiti Employees Killed In Head-On Collision Between Car & MSRTC Bus Near Ashta Village\nThane-Pune Bus Journey Turns Costly For 29-Year-Old Passenger As Co-Traveller Allegedly Drugs & Robs Him Of ₹1.85 Lakh\nPune News: Maha Govt Takes Over Management Of 7 Sinhgad Colleges For 3 Years, Appoints SPPU Officials As Administrators\nVIDEO: 14 Shirts For ₹1,000 Offer Triggers Stampede In Chalisgaon, 30-40 Injured\nManjara Sugar Factory Cancels Harvester’s Contract After Latur Farmer Burns Cane Crop\nDisha Pratishthan Extends Educational Aid Of ₹1.77 Lakh To 14 Needy Students In Latur\nNashik: NCP (SP) Workers Protest Outside Congress Office Over Rahul Gandhi’s Remarks Against Sharad Pawar\nCongress workers present outside the office confronted the protesters, leading to a tense atmosphere... Read More\nJalgaon: Nashirabad Police Seize Contraband, Firearm And Cash Worth ₹22.35 Lakh Under Operation Ankush\nUnder the guidance of Superintendent of Police Shrikant Dhivare, the Jalgaon District Police has... Read More\nPune: PMC Bars Restart Of Old Yerawada Hot-Mix Plant, Tightens Environmental Compliance\nAdditional Municipal Commissioner (Special) Omprakash Divte issued t",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
