@@ -2,7 +2,7 @@
 
 Homepage text shown by the हिन्दी and मराठी buttons. Please write OK or a correction in the last column. Dates, numbers and the words सत्यापित / पडताळले (Verified) and स्रोतों के अनुसार / स्रोतांनुसार (Reported by sources) must keep their meaning.
 
-Source of the text: `data/home-translations.json` and, for part 3, `nashiktourism/godavari/home.js`. **Native-speaker approval is pending.**
+Source of the text: `data/home-translations.json` and, for part 3, `nashiktourism/godavari/home.js`. **Wording approved by the site owner on 26 December 2026, as written below.**
 
 ## Questions for the reviewer
 
