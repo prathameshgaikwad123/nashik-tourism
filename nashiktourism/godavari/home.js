@@ -110,9 +110,9 @@
     hi: {
       nav: [
         "नाशिक घूमें",
-        "कुंभ मेला २०२७",
+        "कुंभ मेला 2027",
         "यात्रा गाइड",
-        "यात्रा की योजना बनाएं",
+        "यात्रा की योजना बनाएँ",
         "मेन्यू",
         "पिछला दृश्य",
         "अगला दृश्य",
@@ -121,7 +121,7 @@
         [
           "महाराष्ट्र, भारत",
           "आइए <em>नाशिक</em>",
-          "गोदावरी के घाटों पर शाम बिताएं, पंचवटी घूमें और सिंहस्थ २०२७ की तैयारी करें।",
+          "गोदावरी के घाटों पर शाम बिताएँ, पंचवटी घूमें और सिंहस्थ 2027 की तैयारी करें।",
           "कुंभ यात्रा की तैयारी करें",
         ],
         [
@@ -133,17 +133,17 @@
         [
           "अंगूर के बाग",
           "घूमिए <em>सुला</em>",
-          "नाशिक के बाहरी इलाके में अंगूर के बागों के बीच एक दोपहर बिताएं।",
+          "नाशिक के बाहरी इलाके में अंगूर के बागों के बीच एक दोपहर बिताएँ।",
           "सुला की जानकारी लें",
         ],
       ],
       tools: [
         "कहाँ ठहरें",
-        "३६ जगहों की तुलना करें",
+        "36 जगहों की तुलना करें",
         "यात्रा का बजट",
-        "खर्च का अनुमान लगाएं",
+        "खर्च का अनुमान लगाएँ",
         "कुंभ का नक्शा",
-        "घाटों का रास्ता देखें",
+        "नक्शे पर घाट देखें",
         "पार्किंग और बसें",
         "मार्ग देखें",
       ],
@@ -169,15 +169,15 @@
         "सोमेश्वर झरना",
         "शहर के पास नदी की सैर",
       ],
-      note: "तस्वीरें एआई की मदद से बनाई गई हैं।",
+      note: "ये सांकेतिक चित्र एआई से बनाए गए हैं।",
       help: "यात्रा की योजना बनाने में मदद लें",
     },
     mr: {
       nav: [
         "नाशिक फिरा",
-        "कुंभमेळा २०२७",
+        "कुंभमेळा 2027",
         "प्रवास मार्गदर्शक",
-        "सहलीचं नियोजन करा",
+        "सहलीचे नियोजन करा",
         "मेनू",
         "मागील दृश्य",
         "पुढील दृश्य",
@@ -186,7 +186,7 @@
         [
           "महाराष्ट्र, भारत",
           "अनुभवा <em>नाशिक</em>",
-          "गोदाकाठी संध्याकाळ घालवा, पंचवटी फिरा आणि सिंहस्थ २०२७ च्या यात्रेचं नियोजन करा.",
+          "गोदाकाठी संध्याकाळ घालवा, पंचवटी फिरा आणि सिंहस्थ 2027 च्या यात्रेचे नियोजन करा.",
           "कुंभयात्रेची तयारी करा",
         ],
         [
@@ -204,21 +204,21 @@
       ],
       tools: [
         "मुक्कामाची सोय",
-        "३६ ठिकाणांची तुलना करा",
-        "प्रवासाचं बजेट",
+        "36 ठिकाणांची तुलना करा",
+        "प्रवासाचे बजेट",
         "खर्चाचा अंदाज घ्या",
         "कुंभमेळ्याचा नकाशा",
-        "घाटांचा मार्ग पाहा",
+        "नकाशावर घाट पाहा",
         "पार्किंग आणि बस",
         "मार्ग तपासा",
       ],
       title: "नाशिक <em>तुमच्या आवडीनुसार</em>",
       filters: ["वारसा", "खाद्यभ्रमंती", "निसर्ग"],
       places: [
-        "जुनं नाशिक",
+        "जुने नाशिक",
         "शहराच्या नावामागची गोष्ट",
         "कपालेश्वर मंदिर",
-        "नंदी नसलेलं शिवमंदिर",
+        "नंदी नसलेले शिवमंदिर",
         "पांडवलेणी",
         "कातळात कोरलेला इतिहास",
         "नाशिकची मिसळ",
@@ -234,10 +234,11 @@
         "सोमेश्वर धबधबा",
         "शहराजवळ गोदाकाठची सफर",
       ],
-      note: "चित्रे एआयच्या मदतीने तयार केली आहेत.",
+      note: "प्रतीकात्मक चित्रे एआयच्या मदतीने तयार केली आहेत.",
       help: "सहलीच्या नियोजनासाठी मदत घ्या",
     },
   };
+  let words = {}; // {hi, mr} from /godavari/home-lang.json, once a language is chosen
   let lang = "en",
     category = 0;
   try {
@@ -245,7 +246,7 @@
   } catch {}
   if (!["en", "hi", "mr"].includes(lang)) lang = "en";
   const linkTo = (a, path) => {
-    a.href = path;
+    a.href = (words[lang] && words[lang].links[path]) || path;
   };
   const calendar =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>';
@@ -267,9 +268,9 @@
     hi: [
       "नाशिक",
       "पंचवटी के घाटों से सुला के अंगूर के बागों और इगतपुरी की पहाड़ियों तक घूमें।",
-      "कुंभ २०२७ गाइड",
-      "दिन की योजना बनाएं",
-      "खास जगहें",
+      "कुंभ 2027 गाइड",
+      "दिन की योजना बनाएँ",
+      "ख़ास जगहें",
       "सुला वाइनयार्ड्स",
       "अंगूर के बागों में एक दिन",
       "इगतपुरी",
@@ -280,13 +281,13 @@
     mr: [
       "नाशिक",
       "पंचवटीचे घाट, सुलाच्या द्राक्षबागा आणि इगतपुरीच्या डोंगरांची सफर करा.",
-      "कुंभमेळा २०२७",
-      "दिवसाचं नियोजन करा",
-      "खास ठिकाणं",
+      "कुंभमेळा 2027",
+      "दिवसाचे नियोजन करा",
+      "खास ठिकाणे",
       "सुला वाइनयार्ड्स",
       "एक दिवस द्राक्षबागेत",
       "इगतपुरी",
-      "धबधबे आणि धुक्यातले डोंगर",
+      "धबधबे आणि धुक्यातील डोंगर",
       "नाशिक फिरा",
       "सहलीची चौकशी",
     ],
@@ -391,6 +392,7 @@
       (b.onclick = () => {
         lang = b.lang;
         render();
+        translatePage();
         try {
           sessionStorage.setItem("nt-river-language", lang);
         } catch {}
@@ -420,42 +422,42 @@
     ],
     hi: [
       "आपकी नाशिक यात्रा",
-      "यात्रा का सुझाव",
-      "१ दिन",
-      "२ दिन",
-      "३ दिन",
+      "सुझाई गई योजना",
+      "1 दिन",
+      "2 दिन",
+      "3 दिन",
       "दिन",
       "सहेजें",
-      "हटाएं",
+      "हटाएँ",
       "सहेजी गई जगहें",
-      "पसंदीदा जगह सहेजने के लिए बुकमार्क दबाएं।",
+      "गाइड यहाँ सहेजने के लिए उसका बुकमार्क दबाएँ।",
       "योजना कॉपी करें",
       "पूछताछ करें",
       "योजना कॉपी हो गई",
       "बंद करें",
-      "और यात्रा योजनाएं देखें",
+      "और यात्रा योजनाएँ देखें",
       "योजना देखें",
       "इस टैब में सहेजा गया",
       "यह टेक्स्ट कॉपी करें",
     ],
     mr: [
       "तुमची नाशिक सहल",
-      "सुचवलेलं नियोजन",
-      "१ दिवस",
-      "२ दिवस",
-      "३ दिवस",
+      "सुचवलेले नियोजन",
+      "1 दिवस",
+      "2 दिवस",
+      "3 दिवस",
       "दिवस",
       "जतन करा",
       "काढा",
-      "जतन केलेली ठिकाणं",
-      "आवडतं ठिकाण जतन करण्यासाठी बुकमार्कवर टॅप करा.",
-      "प्रत बनवा",
+      "जतन केलेली ठिकाणे",
+      "आवडते ठिकाण जतन करण्यासाठी बुकमार्कवर टॅप करा.",
+      "नियोजन कॉपी करा",
       "चौकशी करा",
-      "प्रत तयार झाली",
+      "नियोजन कॉपी झाले",
       "बंद करा",
       "इतर सहलींचे पर्याय पाहा",
       "सहल पाहा",
-      "या टॅबमध्ये जतन केलं",
+      "या टॅबमध्ये जतन केले",
       "हा मजकूर कॉपी करा",
     ],
   };
@@ -478,10 +480,7 @@
   } catch {}
   const titleFor = (i) => copy[lang].places[i * 2];
   const pageFor = (i) => base + hrefFor(i);
-  const num = (i) =>
-    lang === "en"
-      ? String(i)
-      : String(i).replace(/\d/g, (n) => "०१२३४५६७८९"[n]);
+  const num = String;
   function toggle(i) {
     if (shortlist.has(i)) shortlist.delete(i);
     else shortlist.add(i);
@@ -657,5 +656,125 @@
       e.preventDefault();
       openPlan();
     };
+  /* The rest of the page: header, menus, every section and the footer. The English page is the source; each text is swapped by its
+     exact English wording (tools/build-home-lang.py), so anything without a current translation simply stays in English. */
+  const english = new WeakMap(); // text node or element -> what it said in English
+  const SKIP =
+    "script,style,svg,#nt-river,#nt-controls,.nav-cta,[data-weather-ready],[data-countdown],[data-t],#langNote,#nt-consent";
+  const LABELS = ["aria-label", "placeholder", "alt"];
+  const tidy = (s) => s.replace(/\s+/g, " ").trim();
+  let shown = "en";
+  const original = (key, now) => {
+    if (!english.has(key)) {
+      // A node drawn while another language was on (the search dialog redraws its suggestions): find its English again.
+      const t = shown === "en" ? null : words[shown].text;
+      const back = t && Object.keys(t).find((k) => t[k] === tidy(now));
+      english.set(key, back || now);
+    }
+    return english.get(key);
+  };
+  function swapPage() {
+    const w = lang === "en" ? null : words[lang];
+    if (!w && (lang !== "en" || shown === "en")) return;
+    const walk = document.createTreeWalker(document.body, 5, {
+      acceptNode: (n) => (n.nodeType === 1 && n.matches(SKIP) ? 2 : 1),
+    });
+    const texts = [],
+      labelled = [];
+    while (walk.nextNode()) {
+      const n = walk.currentNode;
+      if (n.nodeType === 3) {
+        if (/\S/.test(n.nodeValue)) texts.push(n);
+      } else if (LABELS.some((a) => n.hasAttribute(a))) labelled.push(n);
+    }
+    for (const n of texts) {
+      const en = original(n, n.nodeValue),
+        t = w && w.text[tidy(en)];
+      n.nodeValue = t
+        ? en.match(/^\s*/)[0] + t + en.match(/\s*$/)[0]
+        : en;
+      const p = n.parentElement;
+      if (w && !t && /[A-Za-z]{2}/.test(en) && !p.lang) {
+        p.lang = "en";
+        p.dataset.fallback = "";
+      } else if ("fallback" in p.dataset && (!w || t)) {
+        p.removeAttribute("lang");
+        delete p.dataset.fallback;
+      }
+    }
+    for (const n of labelled) {
+      if (!english.has(n))
+        english.set(
+          n,
+          Object.fromEntries(LABELS.map((a) => [a, n.getAttribute(a)])),
+        );
+      for (const [a, en] of Object.entries(english.get(n)))
+        if (en) n.setAttribute(a, (w && w.text[tidy(en)]) || en);
+    }
+    for (const n of all("[data-t]")) {
+      if (!english.has(n)) english.set(n, n.innerHTML);
+      n.innerHTML = (w && w.blocks[n.dataset.t]) || english.get(n);
+    }
+    for (const a of all("a[href]")) {
+      if (a.closest("#nt-river")) continue;
+      if (!a.dataset.en) a.dataset.en = a.getAttribute("href");
+      a.setAttribute("href", (w && w.links[a.dataset.en]) || a.dataset.en);
+    }
+    for (const n of all("[data-countdown]")) {
+      const days = parseInt(n.textContent, 10) || 0;
+      n.dataset.lang = lang;
+      n.textContent = {
+        en: days === 0 ? "today" : days === 1 ? "1 day" : days + " days",
+        hi: days === 0 ? "आज" : days + " दिन",
+        mr: days === 0 ? "आज" : days === 1 ? "1 दिवस" : days + " दिवस",
+      }[lang];
+    }
+    const menu = $("#hamburger"),
+      isOpen = menu.getAttribute("aria-expanded") === "true";
+    if (w) {
+      menu.dataset.labelOpen = w.menu.open;
+      menu.dataset.labelClose = w.menu.close;
+    } else {
+      delete menu.dataset.labelOpen;
+      delete menu.dataset.labelClose;
+    }
+    menu.setAttribute(
+      "aria-label",
+      w ? (isOpen ? w.menu.close : w.menu.open) : isOpen ? "Close menu" : "Open menu",
+    );
+    const title = document.querySelector("title");
+    const en = original(title, title.textContent);
+    title.textContent = (w && w.text[tidy(en)]) || en;
+    $("#langNote").hidden = !w;
+    $("#langNote").textContent = w ? w.note : "";
+    document.documentElement.lang = lang;
+    window.NTLang = w ? { lang, weather: w.weather } : null;
+    shown = lang;
+    document.dispatchEvent(new CustomEvent("nt-lang"));
+  }
+  let loading = null;
+  function translatePage() {
+    if (lang === "en" || words[lang]) return swapPage();
+    loading =
+      loading ||
+      fetch("/godavari/home-lang.json")
+        .then((r) => {
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        })
+        .then((j) => {
+          words = j;
+        });
+    loading
+      .then(() => {
+        render(); // the links in the hero and the explorer
+        swapPage();
+      })
+      .catch(() => {
+        loading = null; // offline: the hero has switched, the rest stays in English; pressing the button again retries
+      });
+  }
+
   render();
+  translatePage();
 })();

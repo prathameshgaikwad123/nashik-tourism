@@ -8,6 +8,8 @@
     .home-more { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); color: var(--primary); font-weight: 600; }
     .home-more:hover { color: var(--saffron-deep); }
 
+    .home-lang-note { padding-top: var(--s-6); color: var(--body-clr); }
+
     /* Kumbh: the one Kumbh section on this page */
     .home-kumbh-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-5) clamp(2rem, 5vw, 4.5rem); align-items: center; padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: var(--r-xl); background: var(--primary-dark); color: #fff; }
     .home-hero h2 { max-width: 20ch; font-family: var(--font-display); font-size: clamp(1.85rem, 3.5vw, 3.1rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.04em; text-wrap: balance; }

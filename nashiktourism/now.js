@@ -36,9 +36,9 @@
   function deg(v) { v = num(v); return v === null ? null : Math.round(v) + '°C'; }
   function desc(code) { return WMO.hasOwnProperty(code) ? WMO[code] : null; }
 
-  function fmtTime(d) {
+  function fmtTime(d, locale) {
     try {
-      return d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) + ' IST';
+      return d.toLocaleString(locale || 'en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) + ' IST';
     } catch (e) { return d.toISOString(); }
   }
 
@@ -57,7 +57,7 @@
   function parse(json) {
     var c = json && json.current, d = json && json.daily;
     if (!c || !d || !d.time) return null;
-    var now = { temp: deg(c.temperature_2m), feels: deg(c.apparent_temperature), text: desc(c.weather_code),
+    var now = { temp: deg(c.temperature_2m), feels: deg(c.apparent_temperature), text: desc(c.weather_code), code: c.weather_code,
       humidity: num(c.relative_humidity_2m), rain: num(c.precipitation), wind: num(c.wind_speed_10m) };
     if (now.temp === null || now.text === null) return null;
     var days = [];
@@ -79,8 +79,16 @@
     try { return new Date(iso + 'T12:00:00+05:30').toLocaleDateString('en-IN', { weekday: 'long', timeZone: 'Asia/Kolkata' }); } catch (e) { return iso; }
   }
 
+  // The homepage language buttons (/godavari/home.js) set window.NTLang = {lang, weather} and fire "nt-lang"; null means English.
   function renderCompact(node, w, t) {
+    var L = window.NTLang;
     node.textContent = '';
+    if (L) {
+      node.appendChild(el('p', 'nc-main', w.now.temp + (L.weather.codes[w.now.code] ? ' \u00B7 ' + L.weather.codes[w.now.code] : '')));
+      node.appendChild(el('p', 'nc-sub', (w.now.feels !== null ? L.weather.feels.replace('{t}', w.now.feels) + ' ' : '') + L.weather.model));
+      node.appendChild(el('p', 'nc-stamp', L.weather.updated.replace('{t}', fmtTime(t, L.lang + '-IN-u-nu-latn'))));
+      return;
+    }
     node.appendChild(el('p', 'nc-main', w.now.temp + ' \u00B7 ' + w.now.text));
     node.appendChild(el('p', 'nc-sub', w.now.feels !== null ? 'Feels like ' + w.now.feels + '. Model-based data, not an official forecast.' : 'Model-based data, not an official forecast.'));
     node.appendChild(el('p', 'nc-stamp', 'Updated ' + fmtTime(t)));
@@ -118,20 +126,24 @@
 
   function fail(node) {
     node.textContent = '';
-    var p = el('p', 'nc-sub', 'Weather is not available right now. ');
-    var a = el('a', 'nc-link', 'Check the India Meteorological Department');
+    var L = node.getAttribute('data-weather') === 'compact' && window.NTLang;
+    var p = el('p', 'nc-sub', L ? L.weather.fail : 'Weather is not available right now. ');
+    var a = el('a', 'nc-link', L ? L.weather.imd : 'Check the India Meteorological Department');
     a.href = 'https://mausam.imd.gov.in/'; a.rel = 'noopener noreferrer';
     p.appendChild(a); p.appendChild(document.createTextNode('.'));
     node.appendChild(p);
   }
 
+  var last = null;      // what is on screen, so a language change can draw it again
+  document.addEventListener('nt-lang', function () { if (last) last(); });
   function show(w, t) {
+    last = function () { show(w, t); };
     Array.prototype.forEach.call(targets, function (n) {
-      n.removeAttribute('aria-busy');
+      n.removeAttribute('aria-busy'); n.setAttribute('data-weather-ready', '');
       if (n.getAttribute('data-weather') === 'compact') renderCompact(n, w, t); else renderFull(n, w, t);
     });
   }
-  function showFail() { Array.prototype.forEach.call(targets, function (n) { n.removeAttribute('aria-busy'); fail(n); }); }
+  function showFail() { last = showFail; Array.prototype.forEach.call(targets, function (n) { n.removeAttribute('aria-busy'); n.setAttribute('data-weather-ready', ''); fail(n); }); }
 
   var cached = readCache();
   if (cached) { var w0 = parse(cached.data); if (w0) { show(w0, new Date(cached.t)); return; } }

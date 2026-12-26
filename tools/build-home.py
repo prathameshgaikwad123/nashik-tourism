@@ -128,7 +128,7 @@ def main():
     kumbh = """<section class="home-sec home-hero" aria-labelledby="home-kumbh-heading">
   <div class="home-kumbh-card">
     <div>
-      <h2 id="home-kumbh-heading">The <em>Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</em>: what you need to know, right now.</h2>
+      <h2 id="home-kumbh-heading" data-t="kumbh-heading">The <em>Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</em>: what you need to know, right now.</h2>
       <p class="hh-sub">Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela &mdash; and Nashik beyond it. Every fact with its source and the date we last checked it.</p>
       <p class="hh-cta"><a class="btn btn-primary" href="/kumbh-mela-2027/">%(book)sKumbh Mela 2027 guide</a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/">%(pin)sNashik to Trimbakeshwar distance</a></p>
     </div>
@@ -181,7 +181,7 @@ def main():
 </section>""", 1)
 
     body = "\n".join([
-        live_band, tpl("godavari.html"), kumbh, now_section(), intent, tpl("explore.html"),
+        live_band, tpl("godavari.html"), '<p class="home-sec home-lang-note" id="langNote" hidden></p>', kumbh, now_section(), intent, tpl("explore.html"),
         tpl("plan.html"), tpl("dur.html"), guides_hdr, k_reduced,
         tpl("about.html"), tpl("split.html"), trust, tpl("partnership.html"),
         '<script type="application/json" id="nt-phases">%s</script>' % json.dumps(lifecycle.client_payload()).replace("</", "<\\/"),

@@ -209,6 +209,38 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
 
+ // ── The homepage language buttons translate the whole page, and English comes back unchanged.
+ console.log('\nHOMEPAGE LANGUAGES  /');
+ for(const w of [1440,1200,390,320]) for(const l of ['hi','mr']){
+   const c=await ctx(b,w,900,w<700), p=await c.newPage();
+   p.on('pageerror',e=>errs.push('home '+l+' '+w+': '+e.message));
+   await p.goto(B+'/',{waitUntil:'load'});
+   await p.waitForSelector('[data-weather-ready]',{state:'attached'});
+   const text=()=>p.evaluate(()=>[document.title,document.querySelector('header').textContent,document.querySelector('main').textContent,document.querySelector('footer').textContent].join(' ').replace(/\s+/g,' '));
+   const hrefs=()=>p.evaluate(()=>[...document.querySelectorAll('a')].filter(a=>!a.closest('#plan')).map(a=>a.getAttribute('href')).join(' '));
+   const en=await text(), links=await hrefs();
+   await p.locator('#languages button[lang="'+l+'"]').evaluate(e=>e.click());
+   await p.waitForFunction(x=>document.documentElement.lang===x,l);
+   const left=await p.evaluate(()=>{ const o=[], t=document.createTreeWalker(document.body,4);
+     while(t.nextNode()){ const n=t.currentNode, e=n.parentElement; if(/[A-Za-z]{4}/.test(n.nodeValue) && !/[\u0900-\u097F]/.test(n.nodeValue) && !e.closest('script,style,svg,#nt-controls,#nt-consent,[data-fallback]')) o.push(n.nodeValue.trim()); } return o; });
+   ok('homepage '+l+' '+w+'px: header, sections and footer are translated',left.length===0 && /[\u0900-\u097F]/.test(await p.title()),left.slice(0,5).join(' | '));
+   ok('homepage '+l+' '+w+'px: Kumbh links go to the '+l+' pages',await p.locator('.home-hero .btn-primary').getAttribute('href').then(h=>h.startsWith('/'+l+'/')) && await p.locator('#primary').getAttribute('href').then(h=>h.startsWith('/'+l+'/')));
+   ok('homepage '+l+' '+w+'px: fits, header included',await p.evaluate(()=>{ const r=s=>document.querySelector(s).getBoundingClientRect(), m=r('.nav-menu'), t=r('.nav-tools'), g=r('.nav-logo');
+     return document.documentElement.scrollWidth<=innerWidth+1 && t.right<=innerWidth+1 && (!m.width||(m.left>=g.right && m.right<=t.left)); }));
+   ok('homepage '+l+' '+w+'px: the choice survives a reload',await (async()=>{ await p.reload({waitUntil:'load'}); await p.waitForFunction(x=>document.documentElement.lang===x,l,{timeout:8000}); return true; })());
+   await p.waitForSelector('[data-weather-ready]',{state:'attached'});
+   await p.locator('#languages button[lang="en"]').evaluate(e=>e.click());
+   ok('homepage '+l+' '+w+'px: English comes back word for word, links included',await text()===en && await hrefs()===links);
+   await c.close();
+ }
+ { const c=await ctx(b), p=await c.newPage();
+   p.on('pageerror',e=>errs.push('home offline language: '+e.message));
+   await c.route('**/home-lang.json',r=>r.abort());
+   await p.goto(B+'/',{waitUntil:'load'});
+   await p.locator('#languages button[lang="hi"]').click(); await p.waitForTimeout(300);
+   ok('homepage: if the translations cannot load, the page stays usable in English',await p.locator('#intent-h').textContent()==='What are you looking for?' && await p.evaluate(()=>document.documentElement.lang)==='en');
+   await c.close(); }
+
  // ── Destination explorer
  console.log('\nDESTINATION EXPLORER  /discover-nashik/');
  { const c=await ctx(b); const p=await c.newPage();
