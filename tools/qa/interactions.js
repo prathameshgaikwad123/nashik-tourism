@@ -58,6 +58,23 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    ok('more individual sources reachable '+width,await rows.count()>=6);
    await p.locator('#sf-reset').evaluate(e=>e.click());
    ok('source reset and no viewport overflow '+width,await p.locator('#sf-source').inputValue()==='' && await rows.count()===4 && await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+   await p.reload();
+   await p.locator('#sf-saved').evaluate(e=>e.click());
+   ok('shortlist survives reload '+width,await rows.count()===1 && (await rows.first().innerText()).includes('Dhruv'));
+   await p.locator('#sf-ask').evaluate(e=>e.click());
+   await p.waitForURL('**/plan-my-trip/#trip-enquiry');
+   const choices=p.locator('#sf-review input[type=checkbox]:visible');
+   const included=()=>p.locator('#enquiryForm').evaluate(f=>new FormData(f).get('preferred_stays'));
+   ok('saved property requires explicit selection '+width,await choices.count()===1 && await included()===null);
+   await choices.first().evaluate(e=>e.click());
+   ok('only selected stay included '+width,await included()==='Hotel Dhruv Palace');
+   await choices.first().evaluate(e=>e.click());
+   ok('untick removes property from submission '+width,await included()===null);
+   await p.goto(B+stayPath);
+   await p.locator('#sf-saved').evaluate(e=>e.click());
+   await rows.first().locator('input').evaluate(e=>e.click());
+   await p.goto(B+'/kumbh-mela-2027/plan-my-trip/');
+   ok('unsaving clears choices '+width,await p.locator('#sf-review').isHidden() && await included()===null);
    await c.close();
  }
  {

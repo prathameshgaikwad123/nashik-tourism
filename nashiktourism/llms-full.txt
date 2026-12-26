@@ -162,6 +162,16 @@ Shared jeeps are one way to travel between Nashik and Trimbakeshwar. Where they 
 
 MSRTC (the state transport corporation) is reported to run buses between Nashik and Trimbakeshwar from the Nashik CBS (Central Bus Stand). The Nashik Road station information page on erail describes the route as a bus to the CBS and then a bus to Trimbakeshwar (erail). We do not publish bus timings or fares because we have no verified timetable. Check departures, platform and the last return service with MSRTC (see our sources), and do not assume a late-evening return bus.
 
+Planning a same-day return? Check the last bus back before you leave Nashik. MSRTC lists 1800 22 1250 as its toll-free helpline (website checked 26 December 2026). Have your travel date ready.
+
+- Going to Trimbakeshwar: Which Nashik stand and platform should I use? What is the first departure and the adult single fare for an ordinary bus?
+
+- Returning to Nashik: Where do I board the last bus, and does it stop at CBS or continue to Nashik Road railway station? Ask about diversions on your date.
+
+नाशिकहून त्र्यंबकेश्वरला जाणारी पहिली एसटी कुठून आणि किती वाजता सुटते? साध्या बसचे तिकीट किती आहे? त्र्यंबकेश्वरहून नाशिकला परत येणारी शेवटची एसटी किती वाजता सुटते?
+
+नाशिक से त्र्यंबकेश्वर के लिए पहली बस कहाँ से और कितने बजे चलती है? साधारण बस का किराया कितना है? नाशिक लौटने के लिए आखिरी बस कितने बजे है?
+
 ### By cab or taxi
 
 A private cab gives door-to-door travel from anywhere in Nashik, including Nashik Road station and the airport. App-based intercity cabs list a Nashik to Trimbakeshwar route (Uber Intercity); availability and fares vary by day and demand, and we publish no fares. Ask your hotel or a local operator, and agree the fare (one way, or for a full day with waiting time) before you travel.
@@ -4671,6 +4681,8 @@ Property or locality
 
 Parking Food Lift
 
+Enquire about saved stays →
+
 Online sources checked 20 December 2026 (separate from the article update date). These are online listings, not directly contacted properties or confirmed Kumbh bookings. Listing links are third-party booking pages; area-directory links are not individual property pages. Facilities are as listed online, not guaranteed on Snan days; a lift alone does not confirm step-free access. This comparison is independent of our paid listings.
 Browse 36 stays
 
@@ -4969,7 +4981,7 @@ Before paying: Get a written quote for your exact dates and group size, confirm 
 Check official-source parking and approach routes →
 Estimate your trip budget →
 Enquire about a Kumbh stay →
-Your shortlist clears on reload. Enquiries do not include saved stays.
+Saved stays remain in this tab. Choose which to include on the enquiry form.
 
 ## Best Areas to Stay in Nashik for Kumbh Mela
 

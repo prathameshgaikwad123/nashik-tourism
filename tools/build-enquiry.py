@@ -28,6 +28,8 @@ CSS = """    .enq { max-width: 720px; }
     .enq input:focus-visible, .enq select:focus-visible, .enq .consent input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
     .enq .row2 { display: grid; gap: var(--s-4); } @media (min-width: 640px) { .enq .row2 { grid-template-columns: 1fr 1fr; } }
     .enq fieldset { border: 0; padding: 0; margin: 0 0 var(--s-4); }
+    #sf-review label:not([hidden]) { display:flex; gap:10px; align-items:center; min-height:46px; cursor:pointer; }
+    #sf-review input[type=checkbox] { width:22px; height:22px; flex:none; }
     .enq .consent { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-4); background: var(--stone); border-radius: var(--r-lg); margin: var(--s-5) 0; }
     .enq .consent input { width: 24px; height: 24px; flex: none; margin-top: 2px; }
     .enq .consent label { font-weight: 400; font-size: 0.95rem; line-height: 1.55; }
@@ -63,6 +65,10 @@ def form_html(action=None):
     dates = ('<div class="field"><label for="dates">Approximate dates</label><select id="dates" name="dates" required><option value="" disabled selected>Choose one</option>%s'
              '<option value="a_month">A month, not a snan date (write it below)</option><option value="not_decided">Not decided yet</option></select></div>'
              '<div class="field"><label for="month">Month, if you chose &ldquo;a month&rdquo; <span class="opt">(optional)</span></label><input id="month" name="month" type="text" autocomplete="off" /></div>' % snan_options())
+    choices = "".join(
+        '<label hidden><input type="checkbox" value="%s" /> %s</label>'
+        % (esc(row["name"]), esc(row["name"]))
+        for row in sorted(store.load("stay-finder")["stays"], key=lambda r: r["name"]))
     return """<form id="enquiryForm" class="enq" action="%(action)s" method="POST">
   <input type="hidden" name="_subject" value="Kumbh trip enquiry" />
   <input type="hidden" name="topic" value="kumbh_trip_enquiry" />
@@ -79,14 +85,21 @@ def form_html(action=None):
   %(dates)s
   %(budget)s
   %(stay)s
+  <fieldset hidden id="sf-review" style="min-width:0;border:1px solid #cec3e6;border-radius:12px;padding:16px">
+    <legend>Ask about saved stays (optional)</legend>
+    <p>Tick the places you want to include in your enquiry. Availability and prices need confirmation.</p>
+    %(choices)s
+    <input type="hidden" name="preferred_stays" disabled />
+    <a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">Edit saved stays</a>
+  </fieldset>
   %(lang)s
   <div class="consent"><input id="consent" name="consent" type="checkbox" value="yes" required /><label for="consent">%(consent)s</label></div>
   <p id="enqError" role="alert" tabindex="-1" hidden></p>
   <button class="btn btn-purple submit-btn" type="submit">Send my enquiry</button>
   <p class="fine">NashikTourism.com does not take bookings or payments and does not sell anything on this page. See the <a href="/privacy/">privacy notice</a>.</p>
 </form>
-<div id="enqSuccess" class="enq ok" role="status" hidden><p><strong>Thank you. We have your enquiry.</strong> A person at NashikTourism.com reads each one. If you ticked the box, we may pass your details to a travel partner, who will contact you on the phone number you gave.</p></div>""" % {
-        "action": esc(action), "dates": dates,
+<div id="enqSuccess" class="enq ok" role="status" hidden><p><strong>Thank you. We have your enquiry.</strong> A person at NashikTourism.com reads each one. With your permission, we may share your enquiry with up to three verified travel partners who can contact you by phone.</p></div>""" % {
+        "choices": choices, "action": esc(action), "dates": dates,
         "budget": select("budget", "Budget for the whole trip, per person, not counting travel to Nashik", [(b, b) for b in BUDGET]),
         "stay": select("accommodation", "Accommodation type", STAYS), "lang": select("language", "Language you prefer to be contacted in", LANGS),
         "consent": esc(CONSENT)}
@@ -123,7 +136,7 @@ def enquiry_page():
 </div></section>
 """ % {"note": facts_note, "form": form_html(), "calculator": trip_budget.HTML.strip()}
     html = pagekit.render(PATH, "Plan my Kumbh trip: enquiry form", "Send a short Kumbh Mela 2027 trip enquiry: dates, group size, budget and stay type. With your consent, a verified travel partner may contact you.",
-                          body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", PATH)], css=CSS + trip_budget.CSS, extra_head='<script src="/trip-budget.js" defer></script>', raw_title=True)
+                          body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", PATH)], css=CSS + trip_budget.CSS, extra_head='<script src="/trip-budget.js" defer></script><script src="/stay-finder.js" defer></script>', raw_title=True)
     pagekit.write(PATH, html)
 
 
@@ -132,6 +145,7 @@ PRIVACY = """
   <p>This notice covers the details you give us through the contact form and the Kumbh trip enquiry form. NashikTourism.com is an independent travel guide, published by the NashikTourism.com Editorial Team.</p>
   <h2 id="what-we-collect">What we collect</h2>
   <p><strong>Contact form:</strong> the name, email address, topic and message you type. <strong>Trip enquiry form:</strong> your name, WhatsApp phone number, email (if you give one), where you are travelling from, group size, approximate dates, budget band, accommodation type and preferred language, plus whether you ticked the consent box. Forms are handled by Formspree, which passes each submission to us by email. We keep no database of enquiries.</p>
+  <p>Stay Finder keeps saved property names in this tab’s session storage when available. Untick Save to remove a property. Only properties you tick on the enquiry form are included when you submit it. We do not send your shortlist to analytics.</p>
   <h2 id="travel-partners">Sharing with travel partners</h2>
   <p>If you tick the consent box on the trip enquiry form, we may share those details with up to three verified travel partners, who will contact you about your trip. A person at NashikTourism.com does this by hand, enquiry by enquiry. We do not share the details of anyone who did not tick the box, and we do not sell your details. Partners decide their own prices and terms; we do not take bookings or payments, and a partner never changes what we publish or how we verify it (see our <a href="/editorial-policy/#affiliate">editorial policy</a>).</p>
   <h2 id="deletion">Deletion and correction</h2>

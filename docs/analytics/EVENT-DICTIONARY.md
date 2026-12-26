@@ -27,6 +27,9 @@ strings and fragments; emails and phone-shaped numbers are replaced; strings are
 | `official_source_click` | click on an official-source link | `item_id`, `link_domain`, `page_path` | no | |
 | `kumbh_block_enquiry` | click on the Kumbh enquiry block | `item_id`, `link_domain`, `page_path` | no | a click, not a lead |
 | `enquiry_cta` | click on an enquiry call-to-action | `item_id`, `link_domain`, `page_path` | no | a click, not a lead |
+| `stay_saved` | first save in Stay Finder | `page_path` only | no | once per page |
+| `stay_enquiry_opened` | saved stays enquiry link clicked | `page_path` only | no | once per page |
+| `stay_enquiry_selected` | visitor chooses a saved stay to include | `page_path` only | no | once per page |
 | `stay_finder_used` | filter, shortlist or browse more stays | `page_path` only | no | once per page; no property, selections or search text |
 | `stay_source_click` | click on an independent Stay Finder source link | `page_path` only | no | not a booking or affiliate click; no property name or destination URL |
 | `trip_budget_calculated` | valid visitor-entered trip budget calculation | `page_path` only | no | once per page; no rates, amounts, group size or inputs sent |
