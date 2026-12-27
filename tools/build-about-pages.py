@@ -158,10 +158,14 @@ def advertise_page():
         stats_html = ('<p class="placeholder-note">Tell us which visitors you want to reach and when your campaign will run. Ask for a dated audience report '
                       'with the latest available GA4 and Google Search Console figures alongside your quote.</p>')
     labels = {"kumbh-banner":"Brand awareness","sponsored-guide":"Brand storytelling","featured-listing":"Business discovery","newsletter":"Subject to launch"}
-    fm = "".join('<article class="adv-card"><span class="mini">%s</span><h3>%s</h3><p>%s</p></article>' %
-                 (esc(labels.get(f["id"], "Advertising")), esc(f["name"]), esc(f["text"]))
-                 for f in cfg["advertise"]["formats"])
+    actions = {"kumbh-banner": "Ask about banners", "sponsored-guide": "Discuss a guide",
+               "featured-listing": "Ask about a listing", "newsletter": "Register interest"}
     contact = esc(cfg["advertise"]["contact"])
+    fm = "".join('<article class="adv-card"><span class="mini">%s</span><h3>%s</h3><p>%s</p>'
+                 '<a class="placement-link" href="%s&amp;placement=%s#contact-form">%s →</a></article>' %
+                 (esc(labels.get(f["id"], "Advertising")), esc(f["name"]), esc(f["text"]),
+                  contact, esc(f["id"]), esc(actions.get(f["id"], "Request details")))
+                 for f in cfg["advertise"]["formats"])
     extra = """<div class="signup-row"><a class="btn btn-white" href="%(contact)s">Request a partnership proposal →</a><a class="btn btn-outline-white" href="#formats">Explore placements</a></div>
 <p class="hero-meta">Independent travel media &nbsp; · &nbsp; Seasonal and annual campaigns &nbsp; · &nbsp; Clearly labelled advertising</p>""" % {"contact": contact}
     body = pagekit.page_head("Advertise with NashikTourism.com",
@@ -175,7 +179,7 @@ def advertise_page():
 <div class="offer">
 <div><span class="mini">Flagship partnership · proposed</span>
 <h3>12-month brand partnership</h3>
-<p>Build a consistent presence across Nashik's travel seasons, including the Kumbh 2027 period. Request a tailored proposal for prominent placements and agreed campaign reporting.</p><a class="btn btn-white" href="%(contact)s">Discuss annual sponsorship →</a>
+<p>Build a consistent presence across Nashik's travel seasons, including the Kumbh 2027 period. Request a tailored proposal for prominent placements and agreed campaign reporting.</p><a class="btn btn-white" href="%(contact)s&amp;placement=annual#contact-form">Discuss annual sponsorship →</a>
 </div>
 <ul>
 <li>Proposed premium homepage visibility</li>
@@ -216,7 +220,7 @@ def advertise_page():
 <div>
 <h3>Accommodation partner? List your property.</h3>
 <p>Hotels, guest houses, dharamshalas and approved tent cities may apply for the Kumbh 2027 stay directory. Each listing shows the property name, area, type and short description, with a link to its own site. Listings carry a visible <span class="sponsored-label">Sponsored</span> badge, use <code>rel="sponsored nofollow"</code> links, and never affect editorial rankings or receive Verified status. The directory is not public until it has enough listings to be useful.</p>
-</div><a class="btn btn-purple" href="/contact/?topic=business_listing">Apply for a listing →</a>
+</div><a class="btn btn-purple" href="/contact/?topic=business_listing#contact-form">Apply for a listing →</a>
 </div>
 </div>
 </section>
@@ -268,7 +272,7 @@ def advertise_page():
 """ % {"stats": stats_html, "formats": fm, "contact": contact, "badge": badge_html()}
     html = pagekit.render("/advertise/", "Advertise with NashikTourism.com",
                           "Sponsored guides, featured listings and Kumbh-season placements on an independent Nashik guide. Clear labelling, editorial independence, no unmeasured traffic claims.",
-                          body, crumbs=[("Home", "/"), ("Advertise", "/advertise/")], css=ADVERTISE_CSS, raw_title=True)
+                          body, crumbs=[("Home", "/"), ("Advertise", "/advertise/")], extra_head='<link rel="stylesheet" href="/godavari/services.css" />', css=ADVERTISE_CSS, raw_title=True)
     pagekit.write("/advertise/", html)
 
 

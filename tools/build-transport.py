@@ -77,7 +77,9 @@ def main():
         "Getting to and around Nashik",
         "By air, train, bus and road &mdash; what we know, how sure we are, and which official source to check before you go.",
         crumbs=[("Home", "/"), ("Transport", None)], eyebrow="Transport hub",
-        extra='<p class="ph-stamp"><span>Last checked: <strong>%s</strong></span></p>' % render.esc(render.fmt_date(stamp) if stamp else "not yet recorded"))
+        extra='<p class="ph-stamp"><span>Last checked: <strong>%s</strong></span></p>' % render.esc(render.fmt_date(stamp) if stamp else "not yet recorded") +
+              '<nav class="service-links" aria-label="Popular journeys"><a href="#station">Railway station</a>'
+              '<a href="#airport">Airport</a><a href="#trimbakeshwar">Trimbakeshwar</a></nav>')
     verify = render.verify_block("/transport/", "reported", None, stamp,
                                  ["central-railway", "msrtc", "aai", "nashik-district-how-to-reach"],
                                  caveat="Schedules and arrangements may change. Confirm with the operator or authority before travelling.")
@@ -93,7 +95,7 @@ def main():
     html = pagekit.render(
         "/transport/", "Transport hub: how to reach Nashik and get around",
         "Compare routes to Nashik from Mumbai, Pune and Delhi by train, bus, road or air. Plan local transport, Trimbakeshwar visits and Kumbh travel.",
-        body, crumbs=[("Home", "/"), ("Transport", "/transport/")], css=CSS, raw_title=True, modified=stamp)
+        body, crumbs=[("Home", "/"), ("Transport", "/transport/")], extra_head='<link rel="stylesheet" href="/godavari/services.css" />', css=CSS, raw_title=True, modified=stamp)
     pagekit.write("/transport/", html)
     print("transport: %d sections, %d facts" % (len(secs), len(all_f)))
 

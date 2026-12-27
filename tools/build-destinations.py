@@ -612,7 +612,7 @@ HUB_HEAD = """<!DOCTYPE html>
 
   <link rel="preconnect" href="https://res.cloudinary.com" />
   %(font_preload)s
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/style.css" />%(plan_style)s
 
   <script type="application/ld+json">
   {
@@ -655,6 +655,7 @@ HUB_HEAD = """<!DOCTYPE html>
 
 def hub_page(title, meta, url, crumb, ogimg, css, nav, body, extra_ld=""):
     return (HUB_HEAD % {
+        "plan_style": '\n  <link rel="stylesheet" href="/godavari/services.css" />' if url == SITE + "/plan-your-trip/" else "",
         "title": title, "title_plain": plain(title), "meta": meta, "url": url, "font_preload": FONT_PRELOAD, "theme": THEME_META,
         "crumb": crumb, "ogimg": ogimg, "site": SITE, "css": css, "nav": nav, "extra_ld": extra_ld,
     }) + body + "\n</main>\n\n" + footer_html(url.replace(SITE, "")) + "\n\n" + SCRIPT + "\n</body>\n</html>\n"
@@ -988,6 +989,11 @@ def build_plan_hub():
     </nav>
     <h1>Plan your Nashik trip</h1>
     <p class="lede">Everything practical in one place &mdash; getting there, when to come, how long to stay, what it costs, and how Kumbh Mela 2027 changes the answer to all of those.</p>
+    <nav class="service-links" aria-label="Plan your visit">
+      <a href="#itineraries">Build an itinerary</a>
+      <a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">Where to stay</a>
+      <a href="/transport/">Getting around</a>
+    </nav>
   </section>
 
   <section aria-labelledby="q-h">

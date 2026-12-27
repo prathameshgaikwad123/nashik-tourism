@@ -777,6 +777,25 @@
       var sel = form && form.querySelector('#subject');
       if (topic && sel && sel.querySelector('option[value="' + topic.replace(/[^a-z_]/g, '') + '"]')) sel.value = topic.replace(/[^a-z_]/g, '');
     } catch (e) { /* optional */ }
+    var placement = form && form.querySelector('#placement');
+    if (sel && placement) {
+      var hint = form.querySelector('#brief-hint');
+      var group = form.querySelector('#placement-group');
+      var updateBrief = function () {
+        var advertising = sel.value === 'advertising';
+        var listing = sel.value === 'business_listing';
+        group.hidden = placement.disabled = !advertising;
+        hint.hidden = !advertising && !listing;
+        hint.textContent = advertising ? 'Share your business name, the visitors you want to reach and your preferred dates. Include a budget range if you have one.' :
+          listing ? 'Share your business name, location, what you offer and a website or social profile.' : '';
+      };
+      if (sel.value === 'advertising') {
+        var requested = new URLSearchParams(location.search).get('placement');
+        if (requested && Array.from(placement.options).some(function (o) { return o.value === requested; })) placement.value = requested;
+      }
+      sel.addEventListener('change', updateBrief);
+      updateBrief();
+    }
     if (!form || !window.fetch) return;
     var success = $('#formSuccess');
     var note = $('#formError');
