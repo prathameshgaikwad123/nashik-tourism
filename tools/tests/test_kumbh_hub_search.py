@@ -27,6 +27,17 @@ MAIN = HUB[HUB.index("<main"):HUB.index("</main>")]
 
 
 class HubSearch(unittest.TestCase):
+    def test_bathing_dates_and_stay_choices(self):
+        days = HUB.split('<ol class="bath-days">', 1)[1].split('</ol>', 1)[0]
+        self.assertEqual(re.findall(r'<time datetime="([^"]+)"', days),
+                         ["2027-08-02", "2027-08-31", "2027-09-11", "2027-09-12"])
+        self.assertIn("Ramkund, Nashik", days)
+        self.assertIn("Kushavarta, Trimbakeshwar", days)
+        self.assertEqual(HUB.count('id="find-a-stay"'), 1)
+        stays = HUB.split('id="find-a-stay"', 1)[1].split('</section>', 1)[0]
+        for link in ("#trip-enquiry", "#trip-budget", "#stay-finder"):
+            self.assertIn(link, stays)
+
     def test_title_heading_and_description(self):
         self.assertIn("<title>Nashik Kumbh Mela 2027: Amrit Snan Dates &amp; Guide</title>", HUB)
         h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", HUB, re.S).group(1)).strip()
