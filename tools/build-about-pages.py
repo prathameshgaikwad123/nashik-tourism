@@ -166,7 +166,7 @@ def advertise_page():
                  (esc(labels.get(f["id"], "Advertising")), esc(f["name"]), esc(f["text"]),
                   contact, esc(f["id"]), esc(actions.get(f["id"], "Request details")))
                  for f in cfg["advertise"]["formats"])
-    extra = """<div class="signup-row"><a class="btn btn-white" href="%(contact)s">Request a partnership proposal →</a><a class="btn btn-outline-white" href="#formats">Explore placements</a></div>
+    extra = """<div class="signup-row"><a class="btn btn-white" href="%(contact)s">Request a partnership proposal →</a><a class="btn btn-outline-white" href="#formats">Explore placements</a><a class="btn btn-outline-white" href="#audience">View audience data</a></div>
 <p class="hero-meta">Independent travel media &nbsp; · &nbsp; Seasonal and annual campaigns &nbsp; · &nbsp; Clearly labelled advertising</p>""" % {"contact": contact}
     body = pagekit.page_head("Advertise with NashikTourism.com",
                              "<strong>Put your brand on the Nashik travel map.</strong> Reach people deciding where to stay, what to explore and how to travel &mdash; from Kumbh Mela 2027 to year-round tourism.",
@@ -219,7 +219,7 @@ def advertise_page():
 <div class="property" id="list-your-property">
 <div>
 <h3>Accommodation partner? List your property.</h3>
-<p>Hotels, guest houses, dharamshalas and approved tent cities may apply for the Kumbh 2027 stay directory. Each listing shows the property name, area, type and short description, with a link to its own site. Listings carry a visible <span class="sponsored-label">Sponsored</span> badge, use <code>rel="sponsored nofollow"</code> links, and never affect editorial rankings or receive Verified status. The directory is not public until it has enough listings to be useful.</p>
+<p>Hotels, guest houses, dharamshalas and approved tent cities may apply for the Kumbh 2027 stay directory. Each listing shows the property name, area, type and short description, with a link to its own site. Listings carry a visible <span class="sponsored-label">Sponsored</span> badge, use <code>rel="sponsored nofollow"</code> links, and never affect editorial rankings or receive Verified status. The directory stays out of search results until it has at least five sponsored listings.</p>
 </div><a class="btn btn-purple" href="/contact/?topic=business_listing#contact-form">Apply for a listing →</a>
 </div>
 </div>

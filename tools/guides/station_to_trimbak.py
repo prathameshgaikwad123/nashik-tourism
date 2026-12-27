@@ -96,5 +96,6 @@ def build():
     articlekit.build(PATH, title=title, h1=H1,
                      lede="The last leg from Nashik's main railhead to the Jyotirlinga, compared option by option.",
                      description=desc, crumbs=articlekit.crumbs_for("Nashik Road station to Trimbakeshwar", ("Transport", "/transport/")),
+                     quick_actions=common.route_actions("which-option-should-you-choose"), extra_head=common.ROUTE_STYLE,
                      body=body, side=side, faq=faq, quick=quick, published="2026-11-22", topic_label="Transport",
                      about={"@type": "TouristAttraction", "name": "Trimbakeshwar Shiva Temple", "url": "https://nashiktourism.com/discover-nashik/trimbakeshwar/"})

@@ -160,12 +160,18 @@ def fact_li(f):
         render.esc(f["subject"]), render.esc(f["fact"]), render.fact_value_html(f), render.fact_badge(f["status"], f.get("verifiedAt")), render.fact_source_html(f))
 
 
-def live_band(prof):
+def live_band(prof, *, on_feed=False, on_hub=False):
     """'NASHIK — LIVE': only rendered visible in the live phase, but always in
     the markup so /site.js can switch it on the right day on a stale page."""
-    latest = content.live_updates(limit=1)
-    text = ('Latest: <a class="lb-link" href="/updates/#u-%s">%s</a>' % (render.esc(latest[0]["id"]), render.esc(latest[0]["title"]))
-            if latest else 'Verified notices, transport and safety information are on <a class="lb-link" href="/kumbh-mela-2027/live-updates/">Kumbh live updates</a>.')
+    # Keep the link useful on cached pages without repeating a headline that can expire.
+    if on_feed:
+        text = '<a class="lb-link" href="#notices">Travel notices</a> &middot; <a class="lb-link" href="#next-dates">Next dates</a>'
+    elif on_hub:
+        text = '<a class="lb-link" href="/kumbh-mela-2027/live-updates/">Kumbh travel notices and next dates</a>'
+    else:
+        latest = content.live_updates(limit=1)
+        text = ('Latest: <a class="lb-link" href="/updates/#u-%s">%s</a>' % (render.esc(latest[0]["id"]), render.esc(latest[0]["title"]))
+                if latest else 'Verified notices, transport and safety information are on <a class="lb-link" href="/kumbh-mela-2027/live-updates/">Kumbh live updates</a>.')
     return """<div class="live-band" data-phase-flag="liveBand"%s role="region" aria-label="Kumbh live status">
   <div class="lb-inner"><span class="lb-tag"><span class="lb-dot" aria-hidden="true"></span>Nashik &mdash; Live</span>
   <span class="lb-text">%s</span></div></div>""" % ("" if prof["liveBand"] else " hidden", text)
@@ -215,7 +221,7 @@ def hub():
     facts = render.facts_index()
     prof = lifecycle.profile()
     f_ = lambda fid: facts[fid]  # noqa: E731
-    kumbh_live = content.live_updates(category="Kumbh", limit=3)
+    kumbh_live = content.kumbh_notices()[:3]
     roads_live = content.live_updates(categories=["Roads", "Transport", "Railways"], limit=3)
     stamp = max([f.get("lastCheckedAt") or "" for f in facts.values() if f["id"].startswith("kumbh.")] + [""]) or None
     # The page's own "last updated" also moves when its wording or layout changes (data/changelog.json), as in sitemap.xml.
@@ -448,7 +454,7 @@ def hub():
   <p class="link-row"><a class="btn btn-outline" href="/kumbh-mela-2027/live-updates/">Kumbh live updates</a><a class="btn btn-outline" href="/events/">Events and dates</a></p>
 </div></section>""" % updates_block
 
-    body = (head + live_band(prof) + '\n<nav class="sec-nav" aria-label="On this page" data-section-nav><ul>%s</ul></nav>\n' % nav
+    body = (head + live_band(prof, on_hub=True) + '\n<nav class="sec-nav" aria-label="On this page" data-section-nav><ul>%s</ul></nav>\n' % nav
             + answer + dates + hotel + guide_panel(stay) + map_block
             + '<div class="hub-heading"><h2>Plan your visit</h2><a href="/kumbh-mela-2027/live-updates/">Live updates &rarr;</a></div>'
             + "".join(guide_panel(part) for part in (locations, getting, passes, parking, access, tips, guides)) + pack
@@ -474,31 +480,40 @@ def hub():
 
 def live_updates_page():
     prof = lifecycle.profile()
-    live = content.live_updates(category="Kumbh")
-    up_events = [e for e in content.events()[0] if e["category"] == "Kumbh"][:4]
-    stamp = content.latest_stamp(live, "lastCheckedAt", "verifiedAt", "publishedAt")
-    lst = ('<div class="update-list">%s</div>' % "".join(render.update_card(u) for u in live)) if live else """<div class="empty-state"><h3>No live Kumbh updates right now</h3>
-      <p>We publish an update only when an editor has checked its source, so nothing here means nothing has been verified yet &mdash; not that nothing is happening. The official source is the Authority; see <a href="/sources/">our sources</a>.</p></div>"""
+    notices = content.kumbh_notices()
+    corrections = [u for u in notices if "correction" in (u.get("tags") or [])]
+    live = [u for u in notices if u not in corrections]
+    up_events = content.upcoming_kumbh_dates()
+    stamps = []
+    for label, items in (("Latest notice check", live), ("Latest calendar check", up_events)):
+        stamp = content.latest_stamp(items, "lastCheckedAt")
+        if stamp:
+            stamps.append('<span>%s: <strong>%s</strong></span>' % (label, render.esc(render.fmt_dt(stamp))))
+    stamps.append('<span>Phase: <strong>%s</strong></span>' % render.esc(prof["label"]))
+    edits = ('<h2 class="sec-title">Editorial corrections</h2><div class="update-list">%s</div>' %
+             "".join(render.update_card(u) for u in corrections)) if corrections else ""
+    lst = ('<div class="update-list">%s</div>' % "".join(render.update_card(u) for u in live)) if live else """<div class="empty-state"><h3>No active travel notices</h3>
+      <p>Check <a href="/sources/">the official sources</a> before departure for any new restrictions.</p></div>"""
     ev = ('<div class="event-list">%s</div>' % "".join(render.event_card(e) for e in up_events)) if up_events else ""
     head = pagekit.page_head(
         "Simhastha Kumbh Mela live updates",
         "Verified notices about the Simhastha Kumbh Mela (" + statuslang.DEVANAGARI + ") &mdash; transport, roads, safety, government announcements &mdash; each with its source and the time it was last checked.",
         crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Live updates", None)], eyebrow="Kumbh Mela",
-        extra='<p class="ph-stamp"><span>Last checked: <strong>%s</strong></span><span>Phase: <strong>%s</strong></span></p>' % (
-            render.esc(render.fmt_dt(stamp) if stamp else "not yet"), render.esc(prof["label"])))
-    body = head + live_band(prof) + """
+        extra='<p class="ph-stamp">%s</p>' % "".join(stamps))
+    body = head + live_band(prof, on_feed=True) + """
 <section class="sec k-sec"><div class="inner">
-  <h2 class="sec-title">Live now</h2>
-  <p class="sec-sub">Kumbh items archive automatically when they expire, and all live Kumbh items move to the <a href="/updates/archive/">archive</a> after the Mela closes.</p>
+  <h2 class="sec-title" id="notices">Travel notices for Nashik and Trimbakeshwar</h2>
+  <p class="sec-sub">Check the dates on each notice before travelling. Expired notices move to the <a href="/updates/archive/">archive</a>.</p>
   %s
-  <h2 class="sec-title" style="margin-top:var(--s-10);">Next dates</h2>
+  <h2 class="sec-title" id="next-dates" style="margin-top:var(--s-10);">Next dates</h2>
   <p class="sec-sub">%s</p>
+  %s
   %s
   <p class="sec-sub">Moving between the two Kumbh sites? See the <a href="/blog/trimbakeshwar-to-nashik-distance-route/">distance from Nashik to Trimbakeshwar by road</a>.</p>
   %s
   <p class="link-row"><a class="btn btn-outline" href="/kumbh-mela-2027/">Kumbh hub</a><a class="btn btn-outline" href="/updates/">All updates</a><a class="btn btn-outline" href="/sources/">Our sources</a></p>
 </div></section>
-""" % (lst, statuslang.live_sub(), ev, WA_ROW()) + phase_json()
+""" % (lst, statuslang.live_sub(), ev, edits, WA_ROW()) + phase_json()
     html = pagekit.render(
         "/kumbh-mela-2027/live-updates/", "Simhastha Kumbh Mela live updates: verified notices",
         "Read Nashik Simhastha Kumbh Mela notices with official sources, publication dates and verification details. Check the archive for earlier updates.",

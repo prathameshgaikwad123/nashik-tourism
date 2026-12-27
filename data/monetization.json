@@ -2,24 +2,24 @@
   "_about": "Monetization and audience configuration. NOTHING here is a measured number unless you put it here yourself: the audience stats ship empty and the /advertise/ page renders them only when filled. Never hard-code a traffic figure anywhere else.",
   "audienceStats": {
     "_note": "Fill from Search Console / GA4 and set asOf + source. Leave a value null to hide it. Example: {\"label\": \"Monthly organic clicks\", \"value\": \"12,400\", \"period\": \"last 28 days\", \"source\": \"Google Search Console\"}",
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-22",
     "items": [
       {
         "label": "Google Search impressions",
-        "value": "99.2K",
-        "period": "16 Sep to 15 Dec 2026",
+        "value": "47,700",
+        "period": "25 Nov to 22 Dec 2026",
         "source": "Google Search Console"
       },
       {
         "label": "Google Search clicks",
-        "value": "373",
-        "period": "16 Sep to 15 Dec 2026",
+        "value": "296",
+        "period": "25 Nov to 22 Dec 2026",
         "source": "Google Search Console"
       },
       {
         "label": "Share of Google impressions on mobile",
-        "value": "83%",
-        "period": "all Search Console data to 15 Dec 2026",
+        "value": "84%",
+        "period": "25 Nov to 22 Dec 2026",
         "source": "Google Search Console"
       }
     ]

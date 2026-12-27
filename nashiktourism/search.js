@@ -2,7 +2,7 @@
  * nashiktourism.com — global search.
  *
  * Loaded on demand (first time the search control is used), never on page load.
- * Searches /search-index.json, which tools/build-search-index.py generates from
+ * Searches /search-index.json, which tools/build-search.py generates from
  * the same data that builds the pages: destinations, guides, verified updates,
  * events, answers (FAQs and facts) and hub sections. Nothing here invents a
  * result.
@@ -50,7 +50,22 @@
     ['weather', 'rain', 'monsoon', 'temperature', 'forecast', 'climate'],
     ['food', 'eat', 'eating', 'restaurant', 'restaurants']
   ];
-  var SYN = {};
+  // One-way fallbacks for topics for which there may only be an English
+  // guide. An English query keeps its existing synonym set and ordering.
+  var LOCAL = {
+    'नाशिक': 'nashik', 'नासिक': 'nashik', 'त्र्यंबकेश्वर': 'trimbakeshwar',
+    'त्र्यंबक': 'trimbakeshwar', 'शिर्डी': 'shirdi', 'रामकुंड': 'ramkund',
+    'गोदावरी': 'godavari', 'पंचवटी': 'panchavati', 'मुंबई': 'mumbai', 'पुणे': 'pune',
+    'कुंभ': 'kumbh', 'कुंभमेळा': 'kumbh', 'मेला': 'mela', 'सिंहस्थ': 'simhastha',
+    'मंदिर': 'temple', 'दर्शन': 'darshan', 'समय': 'time', 'वेळ': 'time',
+    'अमृत': 'amrit', 'स्नान': 'snan', 'तिथियाँ': 'dates', 'तारखा': 'dates',
+    'पास': 'pass', 'पंजीकरण': 'registration', 'नोंदणी': 'registration',
+    'अंतर': 'distance', 'दूरी': 'distance', 'मार्ग': 'route', 'रास्ता': 'route',
+    'पार्किंग': 'parking', 'बस': 'bus', 'रेलवे': 'railway', 'रेल्वे': 'railway',
+    'हॉटेल': 'hotel', 'होटल': 'hotel', 'निवास': 'stay', 'धर्मशाळा': 'dharamshala',
+    'धर्मशाला': 'dharamshala', 'घाट': 'ghat', 'आरती': 'aarti'
+  };
+  var SYN = Object.create(null);
   GROUPS.forEach(function (g) {
     g.forEach(function (w) { (SYN[w] = SYN[w] || []).push(g); });
   });
@@ -62,18 +77,25 @@
 
   var state = { docs: null, df: null, loading: null };
 
+  function digits(s) {
+    return s.replace(/[०-९]/g, function (n) { return String(n.charCodeAt(0) - 0x0966); });
+  }
   function norm(s) {
     var t = String(s || '').toLowerCase();
     if (t.normalize) t = t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-    return t.replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+    // Keep matras, virama and other marks attached to their letters. Joiners
+    // change glyph formation, not the word. Danda punctuation separates words.
+    return digits(t).replace(/[\u200c\u200d]/g, '').replace(/[^a-z0-9\u0900-\u0963\u0971-\u097f\s-]/g, ' ')
+      .replace(/ई-पास/g, 'पास').replace(/कुम्भ/g, 'कुंभ').replace(/कुंभ\s+मेळा/g, 'कुंभमेळा').replace(/कुंभमेला/g, 'कुंभ मेला')
+      .replace(/\s+/g, ' ').trim();
   }
   function words(s) { var n = norm(s); return n ? n.split(' ') : []; }
 
   function prep(json) {
-    var df = {};
+    var df = Object.create(null);
     var docs = json.docs.map(function (d) {
       var tw = words(d.t), kw = words(d.x), sw = words(d.s);
-      var seen = {};
+      var seen = Object.create(null);
       tw.concat(kw, sw).forEach(function (w) { if (!seen[w]) { seen[w] = 1; df[w] = (df[w] || 0) + 1; } });
       return { d: d, tw: tw, kw: kw, sw: sw, all: seen, tj: ' ' + tw.join(' ') + ' ' };
     });
@@ -120,17 +142,21 @@
   }
 
   function expand(w) {
-    var out = [w];
-    (SYN[w] || []).forEach(function (g) { g.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); });
+    var fallback = Object.prototype.hasOwnProperty.call(LOCAL, w) ? LOCAL[w] : null;
+    var out = fallback ? [w, fallback] : [w];
+    (SYN[fallback || w] || []).forEach(function (g) { g.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); });
     return out;
   }
 
   function search(query, opts) {
     opts = opts || {};
-    var qw = words(query).filter(function (w) { return !STOP[w]; });
+    var qw = words(query).filter(function (w) { return !Object.prototype.hasOwnProperty.call(STOP, w) && !/^(ते|से|की|का|में|और|आणि)$/.test(w); });
     if (!qw.length) qw = words(query);
     if (!qw.length || !state.docs) return [];
     var groups = qw.map(expand);
+    var nativeWords = qw.filter(function (w) { return /[\u0900-\u097f]/.test(w); });
+    var broadKumbh = nativeWords.some(function (w) { return /^(कुंभ|कुंभमेळा|सिंहस्थ)$/.test(w); }) &&
+      qw.every(function (w) { return /^(कुंभ|कुंभमेळा|सिंहस्थ|मेला|2027|नाशिक)$/.test(w); });
     var qn = norm(query), phrase = qn.indexOf(' ') > 0 ? ' ' + qn + ' ' : '';
     var results = [];
     state.docs.forEach(function (e) {
@@ -150,6 +176,12 @@
       // A title that contains the whole query as a phrase ("Nashik to Trimbakeshwar") answers it better than a title that merely
       // contains the same words somewhere (a Pind Daan guide that mentions both places).
       if (phrase && e.tj.indexOf(phrase) >= 0) w *= PHRASE_BOOST;
+      // Prefer a local title over a translation. For a broad festival query
+      // lead with the overview instead of a narrower dates or pass article.
+      if (nativeWords.length && /^\/(hi|mr)\//.test(e.d.u)) {
+        if (nativeWords.every(function (term) { return e.tw.indexOf(term) >= 0; })) w *= 2;
+        if (broadKumbh && /^\/(hi\/kumbh-mela-2027|mr\/kumbhmela-2027)\/$/.test(e.d.u)) w *= 1.7;
+      }
       results.push({ doc: e.d, score: total * w });
     });
     results.sort(function (a, b) { return b.score - a.score; });
@@ -222,10 +254,10 @@
   }
 
   function trackable(q) {
-    q = String(q || '').trim().toLowerCase().slice(0, 60);
+    q = String(q || '').trim().toLowerCase();
     if (q.length < 3) return null;
-    if (/@/.test(q) || /\d{6,}/.test(q)) return '[redacted]';
-    return q;
+    if (/@/.test(q) || /\d{6,}/.test(digits(q).replace(/[\s()+.\u200c\u200d-]/g, ''))) return '[redacted]';
+    return q.slice(0, 60);
   }
   function track(name, params) {
     if (window.NTA) { try { window.NTA.track(name, params); } catch (e) { /* analytics is optional */ } }

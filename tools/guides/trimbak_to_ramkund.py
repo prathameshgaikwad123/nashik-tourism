@@ -76,5 +76,6 @@ def build():
     articlekit.build(PATH, title=title, h1=H1,
                      lede="Between the two Kumbh Mela sites: distance, options and what to check.",
                      description=desc, crumbs=articlekit.crumbs_for("Trimbakeshwar to Panchavati and Ramkund", ("Transport", "/transport/")),
+                     quick_actions=common.route_actions("how-do-you-travel-between-ramkund-and-trimbakeshwar"), extra_head=common.ROUTE_STYLE,
                      body=body, side=side, faq=faq, quick=quick, published="2026-11-22", topic_label="Transport",
                      about={"@type": "TouristAttraction", "name": "Ramkund, Panchavati", "url": "https://nashiktourism.com/discover-nashik/panchavati/"})

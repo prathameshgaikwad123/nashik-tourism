@@ -119,11 +119,14 @@ def extract_faq(html):
 
 
 # ── Components ───────────────────────────────────────────────────────────────
-def quick_answer(html_text, label="Quick answer"):
+def quick_answer(html_text, label="Quick answer", *, in_header=False):
     """The 40-60 word direct answer. Words are counted on the visible text; the
     build warns (tools/seo-check.py) when a guide's answer falls outside 40-60."""
-    return ('<!-- BEGIN:NT-QA -->\n<div class="quick-answer" data-quick-answer>\n  <p class="qa-label">%s</p>\n  <p class="qa-text">%s</p>\n</div>\n<!-- END:NT-QA -->'
-            % (esc(label), html_text))
+    box = ('<div class="quick-answer" data-quick-answer>\n  <p class="qa-label">%s</p>\n  <p class="qa-text">%s</p>\n</div>'
+           % (esc(label), html_text))
+    # The markers anchor extra notices inside the article. A header answer
+    # leaves those notices at the beginning of the article instead.
+    return box if in_header else "<!-- BEGIN:NT-QA -->\n" + box + "\n<!-- END:NT-QA -->"
 
 
 def word_count(html_text):

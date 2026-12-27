@@ -27,6 +27,30 @@ def meta(page, pattern):
 
 
 class CTRRoutePilot(unittest.TestCase):
+    def test_route_answers_and_actions_precede_article(self):
+        routes = [p.parent.relative_to(ROOT) for p in ROOT.glob("transport/*/index.html")
+                  if "trimbakeshwar" in p.parent.name]
+        self.assertGreaterEqual(len(routes), 9)
+        for path in ["blog/trimbakeshwar-to-nashik-distance-route", *routes]:
+            with self.subTest(path=path):
+                page = read(path)
+                header = page.split("<article", 1)[0]
+                self.assertEqual(page.count("data-quick-answer"), 1)
+                self.assertLess(header.index("data-quick-answer"), header.index('class="route-actions"'))
+                actions = meta(header, r'<nav class="route-actions"[^>]*>(.*?)</nav>')
+                section = meta(actions, r'href="#([^"]+)"')
+                self.assertIn(f'id="{section}"', page)
+                self.assertIn(f'href="{STAY}"', actions)
+                self.assertIn('href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry"', actions)
+
+    def test_distance_hub_hotel_disclosed_and_train_answer_unique(self):
+        page = read("blog/trimbakeshwar-to-nashik-distance-route")
+        hotel = 'data-track-item="distance-trimbak"'
+        self.assertEqual(page.count(hotel), 1)
+        self.assertLess(page.index('class="aff-disclosure"'), page.index(hotel))
+        self.assertLess(page.index(hotel), page.index("<article"))
+        self.assertEqual(page.split("<article", 1)[1].split("</article>", 1)[0].count("Is there a train to Trimbakeshwar?"), 1)
+
     def test_metadata_is_consistent_and_preserves_canonical_pages(self):
         for path, expected in PAGES.items():
             with self.subTest(path=path):

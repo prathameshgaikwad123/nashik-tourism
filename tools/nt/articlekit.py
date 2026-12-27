@@ -36,18 +36,24 @@ def side_links(title, links):
 
 def build(path, *, title, h1, lede, description, crumbs, body, side="", faq=None, quick=None,
           published, topic_label=None, extra_ld=None, image=None, article_kind="Article", about=None,
-          modified=None, css="", og_size=(1200, 630), extra_head="", og_alt=None):
+          modified=None, css="", og_size=(1200, 630), extra_head="", og_alt=None, quick_actions=""):
     """Render and write one guide. `body` is the article HTML after the quick answer."""
     meta = store.load("pages")["pages"].get(path)
     if meta is None:
         raise SystemExit("ERROR: %s must be registered in data/pages.json before it can be built" % path)
     modified = modified or aeo.modified_for(path, meta)
-    qa = aeo.quick_answer(quick) if quick else ""
+    qa = aeo.quick_answer(quick, in_header=bool(quick_actions)) if quick else ""
     n = aeo.word_count(quick) if quick else 0
     if quick and not 40 <= n <= 60:
         raise SystemExit("ERROR: %s quick answer is %d words (must be 40-60)" % (path, n))
     by = aeo.byline(modified, meta.get("lastVerified"), published, path=path)
+    if quick_actions:
+        # Routes lead with the answer instead of repeating a generic introduction.
+        by = qa + quick_actions + by
+        qa, lede = "", None
     head = pagekit.page_head(h1, lede, crumbs=crumbs, eyebrow=topic_label, extra=by)
+    if quick_actions:
+        head = head.replace("\n    \n", "\n")
     faq_block = faq_html(faq) if faq else ""
     article = """<div class="article-wrap">
   <article class="article-body" data-reading-body>

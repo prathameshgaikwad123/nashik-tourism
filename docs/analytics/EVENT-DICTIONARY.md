@@ -3,7 +3,7 @@
 Every event passes through one gate (`NTA.track` in `nashiktourism/analytics.js`): nothing is sent without consent (see
 `CONSENT-AND-PRIVACY.md`), from non-production hosts, from automated browsers or from the owner's flagged browser; URLs lose query
 strings and fragments; emails and phone-shaped numbers are replaced; strings are cut at 100 characters; an identical event within
-400 ms is dropped. **One click is one event.** No event ever carries a name, phone number, email address, message text or any form field.
+400 ms is dropped. **One click is one event.** No event ever carries a name, phone number, email address, message text or any free-text form field. Only allowlisted topic and advertising format codes can accompany a lead.
 
 `page_path` is always the page's path only (never a query string). `Key event` = mark as a key event in GA4 (owner step).
 
@@ -17,7 +17,7 @@ strings and fragments; emails and phone-shaped numbers are replaced; strings are
 | `accommodation_click` | click on an affiliate hotel-search link (`rel="sponsored"`, **outside** a sponsored placement) | `link_domain`, `page_path`, `item_id` (CJ placement SID when present) | no | Booking.com links report the logical domain and placement SID; sponsor clicks remain separate |
 | `whatsapp_click` | click on any WhatsApp link (`wa.me`, `api.whatsapp.com`, `whatsapp.com`, `chat.whatsapp.com`) | `placement`, `intent` (`chat`/`channel`), `page_path` | yes | no WhatsApp link exists on the site today (the channel component renders nothing until `NT_WHATSAPP_CHANNEL_URL` is set); fires automatically when one is added. `placement`: `footer`, `header`, `sidebar`, `content` or a `data-track-placement` |
 | `phone_click` | click on a `tel:` link | `placement`, `page_path` | yes | the number is never sent. No `tel:` link exists today; fires automatically when one is added |
-| `generate_lead` | the form server **accepted** the submission (HTTP success), never on click or submit; if the visitor has not answered the consent notice yet, it is held and sent once only if they then accept on the same page | `lead_type` (`trip_enquiry`/`contact`), `topic` (contact only, from a fixed list: `travel_query`, `business_listing`, `press`, `advertising`, `kumbh_updates`, `content`, `other`), `page_path` | **yes** | once per page. Contact requests about privacy are not recorded. A filled spam trap (`_gotcha`) is not a lead |
+| `generate_lead` | the form server **accepted** the submission (HTTP success), never on click or submit; if the visitor has not answered the consent notice yet, it is held and sent once only if they then accept on the same page | `lead_type` (`trip_enquiry`/`contact`), `topic` (contact only, from a fixed list: `travel_query`, `business_listing`, `press`, `advertising`, `kumbh_updates`, `content`, `other`), optional `placement` (advertising only, one of `annual`, `kumbh-banner`, `sponsored-guide`, `featured-listing`, `newsletter`), `page_path` | **yes** | once per page. Contact requests about privacy are not recorded. A filled spam trap (`_gotcha`) is not a lead |
 | `ai_referral` | arrival from an AI answer engine (referrer or `utm_source`) | `ai_source`, `page_path` (+ user property `ai_referrer`) | no | once per browser session; held until the visitor accepts |
 | `destination_click` | click on a link to a destination page | `item_id` (slug), `page_path` | no | |
 | `itinerary_click` | click on an itinerary / planner link | `item_id`, `page_path` | no | |

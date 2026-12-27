@@ -91,8 +91,10 @@ def data_lastmods():
     bump("/updates/archive/", *[u["publishedAt"] for u in content.archived_updates()])
     up, past = content.events()
     bump("/events/", *[x for e in up + past for x in (e.get("lastVerified"), e.get("lastCheckedAt"))])
-    kumbh_live = [u for u in live if u["category"] == "Kumbh"]
-    bump("/kumbh-mela-2027/live-updates/", *[x for u in kumbh_live for x in (u["publishedAt"], u.get("lastCheckedAt"))])
+    kumbh_live = content.kumbh_notices()
+    bump("/kumbh-mela-2027/live-updates/",
+         content.latest_stamp(kumbh_live, "publishedAt", "verifiedAt", "lastCheckedAt"),
+         content.latest_stamp(content.upcoming_kumbh_dates(), "lastVerified", "lastCheckedAt"))
     facts = {f["id"]: f for f in store.load("facts")["facts"]}
     kumbh_facts = [f for fid, f in facts.items() if fid.startswith("kumbh.") or fid.startswith("safety.")]
     bump("/kumbh-mela-2027/", *[x for f in kumbh_facts for x in (f.get("lastCheckedAt"), f.get("verifiedAt"))])

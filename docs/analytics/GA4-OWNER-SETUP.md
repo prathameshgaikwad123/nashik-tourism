@@ -43,7 +43,7 @@ The site already refuses to send from preview hosts, localhost, CI and automated
 |---|---|---|---|
 | Sponsor ID | Event | `sponsor_id` | all sponsor reporting |
 | Content ID | Event | `content_id` | one piece of sponsored content |
-| Placement | Event | `placement` | card vs listing vs article; also phone/WhatsApp location |
+| Placement | Event | `placement` | card vs listing vs article, phone/WhatsApp location, or chosen ad format on advertising leads |
 | Link domain | Event | `link_domain` | which partner site was clicked |
 | Destination path | Event | `item_id` | which page/path (partner clicks, destinations) |
 | Lead type | Event | `lead_type` | trip enquiry vs contact |

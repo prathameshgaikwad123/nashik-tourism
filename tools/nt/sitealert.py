@@ -50,17 +50,21 @@ def html(u):
     return (B + '\n<section class="site-alert" id="site-alert-%s" role="region" aria-labelledby="sa-h-%s" data-site-alert="%s"%s>\n'
             '  <p class="sa-label"><span class="sa-icon" aria-hidden="true">!</span> Important notice</p>\n'
             '  <h2 class="sa-title" id="sa-h-%s">%s</h2>\n'
+            '  <p class="sa-meta">Source: %s. %s</p>\n'
+            '  <details class="sa-details"><summary>Full notice and travel advice</summary>\n'
             '  <p class="sa-text">%s</p>\n'
-            '  <p class="sa-meta">Source: %s. %s We have no information about what happens after the dates above, so check the source before you travel. '
-            '<a href="/updates/#u-%s">All verified updates</a></p>\n'
-            '</section>\n' % (render.esc(uid), render.esc(uid), render.esc(uid), exp, render.esc(uid), render.esc(u["title"]), render.esc(u["summary"]),
-                              source, when, render.esc(uid))) + E + "\n"
+            '  <p class="sa-meta">We have no information about what happens after the dates above, so check the source before you travel. '
+            '<a href="/updates/#u-%s">All verified updates</a></p></details>\n'
+            '</section>\n' % (render.esc(uid), render.esc(uid), render.esc(uid), exp, render.esc(uid), render.esc(u["title"]),
+                              source, when, render.esc(u["summary"]), render.esc(uid))) + E + "\n"
 
 
 def chip_html(u):
-    """The one-line pointer under the page title: the record's own headline, linking to the full notice."""
+    """The one-line pointer under the page title: link to the dated notice without printing the headline twice."""
     uid = u["id"]
     exp = (' data-expires="%s"' % render.esc(store.parse_dt(u["expiresAt"], end_of_day=True).isoformat())) if u.get("expiresAt") else ""
+    # Keep the warning itself visible above the fold. The dated heading and source are always open below.
+    label = u["title"].partition(" until ")[0] if " closed to devotees until " in u["title"] else u["title"]
     return (CB + '<p class="sa-chip" data-site-alert="%s"%s><a href="#site-alert-%s"><span class="sa-icon" aria-hidden="true">!</span>'
-            '<span class="sa-chip-text"><strong>Important notice:</strong> %s <span class="sa-chip-more">Read the notice</span></span></a></p>' % (
-                render.esc(uid), exp, render.esc(uid), render.esc(u["title"]))) + CE + "\n"
+            '<span class="sa-chip-text"><strong>%s</strong> <span class="sa-chip-more">See dates and notice</span></span></a></p>' % (
+                render.esc(uid), exp, render.esc(uid), render.esc(label))) + CE + "\n"

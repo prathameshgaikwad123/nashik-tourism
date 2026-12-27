@@ -9,6 +9,22 @@ from nt.render import esc, ext_link
 
 CHECKED = "2026-11-22"
 
+ROUTE_STYLE = '<link rel="stylesheet" href="/godavari/routes.css" />'
+
+
+def route_actions(mode_id="by-mode", *, hotel=False):
+    """Trip choices for the ten road guides, with a single tracked booking link on the hub."""
+    links = (
+        '<nav class="route-actions" aria-label="Plan this journey">'
+        '<a href="#%s">Travel options</a>'
+        '<a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">Compare stays</a>'
+        '<a href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Trip enquiry</a>'
+        '</nav>\n' % esc(mode_id))
+    if hotel:
+        booking = aeo.booking_cj_link("Trimbakeshwar", "distance-trimbak", "Search Trimbakeshwar hotels", cls="route-book")
+        links += '<div class="route-hotel">\n%s</div>\n' % booking
+    return links
+
 
 def distances():
     with open(os.path.join(DATA, "distances.json"), encoding="utf-8") as fh:

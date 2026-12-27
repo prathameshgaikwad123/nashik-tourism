@@ -369,7 +369,11 @@ def nav_html(page="/"):
 
     advertise_tile = "<a class=\"mm-tile mm-advertise\" href=\"/advertise/\"%(current)s><span class=\"mm-advertise-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m3 10 14-5v14L3 14zM7 15l2 5M20 9v6\"/></svg></span><span class=\"mm-advertise-copy\"><span class=\"mm-t\">Advertise with us</span><span class=\"mm-s\">Advertising &amp; brand partnerships</span></span><span class=\"mm-advertise-arrow\" aria-hidden=\"true\">&rarr;</span></a>" % {"current": ' aria-current="page"' if page == "/advertise/" else ""}
 
-    return countdown.strip_html("en") + """
+    strip = countdown.strip_html("en")
+    if page == "/kumbh-mela-2027/":
+        # Match the hub's editorial spelling without modifying the source calendar or other pages.
+        strip = strip.replace("Amrut Snan", "Amrit Snan")
+    return strip + """
 <nav class="nav solid" id="mainNav" aria-label="Primary">
   <div class="nav-inner">
     <a href="/" class="nav-logo">
