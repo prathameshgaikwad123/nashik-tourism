@@ -1528,3 +1528,116 @@ html.strip-off .kumbh-strip { display: none; }
   #mainNav .mega-more {margin-top:6px;padding:8px 4px 2px}
   #mainNav .nav-menu>li:last-child .dropdown {left:auto;right:0}
 }
+
+/* Godavari guide collection. Restrict these rules to the two collections.
+   The stay pages have dedicated layouts in journey.css. */
+html:has(link[rel="canonical"]:is([href^="https://nashiktourism.com/discover-nashik/"],[href^="https://nashiktourism.com/blog/"])) #main:not(:has(.river-links)) {
+  --guide-gutter: max(6vw, (100vw - 1160px) / 2);
+  --guide-line: #e6dacf;
+  --guide-paper: #fff1db;
+  --guide-fade: linear-gradient(90deg,#fff1db 0%,#fff1dbfa 37%,#fff1dbdc 54%,#fff1db00 76%);
+  background: var(--cream);
+
+  & > :is(.blog-hero,.hub-hero,.page-head,.article-hero,.page-hero,.dest-hero) {
+    padding: calc(var(--nav-h) + 26px) var(--guide-gutter) 40px;
+    background: var(--guide-fade),url(/godavari/ghats-1200.webp) right 53% / cover no-repeat,var(--guide-paper);
+    color: var(--ink);
+    text-align: left;
+    --on-dark-muted: var(--muted-strong);
+    --on-dark: var(--ink);
+    --accent-warm: var(--saffron-deep);
+  }
+  & > :is(.page-head,.article-hero,.page-hero,.dest-hero) > :is(.ph-inner,div:first-child,.dest-hero-inner),
+  & > :is(.blog-hero,.hub-hero) > * {
+    width: 58%; max-width: 665px; margin-inline: 0;
+  }
+  & h1 {
+    font-size: clamp(34px,3.55vw,54px); line-height: 1.08; letter-spacing: -.04em;
+    color: var(--title); text-wrap: balance; max-width: none; margin: 12px 0;
+  }
+  & :is(.hub-hero,.blog-hero) h1 {font-size:clamp(40px,4.2vw,64px)}
+  & :is(.ph-eyebrow,.dest-kicker) {
+    padding:0; border:none; background:none; color:#884019; font-size:15px; line-height:1.5; margin:0;
+  }
+  & :is(.ph-lede,.lede) {font-size:clamp(16px,1.3vw,18px); line-height:1.58; color:var(--ink); max-width:55ch}
+  & :is(.byline,.page-meta,.article-meta) {font-size:14px; line-height:1.7; color:var(--muted-strong); margin:16px 0 0}
+  & .byline a {color:var(--primary)}
+  & .page-head:has(.ph-bg) {background:var(--guide-paper)}
+  & .page-head:has(.ph-bg)::after {background:var(--guide-fade)}
+  & .dest-hero {min-height:0; background:var(--guide-paper)}
+  & .dest-hero::after {background:var(--guide-fade)}
+  & .dest-hero-img {left:auto; right:0; width:68%}
+  & .dest-nav {background:var(--cream); padding-inline:var(--guide-gutter); border-color:var(--guide-line)}
+  & .dest-nav a {font-size:15px; min-height:50px}
+  & .dest-nav a:is(.is-current,:hover) {background:#f9ebd7; color:var(--primary)}
+  & :is(.article-wrap,.dest-wrap) {
+    margin-inline:auto; max-width:1160px; width:88%; padding:36px 0 56px;
+    gap:clamp(24px,4vw,64px);
+  }
+  & :is(.article-body,.dest-body) > h2 {font-size:clamp(23px,2.2vw,32px); letter-spacing:-.03em; line-height:1.22; text-wrap:pretty}
+  & :is(.article-body,.dest-body) > p {font-size:clamp(16px,1.25vw,18px); line-height:1.78; max-width:76ch}
+  & .quick-answer {border:1px solid var(--guide-line); border-left:4px solid var(--primary); border-radius:16px; background:white}
+  & .quick-answer .qa-label {color:#884019}
+  & :is(.sidebar-card,.quick-facts,.faq-item,.dest-card,.gcard,.feature) {border-color:var(--guide-line); border-radius:18px}
+  & .toc-card {background:#fff2df}
+  & .toc-list a {line-height:1.5; text-underline-offset:4px}
+  & .art-hero img {border-radius:18px}
+  & .dest-card-body h2, & .gcard-body h3 {font-size:19px; line-height:1.3; letter-spacing:-.02em}
+  & .guide-group > h2 {font-size:clamp(24px,2.4vw,34px); color:var(--title); border-bottom:1px solid var(--guide-line)}
+  & .guide-bar {background:var(--cream)}
+  & #guide-query {font-size:16px; scroll-margin-top:calc(var(--nav-top) + 24px)}
+  & .guide-jumps {display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+  & .guide-jumps a {
+    display:inline-flex; align-items:center; min-height:46px; padding:10px 16px;
+    background:#fffbf3; border-radius:14px; border:1px solid #cbb29f;
+    font-weight:600; line-height:1.4; color:var(--primary); text-decoration:none;
+  }
+  & .guide-jumps a:first-child {background:var(--primary); color:white; border-color:transparent}
+  & .guide-jumps a:hover {background:var(--primary-dark); color:white}
+  & .places {padding:32px var(--guide-gutter)}
+  & .places-wrap {max-width:1160px}
+  & .places-wrap > :is(p,.quick-answer,.site-alert) {max-width:80ch}
+  & :is(.places h2,.places-list li,#places-h) {scroll-margin-top:calc(var(--nav-top) + 18px)}
+  & .places #places-top-h, & .places > .places-wrap > h2 {color:var(--title); font-size:clamp(25px,2.5vw,36px); letter-spacing:-.03em; line-height:1.2}
+  & .places-list {grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+  & .places-list > li {border-color:var(--guide-line); border-radius:20px; padding:24px}
+  & .places-list > li::before {
+    position:static; float:left; margin:0 12px 12px 0; width:32px; height:32px; background:#fae6cb; color:#773716;
+  }
+  & .places-list h3 {font-size:21px; letter-spacing:-.02em; line-height:1.45}
+  & .places-list h3 a {text-decoration:none}
+  & .places-list h3 a::after {content:" →"; color:var(--saffron-deep)}
+  & .places-list h3 a:hover {text-decoration:underline}
+  & .pl-tags {clear:both}
+  & .pl-tag {letter-spacing:normal; font-size:13px; font-weight:550}
+  & .pl-src {overflow-wrap:anywhere}
+  @media (max-width:960px) {
+    & :is(.article-wrap,.dest-wrap) {grid-template-columns:minmax(0,1fr)}
+    & .sidebar {position:static}
+    & .places-list {grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px) {
+    --guide-gutter:18px;
+    --guide-fade:linear-gradient(#fff1db calc(100% - 145px),transparent calc(100% - 90px));
+    & > :is(.blog-hero,.hub-hero,.page-head,.article-hero,.page-hero,.dest-hero) {
+      padding:calc(var(--nav-h) + 14px) var(--guide-gutter) 152px;
+      background:var(--guide-fade),url(/godavari/ghats-phone.webp) center bottom / 100% auto no-repeat,var(--guide-paper);
+    }
+    & > :is(.page-head,.article-hero,.page-hero,.dest-hero) > :is(.ph-inner,div:first-child,.dest-hero-inner),
+    & > :is(.blog-hero,.hub-hero) > * {width:100%}
+    & .dest-hero {background:var(--guide-paper); padding-bottom:215px}
+    & .dest-hero::after {background:linear-gradient(#fff1db calc(100% - 200px),transparent calc(100% - 138px))}
+    & .dest-hero-img {top:auto; bottom:0; height:212px; width:100%}
+    /* The sponsor-supplied artwork already follows the byline at full width. */
+    & .page-head:has(.ph-bg) {padding-bottom:22px}
+    & .page-head:has(.ph-bg)::after {background:linear-gradient(105deg,#fff1db 22%,#fff1dbea)}
+    & .page-head .ph-bg {object-position:right center}
+    & h1 {font-size:clamp(29px,7.7vw,38px); overflow-wrap:anywhere}
+    & :is(.hub-hero,.blog-hero) h1 {font-size:clamp(32px,8.5vw,42px)}
+    & .guide-jumps {margin-top:18px; gap:8px}
+    & .guide-jumps a {font-size:15px; padding:8px 12px}
+    & :is(.article-wrap,.dest-wrap) {width:calc(100% - 36px); padding-top:22px}
+    & .places-list > li {padding:18px}
+    & .places-list h3 {font-size:19px}
+  }
+}

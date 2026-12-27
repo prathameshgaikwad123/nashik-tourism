@@ -248,6 +248,17 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  { const c=await ctx(b); const p=await c.newPage();
    p.on('pageerror',e=>errs.push('discover: '+e.message));
    await p.goto(B+'/discover-nashik/',{waitUntil:'load'}); await p.waitForTimeout(600);
+   ok('each numbered place links to a guide', await p.evaluate(()=>{
+     const items=[...document.querySelectorAll('.places-list > li')];
+     return items.length>0 && items.every(item=>{
+       const link=item.querySelector('h3 a');
+       return link && link.origin===location.origin && link.pathname!==location.pathname;
+     });
+   }));
+   ok('Discover shortcuts point to existing sections', await p.evaluate(()=>{
+     const links=[...document.querySelectorAll('.guide-jumps a')];
+     return links.length===3 && links.every(a=>a.hash && document.getElementById(a.hash.slice(1)));
+   }));
    const visible=async()=>p.$$eval('[data-filter-items] [data-tags]',els=>els.filter(e=>!e.hidden).length);
    ok('all 6 shown initially', await visible()===6, 'got '+await visible());
    await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight)); await p.waitForTimeout(900);
@@ -297,6 +308,10 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  { const c=await ctx(b); const p=await c.newPage();
    p.on('pageerror',e=>errs.push('blog: '+e.message));
    await p.goto(B+'/blog/',{waitUntil:'load'}); await p.waitForTimeout(600);
+   ok('guide search shortcut targets the filter field',await p.evaluate(()=>{
+     const link=document.querySelector('.guide-jumps a[href="#guide-query"]');
+     return !!link && document.querySelector(link.hash)?.matches('input[data-filter-search]');
+   }));
    // Expected counts come from the source data, never hard-coded: every posts.json entry plus each live sponsored
    // post (build-blog.py lists those only here, in the Kumbh Mela group) is one card.
    const posts=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','nashiktourism','posts.json'),'utf8'));
