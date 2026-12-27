@@ -196,16 +196,13 @@ class HomepageHero(unittest.TestCase):
         self.assertRegex(self.hero, r'class="btn btn-primary" href="/kumbh-mela-2027/"')
         self.assertRegex(self.hero, r'class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/"')
 
-    def test_search_box_and_chips(self):
-        """The search box moved out of the Kumbh section into 'What are you looking for?', beside the questions it belongs with."""
+    def test_search_and_enquiry_are_together(self):
         start = self.h.index('<section class="home-sec home-ask"')
         ask = self.h[start:self.h.index("</section>", start)]
         self.assertIn('role="search" action="/search/"', ask)
         self.assertIn('name="q"', ask)
-        self.assertIn("/search/?q=Kumbh+accommodation", ask)
-        self.assertNotIn("Nashik airport", ask)
-        self.assertEqual(ask.count('<li><a href="/search/?q='), 4, "still four quick-chips")
-        self.assertEqual(ask.count('class="intent-tile"'), 8)
+        self.assertIn('href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry"', ask)
+        self.assertIn('href="/transport/"', ask)
 
     def test_hero_countdown_uses_the_data_date(self):
         want = countdown_date()

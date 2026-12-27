@@ -143,12 +143,12 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    p.on('pageerror',e=>errs.push('home images: '+e.message));
    await p.goto(B+'/',{waitUntil:'load'});
    for (const slug of ['igatpuri','sula-vineyards']) {
-     const selector='a.xcard[href="/discover-nashik/'+slug+'/"]';
+     const selector='a.pick[href="/discover-nashik/'+slug+'/"]';
      const img=p.locator(selector+' img');
      await img.scrollIntoViewIfNeeded();
      await img.evaluate(el=>el.decode());
      ok('homepage '+slug+' '+w+'px loads the supplied local image', await img.evaluate((el,s)=>el.naturalWidth>0 && new URL(el.currentSrc).origin===location.origin && new URL(el.currentSrc).pathname.startsWith('/img/hero/'+s+'-grid-'),slug));
-     ok('homepage '+slug+' '+w+'px illustration is disclosed', /Illustration/.test(await p.locator(selector+' .xtag').textContent()));
+     ok('homepage '+slug+' '+w+'px illustration is disclosed', /Illustrative images/.test(await p.locator('.river-end small').textContent()));
    }
    await c.close();
  }
@@ -187,20 +187,22 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
      }
    }
    const box=async sel=>p.locator(sel).boundingBox();
-   const order=['#hero','#explore','.home-hero','.home-now','.home-ask','.home-places','.plan-sec','.dur-sec','.home-guides','.about-sec','.split-sec','.trust-sec','.home-partnership'];
+   const order=['#hero','#explore','.home-hero','.home-now','.home-guides','.home-ask','.home-partnership'];
    const boxes=[]; for(const sel of order){ ok('homepage '+w+'px: exactly one '+sel,await p.locator(sel).count()===1); boxes.push(await box(sel)); }
    ok('homepage '+w+'px: sections follow one another in one flow, none overlapping',boxes.every((r,i)=>!i||r.y>=boxes[i-1].y+boxes[i-1].height-2));
-   const edge=await p.evaluate(()=>['#story','#dock','#explore','.home-now','.home-ask','.home-places','.home-guides'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().left)));
+   const edge=await p.evaluate(()=>['#story','#dock','#explore','.home-now','.home-ask','.home-guides'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().left)));
    ok('homepage '+w+'px: hero, trip tools and sections share one left edge',Math.max(...edge.slice(1))-Math.min(...edge.slice(1))<=2 && Math.abs(edge[0]-edge[1])<=(w>=1550?24:2),edge.join(','));
-   const cards=await p.locator('.home-places .xcard').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
-   ok('homepage '+w+'px: five destination cards in two rows (four on a phone)',cards.length===5 && new Set(cards.map(r=>Math.round(r.y))).size===(w<=740?4:2),cards.map(r=>Math.round(r.y)).join(','));
+   await p.locator('#categories button').first().evaluate(e=>e.click());
+   const places=await p.locator('#explore a[href^="/discover-nashik/"]').evaluateAll(els=>els.map(a=>a.pathname));
+   ok('homepage '+w+'px: five unique destinations and directory in one explorer',places.length===6 && new Set(places).size===6 && await p.locator('.home-places,.dur-sec').count()===0);
    ok('homepage '+w+'px: no overflow and search remains functional',await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && document.querySelector('.hh-form').getAttribute('action')==='/search/' && document.querySelector('#hh-q').name==='q'));
    ok('homepage '+w+'px: dynamic modules and editorial sections present',await p.locator('[data-countdown-module]').count()===1 && await p.locator('[data-weather]').count()===1 && await p.locator('#nt-phases').count()===1 && await p.locator('#up-h,#intent-h,#guides-h,#trust-h,#partnership-h').count()===5);
-   const fit = await p.locator('.home-places .xcard').evaluateAll(els=>els.map(e=>{
-     const card=e.getBoundingClientRect(), inside=n=>{const r=document.createRange();r.selectNodeContents(n);return [...r.getClientRects()].filter(x=>x.width>0).every(x=>x.left>=card.left && x.right<=card.right+1 && x.top>=card.top && x.bottom<=card.bottom+1);};
-     return inside(e.querySelector('h3')) && inside(e.querySelector('.xtag'));
-   }));
-   ok('homepage '+w+'px: titles and tags stay within their cards, including Trimbakeshwar', fit.every(Boolean));
+   const fit=await p.locator('#place-links a, #picks .pick').evaluateAll(els=>els.every(el=>el.scrollWidth<=el.clientWidth+1));
+   ok('homepage '+w+'px: destination names fit the explorer',fit);
+   const summary=p.locator('.planning-links summary').first();
+   await summary.evaluate(el=>el.click());
+   ok('homepage '+w+'px: transport available from trip planning',await p.locator('.planning-links a[href="/transport/"]').isVisible());
+   await summary.evaluate(el=>el.click());
    ok('homepage '+w+'px: one advertising panel, with both links',await p.locator('.home-partnership a[href="/advertise/"]').count()===1 && await p.locator('.home-partnership a[href="/advertise/#list-your-property"]').count()===1);
    ok('homepage '+w+'px: main actions are marigold on the plum panels and plum on paper',await p.evaluate(()=>{
      const bg=s=>getComputedStyle(document.querySelector(s)).backgroundColor, fg=s=>getComputedStyle(document.querySelector(s)).color;
@@ -238,7 +240,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.route('**/home-lang.json',r=>r.abort());
    await p.goto(B+'/',{waitUntil:'load'});
    await p.locator('#languages button[lang="hi"]').click(); await p.waitForTimeout(300);
-   ok('homepage: if the translations cannot load, the page stays usable in English',await p.locator('#intent-h').textContent()==='What are you looking for?' && await p.evaluate(()=>document.documentElement.lang)==='en');
+   ok('homepage: if the translations cannot load, the page stays usable in English',await p.locator('#intent-h').textContent()==='Plan your trip' && await p.evaluate(()=>document.documentElement.lang)==='en');
    await c.close(); }
 
  // ── Destination explorer
@@ -499,7 +501,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  // ── Shared editorial typography, casing and conversion CTA consistency.
  console.log('\nEDITORIAL UI POLISH /');
  const polishPages=[
-   ['/', ['.xtag','.home-places h3','.kc-title','.bmeta'], ['.hh-search button']],
+   ['/', ['#place-links a','.home-now-h','.kc-title','.bmeta'], ['.hh-search button']],
    ['/blog/', ['.gmeta','.rlink','.chip'], []],
    ['/discover-nashik/', ['.dest-card .dc-kicker','.dest-card .rlink','.qa-label'], []],
    ['/kumbh-mela-2027/', ['.ph-eyebrow','.answer .a-q','.kc-title'], ['#main .btn-primary']],

@@ -73,7 +73,7 @@
 }
 .nt-river .button:hover { background: #76378c; transform: translateY(-2px); }
 /* Without home.js these controls do nothing, so they are not shown. */
-#nt-river:not(.interactive) :is(#categories, #itineraries, #phoneAsk) { display: none; }
+#nt-river:not(.interactive) :is(#categories, #itineraries) { display: none; }
 
 /* ── Header controls: language switch, saved-places count ──────────────── */
 #nt-controls:not([hidden]) { display: flex; align-items: center; background: transparent; }
@@ -243,7 +243,6 @@
 #dock a:hover i { transform: translateY(-2px) rotate(-6deg); }
 #dock a:hover > svg { transform: translate(2px, -2px) rotate(-45deg); }
 /* Phones only: the planner button under the dock. */
-.nt-river #phoneAsk { display: none; }
 
 /* ── Explore: heading, category tabs, picks ────────────────────────────── */
 .nt-river :is(.head, .river-end) {
@@ -330,8 +329,6 @@
 .nt-river .circle svg { transform: rotate(-45deg); }
 .nt-river .pick:hover .circle { background: #fff; color: #321b40; }
 .nt-river .river-end { padding: 28px 0 42px; }
-.nt-river #help { display: flex; align-items: center; gap: 8px; color: var(--plum); font-weight: bold; }
-.nt-river #help:hover { color: var(--rust); }
 
 /* ── Saving a place (the round button is shared with the dialog's close) ─ */
 .nt-river :is(.save, #close) {
@@ -519,7 +516,6 @@ body:has(#plan[open]) { overflow: hidden; }
   #dock i svg { width: 22px; height: 22px; }
   #dock strong { font-size: 15px; }
   #dock small { font-size: 12px; }
-  .nt-river #phoneAsk { display: flex; width: 100%; margin: 12px auto 0; border-radius: 12px; }
 
   .nt-river :is(.head, .river-end) { flex-direction: column; align-items: start; }
   .nt-river .head { gap: 8px; margin: 32px 0 15px; }
@@ -529,7 +525,6 @@ body:has(#plan[open]) { overflow: hidden; }
   #picks { grid-template-columns: 1fr; gap: 17px; }
   .nt-river .pick { aspect-ratio: 1.44; padding: 20px 59px 20px 19px; }
   .nt-river .river-end { padding-bottom: 24px; }
-  .nt-river #help { display: none; }
 
   #plan #planTitle { font-size: 27px; }
   #plan .more { min-height: 40px; margin-block: -9px; }

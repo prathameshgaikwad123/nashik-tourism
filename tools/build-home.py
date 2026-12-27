@@ -7,11 +7,9 @@ Generate the homepage (index.html): one flow in the Godavari theme.
     NASHIK — LIVE band            <- only during the live Kumbh phase (data-driven)
     Kumbh Mela                    <- the ONE Kumbh section: guide, countdown, and the dates while the phase calls for them
     Nashik now                    <- live verified updates, next event, weather, each with a timestamp
-    What are you looking for?     <- search box, then eight real questions with how well we can answer each
-    Places to visit
-    Plan your trip / how long
-    Latest guides                 <- generated from posts.json
-    About Nashik / the river / trust / advertising
+    Travel guides                 <- latest three guides from posts.json
+    Plan your trip                <- search, enquiry, travel questions and sources
+    Partnerships
     Footer
 
 Each subject appears once: tools/tests/test_home_layout.py fails if a second Kumbh, places, updates or advertising
@@ -24,7 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
-from nt import aeo, content, countdown, lifecycle, pagekit, render, statuslang  # noqa: E402
+from nt import aeo, content, countdown, lifecycle, pagekit, render, statuslang, store  # noqa: E402
 from nt.paths import ROOT, SITE  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,29 +37,27 @@ def tpl(name):
         return fh.read()
 
 
-def status_line(fid, facts):
-    f = facts[fid]
-    return statuslang.label(f["status"], f.get("verifiedAt"))
-
-
-def intent_tiles(facts):
-    tiles = [
-        ("Trimbakeshwar timings?", "See what we know, and how sure we are.", "/discover-nashik/trimbakeshwar/#quick-facts"),
-        ("How do I reach Nashik?", "Air, train, bus and road, with official sources.", "/transport/"),
-        ("When are the Kumbh dates?", "First Amrut Snan: " + status_line("kumbh.snan.1", facts) + ".", "/kumbh-mela-2027/#dates"),
-        ("Do I need a Kumbh pass?", "General-visitor pass: " + status_line("kumbh.pass.general", facts) + ".", "/kumbh-mela-2027/#passes"),
-        ("Kumbh parking and roads?", "Parking plan: " + status_line("kumbh.parking.plan", facts) + ".", "/kumbh-mela-2027/#parking-roads"),
-        ("Where should I stay?", "Areas and options, and how to book.", "/blog/where-to-stay-nashik-kumbh-mela/"),
-        ("Is it accessible?", "Access status of each place, honestly marked.", "/accessible-nashik/"),
-        ("What&rsquo;s on?", "Events, each with its source.", "/events/"),
-    ]
-    return "".join('<li><a class="intent-tile" href="%s"><span class="it-q">%s</span><span class="it-a">%s</span></a></li>' % (h, q, a) for q, a, h in tiles)
+def notice(u):
+    """Keep the source, status and expiry visible to the site's lifecycle code."""
+    return """<article class="update-card" id="u-%(id)s" data-status="%(status)s"%(expiry)s>
+      <div class="uc-top">%(badge)s<span>Last checked</span> %(checked)s</div>
+      <h4 class="uc-title"><a href="%(url)s">%(title)s</a></h4>
+      <details><summary>Details and source</summary>
+        <p class="uc-summary">%(summary)s</p>
+        <p><span>Source</span> &middot; %(source)s</p>
+      </details>
+    </article>""" % {
+        "id": render.esc(u["id"]), "status": render.effective_status(u),
+        "expiry": (' data-expires="%s"' % render.esc(store.parse_dt(u["expiresAt"], end_of_day=True).isoformat())) if u.get("expiresAt") else "",
+        "badge": render.update_badge(render.effective_status(u)), "checked": render.time_tag(u.get("lastCheckedAt")),
+        "url": render.update_url(u), "title": render.esc(u["title"]), "summary": render.esc(u["summary"]),
+        "source": render.ext_link(u["sourceUrl"], render.esc(u["sourceName"]), item=u["id"]) if u.get("sourceUrl") else render.esc(u["sourceName"])}
 
 
 def now_section():
     """Live verified updates (never an empty box: the archive is offered instead) beside the next event and the weather."""
     ups = content.live_updates(limit=3)
-    lst = ('<div class="update-list">%s</div>' % "".join(render.update_card(u, tag="h4", compact=True) for u in ups)) if ups else \
+    lst = ('<div class="update-list">%s</div>' % "".join(notice(u) for u in ups)) if ups else \
         '<div class="empty-state"><h4>No live updates right now</h4><p>We publish an update only after an editor checks its source. See the <a href="/updates/archive/">archive</a> or <a href="/sources/">where to check for yourself</a>.</p></div>'
     upcoming, _ = content.events()
     nxt = upcoming[0] if upcoming else None
@@ -79,7 +75,7 @@ def now_section():
         <div data-weather="compact" aria-live="polite"><p class="nc-sub">Loading the weather. Official forecasts: <a class="nc-link" href="https://mausam.imd.gov.in/" rel="noopener noreferrer">IMD</a>.</p></div></div>"""
     return """<section class="home-sec home-now" aria-labelledby="now-h">
   <h2 class="section-title" id="now-h">Nashik now</h2>
-  <p class="section-sub">What is happening, with the time each item was last checked.</p>
+
   <div class="home-now-grid">
     <div>
       <h3 class="home-now-h" id="up-h">Latest updates</h3>
@@ -128,13 +124,12 @@ def main():
     kumbh = """<section class="home-sec home-hero" aria-labelledby="home-kumbh-heading">
   <div class="home-kumbh-card">
     <div>
-      <h2 id="home-kumbh-heading" data-t="kumbh-heading">The <em>Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</em>: what you need to know, right now.</h2>
-      <p class="hh-sub">Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela &mdash; and Nashik beyond it. Every fact with its source and the date we last checked it.</p>
+      <h2 id="home-kumbh-heading" data-t="kumbh-heading">Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</h2>
       <p class="hh-cta"><a class="btn btn-primary" href="/kumbh-mela-2027/">%(book)sKumbh Mela 2027 guide</a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/">%(pin)sNashik to Trimbakeshwar distance</a></p>
     </div>
     %(count)s
     %(dates)s
-    <p class="kc-note">%(marked)s Check with the official authority before travelling.</p>
+    <details class="date-source"><summary>Dates and sources</summary><p class="kc-note">Every fact with its source and the date we last checked it.</p><p class="kc-note">%(marked)s Check with the official authority before travelling.</p></details>
     <p class="kc-links"><a href="/kumbh-mela-2027/#dates">What is confirmed, and what is not</a><a href="/kumbh-mela-2027/live-updates/">Live updates</a><a href="/kumbh-mela-2027/#passes">Passes: what is known</a></p>
   </div>
 </section>""" % {"count": countdown.module_html("en"), "dates": k_dates, "marked": statuslang.dates_card_sentence(), "book": book, "pin": pin}
@@ -143,9 +138,12 @@ def main():
     kb.loader.exec_module(bk)
     live_band = bk.live_band(prof)
 
+    trust = tpl("trust.html")
+    trust = trust.replace("@@KUMBH_PLANS@@", statuslang.plans_clause())
     intent = """<section class="home-sec home-ask" aria-labelledby="intent-h">
-    <h2 class="section-title" id="intent-h">What are you looking for?</h2>
-    <p class="section-sub">Search the whole guide, or start with the questions people ask first. Each one says how well we can answer it today.</p>
+  <div class="planning-intro">
+    <h2 class="section-title" id="intent-h">Plan your trip</h2>
+    <a class="home-more" href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Trip enquiry <span aria-hidden="true">&rarr;</span></a>
     <form class="hh-form" role="search" action="/search/" method="get">
       <label class="sr-only" for="hh-q">What are you looking for in Nashik?</label>
       <div class="hh-search">
@@ -153,14 +151,19 @@ def main():
         <button type="submit" aria-label="Search">%s<span class="hh-btn-label">Search</span></button>
       </div>
     </form>
-    <ul class="hh-try" aria-label="Popular searches">
-      <li><a href="/search/?q=Trimbakeshwar+timing">Trimbakeshwar timing</a></li>
-      <li><a href="/search/?q=Kumbh+parking">Kumbh parking</a></li>
-      <li><a href="/search/?q=Kumbh+accommodation">Kumbh accommodation</a></li>
-      <li><a href="/search/?q=Kumbh+2027+dates">Kumbh 2027 dates</a></li>
-    </ul>
-    <ul class="intent-grid">%s</ul>
-</section>""" % (chrome.SEARCH_ICON, intent_tiles(facts))
+  </div>
+  <div class="planning-links">
+    <details><summary>Getting around Nashik</summary>
+      <a href="/transport/">Transport hub</a>
+      <a href="/discover-nashik/trimbakeshwar/#quick-facts">Trimbakeshwar timings?</a>
+      <a href="/accessible-nashik/">Accessible Nashik</a>
+      <a href="/events/">Events</a>
+    </details>
+    <details><summary>Travel questions</summary>%s</details>
+    <details><summary>What is Nashik known for?</summary>%s%s</details>
+    <details><summary id="trust-h">Why trust this guide</summary>%s</details>
+  </div>
+</section>""" % (chrome.SEARCH_ICON, tpl("plan.html"), tpl("about.html"), tpl("split.html"), trust)
 
     guides_hdr = """<section class="home-sec home-guides" aria-labelledby="guides-h">
   <div class="home-head">
@@ -175,15 +178,9 @@ def main():
 </section>
 """ % (GUIDES_BEGIN, guides_cards(), GUIDES_END)
 
-    trust = tpl("trust.html")
-    trust = trust.replace("@@KUMBH_PLANS@@", statuslang.plans_clause())
-    trust = trust.replace("</section>", """  <p class="trust-more"><a href="/editorial-policy/">How we verify what we publish</a> &middot; <a href="/sources/">Our sources</a> &middot; <a href="/disclaimer/">Disclaimer</a></p>
-</section>""", 1)
-
     body = "\n".join([
-        live_band, tpl("godavari.html"), '<p class="home-sec home-lang-note" id="langNote" hidden></p>', kumbh, now_section(), intent, tpl("explore.html"),
-        tpl("plan.html"), tpl("dur.html"), guides_hdr, k_reduced,
-        tpl("about.html"), tpl("split.html"), trust, tpl("partnership.html"),
+        live_band, tpl("godavari.html"), '<p class="home-sec home-lang-note" id="langNote" hidden></p>', kumbh, k_reduced,
+        now_section(), guides_hdr, intent, tpl("partnership.html"),
         '<script type="application/json" id="nt-phases">%s</script>' % json.dumps(lifecycle.client_payload()).replace("</", "<\\/"),
         '<script src="/now.js" defer></script>'])
 
