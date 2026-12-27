@@ -451,7 +451,7 @@ def hub():
     body = (head + live_band(prof) + '\n<nav class="sec-nav" aria-label="On this page" data-section-nav><ul>%s</ul></nav>\n' % nav
             + answer + dates + hotel + guide_panel(stay) + map_block
             + '<div class="hub-heading"><h2>Plan your visit</h2><a href="/kumbh-mela-2027/live-updates/">Live updates &rarr;</a></div>'
-            + "".join(guide_panel(part) for part in (locations, getting, passes, parking, access, tips, pack, guides))
+            + "".join(guide_panel(part) for part in (locations, getting, passes, parking, access, tips, guides)) + pack
             + safety + guide_panel(latest) + guide_panel(glance) + guide_panel(quick) + guide_panel(figures)
             + faqs + signup + '<section class="sec hub-credit"><div class="inner">%s%s</div></section>\n' % (credentials, verify)
             + phase_json())
