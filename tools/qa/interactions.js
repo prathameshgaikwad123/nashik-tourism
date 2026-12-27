@@ -575,6 +575,15 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  }
 
  // ── Keyboard: skip link is first, focus is visible
+ { const c=await ctx(b,390,844,true); const p=await c.newPage();
+   await p.goto(B+'/kumbh-mela-2027/#parking-roads',{waitUntil:'load'});
+   ok('Kumbh search links open parking',await p.locator('#parking-roads details.hub-panel[open]').count()===1);
+   ok('four bathing dates visible without expanding sources',await p.locator('.bath-days time:visible').count()===4);
+   await p.goto(B+'/kumbh-mela-2027/#where-to-stay');
+   await p.waitForSelector('#stay details.hub-panel[open]',{timeout:3000});
+   ok('legacy stay link opens stay guide',await p.locator('#stay details.hub-panel').evaluate(el=>el.open));
+   await c.close(); }
+
  console.log('\nKEYBOARD');
  { const c=await ctx(b,1280,900); const p=await c.newPage();
    await p.goto(B+'/kumbh-mela-2027/',{waitUntil:'load'}); await p.waitForTimeout(300);

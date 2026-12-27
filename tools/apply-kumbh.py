@@ -105,6 +105,9 @@ def apply(html, path):
     html, n = re.subn(r'<main id="main"(?: class="[^"]*")?>', '<main id="main" class="kumbh-theme">', html, count=1)
     if n != 1:
         raise SystemExit("ERROR: %s has no <main id=\"main\">" % path)
+    if path == "/kumbh-mela-2027/" and "<!-- HUB-PHOTOS -->" in html:
+        html = html.replace("<!-- HUB-PHOTOS -->", "<!-- HUB-PHOTOS -->" + band_html(lang), 1)
+        return attach(html, cd_html(lang), path)
     extra = (cd_html(lang) if path in HUBS else "") + ("" if path in NO_BAND else band_html(lang))
     return attach(html, extra, path) if extra else html
 

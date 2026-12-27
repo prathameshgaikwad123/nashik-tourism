@@ -1,0 +1,111 @@
+/* English Kumbh hub only. Keep the shared header, fonts and colour tokens. */
+#main {--hub: min(88vw, 1160px); --line: #e8ddd5; background:var(--cream)}
+#main :is(.ph-inner,.kcd-inner,.sec-nav ul,.sec>.inner,.hub-heading) {width:var(--hub);max-width:none;margin-inline:auto}
+#main :is(.page-head,.sec,.kumbh-countdown) {padding-inline:0}
+#main .page-head {background:linear-gradient(90deg,#fff2db 0%,#fff1ddf5 34%,#fff1ddd9 48%,#fff1dd00 66%),url(/godavari/ghats-1200.webp) right 55% / cover no-repeat,#fff1dd;padding-top:calc(var(--nav-h) + 26px);padding-bottom:48px}
+#main .ph-eyebrow {background:none;border:none;color:#8b411a;padding:0;text-transform:none;font-size:15px;margin:8px 0 10px}
+#main .page-head h1 {max-width:16ch;letter-spacing:-.045em;line-height:1.04;font-size:clamp(40px,4.5vw,68px);text-wrap:balance}
+#main .ph-lede {max-width:39ch;font-size:18px;line-height:1.5;color:var(--ink)}
+#main .booking-stay-jump {display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#main .booking-stay-jump .btn {border-radius:14px;padding:12px 22px}
+.hub-langs {margin-top:14px;font-weight:550;color:var(--primary)}
+.hub-langs a {display:inline-flex;align-items:center;min-height:36px;padding:0 8px;text-decoration:underline;text-underline-offset:4px}
+.hub-langs a:first-child {padding-left:0}
+#main .kumbh-countdown {background:var(--primary-dark);padding-block:14px}
+#main .kc-count {display:flex;gap:12px 24px;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:0}
+#main .kc-count :is(.kc-title,.kc-meta,.kc-none,.kc-src) {color:white;line-height:1.35;font-size:15px}
+#main .kc-count .kc-num {color:var(--accent-warm);font-size:32px;white-space:nowrap;letter-spacing:-.035em}
+#main .kc-lead {display:none}
+#main .sec-nav {background:var(--cream);border-bottom:1px solid var(--line);padding-inline:0}
+#main .sec-nav a {font-size:15px;padding:8px 16px}
+#main .sec-nav .is-current {background:#f8eddc}
+#main .aff-disclosure {width:var(--hub);max-width:none;margin:16px auto 0;font-size:14px}
+#main .sec {padding-block:22px;background:transparent}
+#main .k-answer {padding-bottom:0}
+#main .quick-answer {margin:0;padding:18px 24px;border:1px solid var(--line);background:#fff;border-radius:18px;max-width:none}
+#main .qa-text {max-width:none;line-height:1.55}
+#main .k-sec h2,.hub-heading h2 {font:650 clamp(26px,3vw,38px)/1.15 var(--font-display);letter-spacing:-.04em;color:var(--title)}
+#main .bath-days {list-style:none;margin:20px 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bath-days li {display:flex;flex-direction:column;align-items:start;padding:22px 18px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);gap:6px;min-width:0}
+.bath-days li:nth-child(-n+2) {background:#fff2dc;border-color:#eed8b8}
+.bath-days li>span:first-child {font-size:14px;font-weight:600;color:#884415}
+.bath-days time {font-size:clamp(22px,2.1vw,32px);letter-spacing:-.045em;line-height:1.2;color:var(--primary);font-weight:650}
+.bath-days strong {font-size:15px;font-weight:500;margin-bottom:10px;line-height:1.35}
+.bath-days .st {margin-top:auto;white-space:normal}
+#main :is(.hub-panel,.hub-sources)>summary {display:flex;gap:14px;justify-content:space-between;align-items:center;color:var(--primary);cursor:pointer;font-weight:600;list-style:none;padding:16px 0;min-height:50px}
+#main :is(.hub-panel,.hub-sources)>summary::-webkit-details-marker {display:none}
+#main :is(.hub-panel,.hub-sources)>summary:after {content:"+";font-weight:450;font-size:23px;line-height:1;width:34px;height:34px;border-radius:50%;display:grid;place-content:center;background:#f6ebdf;flex:none}
+#main :is(.hub-panel,.hub-sources)[open]>summary:after {content:"−";background:var(--primary);color:#fff}
+#main .hub-sources {border-block:1px solid var(--line)}
+#main .hub-sources[open] {padding-bottom:16px}
+#main #dates>.inner>.prose {font-size:14px;max-width:78ch}
+#main :is(.hub-panel,.hub-sources) summary:hover {text-decoration:underline;text-underline-offset:4px}
+#main .k-sec:has(.hub-panel) {padding-block:0}
+#main .hub-panel {border-bottom:1px solid var(--line)}
+#main .hub-panel[open] {padding-bottom:22px}
+#main .hub-panel summary h2 {margin:0;font-size:clamp(18px,1.8vw,22px);font-weight:550;letter-spacing:-.02em}
+#main .hub-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:26px 0 16px;border-bottom:1px solid var(--line)}
+.hub-heading a,.stay-tools a {color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#main .hub-stays {padding:10px 0 6px}
+#main #find-a-stay {margin:0;border:1px solid var(--line);border-radius:24px 24px 0 0;background:white;scroll-margin-top:calc(var(--nav-top) + 66px)}
+#main .booking-stay-title {font-size:clamp(27px,3vw,37px);font-weight:650;letter-spacing:-.04em}
+#main .booking-stay-description {font-size:16px;line-height:1.55}
+#main .booking-stay-button {border-radius:12px;min-height:52px}
+#main .stay-help {padding:24px 30px;display:flex;gap:18px;justify-content:space-between;align-items:center;background:#faebd7;border-radius:0 0 24px 24px}
+#main .stay-help h2 {font-size:23px;margin:0 0 6px;letter-spacing:-.025em}
+.stay-help p {font-size:15px;line-height:1.5}
+.stay-help .btn {flex:none}
+.stay-tools {display:flex;flex-wrap:wrap;gap:6px 28px;margin:12px 0}
+.stay-tools a {display:flex;align-items:center;min-height:42px}
+#main #map {padding-top:38px}
+#main #map>.inner {display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:14px 32px;align-items:center;background:#f8eedf;border-radius:24px;overflow:hidden}
+#main #map .k-map {grid-row:1/4;grid-column:1;margin:0;align-self:stretch}
+#main #map img {height:100%;object-fit:cover;border-radius:0}
+#main #map h2 {margin:0 22px 0 0;align-self:end;padding-top:24px}
+#main #map p {margin:0 26px 0 0;align-self:start}
+#main #map p:last-child {padding-bottom:24px}
+#main .kumbh-band {padding:12px 0;background:none}
+#main .hub-credit {padding-bottom:32px}
+#main .hub-credit .byline {margin-bottom:18px}
+#main .signup-block h2 {color:#fff}
+#main .k-sec[id],#main .anchor-alias {scroll-margin-top:calc(var(--nav-top) + 70px)}
+#main .hub-credit .ph-stamp {color:var(--muted-strong)}
+#main #safety,#main #faqs {padding-block:34px}
+@media(max-width:999px){
+ #main {--hub:92vw}
+ #main .page-head {background-position:65% center}
+ #main .bath-days {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .kc-count {display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+ #main .kc-num {grid-row:1/3;grid-column:1}
+ #main .kc-count .kc-status {grid-column:2}
+ #main .kc-count .kc-title {grid-column:2}
+ #main #map>.inner {gap:14px}
+}
+@media(max-width:740px){
+ #main {--hub:calc(100vw - 36px)}
+ #main .page-head {background:linear-gradient(180deg,#fff1db 0%,#fff1db00 32%) bottom / 100% 195px no-repeat,url(/godavari/ghats-phone.webp) center bottom / cover no-repeat,#fff1db;background-position:center bottom,center bottom;background-size:100% 195px,100% auto;padding-bottom:182px;padding-top:calc(var(--nav-h) + 12px);position:relative;isolation:isolate}
+ #main .page-head:before {content:"";position:absolute;inset:0;background:linear-gradient(#fff1db calc(100% - 180px),transparent calc(100% - 130px));z-index:-1}
+ #main .page-head h1 {font-size:clamp(32px,8vw,44px);max-width:20ch;line-height:1.07}
+ #main .page-head .ph-lede {font-size:16px}
+ #main .ph-eyebrow {margin-top:0}
+ #main .booking-stay-jump {gap:8px;margin-top:15px}
+ #main .booking-stay-jump .btn {padding:10px 13px;font-size:14px}
+ #main .kc-count .kc-num {font-size:26px}
+ #main .kc-count :is(.kc-title,.kc-meta) {font-size:13px}
+ #main .kc-count .kc-status {font-size:12px}
+ #main .sec-nav ul {width:max-content;padding-inline:10px}
+ #main .sec-nav a {font-size:14px;padding-inline:12px}
+ #main .quick-answer {padding:16px;font-size:15px}
+ #main .bath-days {gap:9px}
+ .bath-days li {padding:14px 10px}
+ .bath-days li>span:first-child,.bath-days strong {font-size:13px;overflow-wrap:anywhere}
+ .bath-days .st {font-size:11px;padding:4px 6px}
+ .bath-days time {font-size:clamp(17px,5vw,22px)}
+ #main .stay-help {display:grid;padding:18px}
+ #main .stay-help h2 {font-size:20px}
+ #main .stay-tools {display:grid;gap:0}
+ #main #map>.inner {display:block;padding-bottom:16px}
+ #main #map .k-map {display:block}
+ #main #map :is(h2,p) {padding:0 18px;margin:16px 0 0}
+ #main #map h2 {font-size:25px}
+}

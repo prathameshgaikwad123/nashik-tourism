@@ -18,6 +18,7 @@ corrections log on /editorial-policy/.
 """
 import datetime as dt
 import os
+from datetime import date
 import re
 import sys
 
@@ -184,6 +185,32 @@ def parva_counts():
     return "%d entries for Ramtirth and %d for Kushavarta Tirth" % (st["n"], st["t"])
 
 
+def bathing_calendar(facts):
+    """Four visit choices, from the same records used by the source table."""
+    days = []
+    for fid, label, site in (
+        ("kumbh.snan.1", "First bath", "Both sites"),
+        ("kumbh.snan.2", "Second bath", "Both sites"),
+        ("kumbh.snan.3.nashik", "Third bath", "Ramkund, Nashik"),
+        ("kumbh.snan.3.trimbak", "Third bath", "Kushavarta, Trimbakeshwar"),
+    ):
+        fact = facts[fid]
+        day = date.fromisoformat(fact["value"])
+        days.append('<li><span>%s &middot; %s</span><time datetime="%s">%d %s %d</time>'
+                    '<strong>%s</strong>%s</li>' % (label, day.strftime("%a"), day.isoformat(),
+                    day.day, day.strftime("%b"), day.year, site, render.fact_badge(fact["status"], fact.get("verifiedAt"))))
+    return '<ol class="bath-days">%s</ol>' % "".join(days)
+
+
+def guide_panel(section):
+    """Retain the original section anchors and content inside native disclosures."""
+    match = re.search(r"<h2[^>]*>.*?</h2>", section, re.S)
+    if not match or not section.endswith("</div></section>"):
+        raise ValueError("Expected a hub section with a heading")
+    return (section[:match.start()] + '<details class="hub-panel"><summary>' + match.group()
+            + '</summary>' + section[match.end():-len("</div></section>")] + '</details></div></section>')
+
+
 def hub():
     facts = render.facts_index()
     prof = lifecycle.profile()
@@ -194,26 +221,29 @@ def hub():
     # The page's own "last updated" also moves when its wording or layout changes (data/changelog.json), as in sitemap.xml.
     modified = max([(stamp or HUB_PUBLISHED)[:10]] + [e["date"] for e in store.load("changelog")["entries"] if e["path"].split("#")[0] == "/kumbh-mela-2027/"])
     nav = "".join('<li><a href="#%s">%s</a></li>' % (i, l) for i, l in [
-        ("dates", "Dates"), ("at-a-glance", "At a glance"), ("map", "Map"), ("quick-answers", "Quick answers"), ("locations", "Locations"), ("getting-here", "Getting here"),
-        ("passes", "Passes"), ("parking-roads", "Parking &amp; roads"), ("stay", "Stay"), ("safety", "Safety"), ("tips", "Tips"),
-        ("accessibility", "Access"), ("guides", "Guides"), ("what-to-pack", "Packing"), ("figures", "Figures"), ("faqs", "FAQs")])
+        ("dates", "Bathing dates"), ("find-a-stay", "Hotels"), ("map", "Map"),
+        ("getting-here", "Travel"), ("passes", "Passes"), ("parking-roads", "Parking"),
+        ("safety", "Safety"), ("faqs", "FAQs")])
 
     head = pagekit.page_head(
         "Nashik Kumbh Mela 2027: <em>Amrit Snan</em> Dates and Travel Guide",
-        statuslang.hub_lede(),
-        crumbs=[("Home", "/"), ("Kumbh Mela 2027", None)], eyebrow="Kumbh hub",
-        extra='<p class="ph-stamp"><span>Facts last checked: <strong>%s</strong></span><span>Phase: <strong>%s</strong></span></p>' % (
-            render.esc(render.fmt_date(stamp) if stamp else "not recorded"), render.esc(prof["label"]))
-        + aeo.byline(modified, None, HUB_PUBLISHED)
-        + '<p class="booking-stay-jump"><a class="btn btn-gold" href="#find-a-stay">Find hotels for Kumbh 2027</a></p>')
+        "Plan your Simhastha Kumbh Mela (" + statuslang.DEVANAGARI + ") visit around your bathing date and ghat.",
+        crumbs=[("Home", "/"), ("Kumbh Mela 2027", None)], eyebrow="Nashik & Trimbakeshwar",
+        extra='<p class="booking-stay-jump"><a class="btn btn-gold" href="#find-a-stay">Find hotels</a>'
+        '<a class="btn btn-primary" href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Plan my trip &rarr;</a></p>'
+        '<p class="hub-langs"><a lang="hi" href="/hi/kumbh-mela-2027/">हिन्दी</a> &middot; '
+        '<a lang="mr" href="/mr/kumbhmela-2027/">मराठी</a></p>')
 
+    credentials = '<p class="ph-stamp"><span>Facts last checked: <strong>%s</strong></span><span>Phase: <strong>%s</strong></span></p>' % (
+        render.esc(render.fmt_date(stamp) if stamp else "not recorded"), render.esc(prof["label"]))
+    credentials += aeo.byline(modified, None, HUB_PUBLISHED)
     answer = '<section class="sec k-sec k-answer" aria-label="Quick answer"><div class="inner">%s</div></section>' % aeo.quick_answer(QUICK_ANSWER)
     glance = """<section class="sec k-sec" id="at-a-glance" aria-labelledby="h-glance"><div class="inner">
-  %(booking)s
+  <h2 id="h-glance">The Kumbh at a glance</h2>
+  <p class="prose">%(lede)s</p>
   <div class="status-notice" role="note"><p class="sn-title">What is confirmed, and what is not</p>
   <p>%(notice)s Other figures, such as attendance and spending, have not been verified. Items marked <strong>Reported</strong> come from credible reporting or an official page we have located but not yet re-read; items marked <strong>Sources differ</strong> show every figure with what it counts. The Authority&rsquo;s own announcements are the source of truth &mdash; see <a href="/sources/">our sources</a>.</p></div>
-  <h2 id="h-glance">The Kumbh at a glance</h2>
-  <p class="sec-sub">Short answers first; the detail follows.</p>
+
   <div class="glance">
     <div class="answer"><p class="a-q">What is it?</p><p>The Simhastha Kumbh Mela, one of the four Kumbh Melas held in rotation in India, held at Nashik and Trimbakeshwar on the Godavari when Jupiter is in Leo.</p></div>
     <div class="answer"><p class="a-q">Where is it?</p><p>Ramkund in Nashik city (Panchavati) and Kushavarta Tirtha at Trimbakeshwar, %(dist)s &mdash; <a href="#locations">the two locations</a>.</p></div>
@@ -227,17 +257,28 @@ def hub():
         "open": render.fact_inline("kumbh.mela.opening", facts, flag=False),
         "close": render.fact_inline("kumbh.mela.closing", facts, flag=False),
         "notice": statuslang.hub_notice(),
-        "booking": aeo.booking_stay_card(
-            "Find your stay for Kumbh 2027",
-            "Compare hotels, room prices and availability on Booking.com. Choose the area where you plan to stay.",
-            [("Nashik", "kumbh-hub-nashik", "Search Nashik hotels"),
-             ("Trimbakeshwar", "kumbh-hub-trimbak", "Search Trimbakeshwar hotels")],
-            anchor="find-a-stay"),
+        "lede": statuslang.hub_lede(),
         "recent": (('<a href="/updates/#u-%s">%s</a> (%s).' % (render.esc(kumbh_live[0]["id"]), render.esc(kumbh_live[0]["title"]), render.esc(render.fmt_date(kumbh_live[0]["publishedAt"], short=True))))
                    if kumbh_live else "Nothing new is published. See <a href=\"/kumbh-mela-2027/live-updates/\">live updates</a>.")}
 
+    booking = aeo.booking_stay_card(
+        "Stay near your bathing ghat",
+        "Choose Nashik for Ramkund or Trimbakeshwar for Kushavarta. The two sites are about 30–31 km apart by road. Compare rates and availability on Booking.com.",
+        [("Nashik", "kumbh-hub-nashik", "Search Nashik hotels"),
+         ("Trimbakeshwar", "kumbh-hub-trimbak", "Search Trimbakeshwar hotels")],
+        anchor="find-a-stay")
+    hotel = """<section class="sec k-sec hub-stays" aria-label="Hotels and trip enquiries"><div class="inner">
+      %s
+      <div class="stay-help"><div><h2>Travelling with family or a group?</h2>
+      <p>Share your dates, group size and budget. This is an enquiry, not a reservation.</p></div>
+      <a class="btn btn-primary" href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Send a trip enquiry &rarr;</a></div>
+      <div class="stay-tools"><a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">Compare stay areas</a>
+      <a href="/kumbh-mela-2027/plan-my-trip/#trip-budget">Estimate trip budget</a>
+      <a href="/blog/dharamshalas-ashrams-nashik-kumbh-2027/">Dharamshalas &amp; ashrams</a></div>
+    </div></section>""" % booking
+
     map_block = """<section class="sec sec-alt k-sec" id="map" aria-labelledby="h-map"><div class="inner">
-  <h2 id="h-map">See it all on one map</h2>
+  <h2 id="h-map">Explore the Kumbh map</h2>
   <p class="prose">We painted Nashik, Trimbakeshwar and the whole district as one map. Find the ghats and temples, see the parking listed for your road, or plan your snan day and send it to your family. In English, Marathi and Hindi.</p>
   <a class="k-map" href="/kumbh-mela-2027/map/"><img src="/kumbh-mela-2027/map/img/share.jpg" alt="Painted map of Panchavati with Ramkund, the Godavari and the temples around it" width="1200" height="630" loading="lazy" decoding="async" /></a>
   <p><a class="btn btn-primary" href="/kumbh-mela-2027/map/">Open the Kumbh map</a></p>
@@ -257,18 +298,22 @@ def hub():
         date_tr("Major Mela period", "kumbh.major-period"),
         date_tr("Nagar Pradakshina (Nashik)", "kumbh.nagar-pradakshina")])
     dates = """<section class="sec sec-alt k-sec" id="dates" aria-labelledby="h-dates"><div class="inner">
-  <h2 id="h-dates">Nashik Kumbh Mela 2027: Amrit Snan dates and calendar</h2>
+  <h2 id="h-dates">Amrit Snan dates for 2027</h2>
+  %(calendar)s
+  <details class="hub-sources"><summary>Full calendar, sources and verification</summary>
   <p class="sec-sub">%(sub)s (<a href="https://simhasthamahakumbh.maharashtra.gov.in/faqs" rel="noopener noreferrer" data-track="official_source_click" data-track-item="ntka-faq">simhasthamahakumbh.maharashtra.gov.in/faqs</a>, last updated 17 November 2026). Amrit Snan is a common spelling. <a href="https://simhasthamahakumbh.maharashtra.gov.in/faqs" rel="noopener noreferrer" data-track="official_source_click" data-track-item="ntka-faq">The Authority</a> mainly writes Amrut Snan, and these bathing days were traditionally called Shahi Snan. All three names refer to the same days. Arrangements for each day have not been announced.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Table: Kumbh Mela 2027 dates with their status and source">
   <table class="key-facts"><caption>Kumbh Mela 2027 dates: verified status and the source of each</caption>
     <thead><tr><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Source</th><th scope="col">Note</th></tr></thead>
     <tbody>%(rows)s</tbody></table></div>
   <p class="prose" style="margin-top:var(--s-5);">The Authority&rsquo;s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site, %(parva)s %(parva_chip)s. These are per-site entries, not additional bathing days: some dates are in both lists and three Ramtirth entries are the Amrit Snan dates themselves. See <a href="/blog/kumbh-mela-2027-all-snan-dates/#authority-parvakal-muhurat-dates">all Amrit Snan dates and these lists by month</a> in our guide. Dates also appear as <a href="/events/">events</a>.</p>
-</div></section>""" % {"rows": date_rows, "sub": statuslang.dates_sec_sub(), "parva": parva_counts(), "parva_chip": aeo.claim(f_("kumbh.snan.parvakal")["status"], short=True)}
+</details>
+</div></section>""" % {"calendar": bathing_calendar(facts), "rows": date_rows, "sub": statuslang.dates_sec_sub(), "parva": parva_counts(), "parva_chip": aeo.claim(f_("kumbh.snan.parvakal")["status"], short=True)}
 
     locations = """<section class="sec k-sec" id="locations" aria-labelledby="h-loc"><div class="inner"><span id="two-locations" class="anchor-alias"></span>
   <h2 id="h-loc">Two locations: Ramkund and Kushavarta</h2>
   <p class="sec-sub">Unlike other Kumbh Melas, the Nashik Kumbh spans two sites about %(dist)s apart. See the <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance and routes</a> for the table by starting point.</p>
+  <!-- HUB-PHOTOS -->
   <div class="loc-grid">
     <div class="loc"><h3>Ramkund, Nashik (Panchavati)</h3><p>The principal bathing ghat on the Nashik side, associated with the Vaishnava akharas. In the Ramayana tradition, Rama bathed here during his exile.</p><a class="nc-link" href="/discover-nashik/panchavati/">Panchavati and Ramkund guide</a></div>
     <div class="loc"><h3>Kushavarta Tirtha, Trimbakeshwar</h3><p>The sacred bathing tank at the source of the Godavari, beside the Trimbakeshwar Jyotirlinga temple, associated with the Shaiva akharas.</p><a class="nc-link" href="/discover-nashik/trimbakeshwar/">Trimbakeshwar guide</a></div>
@@ -404,8 +449,12 @@ def hub():
 </div></section>""" % updates_block
 
     body = (head + live_band(prof) + '\n<nav class="sec-nav" aria-label="On this page" data-section-nav><ul>%s</ul></nav>\n' % nav
-            + answer + dates + glance + map_block + latest + quick + locations + getting + passes + parking + stay + safety + tips + access + guides + pack + figures + faqs + signup
-            + '<section class="sec"><div class="inner">%s</div></section>\n' % verify + phase_json())
+            + answer + dates + hotel + guide_panel(stay) + map_block
+            + '<div class="hub-heading"><h2>Plan your visit</h2><a href="/kumbh-mela-2027/live-updates/">Live updates &rarr;</a></div>'
+            + "".join(guide_panel(part) for part in (locations, getting, passes, parking, access, tips, pack, guides))
+            + safety + guide_panel(latest) + guide_panel(glance) + guide_panel(quick) + guide_panel(figures)
+            + faqs + signup + '<section class="sec hub-credit"><div class="inner">%s%s</div></section>\n' % (credentials, verify)
+            + phase_json())
 
     faq_ld = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": render.plain(a)}} for q, a in faq_pairs()]}
@@ -415,7 +464,9 @@ def hub():
                             HUB_PUBLISHED, modified, pagekit.OG_DEFAULT)
     html = pagekit.render(
         "/kumbh-mela-2027/", TITLE, hub_desc,
-        body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/")], css=CSS + HUB_CSS, jsonld=[art_ld, faq_ld, aeo.organization_ld()], raw_title=True,
+        body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/")], extra_head='<link rel="stylesheet" href="/kumbh-mela-2027/hub.css" />'
+                   '<script src="/kumbh-mela-2027/hub.js" defer></script>',
+        css=CSS + HUB_CSS, jsonld=[art_ld, faq_ld, aeo.organization_ld()], raw_title=True,
         modified=modified, published=HUB_PUBLISHED)
     html = html.replace("</head>", '  <meta name="nt-section" content="kumbh" />\n</head>', 1)
     pagekit.write("/kumbh-mela-2027/", html)
