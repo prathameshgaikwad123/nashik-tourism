@@ -21,7 +21,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import countdown, i18n  # noqa: E402
+from nt import countdown, i18n, journey  # noqa: E402
 from nt.paths import DATA, ROOT, STANDALONE  # noqa: E402
 from nt.render import esc  # noqa: E402
 
@@ -108,7 +108,11 @@ def apply(html, path):
     if path == "/kumbh-mela-2027/" and "<!-- HUB-PHOTOS -->" in html:
         html = html.replace("<!-- HUB-PHOTOS -->", "<!-- HUB-PHOTOS -->" + band_html(lang), 1)
         return attach(html, cd_html(lang), path)
-    extra = (cd_html(lang) if path in HUBS else "") + ("" if path in NO_BAND else band_html(lang))
+    band = "" if path in NO_BAND else band_html(lang)
+    if band and path in journey.LINKS:
+        label = {"mr": "घाटांची छायाचित्रे", "hi": "घाटों की तस्वीरें"}.get(lang, "View photos of the ghats")
+        band = band.replace(BAND[0], BAND[0] + '<details class="river-photos"><summary>' + label + '</summary>').replace(BAND[1], '</details>' + BAND[1])
+    extra = (cd_html(lang) if path in HUBS else "") + band
     return attach(html, extra, path) if extra else html
 
 
@@ -126,11 +130,12 @@ def kumbh_pages():
 def main():
     check = "--check" in sys.argv
     changed = 0
-    pages = kumbh_pages()
+    pages = kumbh_pages() + [journey.HOTELS]
     for path in pages:
         full = os.path.join(ROOT, path.strip("/"), "index.html")
         before = open(full, encoding="utf-8").read()
-        after = apply(before, path)
+        themed = apply(before, path) if path != journey.HOTELS else before
+        after = journey.apply(themed, path)
         if after != before:
             changed += 1
             if not check:

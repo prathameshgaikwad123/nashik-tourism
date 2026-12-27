@@ -1,0 +1,75 @@
+/* Loaded only on the nine Kumbh journey and accommodation guides. */
+#main {--river-width:min(88vw,1160px);--edge:#e7d9ca;background:var(--cream)}
+#main :is(.page-head,.article-hero) {
+  background:linear-gradient(90deg,#fff2db 0%,#fff2dbfa 36%,#fff2dbe0 54%,#fff2db00 76%),
+    url(/godavari/ghats-1200.webp) right 56% / cover no-repeat,#fff2db;
+  padding:calc(var(--nav-h) + 26px) 0 38px;
+}
+#main :is(.ph-inner,.article-hero>div,.kcd-inner,.river-days,.river-photos,.sec>.inner) {width:var(--river-width);margin-inline:auto;max-width:none}
+#main :is(.ph-inner,.article-hero>div)>* {max-width:min(58%,650px)}
+#main .ph-eyebrow {color:#8b411a;background:none;border:none;padding:0;margin:12px 0;font-size:15px;text-transform:none}
+#main h1 {font-size:clamp(36px,4vw,60px);line-height:1.06;letter-spacing:-.04em;text-wrap:balance;color:var(--title)}
+#main .ph-lede {font-size:18px;line-height:1.55;color:var(--ink);margin-top:14px}
+#main :is(.byline,.article-meta) {font-size:14px;line-height:1.65;margin:14px 0 0;color:var(--muted-strong)}
+#main .byline a {color:var(--primary)}
+#main .river-links {display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+#main .river-links a {display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:46px;border-radius:14px;border:1px solid #cbb29f;background:#fffbf3;color:var(--primary);font-weight:600;line-height:1.4;text-decoration:none}
+#main .river-links a:first-child {background:var(--primary);color:white;border-color:transparent}
+#main .river-links a:hover {background:var(--primary-dark);color:white}
+#main:has(#trip-budget[hidden]) a[href="#trip-budget"] {display:none}
+#main .kumbh-countdown {background:var(--primary-dark);padding:14px 0}
+#main .kc-count {display:flex;gap:10px 20px;align-items:center;justify-content:space-between;width:100%;max-width:none;background:none;border:none;padding:0;flex-wrap:wrap}
+#main .kc-count :is(.kc-title,.kc-meta,.kc-none,.kc-src) {color:white;font-size:16px;line-height:1.55}
+#main .kc-count .kc-num {color:var(--accent-warm);font-size:30px}
+#main .kc-lead {display:none}
+#main .river-days {padding:26px 0 8px}
+#main .river-days h2 {font-size:26px;margin:0 0 16px}
+.river-days ol {list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0;margin:0}
+.river-days li {border-radius:18px;background:white;border:1px solid var(--edge);padding:16px;line-height:1.55}
+.river-days li:nth-child(-n+2) {background:#fff0d9}
+.river-days time {display:block;font-size:clamp(18px,1.6vw,24px);font-weight:700;color:var(--primary)}
+.river-photos {border-bottom:1px solid var(--edge)}
+.river-photos summary {padding-block:16px;color:var(--primary);cursor:pointer;font-weight:600}
+#main .article-wrap {padding-top:28px}
+#main :is(.article-body,.article-sidebar) {min-width:0}
+#main .article-body h2 {text-wrap:pretty}
+#main .quick-answer {border:1px solid var(--edge);border-left:4px solid var(--primary);border-radius:14px;background:white}
+#main .sec {padding:30px 0}
+#main :is(#trip-enquiry,#trip-budget,#find-a-stay,#stay-finder) {scroll-margin-top:calc(var(--nav-top) + 18px)}
+#main :is(#trip-budget,#enquiryForm,#stay-finder) {background:white;border:1px solid var(--edge);border-radius:22px;padding:clamp(16px,2.6vw,32px);margin-block:24px;box-shadow:0 10px 26px #4b1d3909}
+#main .budget-summary {border-radius:16px;background:#fff3e0;padding:20px}
+#main .budget-total {color:var(--primary);font-size:1.3rem}
+#main :is(#enquiryForm,#trip-budget) :is(input:not([type=checkbox]),select) {border-radius:12px;font-size:16px}
+#main #enquiryForm {max-width:780px}
+#main #trip-enquiry {margin-top:40px}
+#main [aria-labelledby="family-trip-budget"] {max-width:780px;border-left:3px solid #d2863a;padding-left:20px}
+#main .sf-row {padding-block:18px}
+html:is([lang^=mr],[lang^=hi]) #main :is(h1,h2,h3,.river-links a,.kc-num) {letter-spacing:normal;line-height:1.42}
+html:is([lang^=mr],[lang^=hi]) #main h1 {font-size:clamp(32px,3.4vw,50px)}
+html:is([lang^=mr],[lang^=hi]) #main .article-body p {line-height:1.8}
+@media(max-width:920px) {
+  .river-days ol {grid-template-columns:repeat(2,1fr)}
+  #main .kc-count {justify-content:flex-start}
+}
+@media(max-width:760px) {
+  #main {--river-width:calc(100% - 36px)}
+  #main :is(.page-head,.article-hero) {
+    background:linear-gradient(#fff1db calc(100% - 148px),transparent calc(100% - 100px)),
+      url(/godavari/ghats-phone.webp) center bottom / 100% auto no-repeat,#fff1db;
+    padding:calc(var(--nav-h) + 14px) 0 158px;
+  }
+  #main :is(.ph-inner,.article-hero>div)>* {max-width:100%}
+  #main h1 {font-size:clamp(30px,8vw,40px)}
+  #main .ph-lede {font-size:16px}
+  #main .river-links {gap:8px;margin-top:16px}
+  #main .river-links a {padding:8px 12px;font-size:15px}
+  #main .kc-count {display:grid;grid-template-columns:auto 1fr;gap:5px 14px}
+  #main .kc-count .kc-num {order:-1;font-size:25px}
+  #main .kc-count :is(.kc-meta,.kc-status) {grid-column:1/-1}
+  #main .river-days h2 {font-size:22px}
+  .river-days ol {gap:8px}
+  .river-days li {padding:12px 10px;font-size:15px}
+  #main .budget-grid {gap:8px;align-items:end}
+  #main :is(#enquiryForm,#trip-budget,#stay-finder) {padding:14px}
+  #main .budget-summary {padding:14px}
+}
