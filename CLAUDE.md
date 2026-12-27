@@ -55,6 +55,8 @@ Background: `docs/DEPLOYMENT.md`, `README.md`, `VERIFY.md`.
 17. Keep generated output deterministic: no timestamps, randomness, dict/set ordering or locale dependence outside `store.now()`.
     Build variables (`NT_*`) come from repository variables and must be passed identically in `ci.yml`, `daily-build.yml` and the host.
 18. Facts, dates, closures and sponsor content follow the verification policy (`tools/validate-data.py`); never invent or "round" a source claim.
+19. For content, SEO or AI-search (AEO/GEO) work, follow `docs/ai-seo-checklist.md` (11 AI SEO terms, our status on each, and the limits Google sets).
+    Say in the summary which of them the change touched. Update a status there only with evidence. The checklist does not authorise SEO changes outside the task.
 
 ## When something fails
 
