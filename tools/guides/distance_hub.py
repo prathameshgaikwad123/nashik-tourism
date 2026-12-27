@@ -11,7 +11,7 @@ from . import common
 
 PATH = "/blog/trimbakeshwar-to-nashik-distance-route/"
 TITLE_TPL = "Nashik to Trimbakeshwar Distance (and Back): %s km"   # km from data/distances.json (headline.cbsKm)
-H1 = "Nashik to Trimbakeshwar Distance (and Back): km, Time & Routes from Station, CBS and Ramkund"
+H1 = "Nashik to Trimbakeshwar Distance and Travel Time"
 # PR E3 item 9: the snippet no longer gives the whole answer; it points at what the page adds. Only claims already on the page.
 DESC = "Starting at Nashik CBS, Nashik Road station or Ramkund? Compare distances, drive times, bus, cab and jeep options, plus Kumbh snan-day parking."
 
@@ -21,8 +21,8 @@ def build():
     h = D["headline"]
     TITLE = TITLE_TPL % h["cbsKm"]
     cbs, station = common.row("cbs"), common.row("station")
-    quick = ("Nashik to Trimbakeshwar is about %s km by road from Nashik city (CBS), roughly %s, and about %s km (roughly %s) from Nashik Road "
-             "railway station; Trimbakeshwar to Nashik is the same distance in the other direction. Measured on Google Maps on 22 November 2026; times vary with traffic."
+    quick = ("Nashik to Trimbakeshwar is %s km by road from the Central Bus Stand (CBS), about %s. From Nashik Road "
+             "railway station, it’s %s km (about %s). The return distance is the same. Google Maps estimates from 22 November 2026 vary with traffic."
              % (h["cbsKm"], h["cbsTime"], h["stationKm"], h["stationTime"]))
 
     sources_cbs = "; ".join(common.src_links(cbs))
@@ -124,10 +124,6 @@ def build():
       <li><a href="/discover-nashik/bhandardara/">Bhandardara</a> (Ahilyanagar district): Arthur Lake and waterfalls</li>
     </ul>
 
-    <div class="cta-strip">
-      <div><h3>Staying in Trimbakeshwar?</h3><p>Rooms may be limited around the Amrut Snan dates, so booking early is sensible. External site, with its own prices and terms.</p></div>
-      %(hotel)s
-    </div>
 """ % {
         "from_station": common.drive_link(station, "Nashik Road railway station"),
         "to_station": common.drive_link(station, "Nashik Road railway station", reverse=True),
@@ -140,7 +136,6 @@ def build():
         "cbs": h["cbsKm"], "st": h["stationKm"],
         "erail": ext_link("https://erail.in/info/nasik-road-railway-station-NK", "erail", item="erail-nashik-road"),
         "uber": ext_link("https://www.uber.com/in/en/r/intercity/nashik-maharashtra-to-trimbakeshwar-maharashtra/", "Uber Intercity", item="uber-nashik-trimbak"),
-        "hotel": aeo.booking_cj_link("Trimbakeshwar", "distance-trimbak", "Search Trimbakeshwar hotels", cls="btn btn-gold"),
     }
     body += aeo.signup_block("distance-hub")
     body += aeo.source_list([
@@ -164,8 +159,6 @@ def build():
          "Sources differ: most listings say about 40 km, one says about 55 km. Confirm which flights are operating before you plan around this airport, and pre-book a taxi."),
         ("What is the last bus from Trimbakeshwar to Nashik?",
          "We have no verified last-bus time and do not publish one. Ask at the Trimbakeshwar bus stand or check with MSRTC on the day, and do not assume a late-evening return bus. A shared jeep or cab is the fallback."),
-        ("Is there a train to Trimbakeshwar?",
-         "We have not found a direct rail service. The nearest major station is Nashik Road, about 37&ndash;39 km away by road (Google Maps, 22 November 2026). Continue by bus, shared jeep or cab."),
         ("How long will the journey take during Kumbh Mela 2027?",
          "No figure has been published. The Authority says the journey, about an hour on an ordinary day, can take several hours during the Mela, and that it will publish its transport plan closer to the Mela. Allow generous extra time and check the <a href=\"/kumbh-mela-2027/live-updates/\">live updates</a> before you set out."),
         ("What is the cheapest way to get from Nashik to Trimbakeshwar?",
@@ -189,5 +182,6 @@ def build():
     articlekit.build(PATH, title=TITLE, h1=H1,
                      lede="How far Trimbakeshwar is from Nashik, by starting point, with bus, jeep, cab and Kumbh 2027 notes. Same road in both directions.",
                      description=DESC, crumbs=articlekit.crumbs_for("Nashik to Trimbakeshwar distance"),
+                     quick_actions=common.route_actions("how-to-travel-between-nashik-and-trimbakeshwar", hotel=True), extra_head=common.ROUTE_STYLE,
                      body=body, side=side, faq=faq, quick=quick, published="2026-04-12", topic_label="Distances and transport",
                      about={"@type": "TouristAttraction", "name": "Trimbakeshwar Shiva Temple", "url": "https://nashiktourism.com/discover-nashik/trimbakeshwar/"})

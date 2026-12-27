@@ -32,6 +32,18 @@ def live_updates(category=None, categories=None, tag=None, when=None, limit=None
     return out[:limit] if limit else out
 
 
+def kumbh_notices(when=None):
+    """Active notices for pilgrims at either site, including cross-category local alerts."""
+    return [u for u in live_updates(when=when)
+            if u["category"] == "Kumbh" or {"kumbh", "kumbh-live", "trimbakeshwar"}.intersection(u.get("tags") or [])
+            or any(p.startswith("/kumbh-mela-2027/") for p in u.get("relatedPages") or [])]
+
+
+def upcoming_kumbh_dates():
+    """The four dates shown on the live guide, also used for its sitemap timestamp."""
+    return [e for e in events()[0] if e["category"] == "Kumbh"][:4]
+
+
 def archived_updates(when=None):
     """Published items that have expired, been archived, or fell to a lifecycle
     phase change. Drafts and items under review are never shown."""

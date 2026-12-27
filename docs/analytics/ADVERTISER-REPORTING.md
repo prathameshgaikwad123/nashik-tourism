@@ -44,4 +44,4 @@ Unique users are shown only for exports **without** a Date column (daily users c
 
 ## Privacy
 
-Reports contain counts only. No event carries a name, number, email, message or form field; GA4 holds no personal identifiers we can see. If an advertiser asks for visitor-level data, the answer is no.
+Reports contain counts only. No event carries a name, number, email, message or free-text field; GA4 holds no personal identifiers we can see. If an advertiser asks for visitor-level data, the answer is no.

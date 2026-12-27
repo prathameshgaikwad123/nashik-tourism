@@ -94,6 +94,7 @@ def page(spec):
         articlekit.side_links("Related", spec["next"][:4]))
     articlekit.build(spec["path"], title=spec["title"], h1=spec["h1"], lede=spec["lede"], description=spec["desc"],
                      crumbs=articlekit.crumbs_for(spec["crumb"], ("Transport", "/transport/")), body=body, side=side, faq=spec["faq"],
+                     quick_actions=common.route_actions(), extra_head=common.ROUTE_STYLE,
                      quick=spec["quick"], published=spec.get("published", "2026-11-30"), topic_label="Transport", about=spec.get("about"))
 
 

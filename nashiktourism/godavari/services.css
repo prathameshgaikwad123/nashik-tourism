@@ -36,7 +36,7 @@
 #main .sec, #main > section[aria-labelledby]:not(.vq) {padding-inline:var(--content-edge)}
 #main :is(.sec-title,.section-title,.about-wrap h2) {letter-spacing:-.03em; line-height:1.2; text-wrap:pretty}
 #main :is(.sec-title,.section-title) {font-size:clamp(25px,2.5vw,36px)}
-#main :is(#formats,#contact-form,#itineraries,#upcoming,#list-your-property) {scroll-margin-top:calc(var(--nav-top) + 20px)}
+#main :is(#formats,#audience,#contact-form,#itineraries,#upcoming,#list-your-property) {scroll-margin-top:calc(var(--nav-top) + 20px)}
 #main :is(.offer,.adv-card,.contact-form-wrap,.report,.mission-strip,.team-card,.value-card,.contact-cta,.event-card,.plan,.prow) {
   border-radius:20px; border-color:var(--rule);
 }

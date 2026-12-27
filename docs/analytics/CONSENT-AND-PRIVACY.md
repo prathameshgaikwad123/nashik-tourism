@@ -50,7 +50,7 @@ page  ─ inline block (tools/nt/analytics.py) ─►  dataLayer + queue (window
   query strings and fragments; emails → `[email]`; runs of 6+ digits and phone-shaped runs → `[number]`; strings capped at 100
   characters; objects dropped); drops an identical event within 400 ms; `opts.once` = `'page'` or `'session'` (with `opts.key`);
   `opts.defer` holds an event until the visitor accepts (used for the arrival events: `ai_referral`).
-* **Forms are not connected to analytics.** No form field is ever read by analytics code.
+* **Enquiries.** On server acceptance, the consent gate can record the form type, a fixed topic and an allowlisted ad format. Privacy requests are excluded. No free text or contact details are sent.
 
 ## Decisions for the owner
 

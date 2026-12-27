@@ -59,14 +59,18 @@ def card(l):
 def render(listings):
     validate(listings)
     indexable = len(listings) >= MIN_INDEXABLE
-    body = pagekit.page_head("Kumbh Mela 2027 stay directory", "Featured places to stay near Ramkund and Trimbakeshwar. Every listing here is sponsored and labelled as such.",
+    lede = ("Featured places to stay near Ramkund and Trimbakeshwar. Every listing here is sponsored and labelled as such." if listings else
+            "There are no sponsored stays here yet. Compare accommodation by area in our independent Stay Finder or tell us what you need.")
+    body = pagekit.page_head("Kumbh Mela 2027 stay directory", lede,
                              crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Stay directory", None)], eyebrow="Sponsored listings")
     items = "".join(card(l) for l in listings) if listings else \
-        '<div class="empty-state"><h3>No listings yet</h3><p>Our independent <a href="/blog/where-to-stay-nashik-kumbh-mela/">where-to-stay guide</a> covers areas and booking advice.</p></div>'
+        ('<div class="empty-state"><h3>Do you run a hotel, guest house or dharamshala?</h3>'
+         '<p>Send your property name, area, website and booking contact. We will discuss availability, fees and how a sponsored listing works before publication.</p>'
+         '<a class="btn btn-primary" href="/contact/?topic=business_listing#contact-form">Apply for a property listing</a></div>')
     body += """
 <section class="sec"><div class="inner">
   <div class="status-notice" role="note"><p class="sn-title">Sponsored listings</p>
-  <p>Every property below pays to be listed. Listings do not affect our independent guides, rankings or verification status, and none is marked Verified. Prices are not shown: ask the property. <a href="/editorial-policy/#sponsored">How this works</a>. Property owners: see <a href="/advertise/#list-your-property">list your property</a>.</p></div>
+  <p>Properties pay for sponsored listings. Listings do not affect our independent guides, rankings or verification status, and none is marked Verified. Prices are not shown: ask the property. <a href="/editorial-policy/#sponsored">How this works</a>. Property owners: see <a href="/advertise/#list-your-property">list your property</a>.</p></div>
   %s
 </div></section>
 """ % items

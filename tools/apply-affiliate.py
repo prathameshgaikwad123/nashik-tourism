@@ -106,6 +106,10 @@ def process(html):
         return tag + m.group(2) + m.group(3) + " " + MARK
     html = LINK.sub(one, html)
     if n[0] and "</main>" in html:
+        # A route booking link in the header needs its disclosure BEFORE the link.
+        slot = '<div class="route-hotel">\n'
+        if slot in html:
+            return html.replace(slot, slot + DISCLOSURE, 1)
         # Top of the content, below the page head (the head sits under the fixed header, so the line goes after it):
         # first thing inside the article, or, on a hub page with no article, before its first section.
         html, k = ARTICLE_OPEN.subn(lambda m: m.group(1) + DISCLOSURE, html, count=1)

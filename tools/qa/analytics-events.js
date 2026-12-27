@@ -219,6 +219,8 @@ const allEvents = async page => (await dl(page)).filter(e => e[0] === 'event' &&
     await page.evaluate(t => {
       const f = document.querySelector('#contactForm');
       f.querySelector('#subject').value = t;
+      f.querySelector('#subject').dispatchEvent(new Event('change'));
+      f.querySelector('#placement').value = 'sponsored-guide';
       const set = (n, v) => { const el = f.querySelector('[name="' + n + '"]'); if (el) el.value = v; };
       set('name', 'Ravi Patil'); set('email', 'ravi@example.org'); set('message', 'Call me on 9876543210 about my hotel');
       f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
@@ -226,6 +228,8 @@ const allEvents = async page => (await dl(page)).filter(e => e[0] === 'event' &&
     await page.waitForTimeout(600);
     const gl = await ev(page, 'generate_lead');
     ok(want ? (gl.length === 1 && gl[0].lead_type === 'contact' && gl[0].topic === want) : gl.length === 0, 'topic ' + topic + ' / server ' + status + ' -> ' + (want || 'no event'), gl);
+    if (want) ok(gl[0] && gl[0].placement === (want === 'advertising' ? 'sponsored-guide' : undefined),
+      'placement only for an accepted advertising lead');
     ok(!/Ravi|Patil|9876|example\.org|hotel/.test(JSON.stringify(await dl(page))), 'no form value in the dataLayer');
     await ctx.close();
   }

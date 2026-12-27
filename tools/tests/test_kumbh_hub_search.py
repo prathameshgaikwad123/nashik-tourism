@@ -6,11 +6,12 @@ import os
 import re
 import sys
 import unittest
+from unittest import mock
 
 TOOLS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 ROOT = os.path.join(TOOLS, "..", "nashiktourism")
 sys.path.insert(0, TOOLS)
-from nt import render  # noqa: E402
+from nt import content, render, store  # noqa: E402
 
 
 def load(name):
@@ -57,6 +58,32 @@ class HubSearch(unittest.TestCase):
     def test_the_sitewide_bar_is_not_changed(self):
         bar = '<div class="kumbh-strip">to the first Amrut Snan</div>'
         self.assertEqual(spelling.apply("<head></head>" + bar + "<main>x</main>"), "<head></head>" + bar + "<main>x</main>")
+
+    def test_english_hub_countdown_matches_its_heading(self):
+        header = HUB.split("</header>", 1)[0].split("<header>", 1)[1]
+        self.assertIn("Amrit Snan", header)
+        self.assertNotIn("Amrut Snan", header)
+
+    def test_visiting_pilgrims_see_only_relevant_live_notices(self):
+        notice = dict(id="temple", category="Government", tags=["trimbakeshwar"], contentStatus="published",
+                      publishedAt="2026-12-14", expiresAt="2027-02-01", status="confirmed")
+        items = [notice, dict(notice, id="draft", contentStatus="draft"), dict(notice, id="other", tags=["sports"])]
+        with mock.patch.object(content, "all_updates", return_value=items):
+            self.assertEqual(content.kumbh_notices(store.parse_dt("2027-01-02")), [notice])
+            self.assertEqual(content.kumbh_notices(store.parse_dt("2027-02-03")), [])
+
+    def test_editorial_correction_does_not_stamp_the_travel_feed(self):
+        items = [u for u in content.kumbh_notices() if "correction" in (u.get("tags") or [])]
+        with mock.patch.object(content, "kumbh_notices", return_value=items), mock.patch.object(kumbh.pagekit, "write") as save:
+            kumbh.live_updates_page()
+        output = save.call_args.args[1]
+        self.assertNotIn("Latest notice check", output)
+        self.assertIn("No active travel notices", output)
+        if items:
+            self.assertIn("Editorial corrections", output)
+        check = content.latest_stamp(content.upcoming_kumbh_dates(), "lastCheckedAt")
+        if check:
+            self.assertIn("Latest calendar check: <strong>%s</strong>" % render.fmt_dt(check), output)
 
     def test_faq_schema_equals_the_visible_faq(self):
         nodes = [n for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', HUB, re.S) for n in json.loads(b).get("@graph", [])]

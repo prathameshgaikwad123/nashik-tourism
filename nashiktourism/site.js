@@ -763,10 +763,14 @@
      then choose Accept on the same page; Decline or leaving the page discards it. Without this, every lead from a visitor who had not
      yet answered the notice was lost even when they accepted right after submitting (found in a live test, 17 Dec 2026). */
   var LEAD_TOPICS = { travel_query: 1, business_listing: 1, press: 1, advertising: 1, kumbh_updates: 1, content: 1, other: 1 };
-  function leadEvent(kind, topic) {
+  function leadEvent(kind, topic, format) {
     if (kind === 'contact' && topic === 'privacy') return;     // a privacy request is not a lead and is not recorded
     var p = { lead_type: kind, page_path: location.pathname };
     if (kind === 'contact') p.topic = LEAD_TOPICS[topic] ? topic : 'other';
+    // Use only campaign codes from our catalogue, never raw form or query text.
+    if (p.topic === 'advertising' && ['annual','kumbh-banner','sponsored-guide','featured-listing','newsletter'].indexOf(format) !== -1) {
+      p.placement = format;
+    }
     if (window.NTA) { try { window.NTA.track('generate_lead', p, { once: 'page', key: kind, defer: true }); } catch (e) { /* optional */ } }
   }
   (function contactForm() {
@@ -802,6 +806,9 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      // Snapshot the same selections that are posted, even if edited during the request.
+      var chosenTopic = sel ? sel.value : '';
+      var chosenFormat = placement && !placement.disabled ? placement.value : '';
       var btn = $('.submit-btn', form);
       var label = btn ? btn.textContent : '';
       if (btn) { btn.textContent = 'Sending…'; btn.disabled = true; }
@@ -818,7 +825,7 @@
         headers: { Accept: 'application/json' },
       }).then(function (res) {
         if (!res.ok) return fail('Something went wrong sending your message. Please try again, or email us directly.');
-        leadEvent('contact', (form.querySelector('#subject') || {}).value);
+        leadEvent('contact', chosenTopic, chosenFormat);
         form.hidden = true;
         if (success) { success.hidden = false; success.setAttribute('tabindex', '-1'); success.focus(); }
       }).catch(function () {
