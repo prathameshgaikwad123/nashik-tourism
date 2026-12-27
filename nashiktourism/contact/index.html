@@ -84,6 +84,7 @@
     }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nashiktourism.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://nashiktourism.com/contact/"}]}</script>
+<link rel="stylesheet" href="/godavari/services.css" />
 <link rel="stylesheet" href="/visitor-questions.css" />
 <script src="/visitor-questions.js" defer></script>
 </head>
@@ -244,6 +245,11 @@
     <p class="ph-eyebrow">Enquiries &amp; partnerships</p>
     <h1>Contact Us</h1>
     <p class="ph-lede">Have a question about Nashik or Kumbh Mela 2027? Get in touch for travel enquiries, business listings, advertising partnerships and editorial feedback.</p>
+    <nav class="service-links" aria-label="Contact options">
+      <a href="#contact-form">Send a message</a>
+      <a href="/advertise/#formats">Advertising options</a>
+      <a href="/kumbh-mela-2027/plan-my-trip/">Plan a Kumbh trip</a>
+    </nav>
   </div>
 </section>
 
@@ -290,8 +296,20 @@
             </select>
           </div>
           <div class="form-group">
+            <div class="form-group" id="placement-group" hidden>
+              <label for="placement">Advertising interest <small>(optional)</small></label>
+              <select id="placement" name="placement" disabled>
+                <option value="">Help me choose</option>
+                <option value="annual">12-month brand partnership</option>
+                <option value="kumbh-banner">Display or Kumbh banner</option>
+                <option value="sponsored-guide">Sponsored guide</option>
+                <option value="featured-listing">Featured business listing</option>
+                <option value="newsletter">Future newsletter sponsorship</option>
+              </select>
+            </div>
             <label for="message">Message *</label>
-            <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+            <p class="brief-hint" id="brief-hint" hidden></p>
+            <textarea id="message" name="message" aria-describedby="brief-hint" placeholder="Tell us how we can help..." required></textarea>
           </div>
           <!-- Honeypot spam protection -->
           <input type="text" name="_gotcha" style="display:none" autocomplete="off" tabindex="-1"/>

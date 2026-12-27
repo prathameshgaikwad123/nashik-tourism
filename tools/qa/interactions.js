@@ -503,6 +503,16 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    // Exercise the real submission handler without sending a real enquiry.
    let sent=0;
    await c.route('https://formspree.io/**',r=>{sent++;return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});});
+   await p.goto(B+'/advertise/',{waitUntil:'load'});
+   await p.locator('.placement-link[href*="placement=sponsored-guide"]').click();
+   await p.waitForURL('**/contact/?topic=advertising&placement=sponsored-guide#contact-form',{waitUntil:'load'});
+   ok('guide enquiry selects the advertised placement',await p.inputValue('#subject')==='advertising' &&
+     await p.inputValue('#placement')==='sponsored-guide' && await p.locator('#placement').isVisible());
+   await p.selectOption('#placement','annual');
+   ok('advertisers can choose a different format',await p.evaluate(()=>new FormData(document.querySelector('#contactForm')).get('placement')==='annual'));
+   await p.selectOption('#subject','travel_query');
+   ok('other topics exclude placement from the enquiry',await p.locator('#placement').isHidden() &&
+     await p.evaluate(()=>!new FormData(document.querySelector('#contactForm')).has('placement')));
    await p.goto(B+'/contact/?topic=business_listing#contact-form',{waitUntil:'load'});
    ok('contact listing link selects business_listing',await p.inputValue('#subject')==='business_listing');
    await p.fill('#fname','QA'); await p.fill('#email','qa@example.test'); await p.fill('#message','Mock enquiry');

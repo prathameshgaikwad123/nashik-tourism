@@ -78,7 +78,9 @@ def main():
         "What is on, and when &mdash; with the source for every date. The six Kumbh dates below match the <a href=\"https://simhasthamahakumbh.maharashtra.gov.in/snan-calendar\">Authority&rsquo;s Snan Calendar</a> checked on 19 December 2026.",
         crumbs=[("Home", "/"), ("Events", None)], eyebrow="Events",
         extra='<p class="ph-stamp"><span>Last checked: <strong>%s</strong></span><span>%d upcoming</span></p>'
-              % (render.esc(render.fmt_dt(stamp) if stamp else "not yet"), len(upcoming)))
+              % (render.esc(render.fmt_dt(stamp) if stamp else "not yet"), len(upcoming)) +
+              '<nav class="service-links" aria-label="Event planning"><a href="#upcoming">Upcoming events</a>'
+              '<a href="/kumbh-mela-2027/#dates">Bathing dates</a></nav>')
     body = head + """
 <section class="sec">
   <div class="inner">
@@ -86,7 +88,7 @@ def main():
       <p class="sn-title">How events are listed</p>
       <p>An event appears here only with a named source. A date marked <strong>Reported</strong> comes from credible reporting but has not yet been confirmed against the organiser&rsquo;s or the Authority&rsquo;s own notice. Prices and booking links are shown only when the organiser publishes them &mdash; &ldquo;Not yet confirmed&rdquo; means we do not know, not that it is free.</p>
     </div>
-    <h2 class="sec-title">Upcoming</h2>
+    <h2 class="sec-title" id="upcoming">Upcoming</h2>
     <p class="sec-sub">The calendar lists the Amrut Snans as all-day events. Check official notices for public bathing slots and access arrangements.</p>
     %(up)s
     %(earlier)s
@@ -101,7 +103,7 @@ def main():
     html = pagekit.render(
         "/events/", "Events in Nashik: dates with their sources",
         "Events in Nashik and the Kumbh Mela, each with a named source, a verification status and its last-checked date. Nothing is listed without a credible source.",
-        body, crumbs=[("Home", "/"), ("Events", "/events/")], css=CSS, jsonld=ld,
+        body, crumbs=[("Home", "/"), ("Events", "/events/")], extra_head='<link rel="stylesheet" href="/godavari/services.css" />', css=CSS, jsonld=ld,
         modified=(stamp or "")[:10] or None, page_type="CollectionPage", raw_title=True)
     html = html.replace("</head>", '  <meta name="nt-section" content="events" />\n</head>', 1)
     pagekit.write("/events/", html)
