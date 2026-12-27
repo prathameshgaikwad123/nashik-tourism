@@ -1515,3 +1515,16 @@ html.strip-off .kumbh-strip { display: none; }
 .parking-finder .table-scroll > table { width: 100%; min-width: 640px; }
 .parking-route-table th[scope="row"] { text-align: left; background: var(--stone); color: var(--ink); border-bottom: 1px solid var(--border); }
 .parking-route-table th[scope="row"] small { display: block; font-weight: 400; }
+
+/* A compact destination menu across the site, including short laptop screens. */
+@media (min-width:1200px) {
+  #mainNav .dropdown.mega {width:330px;padding:10px}
+  #mainNav .mega-grid {grid-template-columns:1fr;gap:2px}
+  #mainNav .mega-card .mc-img {display:none}
+  #mainNav .dropdown .mega-card {display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 12px;border-radius:12px}
+  #mainNav .mega-card:after {content:"→";color:var(--saffron-deep)}
+  #mainNav .mega-card .mc-t {padding:0;margin:0}
+  #mainNav .dropdown .mega-card:is(:hover,:focus-visible) {background:var(--stone)}
+  #mainNav .mega-more {margin-top:6px;padding:8px 4px 2px}
+  #mainNav .nav-menu>li:last-child .dropdown {left:auto;right:0}
+}

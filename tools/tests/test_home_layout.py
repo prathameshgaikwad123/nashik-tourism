@@ -23,8 +23,8 @@ class OneFlow(unittest.TestCase):
 
     def test_one_h1_and_every_section_once_in_order(self):
         self.assertEqual(len(re.findall(r"<h1\b", self.main)), 1)
-        ids = ["hero", "dock", "explore", "home-kumbh-heading", "now-h", "intent-h", "explore-h", "plan-h", "dur-h", "guides-h",
-               "about-h", "river-h", "trust-h", "partnership-h"]
+        ids = ["hero", "dock", "explore", "place-links", "home-kumbh-heading", "now-h",
+               "guides-h", "intent-h", "trust-h", "partnership-h"]
         at = []
         for i in ids:
             self.assertEqual(self.main.count('id="%s"' % i), 1, i)
@@ -37,18 +37,20 @@ class OneFlow(unittest.TestCase):
         self.assertEqual(len(heads), len(set(heads)), heads)
 
     def test_one_of_each_module(self):
-        for needle in ("data-countdown-module", "data-weather=", 'class="home-partnership-panel"', 'role="search"', 'class="explore-grid"',
+        for needle in ("data-countdown-module", "data-weather=", 'class="home-partnership-panel"', 'role="search"', 'id="picks"',
                        'class="blog-grid"', 'class="update-list"' if 'class="update-list"' in self.main else 'class="empty-state"'):
             self.assertEqual(self.main.count(needle), 1, needle)
-        cards = re.findall(r'<a href="(/discover-nashik/[a-z-]+/)" class="xcard"', self.main)
-        self.assertEqual(len(cards), 5)
-        self.assertEqual(len(set(cards)), 5)
+        places = re.findall(r'href="(/discover-nashik/[a-z-]+/)"', self.main.split('id="explore"',1)[1].split('</section>',1)[0])
+        self.assertCountEqual(places, ["/discover-nashik/%s/" % p for p in
+                                       ("sula-vineyards", "igatpuri", "trimbakeshwar", "panchavati", "pandavleni-caves")])
+        self.assertNotIn('class="explore-grid"', self.main)
+        self.assertNotIn('class="dur-picks"', self.main)
+        self.assertEqual(self.main.count('id="plan"'), 1)
 
     def test_illustrated_places_stay_labelled(self):
         for path in ("sula-vineyards", "igatpuri"):
-            card = re.search(r'<a href="/discover-nashik/%s/" class="xcard".*?</a>' % path, self.main, re.S).group(0)
-            if "/img/hero/" in card:
-                self.assertIn("Illustration", card, path)
+            self.assertIn('/img/hero/%s-grid-640.webp' % path, self.main)
+        self.assertIn('Illustrative images created with AI', self.main)
 
     def test_the_old_layout_is_gone_from_page_and_styles(self):
         for dead in ("home-kumbh-quick", "home-highlight", "home-more-link", "home-desktop-partnership", "kumbh-card\"", "hh-social"):

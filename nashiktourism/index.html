@@ -125,8 +125,6 @@
     /* Kumbh: the one Kumbh section on this page */
     .home-kumbh-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-5) clamp(2rem, 5vw, 4.5rem); align-items: center; padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: var(--r-xl); background: var(--primary-dark); color: #fff; }
     .home-hero h2 { max-width: 20ch; font-family: var(--font-display); font-size: clamp(1.85rem, 3.5vw, 3.1rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.04em; text-wrap: balance; }
-    .home-hero h2 em { font-style: normal; color: var(--accent-warm); }
-    .home-hero .hh-sub { max-width: 52ch; margin: var(--s-4) 0 var(--s-5); color: var(--on-dark); font-size: 1.05rem; line-height: 1.55; }
     .home-hero .hh-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
     .home-hero .hh-cta svg { width: 20px; height: 20px; flex: none; }
     .home-hero .kc-count { display: grid; width: 100%; max-width: none; }
@@ -155,21 +153,6 @@
     .hh-search input::placeholder { color: var(--muted); opacity: 1; }
     .hh-search button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-5); border: 0; border-radius: var(--r-pill); background: var(--primary); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
     .hh-search button:hover { background: var(--primary-light); }
-    .hh-try { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-3) 0 var(--s-6); }
-    .hh-try a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-4); border-radius: var(--r-pill); background: var(--stone); color: var(--primary); font-size: 0.95rem; font-weight: 500; }
-    .hh-try a:hover { background: var(--ivory); }
-
-    /* Places */
-    .explore-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-4); }
-    .xcard { position: relative; display: block; grid-column: span 2; height: clamp(200px, 20vw, 270px); overflow: hidden; border-radius: 20px; background: var(--primary-dark); color: #fff; }
-    .xcard:nth-child(-n+2) { grid-column: span 3; height: clamp(230px, 26vw, 350px); }
-    .xcard img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-    .xcard:hover img { transform: scale(1.03); }
-    .xcard-ov { position: absolute; inset: 0; background: linear-gradient(transparent 18%, #220e2599 52%, #220e25f2); }
-    .xcard-body { position: absolute; inset: auto 0 0; padding: var(--s-5); }
-    .xcard h3 { font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
-    .xcard p { margin-top: 0.25rem; font-size: 0.98rem; line-height: 1.45; }
-    .xtag { display: block; margin-bottom: 0.15rem; font-size: 0.9rem; color: #FFE2AE; }
 
     /* Plan */
     .plan-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4.5rem); }
@@ -180,14 +163,6 @@
     .prow-go { color: var(--primary); font-size: 1.2rem; transition: transform .2s var(--ease); }
     .prow:hover h3 { color: var(--saffron-deep); }
     .prow:hover .prow-go { transform: translateX(4px); }
-    .dur-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: var(--r-xl); background: var(--ivory); }
-    .dur-text .section-sub { margin-bottom: 0; color: var(--body-clr); }
-    .dur-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
-    .dur-pick { display: flex; flex-direction: column; gap: var(--s-2); height: 100%; padding: var(--s-5); border: 1px solid var(--border); border-radius: var(--r-lg); background: #fff; }
-    .dur-pick:hover { border-color: var(--primary); }
-    .dp-n { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: var(--title); }
-    .dp-d { font-size: 0.98rem; line-height: 1.45; color: var(--body-clr); }
-
     /* Guides */
     .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); }
     .bcard { display: block; color: var(--ink); }
@@ -219,31 +194,93 @@
     @media (min-width: 1550px) { .home-sec { width: 86%; max-width: 1480px; } }
     @media (max-width: 1150px) { .home-sec { width: 92%; } }
     @media (max-width: 1000px) {
-      .home-kumbh-card, .home-now-grid, .dur-inner, .split-inner { grid-template-columns: minmax(0, 1fr); }
+      .home-kumbh-card, .home-now-grid, .split-inner { grid-template-columns: minmax(0, 1fr); }
       .home-now-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split-media img { aspect-ratio: 16 / 9; }
       .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bcard:nth-child(3) { display: none; }
     }
     @media (max-width: 740px) {
       .home-sec { width: calc(100% - 40px); }
       .home-hero { width: calc(100% - 24px); }
       .kc-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .home-hero .hh-cta .btn { width: 100%; }
-      .home-now-side, .plan-list, .about-grid, .trust-inner, .blog-grid, .dur-picks { grid-template-columns: minmax(0, 1fr); }
-      .bcard:nth-child(3) { display: block; }
-      .dur-pick { flex-direction: row; align-items: baseline; gap: var(--s-4); padding: var(--s-4); }
-      .dp-n { flex: 0 0 4.2rem; font-size: 1.3rem; }
+      .home-now-side, .plan-list, .about-grid, .trust-inner, .blog-grid { grid-template-columns: minmax(0, 1fr); }
       .hh-search { padding-left: var(--s-4); }
       .home-more { min-height: 36px; }
       .hh-search button { width: 48px; padding: 0; }
       .hh-search .hh-btn-label { display: none; }
-      .explore-grid { gap: var(--s-3); }
-      .xcard { grid-column: span 3; height: 176px; }
-      .xcard:nth-child(-n+2), .xcard:nth-child(5) { grid-column: 1 / -1; height: 230px; }
-      .xcard-body { padding: var(--s-4); }
-      .xcard:nth-child(3) p, .xcard:nth-child(4) p { display: none; }
     }
+
+/* One discovery grid and the remaining destination links. */
+#place-links {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+#place-links a {display:inline-flex;align-items:center;min-height:44px;padding:7px 16px;border-radius:30px;border:1px solid var(--border);color:var(--primary);font-size:15px;font-weight:550}
+#place-links a:last-child {margin-left:auto;border-color:transparent}
+#place-links a:hover {background:var(--stone)}
+#nt-river .river-end {padding:12px 0 0}
+.home-hero h2 {max-width:26ch;font-size:clamp(1.55rem,2.5vw,2.45rem);margin-bottom:18px}
+.home-kumbh-card {gap:12px 28px;padding:clamp(20px,3vw,38px)}
+.home-hero .hh-cta .btn {padding:9px 15px;min-height:44px;font-size:15px}
+.home-hero .kc-count {padding:16px 22px;margin:0}
+.home-hero .kc-dates {margin-top:4px}
+.home-hero .kc-dates li {padding:12px}
+.home-hero .kc-d {font-size:16px}
+.date-source {grid-column:1/-1;color:var(--on-dark)}
+.home-sec summary {cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:44px;font-weight:550}
+.home-sec summary::-webkit-details-marker {display:none}
+.home-sec summary:after {content:"+";font-size:21px;line-height:1;font-weight:400}
+.home-sec details[open]>summary:after {content:"−"}
+.home-sec summary:hover {text-decoration:underline}
+.home-now-grid {margin-top:20px;align-items:start}
+.home-now .update-card {padding:16px 22px}
+.home-now .uc-title {font-size:1.14rem;margin:6px 0 0}
+.home-now .uc-top {display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.home-now .uc-top .st {margin-right:6px}
+.home-now summary {font-size:14px;color:var(--primary)}
+.home-now .update-list {gap:12px}
+.home-now .now-card {padding:18px 22px}
+.home-now .link-row {margin-top:12px}
+.home-ask {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6%;margin-block:38px;padding-block:32px;border-block:1px solid var(--border)}
+.home-ask .hh-form {margin-top:16px}
+.planning-links>details {border-bottom:1px solid var(--border);padding:6px 0}
+.planning-links>details:last-child {border:0}
+.planning-links summary {justify-content:space-between;font-size:18px;color:var(--title)}
+.planning-links details[open] {padding-bottom:16px}
+.planning-links details>a {display:block;padding:10px 0;text-decoration:underline;color:var(--primary)}
+.planning-links .home-sec {width:100%;padding-top:16px}
+.planning-links :is(.split-inner,.trust-inner,.plan-list,.about-grid) {grid-template-columns:1fr;gap:14px}
+.planning-links .about-lede {margin-bottom:16px}
+.home-partnership .home-partnership-formats {display:none}
+.home-partnership {padding-top:0}
+@media(max-width:1000px) {
+ .home-ask {grid-template-columns:1fr;gap:20px}
+ .home-ask .planning-intro {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+ .home-ask .hh-form {width:100%;margin:0}
+ .home-guides .blog-grid {grid-template-columns:1fr;gap:18px}
+ .home-guides .bcard {display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;gap:16px}
+ .home-guides .bcard-img {aspect-ratio:1.18}
+ .home-guides .bcard-body {padding:0}
+ .home-guides .bcard-body p,.home-guides .bmeta time {display:none}
+ .home-guides .bcard h3 {font-size:17px;margin-top:4px}
+ .home-guides .bmeta {font-size:12px;gap:3px 8px}
+}
+@media(max-width:740px) {
+ .home-sec {padding-top:32px}
+ .home-hero {width:calc(100% - 32px)}
+ .home-hero .kc-count {padding:14px}
+ .home-hero .kc-dates {gap:8px}
+ .home-hero .kc-dates li {padding:8px 4px}
+ .home-hero .kc-d,.home-hero .kc-l {font-size:14px}
+ .home-hero .kc-links {gap:4px 18px}
+ .home-now .now-card,.home-now .update-card {padding:14px 16px}
+ .home-now .home-now-side {gap:12px}
+ .home-now .link-row {gap:8px}
+ .home-now .link-row .btn {padding:9px 14px;font-size:14px}
+ .home-ask {padding-block:24px;margin-block:28px}
+ #place-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #place-links a {padding:6px;font-size:13px;justify-content:center;text-align:center;line-height:1.25}
+ #place-links a:last-child {margin-left:0}
+ .home-partnership {padding-top:0}
+}
 
   </style>
 </head>
@@ -407,9 +444,15 @@
 
 </div></section>
 <div class="wrap">
-<div id="dock"><a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5m0 10h18v4M3 9h6a3 3 0 013 3v3M12 9h6a3 3 0 013 3v3M6 12h2"></path></svg></i><div><strong>Find a stay</strong><small>36 places to compare</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a><a href="/kumbh-mela-2027/plan-my-trip/#trip-budget"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 7h6M9 11h.5m5 0h.5M9 14h.5m5 0h.5M9 17h.5m5 0h.5"></path></svg></i><div><strong>Trip budget</strong><small>Estimate your costs</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a><a href="/kumbh-mela-2027/map/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"></path></svg></i><div><strong>Kumbh map</strong><small>Explore the ghats</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a><a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zM10 17V7h3a3 3 0 010 6h-3"></path></svg></i><div><strong>Parking &amp; buses</strong><small>Check your route</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a></div><button aria-haspopup="dialog" id="phoneAsk" class="button">Plan my trip<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></button>
-<section id="explore"><div class="head"><h2>Explore Nashik</h2><div id="categories"><button aria-pressed="true">Highlights</button><button aria-pressed="false">Heritage</button><button aria-pressed="false">Food</button><button aria-pressed="false">Nature</button></div></div><div id="picks" aria-live="polite"><a class="pick" href="/blog/how-nashik-got-its-name-history/"><img alt="" loading="lazy" width="960" height="640" src="/img/blog/how-nashik-got-its-name-history-card.webp"><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></span><strong>Old Nashik</strong><small>The story behind the city’s name</small></a><a class="pick" href="/discover-nashik/sula-vineyards/"><img alt="" loading="lazy" width="1600" height="900" src="/img/hero/sula-vineyards-hero.webp"><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></span><strong>Sula Vineyards</strong><small>A day among the vines</small></a><a class="pick" href="/discover-nashik/igatpuri/"><img alt="" loading="lazy" width="1600" height="900" src="/img/hero/igatpuri-hero.webp"><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></span><strong>Igatpuri</strong><small>Waterfalls and misty hills</small></a></div></section>
-<div class="river-end"><small>Illustrative images created with AI</small><a id="help" href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Trip enquiry<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a></div></div><dialog id="plan" aria-labelledby="planTitle">
+<div id="dock"><a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5m0 10h18v4M3 9h6a3 3 0 013 3v3M12 9h6a3 3 0 013 3v3M6 12h2"></path></svg></i><div><strong>Find a stay</strong><small>36 places to compare</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a><a href="/kumbh-mela-2027/plan-my-trip/#trip-budget"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 7h6M9 11h.5m5 0h.5M9 14h.5m5 0h.5M9 17h.5m5 0h.5"></path></svg></i><div><strong>Trip budget</strong><small>Estimate your costs</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a><a href="/kumbh-mela-2027/map/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"></path></svg></i><div><strong>Kumbh map</strong><small>Explore the ghats</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a><a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zM10 17V7h3a3 3 0 010 6h-3"></path></svg></i><div><strong>Parking &amp; buses</strong><small>Check your route</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a></div>
+<section id="explore"><div class="head"><h2 id="explore-h">Explore Nashik</h2><div id="categories"><button aria-pressed="true">Highlights</button><button aria-pressed="false">Heritage</button><button aria-pressed="false">Food</button><button aria-pressed="false">Nature</button></div></div><div id="picks" aria-live="polite"><a class="pick" href="/blog/how-nashik-got-its-name-history/"><img alt="" loading="lazy" width="960" height="640" src="/img/blog/how-nashik-got-its-name-history-card.webp"><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></span><strong>Old Nashik</strong><small>The story behind the city’s name</small></a><a class="pick" href="/discover-nashik/sula-vineyards/"><img alt="" loading="lazy" width="1600" height="900" src="/img/hero/sula-vineyards-grid-640.webp"><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></span><strong>Sula Vineyards</strong><small>A day among the vines</small></a><a class="pick" href="/discover-nashik/igatpuri/"><img alt="" loading="lazy" width="1600" height="900" src="/img/hero/igatpuri-grid-640.webp"><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></span><strong>Igatpuri</strong><small>Waterfalls and misty hills</small></a></div>
+<div id="place-links">
+  <a href="/discover-nashik/trimbakeshwar/">Trimbakeshwar</a>
+  <a href="/discover-nashik/panchavati/">Panchavati &amp; Ramkund</a>
+  <a href="/discover-nashik/pandavleni-caves/">Pandavleni Caves</a>
+  <a href="/discover-nashik/">All destinations &rarr;</a>
+</div></section>
+<div class="river-end"><small>Illustrative images created with AI</small></div></div><dialog id="plan" aria-labelledby="planTitle">
 <div class="top"><div><small id="line"></small><h2 id="planTitle"></h2></div><button id="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"></path></svg></button></div>
 <div id="durations"><button></button><button></button><button></button></div>
 <div id="route"></div><div id="saved"></div>
@@ -421,33 +464,41 @@
 <section class="home-sec home-hero" aria-labelledby="home-kumbh-heading">
   <div class="home-kumbh-card">
     <div>
-      <h2 id="home-kumbh-heading" data-t="kumbh-heading">The <em>Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</em>: what you need to know, right now.</h2>
-      <p class="hh-sub">Dates, ghats, getting there and where to stay for the Simhastha Kumbh Mela &mdash; and Nashik beyond it. Every fact with its source and the date we last checked it.</p>
+      <h2 id="home-kumbh-heading" data-t="kumbh-heading">Nashik&ndash;Trimbakeshwar Simhastha Kumbh Mela</h2>
       <p class="hh-cta"><a class="btn btn-primary" href="/kumbh-mela-2027/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>Kumbh Mela 2027 guide</a><a class="btn btn-secondary" href="/blog/trimbakeshwar-to-nashik-distance-route/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-12A7 7 0 1 0 5 9c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Nashik to Trimbakeshwar distance</a></p>
     </div>
     <div class="kc-count" data-countdown-module><p class="kc-title">Countdown to the Amrut Snan</p><p class="kc-num"><strong data-countdown="2027-08-02" data-lang="en">218 days</strong></p><p class="kc-meta">First Amrut Snan &middot; Monday 2 August 2027</p><p class="kc-status"><span class="st st-fact st-verified"><span class="st-i" aria-hidden="true">✓</span>Verified 22 Nov 2026</span></p></div>
     <ul class="kc-dates" aria-label="Main dates" data-phase-id="preparation mela_open peak extended"><li><span class="kc-d">31 October 2026, 12:02 PM</span><span class="kc-l">Mela opens &middot; Verified</span></li><li><span class="kc-d">2 August 2027 (Somvati Amavasya)</span><span class="kc-l">1st Amrut Snan &middot; Verified</span></li><li><span class="kc-d">31 August 2027 (Shravan Amavasya)</span><span class="kc-l">2nd Amrut Snan &middot; Verified</span></li><li><span class="kc-d">11 September 2027</span><span class="kc-l">3rd Amrut Snan (Nashik) &middot; Verified</span></li></ul>
-    <p class="kc-note">These dates are marked Verified: checked on 22 November 2026 against the Authority&rsquo;s official FAQ. Passes, roads and other arrangements are still being confirmed. Check with the official authority before travelling.</p>
+    <details class="date-source"><summary>Dates and sources</summary><p class="kc-note">Every fact with its source and the date we last checked it.</p><p class="kc-note">These dates are marked Verified: checked on 22 November 2026 against the Authority&rsquo;s official FAQ. Passes, roads and other arrangements are still being confirmed. Check with the official authority before travelling.</p></details>
     <p class="kc-links"><a href="/kumbh-mela-2027/#dates">What is confirmed, and what is not</a><a href="/kumbh-mela-2027/live-updates/">Live updates</a><a href="/kumbh-mela-2027/#passes">Passes: what is known</a></p>
   </div>
 </section>
+<section class="home-sec" data-phase-id="post_kumbh evergreen" hidden aria-labelledby="kr-h">
+    <h2 class="section-title" id="kr-h">Kumbh Mela: guides and history</h2>
+    <p class="section-sub">The Simhastha is part of Nashik&rsquo;s story. Our Kumbh guides and the record of what was announced remain available.</p>
+    <p class="link-row"><a class="btn btn-outline" href="/kumbh-mela-2027/">Kumbh hub</a><a class="btn btn-outline" href="/updates/archive/">Update archive</a></p>
+</section>
 <section class="home-sec home-now" aria-labelledby="now-h">
   <h2 class="section-title" id="now-h">Nashik now</h2>
-  <p class="section-sub">What is happening, with the time each item was last checked.</p>
+
   <div class="home-now-grid">
     <div>
       <h3 class="home-now-h" id="up-h">Latest updates</h3>
-      <div class="update-list"><article class="update-card" id="u-2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31" data-category="Government" data-status="confirmed" data-tags="government confirmed" data-expires="2027-02-01T23:59:59+05:30">
-  <div class="uc-top"><span class="tag">Government</span><span class="st st-update st-confirmed"><span class="st-i" aria-hidden="true">✓</span>Confirmed</span></div>
-  <h4 class="uc-title"><a href="/updates/2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31/">Trimbakeshwar temple closed to devotees until 31 January 2027</a></h4>
-  <p class="uc-summary">The Shri Trimbakeshwar Devasthan Trust says that, under an order dated 2 December 2026 by the Collector of Nashik as Chairman of the District Disaster Management Authority, Shri Trimbakeshwar Temple is closed to all devotees from 5 December 2026 to 31 January 2027. Do not plan a darshan visit in this period, and check the Trust&#x27;s notice before you travel.</p>
-  <dl class="meta-dl"><div><dt>Source</dt><dd><a href="https://www.trimbakeshwartrust.com/" rel="noopener noreferrer" data-track="official_source_click" data-track-item="2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31">Shri Trimbakeshwar Devasthan Trust: notice on its website citing the Nashik Collector&#x27;s order of 2 December 2026</a></dd></div><div><dt>Published</dt><dd><time datetime="2026-12-14T14:45:00+05:30">14 Dec 2026, 2:45 pm IST</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-14T14:45:00+05:30">14 Dec 2026, 2:45 pm IST</time></dd></div><div><dt>Verified</dt><dd><time datetime="2026-12-14">14 Dec 2026</time></dd></div><div><dt>Last checked</dt><dd><time datetime="2026-12-14">14 Dec 2026</time></dd></div><div><dt>Expires</dt><dd><time datetime="2027-02-01">1 Feb 2027</time></dd></div></dl>
-</article><article class="update-card" id="u-2026-10-04-kumbh-figure-withdrawn" data-category="Kumbh" data-status="changed" data-tags="kumbh changed">
-  <div class="uc-top"><span class="tag">Kumbh</span><span class="st st-update st-changed"><span class="st-i" aria-hidden="true">↻</span>Changed</span></div>
-  <h4 class="uc-title"><a href="/updates/2026-10-04-kumbh-figure-withdrawn/">We removed an unsourced Kumbh infrastructure figure</a></h4>
-  <p class="uc-summary">Earlier versions of our Kumbh Mela guide quoted a single government infrastructure figure that we could not trace to an official source. We have removed it. Government development figures for the Simhastha are published at several different scales, so the Kumbh guide now lists each reported figure with what it counts and where it comes from.</p>
-  <dl class="meta-dl"><div><dt>Source</dt><dd><a href="https://nashiktourism.com/editorial-policy/#corrections" rel="noopener noreferrer" data-track="official_source_click" data-track-item="2026-10-04-kumbh-figure-withdrawn">NashikTourism.com editorial team</a></dd></div><div><dt>Published</dt><dd><time datetime="2026-10-04">4 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-04">4 Oct 2026</time></dd></div><div><dt>Verified</dt><dd><time datetime="2026-10-04">4 Oct 2026</time></dd></div><div><dt>Last checked</dt><dd><time datetime="2026-10-04">4 Oct 2026</time></dd></div></dl>
-</article></div>
+      <div class="update-list"><article class="update-card" id="u-2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31" data-status="confirmed" data-expires="2027-02-01T23:59:59+05:30">
+      <div class="uc-top"><span class="st st-update st-confirmed"><span class="st-i" aria-hidden="true">✓</span>Confirmed</span><span>Last checked</span> <time datetime="2026-12-14">14 Dec 2026</time></div>
+      <h4 class="uc-title"><a href="/updates/2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31/">Trimbakeshwar temple closed to devotees until 31 January 2027</a></h4>
+      <details><summary>Details and source</summary>
+        <p class="uc-summary">The Shri Trimbakeshwar Devasthan Trust says that, under an order dated 2 December 2026 by the Collector of Nashik as Chairman of the District Disaster Management Authority, Shri Trimbakeshwar Temple is closed to all devotees from 5 December 2026 to 31 January 2027. Do not plan a darshan visit in this period, and check the Trust&#x27;s notice before you travel.</p>
+        <p><span>Source</span> &middot; <a href="https://www.trimbakeshwartrust.com/" rel="noopener noreferrer" data-track="official_source_click" data-track-item="2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31">Shri Trimbakeshwar Devasthan Trust: notice on its website citing the Nashik Collector&#x27;s order of 2 December 2026</a></p>
+      </details>
+    </article><article class="update-card" id="u-2026-10-04-kumbh-figure-withdrawn" data-status="changed">
+      <div class="uc-top"><span class="st st-update st-changed"><span class="st-i" aria-hidden="true">↻</span>Changed</span><span>Last checked</span> <time datetime="2026-10-04">4 Oct 2026</time></div>
+      <h4 class="uc-title"><a href="/updates/2026-10-04-kumbh-figure-withdrawn/">We removed an unsourced Kumbh infrastructure figure</a></h4>
+      <details><summary>Details and source</summary>
+        <p class="uc-summary">Earlier versions of our Kumbh Mela guide quoted a single government infrastructure figure that we could not trace to an official source. We have removed it. Government development figures for the Simhastha are published at several different scales, so the Kumbh guide now lists each reported figure with what it counts and where it comes from.</p>
+        <p><span>Source</span> &middot; <a href="https://nashiktourism.com/editorial-policy/#corrections" rel="noopener noreferrer" data-track="official_source_click" data-track-item="2026-10-04-kumbh-figure-withdrawn">NashikTourism.com editorial team</a></p>
+      </details>
+    </article></div>
       <p class="link-row"><a class="btn btn-outline" href="/updates/">All updates</a><a class="btn btn-outline" href="/nashik-now/">Open Nashik Now</a></p>
     </div>
     <div class="home-now-side"><a class="now-card" href="/events/#e-amrit-snan-1-2027-08-02">
@@ -456,147 +507,6 @@
         <div data-weather="compact" aria-live="polite"><p class="nc-sub">Loading the weather. Official forecasts: <a class="nc-link" href="https://mausam.imd.gov.in/" rel="noopener noreferrer">IMD</a>.</p></div></div></div>
   </div>
 </section>
-<section class="home-sec home-ask" aria-labelledby="intent-h">
-    <h2 class="section-title" id="intent-h">What are you looking for?</h2>
-    <p class="section-sub">Search the whole guide, or start with the questions people ask first. Each one says how well we can answer it today.</p>
-    <form class="hh-form" role="search" action="/search/" method="get">
-      <label class="sr-only" for="hh-q">What are you looking for in Nashik?</label>
-      <div class="hh-search">
-        <input id="hh-q" name="q" type="search" placeholder="Trimbakeshwar timing, Kumbh dates, parking" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
-        <button type="submit" aria-label="Search"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span class="hh-btn-label">Search</span></button>
-      </div>
-    </form>
-    <ul class="hh-try" aria-label="Popular searches">
-      <li><a href="/search/?q=Trimbakeshwar+timing">Trimbakeshwar timing</a></li>
-      <li><a href="/search/?q=Kumbh+parking">Kumbh parking</a></li>
-      <li><a href="/search/?q=Kumbh+accommodation">Kumbh accommodation</a></li>
-      <li><a href="/search/?q=Kumbh+2027+dates">Kumbh 2027 dates</a></li>
-    </ul>
-    <ul class="intent-grid"><li><a class="intent-tile" href="/discover-nashik/trimbakeshwar/#quick-facts"><span class="it-q">Trimbakeshwar timings?</span><span class="it-a">See what we know, and how sure we are.</span></a></li><li><a class="intent-tile" href="/transport/"><span class="it-q">How do I reach Nashik?</span><span class="it-a">Air, train, bus and road, with official sources.</span></a></li><li><a class="intent-tile" href="/kumbh-mela-2027/#dates"><span class="it-q">When are the Kumbh dates?</span><span class="it-a">First Amrut Snan: Verified 22 Nov 2026.</span></a></li><li><a class="intent-tile" href="/kumbh-mela-2027/#passes"><span class="it-q">Do I need a Kumbh pass?</span><span class="it-a">General-visitor pass: Check before you go.</span></a></li><li><a class="intent-tile" href="/kumbh-mela-2027/#parking-roads"><span class="it-q">Kumbh parking and roads?</span><span class="it-a">Parking plan: Reported by sources.</span></a></li><li><a class="intent-tile" href="/blog/where-to-stay-nashik-kumbh-mela/"><span class="it-q">Where should I stay?</span><span class="it-a">Areas and options, and how to book.</span></a></li><li><a class="intent-tile" href="/accessible-nashik/"><span class="it-q">Is it accessible?</span><span class="it-a">Access status of each place, honestly marked.</span></a></li><li><a class="intent-tile" href="/events/"><span class="it-q">What&rsquo;s on?</span><span class="it-a">Events, each with its source.</span></a></li></ul>
-</section>
-<section class="home-sec home-places" aria-labelledby="explore-h">
-  <div class="home-head">
-    <h2 class="section-title" id="explore-h">Places to visit</h2>
-    <a class="home-more" href="/discover-nashik/">All places to visit in Nashik <span aria-hidden="true">&rarr;</span></a>
-  </div>
-  <div class="explore-grid">
-    <a href="/discover-nashik/trimbakeshwar/" class="xcard">
-      <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_960/v1775379429/steptodown.com223977_zhfdrg.jpg"
-           srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_640/v1775379429/steptodown.com223977_zhfdrg.jpg 640w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_960/v1775379429/steptodown.com223977_zhfdrg.jpg 960w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_2:1,w_1600/v1775379429/steptodown.com223977_zhfdrg.jpg 1600w"
-           sizes="(max-width: 740px) 92vw, 44vw"
-           width="960" height="480" alt="Trimbakeshwar Temple set against the Brahmagiri hills" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">Jyotirlinga &middot; Spiritual</span>
-        <h3>Trimbakeshwar Temple</h3>
-        <p>One of the twelve Jyotirlingas, in the hills near the source of the Godavari.</p>
-      </div>
-    </a>
-    <a href="/discover-nashik/panchavati/" class="xcard">
-      <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_640/v1775367941/steptodown.com803697_wj0xe2.jpg"
-           srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_440/v1775367941/steptodown.com803697_wj0xe2.jpg 440w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_640/v1775367941/steptodown.com803697_wj0xe2.jpg 640w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_900/v1775367941/steptodown.com803697_wj0xe2.jpg 900w"
-           sizes="(max-width: 740px) 92vw, 44vw"
-           width="640" height="640" alt="Steps leading down to Ramkund on the Godavari at Panchavati" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">Heritage &middot; Ghats</span>
-        <h3>Panchavati &amp; Ramkund</h3>
-        <p>The old riverside quarter and its bathing ghats on the Godavari.</p>
-      </div>
-    </a>
-    <a href="/discover-nashik/sula-vineyards/" class="xcard">
-      <img src="/img/hero/sula-vineyards-grid-640.webp"
-           srcset="/img/hero/sula-vineyards-grid-640.webp 640w, /img/hero/sula-vineyards-grid-1200.webp 1200w"
-           sizes="(max-width: 740px) 46vw, 29vw"
-           width="640" height="360" alt="Illustrative sunset vineyard with rows of vines, a winery building and a sun emblem" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">Wine &middot; Leisure &middot; Illustration</span>
-        <h3>Sula Vineyards</h3>
-        <p>Tours and tastings in the hills outside the city.</p>
-      </div>
-    </a>
-    <a href="/discover-nashik/igatpuri/" class="xcard">
-      <img src="/img/hero/igatpuri-grid-640.webp"
-           srcset="/img/hero/igatpuri-grid-640.webp 640w, /img/hero/igatpuri-grid-1200.webp 1200w"
-           sizes="(max-width: 740px) 46vw, 29vw"
-           width="640" height="480" alt="Illustrative monsoon landscape with misty green hills, waterfalls and a lake" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">Nature &middot; Weekend &middot; Illustration</span>
-        <h3>Igatpuri</h3>
-        <p>Hill country and reservoirs, greenest through the monsoon.</p>
-      </div>
-    </a>
-    <a href="/discover-nashik/pandavleni-caves/" class="xcard">
-      <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_640/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg"
-           srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_440/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg 440w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_640/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg 640w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_900/v1775450823/dhanashree-chavan-UY0FS2_ehh4-unsplash_rsicgk.jpg 900w"
-           sizes="(max-width: 740px) 46vw, 29vw"
-           width="640" height="427" alt="Rock-cut facades of the Pandavleni Caves near Nashik" loading="lazy" decoding="async" />
-      <div class="xcard-ov"></div>
-      <div class="xcard-body">
-        <span class="xtag">History &middot; Heritage</span>
-        <h3>Pandavleni Caves</h3>
-        <p>Rock-cut chambers carved into the hillside above the city.</p>
-      </div>
-    </a>
-  </div>
-</section>
-
-<section class="home-sec plan-sec" aria-labelledby="plan-h">
-  <h2 class="section-title" id="plan-h">Plan your trip</h2>
-  <p class="section-sub">The questions most people ask first, each answered in a full guide.</p>
-  <div class="plan-list">
-    <a href="/blog/how-to-reach-nashik-for-kumbh-mela/" class="prow">
-      <div class="prow-txt"><h3>How do I reach Nashik?</h3><p>Train, bus, flight and road routes from Mumbai, Pune and Delhi.</p></div>
-      <span class="prow-go" aria-hidden="true">&rarr;</span>
-    </a>
-    <a href="/blog/best-time-to-visit-nashik/" class="prow">
-      <div class="prow-txt"><h3>When should I visit?</h3><p>How the seasons change the city, and which months suit which trip.</p></div>
-      <span class="prow-go" aria-hidden="true">&rarr;</span>
-    </a>
-    <a href="/blog/nashik-2-day-itinerary/" class="prow">
-      <div class="prow-txt"><h3>How many days are enough?</h3><p>A worked two-day itinerary covering the temples, caves and vineyards.</p></div>
-      <span class="prow-go" aria-hidden="true">&rarr;</span>
-    </a>
-    <a href="/blog/where-to-stay-nashik-kumbh-mela/" class="prow">
-      <div class="prow-txt"><h3>Where should I stay?</h3><p>Which areas suit which trip, from Panchavati to the vineyard side.</p></div>
-      <span class="prow-go" aria-hidden="true">&rarr;</span>
-    </a>
-    <a href="/blog/where-to-stay-nashik-kumbh-mela/#how-to-budget-for-kumbh-mela-2027" class="prow">
-      <div class="prow-txt"><h3>What will it cost?</h3><p>A budget breakdown for travel, stay, food and getting around.</p></div>
-      <span class="prow-go" aria-hidden="true">&rarr;</span>
-    </a>
-    <a href="/blog/is-nashik-worth-visiting/" class="prow">
-      <div class="prow-txt"><h3>What should I actually see?</h3><p>Fifteen places worth your time, temples and vineyards to quieter corners.</p></div>
-      <span class="prow-go" aria-hidden="true">&rarr;</span>
-    </a>
-  </div>
-</section>
-
-<section class="home-sec dur-sec" aria-labelledby="dur-h">
-  <div class="dur-inner">
-    <div class="dur-text">
-      <h2 class="section-title" id="dur-h">One day, two days or three?</h2>
-      <p class="section-sub">Two nights is the honest answer &mdash; our own itinerary says one day is enough only to touch the surface. Pick the length of your trip and we will show you a suggested itinerary built from it.</p>
-    </div>
-    <div class="dur-picks">
-      <a class="dur-pick" href="/plan-your-trip/#day-1">
-        <span class="dp-n">1 day</span>
-        <span class="dp-d">The sacred city, or the temple and the vineyards</span>
-      </a>
-      <a class="dur-pick" href="/plan-your-trip/#day-2">
-        <span class="dp-n">2 days</span>
-        <span class="dp-d">The full published itinerary, hour by hour</span>
-      </a>
-      <a class="dur-pick" href="/plan-your-trip/#day-3">
-        <span class="dp-n">3 days</span>
-        <span class="dp-d">Both days, plus the Western Ghats</span>
-      </a>
-    </div>
-  </div>
-</section>
-
 <section class="home-sec home-guides" aria-labelledby="guides-h">
   <div class="home-head">
     <h2 class="section-title" id="guides-h">Latest guides &amp; tips</h2>
@@ -653,14 +563,56 @@
   </div>
 </section>
 
-<section class="home-sec" data-phase-id="post_kumbh evergreen" hidden aria-labelledby="kr-h">
-    <h2 class="section-title" id="kr-h">Kumbh Mela: guides and history</h2>
-    <p class="section-sub">The Simhastha is part of Nashik&rsquo;s story. Our Kumbh guides and the record of what was announced remain available.</p>
-    <p class="link-row"><a class="btn btn-outline" href="/kumbh-mela-2027/">Kumbh hub</a><a class="btn btn-outline" href="/updates/archive/">Update archive</a></p>
-</section>
-<section class="home-sec about-sec" aria-labelledby="about-h">
+<section class="home-sec home-ask" aria-labelledby="intent-h">
+  <div class="planning-intro">
+    <h2 class="section-title" id="intent-h">Plan your trip</h2>
+    <a class="home-more" href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Trip enquiry <span aria-hidden="true">&rarr;</span></a>
+    <form class="hh-form" role="search" action="/search/" method="get">
+      <label class="sr-only" for="hh-q">What are you looking for in Nashik?</label>
+      <div class="hh-search">
+        <input id="hh-q" name="q" type="search" placeholder="Trimbakeshwar timing, Kumbh dates, parking" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+        <button type="submit" aria-label="Search"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span class="hh-btn-label">Search</span></button>
+      </div>
+    </form>
+  </div>
+  <div class="planning-links">
+    <details><summary>Getting around Nashik</summary>
+      <a href="/transport/">Transport hub</a>
+      <a href="/discover-nashik/trimbakeshwar/#quick-facts">Trimbakeshwar timings?</a>
+      <a href="/accessible-nashik/">Accessible Nashik</a>
+      <a href="/events/">Events</a>
+    </details>
+    <details><summary>Travel questions</summary><div class="plan-sec">
+  <div class="plan-list">
+    <a href="/blog/how-to-reach-nashik-for-kumbh-mela/" class="prow">
+      <div class="prow-txt"><h3>How do I reach Nashik?</h3><p>Train, bus, flight and road routes from Mumbai, Pune and Delhi.</p></div>
+      <span class="prow-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a href="/blog/best-time-to-visit-nashik/" class="prow">
+      <div class="prow-txt"><h3>When should I visit?</h3><p>How the seasons change the city, and which months suit which trip.</p></div>
+      <span class="prow-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a href="/blog/nashik-2-day-itinerary/" class="prow">
+      <div class="prow-txt"><h3>How many days are enough?</h3><p>A worked two-day itinerary covering the temples, caves and vineyards.</p></div>
+      <span class="prow-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a href="/blog/where-to-stay-nashik-kumbh-mela/" class="prow">
+      <div class="prow-txt"><h3>Where should I stay?</h3><p>Which areas suit which trip, from Panchavati to the vineyard side.</p></div>
+      <span class="prow-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a href="/blog/where-to-stay-nashik-kumbh-mela/#how-to-budget-for-kumbh-mela-2027" class="prow">
+      <div class="prow-txt"><h3>What will it cost?</h3><p>A budget breakdown for travel, stay, food and getting around.</p></div>
+      <span class="prow-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a href="/blog/is-nashik-worth-visiting/" class="prow">
+      <div class="prow-txt"><h3>What should I actually see?</h3><p>Fifteen places worth your time, temples and vineyards to quieter corners.</p></div>
+      <span class="prow-go" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</div>
+</details>
+    <details><summary>What is Nashik known for?</summary><div class="about-sec">
   <div class="about-inner">
-    <h2 class="section-title" id="about-h">What is Nashik known for?</h2>
     <p class="about-lede">Nashik is a city in Maharashtra, India, built along the banks of the Godavari river. It is known for four quite different things &mdash; and most people arrive for one of them, then find themselves staying for the others.</p>
     <div class="about-grid">
       <div class="about-item">
@@ -681,8 +633,7 @@
       </div>
     </div>
   </div>
-</section>
-
+</div>
 <section class="home-sec split-sec" aria-labelledby="river-h">
   <div class="split-inner">
     <figure class="split-media">
@@ -700,9 +651,8 @@
     </div>
   </div>
 </section>
-
-<section class="home-sec trust-sec" aria-labelledby="trust-h">
-  <h2 class="section-title" id="trust-h">Why trust this guide</h2>
+</details>
+    <details><summary id="trust-h">Why trust this guide</summary><div class="trust-sec">
   <div class="trust-inner">
     <div class="trust-item">
       <h3>Independent</h3>
@@ -718,8 +668,10 @@
     </div>
   </div>
   <p class="trust-more"><a href="/editorial-policy/">How we verify what we publish</a> &middot; <a href="/sources/">Our sources</a> &middot; <a href="/disclaimer/">Disclaimer</a></p>
+</div>
+</details>
+  </div>
 </section>
-
 <section class="home-sec home-partnership" aria-labelledby="partnership-h">
     <div class="home-partnership-panel">
       <div class="home-partnership-copy">

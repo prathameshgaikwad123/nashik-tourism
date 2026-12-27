@@ -302,7 +302,7 @@
     n === 9 ? paths[2] : n === 10 ? paths[1] : "/blog/" + cards[n] + "/";
   const imgFor = (n) =>
     n >= 9
-      ? "/img/hero/" + images[n === 9 ? 2 : 1] + ".webp"
+      ? "/img/hero/" + images[n === 9 ? 2 : 1].replace("-hero", "-grid-640") + ".webp"
       : "/img/blog/" + cards[n] + "-card.webp";
   for (const key in features) {
     const f = features[key];
@@ -347,6 +347,12 @@
   }
   function render() {
     const t = copy[lang];
+    const placeLabels = {
+      en: ["Trimbakeshwar", "Panchavati & Ramkund", "Pandavleni Caves", "All destinations →"],
+      hi: ["त्र्यंबकेश्वर", "पंचवटी और रामकुंड", "पांडवलेणी गुफाएँ", "सभी जगहें →"],
+      mr: ["त्र्यंबकेश्वर", "पंचवटी आणि रामकुंड", "पांडवलेणी", "सर्व ठिकाणे →"]
+    };
+    all("#place-links a").forEach((a,i) => a.textContent = placeLabels[lang][i]);
     $("#nt-river").lang = lang;
     $("#nt-controls").lang = lang;
     all("#languages button").forEach((b) =>
@@ -354,7 +360,6 @@
     );
     ask.innerHTML = t.nav[3] + arrow;
     ask.lang = lang;
-    $("#phoneAsk").innerHTML = t.nav[3] + arrow;
     $("#dock").innerHTML = tools
       .map(
         (p, i) =>
@@ -382,8 +387,6 @@
         }),
     );
     $(".river-end small").textContent = t.note;
-    $("#help").innerHTML = features[lang][10] + arrow;
-    linkTo($("#help"), enquiry);
     scene();
     picks();
   }
@@ -501,7 +504,7 @@
     });
     all(".badgeCount").forEach((el) => el.remove());
     if (shortlist.size)
-      for (const el of [ask, $("#phoneAsk")])
+      for (const el of [ask])
         el.insertAdjacentHTML(
           "beforeend",
           '<span class="badgeCount">' + num(shortlist.size) + "</span>",
@@ -651,7 +654,7 @@
   ask.onkeydown = (e) => {
     if (e.key === " ") ask.onclick(e);
   };
-  for (const b of [ask, ...all("#myPlan,#phoneAsk,#itineraries")])
+  for (const b of [ask, ...all("#myPlan,#itineraries")])
     b.onclick = (e) => {
       e.preventDefault();
       openPlan();
