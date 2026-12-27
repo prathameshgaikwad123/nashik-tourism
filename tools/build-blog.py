@@ -256,6 +256,11 @@ def build():
     </nav>
     <h1>Nashik travel guides</h1>
     <p class="lede">%d guides covering Simhastha Kumbh Mela 2027, the ghats and temples, the vineyards, the Western Ghats, and the practical business of getting to Nashik and finding somewhere to sleep.</p>
+    <nav class="guide-jumps" aria-label="Find a guide">
+      <a href="#guide-query">Search all guides</a>
+      <a href="/discover-nashik/">Explore places</a>
+      <a href="/plan-your-trip/">Plan a trip</a>
+    </nav>
   </section>
 
   <div data-filter-group="guides">
@@ -286,7 +291,7 @@ def build():
       <label class="guide-search">
         <span class="sr-only">Search the guides</span>
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
-        <input type="search" data-filter-search placeholder="Search guides…" autocomplete="off" />
+        <input type="search" id="guide-query" data-filter-search placeholder="Search guides…" autocomplete="off" />
       </label>
       <div class="chips" role="group" aria-label="Filter guides by category">
 %s

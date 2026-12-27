@@ -925,6 +925,11 @@ def build_discover_hub():
     </nav>
     <h1>%(h1)s</h1>
     <p class="lede">%(lede)s</p>
+    <nav class="guide-jumps" aria-label="Explore Nashik">
+      <a href="#places-h">Browse by interest</a>
+      <a href="#places-at-a-glance">Compare visit times</a>
+      <a href="#places-by-route">Plan a route</a>
+    </nav>
   </section>
 %(places)s
   <section aria-labelledby="places-h" data-filter-group="dest">
