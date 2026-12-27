@@ -12,14 +12,21 @@
     for (let n = target; n; n = n.parentElement) {
       if (n.tagName === "DETAILS") n.open = true;
     }
-    if (panel || target.closest("details")) {
-      requestAnimationFrame(() => target.scrollIntoView({block: "start"}));
+    if (panel || target.closest("details") || target.matches(".k-sec, #find-a-stay")) {
+      // Some browsers ignore scroll-margin on fragment navigation.
+      requestAnimationFrame(() => {
+        const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        window.scrollTo({top: window.scrollY + target.getBoundingClientRect().top - offset});
+      });
     }
   }
   window.addEventListener("hashchange", () => reveal(location.hash));
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="#"]');
-    if (a && a.hash === location.hash && !e.defaultPrevented) reveal(a.hash);
+    if (a && a.hash && a.hash === location.hash && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      reveal(a.hash);
+    }
   });
   reveal(location.hash);
 })();
