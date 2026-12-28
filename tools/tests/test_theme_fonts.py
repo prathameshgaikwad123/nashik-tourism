@@ -63,7 +63,7 @@ class BuiltPages(unittest.TestCase):
             head = html[:html.index("</head>")]
             lang = re.search(r'<html lang="([a-z]+)', html).group(1)
             self.assertEqual(re.findall(r'<link rel="preload" as="font"[^>]*>', head), pagekit.font_preloads(lang), path)
-            self.assertLess(head.index(pagekit.FONT_PRELOAD), re.search(r'href="[^"]*style\.css' if path != "/" else r'<style data-from="/style\.css">', head).start(), path)
+            self.assertLess(head.index(pagekit.FONT_PRELOAD), re.search(r'href="[^"]*style\.css\?v=' if path != "/" else r'<style data-from="/style\.css\?v=', head).start(), path)
             self.assertEqual(re.findall(r'<meta name="theme-color" content="([^"]*)"', head), ["#4D1E57"], path)
 
     def test_theme_colour_is_the_brand_colour_everywhere(self):

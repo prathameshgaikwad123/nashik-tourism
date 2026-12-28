@@ -20,7 +20,7 @@ class Journey(unittest.TestCase):
         for path, links in journey.LINKS.items():
             with self.subTest(path=path):
                 html = page(path)
-                self.assertEqual(html.count(journey.CSS), 1)
+                self.assertEqual(html.count('<link rel="stylesheet" href="/godavari/journey.css?v='), 1)
                 self.assertEqual(html.count('class="river-links"'), 1)
                 self.assertEqual(journey.apply(html, path), html)
                 for href, _ in links:

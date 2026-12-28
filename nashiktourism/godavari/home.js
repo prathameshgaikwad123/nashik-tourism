@@ -5,7 +5,7 @@
     const next = document.createElement("link");
     next.rel = "prefetch";
     next.as = "style";
-    next.href = "/style.css";
+    next.href = document.querySelector('style[data-from^="/style.css"]').dataset.from; // with its version, so the next page finds it
     document.head.append(next);
   });
   const controls = document.querySelector("#nt-controls");

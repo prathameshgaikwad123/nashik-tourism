@@ -11,3 +11,53 @@ https://:project.pages.dev/*
   Content-Type: text/calendar; charset=utf-8
   X-Robots-Tag: noindex
   Cache-Control: no-cache
+
+# Pictures and fonts keep their address when they change.
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.woff2
+  Cache-Control: public, max-age=2592000
+
+# Pages load these with ?v=<hash of the file>, so a changed file has a new address.
+/analytics.js
+  Cache-Control: public, max-age=31536000, immutable
+/godavari/home.css
+  Cache-Control: public, max-age=31536000, immutable
+/godavari/home.js
+  Cache-Control: public, max-age=31536000, immutable
+/godavari/journey.css
+  Cache-Control: public, max-age=31536000, immutable
+/godavari/routes.css
+  Cache-Control: public, max-age=31536000, immutable
+/godavari/services.css
+  Cache-Control: public, max-age=31536000, immutable
+/kumbh-mela-2027/hub.css
+  Cache-Control: public, max-age=31536000, immutable
+/kumbh-mela-2027/hub.js
+  Cache-Control: public, max-age=31536000, immutable
+/now.js
+  Cache-Control: public, max-age=31536000, immutable
+/shirdi-return.js
+  Cache-Control: public, max-age=31536000, immutable
+/site.js
+  Cache-Control: public, max-age=31536000, immutable
+/stay-finder.css
+  Cache-Control: public, max-age=31536000, immutable
+/stay-finder.js
+  Cache-Control: public, max-age=31536000, immutable
+/style.css
+  Cache-Control: public, max-age=31536000, immutable
+/trip-budget.js
+  Cache-Control: public, max-age=31536000, immutable
+/visitor-questions.css
+  Cache-Control: public, max-age=31536000, immutable
+/visitor-questions.js
+  Cache-Control: public, max-age=31536000, immutable

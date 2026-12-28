@@ -90,7 +90,7 @@ class BuiltSite(unittest.TestCase):
                 continue
             with self.subTest(page=path):
                 if path not in [p + "index.html" for p in STANDALONE]:       # whole-screen pages have no site chrome to drive
-                    self.assertRegex(h, r'<script src="/site\.js" defer></script>')
+                    self.assertRegex(h, r'<script src="/site\.js\?v=[0-9a-f]{10}" defer></script>')
                 self.assertLess(h.index("window.NTA="), h.index("window.NT_ANALYTICS="))
 
     def test_english_footers_offer_privacy_choices_and_it_points_at_the_privacy_page_for_no_javascript(self):

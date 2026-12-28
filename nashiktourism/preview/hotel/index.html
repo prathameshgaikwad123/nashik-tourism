@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="font" type="font/woff2" href="/godavari/google-sans-latin-wght-normal.woff2" crossorigin />
   <meta name="theme-color" content="#4D1E57" />
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/style.css?v=cfb818af67" />
 <style>
 #main{margin:auto;width:min(1160px,90%);padding-top:calc(var(--nav-h) + 20px);color:#34241c;line-height:1.55}
 #main .row,#main .stay-note{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -341,6 +341,6 @@ const money=n=>'₹'+n.toLocaleString('en-IN');
 stay.oninput=()=>{const rate=room.selectedIndex?5500:3500;price.textContent=money(rate);total.textContent=nights.validity.valid?money(rate*Number(nights.value)):'—'};
 stay.onsubmit=e=>{e.preventDefault();message.textContent='Hello Godavari Courtyard, is your '+room.value.split(' ·')[0].toLowerCase()+' available for '+nights.value+' night'+(nights.value==='1'?'':'s')+(arrival.value?' from '+arrival.value.split('-').reverse().join('/'):' (dates flexible)')+'? The estimate is '+total.textContent+'. Could you confirm the total including taxes, breakfast and your cancellation policy?';enquiry.showModal()};
 </script>
-<script src="/site.js" defer></script>
+<script src="/site.js?v=1dd3087fa8" defer></script>
 </body>
 </html>

@@ -29,6 +29,7 @@ a half-working stub.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -55,6 +56,9 @@ def default_key():
         return None
 
 
+VERSION = re.compile(r"\?v=[0-9a-f]{10}(?=\")")
+
+
 def changed_urls(since, until="HEAD"):
     out = subprocess.run(["git", "diff", "--name-only", since, until, "--", "nashiktourism"], cwd=REPO,
                          capture_output=True, text=True).stdout.split()
@@ -63,12 +67,14 @@ def changed_urls(since, until="HEAD"):
         if until == "HEAD":
             if not os.path.isfile(os.path.join(REPO, f)):
                 continue   # deleted or renamed pages are redirected now; never submit them as changed
-            text = open(os.path.join(REPO, f), encoding="utf-8", errors="ignore").read(4000)
+            text = open(os.path.join(REPO, f), encoding="utf-8", errors="ignore").read()
         else:
             text = show(until, f)
             if text is None:
                 continue
-            text = text[:4000]
+        if VERSION.sub("", show(since, f) or "") == VERSION.sub("", text):
+            continue   # only the ?v= of a stylesheet or script moved (tools/version-assets.py): the page itself did not change
+        text = text[:4000]
         rel = f[len("nashiktourism/"):]
         if 'name="robots" content="noindex' in text:
             continue   # a noindex page (the unproofread Hindi layer, the empty stay directory) is never submitted

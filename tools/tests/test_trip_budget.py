@@ -43,7 +43,7 @@ class TripBudget(unittest.TestCase):
         self.assertIn("Confirmed 2027 Kumbh prices are not available here", self.html)
         self.assertIn("Travel to and from Nashik is not included", self.html)
         self.assertIn('href="#trip-enquiry"', self.html)
-        self.assertIn('<script src="/trip-budget.js" defer></script>', self.html)
+        self.assertRegex(self.html, r'<script src="/trip-budget\.js\?v=[0-9a-f]{10}" defer></script>')
         self.assertIn("consent", ids)
 
     def test_tracking_only_uses_page_path_and_no_storage(self):

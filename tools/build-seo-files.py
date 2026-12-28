@@ -15,6 +15,7 @@ Run last in build-all.py, after every page exists, because llms*.txt read the bu
     python3 tools/build-seo-files.py
 """
 import html as htmllib
+import importlib
 import json
 import os
 import re
@@ -254,6 +255,20 @@ def write(name, content):
         fh.write(content)
 
 
+def cache_rules():
+    """How long browsers keep files. Pages, feeds and data files have no rule: the host's default re-checks them on every visit.
+    Pictures keep their address when they are replaced, so they are fresh for a week; for 30 days after that the old copy may show once more
+    while the new one is fetched. Stylesheets and scripts carry a version in their address (version-assets.py), so a year is safe."""
+    version_assets = importlib.import_module("version-assets")
+    out = ["# Pictures and fonts keep their address when they change."]
+    for ext in ("webp", "png", "jpg", "svg", "ico"):
+        out.append("/*.%s\n  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000" % ext)
+    out.append("/*.woff2\n  Cache-Control: public, max-age=2592000")
+    out.append("\n# Pages load these with ?v=<hash of the file>, so a changed file has a new address.")
+    out += ["%s\n  Cache-Control: public, max-age=31536000, immutable" % p for p in version_assets.versioned()]
+    return "\n".join(out) + "\n"
+
+
 def main():
     seo = json.load(open(os.path.join(DATA, "seo.json"), encoding="utf-8"))
     pages = all_pages()
@@ -263,7 +278,7 @@ def main():
           "# Any *.pages.dev address (production alias or per-deploy preview) must not be indexed; only nashiktourism.com is.\n"
           "# A host-level 301 to nashiktourism.com cannot be written in _redirects; add it as a Cloudflare Redirect Rule if wanted.\n"
           "https://:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n\n"
-          "/kumbh-mela-2027/amrut-snan-dates.ics\n  Content-Type: text/calendar; charset=utf-8\n  X-Robots-Tag: noindex\n  Cache-Control: no-cache\n")
+          "/kumbh-mela-2027/amrut-snan-dates.ics\n  Content-Type: text/calendar; charset=utf-8\n  X-Robots-Tag: noindex\n  Cache-Control: no-cache\n\n" + cache_rules())
     body, missing = llms(pages, seo["llms"])
     write("llms.txt", body)
     write("llms-full.txt", llms_full(pages, seo["llms"]))

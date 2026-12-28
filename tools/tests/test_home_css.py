@@ -26,7 +26,7 @@ class HomePage(unittest.TestCase):
             self.assertRegex(tag, r"\b(defer|async)\b")
 
     def test_both_sources_are_inside_in_order_with_absolute_urls(self):
-        a, b = self.h.index('<style data-from="/style.css">'), self.h.index('<style data-from="/godavari/home.css">')
+        a, b = self.h.index('<style data-from="/style.css?v='), self.h.index('<style data-from="/godavari/home.css?v=')
         self.assertLess(a, b)
         self.assertLess(self.h.index('rel="preload" as="image"'), a)
         css = "".join(re.findall(r"<style[^>]*>(.*?)</style>", self.h, re.S))
