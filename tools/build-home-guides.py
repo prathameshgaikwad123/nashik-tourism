@@ -89,6 +89,13 @@ def cloudinary(url, transform):
     return url
 
 
+def local_srcset(url):
+    """Our own 960px card plus the smaller copies that exist beside it (tools/make-image-sizes.py)."""
+    small = [(w, url.replace("-card.webp", "-card-%d.webp" % w)) for w in (400, 540, 700)] if url.endswith("-card.webp") else []
+    found = ["%s %dw" % (u, w) for w, u in small if os.path.isfile(os.path.join(ROOT, u.lstrip("/")))]
+    return ", ".join(found + ["%s 960w" % url])
+
+
 def build_card(post, featured=False):
     slug = post["slug"]
     title = esc(post["title"].split("|")[0].strip())
@@ -103,8 +110,11 @@ def build_card(post, featured=False):
     ar, width, height = ("16:10", 800, 500) if featured else ("3:2", 560, 373)
     img = cloudinary(post["image"], "f_auto,q_auto,c_fill,g_auto,ar_%s,w_%d" % (ar, width))
     img2x = cloudinary(post["image"], "f_auto,q_auto,c_fill,g_auto,ar_%s,w_%d" % (ar, width * 2))
-    sizes = ("(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 40vw" if featured
-             else "(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 28vw")
+    # The drawn width: a small square-ish thumbnail beside the text up to 1000px, a third of the page above that.
+    sizes = "(max-width: 1000px) 36vw, (max-width: 1600px) 30vw, 480px"
+    srcset = "%s %dw, %s %dw" % (img, width, img2x, width * 2)
+    if post["image"].startswith("/"):
+        srcset = local_srcset(post["image"])
 
     read_bit = ""
     if mins:
@@ -114,7 +124,7 @@ def build_card(post, featured=False):
     # descriptive alt here would just be read out twice by a screen reader.
     return """      <a href="/blog/%s/" class="bcard fade-up">
         <div class="bcard-img">
-          <img src="%s" srcset="%s %dw, %s %dw" sizes="%s"
+          <img src="%s" srcset="%s" sizes="%s"
                width="%d" height="%d" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="bcard-body">
@@ -126,7 +136,7 @@ def build_card(post, featured=False):
           <p>%s</p>
           <span class="rlink">Read the guide <span aria-hidden="true">&rarr;</span></span>
         </div>
-      </a>""" % (slug, img, img, width, img2x, width * 2, sizes, width, height,
+      </a>""" % (slug, img, srcset, sizes, width, height,
                  cat_cls, category, iso, pretty, read_bit, title, excerpt)
 
 

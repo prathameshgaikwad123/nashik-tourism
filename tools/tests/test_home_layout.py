@@ -57,7 +57,8 @@ class OneFlow(unittest.TestCase):
             self.assertNotIn(dead, self.main.replace("home-kumbh-card", ""), dead)
 
     def test_phone_hero_picture_is_light_and_preloaded_only_for_phones(self):
-        self.assertIn('media="(max-width: 740px)" srcset="/godavari/ghats-phone.webp"', self.h)
+        self.assertIn('media="(max-width: 740px)" srcset="/godavari/ghats-phone-440.webp 440w, '
+                      '/godavari/ghats-phone-620.webp 620w, /godavari/ghats-phone.webp 828w"', self.h)
         self.assertRegex(self.h, r'rel="preload" as="image" href="/godavari/ghats-phone\.webp" media="\(max-width: 740px\)"')
         self.assertLess(os.path.getsize(os.path.join(ROOT, "godavari", "ghats-phone.webp")), 110 * 1024)
         self.assertLess(os.path.getsize(os.path.join(ROOT, "godavari", "ghats-1200.webp")), 110 * 1024)
