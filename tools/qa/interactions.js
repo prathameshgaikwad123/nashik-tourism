@@ -9,7 +9,7 @@ const B='http://127.0.0.1:8099';
 let pass=0, fail=0;
 function ok(name,cond,extra){ if(cond){pass++;console.log('  PASS  '+name);} else {fail++;console.log('  FAIL  '+name+(extra?'  ['+extra+']':''));} }
 async function ctx(b,w=1280,h=900,mobile=false,opts={}){
-  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile,javaScriptEnabled:opts.javaScriptEnabled!==false});
+  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile,javaScriptEnabled:opts.javaScriptEnabled!==false,reducedMotion:opts.reducedMotion||null});
   ctx.weather=opts.weather||null;
   await c.route('**/*',async r=>{const u=r.request().url();
     if(u.startsWith('https://fonts.googleapis.com/'))return r.fulfill({status:200,contentType:'text/css',body:FONT_CSS});
@@ -99,7 +99,8 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
  {
-   const c=await ctx(b,1280,900,false,{javaScriptEnabled:false}),p=await c.newPage();
+   // reducedMotion: stayPath ends in #stay-finder, and the smooth scroll to it was still running when the summary was measured, so the click landed where it had been.
+   const c=await ctx(b,1280,900,false,{javaScriptEnabled:false,reducedMotion:'reduce'}),p=await c.newPage();
    await p.goto(B+stayPath,{waitUntil:'load'});
    const list=p.locator('#sf-list'), summary=list.locator('summary');
    ok('without scripts finder controls stay hidden and native list starts closed',await p.locator('#sf-controls').isHidden() && await list.getAttribute('open')===null);
@@ -350,6 +351,33 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    const n=await vis(); ok('search "vineyard" narrows', n>0 && n<total, 'got '+n+' of '+total);
    await p.fill('[data-filter-search]','zzzzqqq'); await p.waitForTimeout(320);
    ok('no-match shows empty state', await p.$eval('[data-filter-empty]',e=>!e.hidden) && await vis()===0);
+   await c.close(); }
+ for(const [w,mobile] of [[1440,false],[390,true]]){
+   const c=await ctx(b,w,844,mobile); const p=await c.newPage();
+   p.on('pageerror',e=>errs.push('blog '+w+': '+e.message));
+   await p.goto(B+'/blog/',{waitUntil:'load'}); await p.waitForTimeout(400);
+   const decline=p.locator('[data-nt-consent=decline]'); if(await decline.isVisible()) await decline.click();
+   const drawn=sel=>p.$$eval(sel,els=>els.filter(e=>e.getClientRects().length).length);
+   ok('guides '+w+'px: no visible card title is cut off', await p.$$eval('.gcard h3',els=>els.filter(e=>e.getClientRects().length).every(e=>e.scrollHeight<=e.clientHeight+2)));
+   ok('guides '+w+'px: every Sponsored label is visible, on top of its picture', await p.$$eval('.gcard-spons [data-sponsored]',els=>els.length>0 && els.every(e=>{
+     e.scrollIntoView({block:'center',behavior:'instant'}); const r=e.getBoundingClientRect(), box=e.parentElement.getBoundingClientRect();
+     return r.right<=box.right && document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e; })));
+   const sec=p.locator('#history-heritage'), more=sec.locator('[data-show-all]'), all=await sec.locator('.gcard').count();
+   const before=await drawn('#history-heritage .gcard');
+   await more.click(); await p.waitForTimeout(150);
+   ok('guides '+w+'px: "Show more" unfolds the section, removes itself and moves focus to the first new card',
+     before<all && await drawn('#history-heritage .gcard')===all && await more.isHidden() && await p.evaluate(()=>document.activeElement.matches('#history-heritage [data-extra]')));
+   await p.evaluate(()=>window.scrollTo({top:document.querySelector('#food-culture').getBoundingClientRect().top+scrollY,behavior:'instant'})); await p.waitForTimeout(500);
+   ok('guides '+w+'px: topic buttons stay on screen deep in the list', await p.evaluate(()=>{ const r=document.querySelector('.guide-bar .chips').getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight/2; }));
+   await p.click('#cat-nature-adventure'); await p.waitForTimeout(500);
+   ok('guides '+w+'px: a topic shows only its own section, complete and from the top', await p.evaluate(()=>{
+     const s=[...document.querySelectorAll('.guide-group')].filter(e=>e.getClientRects().length), cards=[...s[0].querySelectorAll('.gcard')], bar=document.querySelector('.guide-bar').getBoundingClientRect(), h=s[0].querySelector('h2').getBoundingClientRect();
+     return s.length===1 && s[0].id==='nature-adventure' && cards.every(e=>e.getClientRects().length) && h.top>=bar.bottom && h.bottom<innerHeight && !document.querySelector('.asks').getClientRects().length; }));
+   await p.click('[data-filter="all"]'); await p.fill('[data-filter-search]','trek'); await p.waitForTimeout(400);
+   ok('guides '+w+'px: search gives one list with a visible count and no empty headings',
+     await drawn('.guide-group > h2')===0 && await drawn('.gcard')>0 && (await p.textContent('.guide-status')).startsWith(String(await drawn('.gcard'))) && await p.locator('.guide-status').isVisible());
+   await p.goto('about:blank'); await p.goto(B+'/blog/#travel-tips',{waitUntil:'load'}); await p.waitForTimeout(300);
+   ok('guides '+w+'px: a link to a section opens it in full', await drawn('#travel-tips .gcard')===await p.locator('#travel-tips .gcard').count());
    await c.close(); }
 
  // ── Nav + mobile menu + keyboard

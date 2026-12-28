@@ -32,7 +32,7 @@ CATEGORIES = {
     "Travel Guide": ("cat-nashik", "travel-guide", "Where to Go",
                      "Wider round-ups across the district."),
     "Planning": ("cat-planning", "planning", "Planning &amp; Budget",
-                 "Timing, itineraries, costs and what to pack."),
+                 "When to come, and how to fit Nashik into two days."),
     "Hotels": ("cat-hotels", "hotels", "Where to Stay",
                "Areas, options and what to book early."),
     "International Travel": ("cat-intl", "international-travel", "Visiting from Abroad",
