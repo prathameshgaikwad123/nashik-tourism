@@ -108,10 +108,9 @@
         menu.addEventListener('focusout', function () { setTimeout(function () { if (!menu.contains(document.activeElement)) rest(); }, 0); });
         window.addEventListener('resize', rest);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(rest);
-        rest();
       }
 
-      var root = document.documentElement, lastY = window.scrollY, ticking = false;
+      var root = document.documentElement, lastY = null, ticking = false;
       // Thin reading-progress line pinned to the top; stays visible when the bar hides.
       var progress = document.createElement('div');
       progress.className = 'nav-progress';
@@ -120,6 +119,7 @@
       function onScroll() {
         ticking = false;
         var y = window.scrollY;
+        if (lastY === null) lastY = y;
         root.classList.toggle('nav-scrolled', y > 24);
         // Hide while reading down, return on any upward scroll. Same on every
         // screen size; stays put while the mobile sheet or a dropdown is open.
@@ -139,8 +139,9 @@
           progress.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, Math.max(0, y / h)) : 0) + ')';
         }
       }
-      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-      onScroll();
+      function queue() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
+      window.addEventListener('scroll', queue, { passive: true });
+      queue();   // the first run waits for the frame too: measuring here, mid-script, would lay the whole page out an extra time
     })();
 
     // The header is solid on every page now, so there is no scroll state to
@@ -179,19 +180,16 @@
     });
     var els = $$('[data-countdown]');
     if (!els.length) return;
-    var today;
-    try {
-      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-      today = Date.UTC(+p.slice(0, 4), +p.slice(5, 7) - 1, +p.slice(8, 10));
-    } catch (e) { return; }
+    // Midnight of today's date in India, as UTC. India is UTC+5:30 all year; Intl.DateTimeFormat gives the same day but is slow to start on a phone.
+    var today = Math.floor((Date.now() + 198e5) / 864e5) * 864e5;
     els.forEach(function (el) {
       var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.getAttribute('data-countdown') || '');
       if (!m) return;
       var n = Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - today) / 864e5);
       if (n < 0) return;                       // already past: keep the build-time text rather than guess
       var lang = el.getAttribute('data-lang'), mr = lang === 'mr';
-      if (lang === 'hi') { el.textContent = n === 0 ? 'आज' : n === 1 ? '1 दिन' : n + ' दिन'; return; }
-      el.textContent = mr ? (n === 0 ? 'आज' : n === 1 ? '1 दिवस' : n + ' दिवस') : (n === 0 ? 'today' : n === 1 ? '1 day' : n + ' days');
+      var text = lang === 'hi' ? (n === 0 ? 'आज' : n === 1 ? '1 दिन' : n + ' दिन') : mr ? (n === 0 ? 'आज' : n === 1 ? '1 दिवस' : n + ' दिवस') : (n === 0 ? 'today' : n === 1 ? '1 day' : n + ' days');
+      if (el.textContent !== text) el.textContent = text;   // usually already right: the page is rebuilt daily
     });
   })();
 
@@ -518,18 +516,15 @@
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
+        // Anything at or above the fold, including elements already scrolled past (restored position, or a #hash landing), is shown on
+        // the observer's first report, which brings each position along without a forced layout.
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
           entry.target.classList.add('visible');
           io.unobserve(entry.target);
         }
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    // Anything at or above the fold — including elements already scrolled past
-    // (restored position, or a #hash landing) — is shown straight away.
-    els.forEach(function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
-      else io.observe(el);
-    });
+    els.forEach(function (el) { io.observe(el); });
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────
@@ -602,11 +597,10 @@
       bar.style.setProperty('--progress', (pct * 100).toFixed(1) + '%');
       bar.setAttribute('aria-valuenow', Math.round(pct * 100));
     };
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
+    var queue = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', update, { passive: true });
-    update();
+    queue();
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────
