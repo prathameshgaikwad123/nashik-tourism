@@ -178,6 +178,7 @@
 /updates /updates/ 301
 /updates/2026-10-04-kumbh-figure-withdrawn /updates/2026-10-04-kumbh-figure-withdrawn/ 301
 /updates/2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31 /updates/2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31/ 301
+/updates/2026-12-28-kushavarta-kund-reported-closed-until-31-january /updates/2026-12-28-kushavarta-kund-reported-closed-until-31-january/ 301
 /updates/archive /updates/archive/ 301
 
 # --- .html -> clean URL (every real page) ---
@@ -326,4 +327,5 @@
 /updates.html /updates/ 301
 /updates/2026-10-04-kumbh-figure-withdrawn.html /updates/2026-10-04-kumbh-figure-withdrawn/ 301
 /updates/2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31.html /updates/2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31/ 301
+/updates/2026-12-28-kushavarta-kund-reported-closed-until-31-january.html /updates/2026-12-28-kushavarta-kund-reported-closed-until-31-january/ 301
 /updates/archive.html /updates/archive/ 301
