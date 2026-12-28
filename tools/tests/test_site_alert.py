@@ -156,6 +156,19 @@ class BuiltPages(unittest.TestCase):
         self.assertIn("We have not read the order itself", t)
 
 
+class AccessTable(unittest.TestCase):
+    """The open-or-closed table (tools/articles/access.py) is written once and must read the same on every guide it names."""
+
+    def test_every_guide_in_the_table_shows_the_same_dated_statuses(self):
+        from articles import access
+        for _key, path, _name, _status, _todo in access.ROWS:
+            with self.subTest(page=path):
+                t = text(page(path))
+                self.assertIn("checked " + access.CHECKED_TEXT, t)
+                for _k, _p, name, status, todo in access.ROWS:
+                    self.assertIn(text("%s %s %s" % (name, status, todo)), t)
+
+
 SPONSORED = ("/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/", "/blog/kaal-sarp-dosh-types-remedies-puja-trimbakeshwar/")
 
 

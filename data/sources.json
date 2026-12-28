@@ -1274,6 +1274,51 @@
       }
     },
     {
+      "id": "trekshitiz",
+      "name": "Trekshitiz (trekkers' website)",
+      "url": "https://trekshitiz.com/",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "A volunteer trekkers' site cited for start points and climbing times at Anjaneri and Ramshej; not evidence of current access",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "nashikguide",
+      "name": "NashikGuide (independent travel guide)",
+      "url": "https://nashikguide.in/",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited only for the range of Saptashrungi ropeway fares and hours that travel guides report; not an operator tariff",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "tripsaffron",
+      "name": "TripSaffron (tour and taxi seller)",
+      "url": "https://tripsaffron.com/",
+      "category": "tourism",
+      "reliability": "data_provider",
+      "checkFrequency": "manual",
+      "active": false,
+      "citation": true,
+      "urlStatus": "located",
+      "scope": "Cited only for a reported Saptashrungi ropeway fare and hours; not an operator tariff",
+      "monitor": {
+        "type": "manual"
+      }
+    },
+    {
       "id": "treks-and-trails",
       "name": "Treks and Trails (alerts tracker)",
       "url": "https://www.treksandtrails.in/alerts/",

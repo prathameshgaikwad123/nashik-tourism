@@ -1,5 +1,5 @@
 """/blog/dugarwadi-waterfall-nashik-access-safety/: a closure and safety guide. Read on 14 Dec 2026: Deshdoot (17 Jul 2026), Hindusthan Samachar (18 Jul 2026), and a Trivio guide used for location only. The two reports give different reasons, shown as a Sources differ table. No reopening order was found. The forest officer and the person who died are not named."""
-from . import kit
+from . import access, kit
 from .b09 import CHECKED, REP, NV, DIS, DESHDOOT_DUG, HS_DUG, TRIVIO_DUG
 
 PATH = "/blog/dugarwadi-waterfall-nashik-access-safety/"
@@ -8,9 +8,10 @@ PATH = "/blog/dugarwadi-waterfall-nashik-access-safety/"
 def body(fig):
     t = kit.table("Dugarwadi waterfall: what the reports say", ["Item", "What we know", "What to do"], [
         ["Closure", "An order of 17 July 2026 by the Trimbakeshwar forest range banned tourist entry until further orders (Deshdoot). Hindusthan Samachar, 18 July, calls it an indefinite closure", "Do not go to the waterfall"],
-        ["Reopening", "We have found no reopening order", "Ask the Trimbakeshwar forest range office"],
+        ["Reopening", "None found: we searched again on 28 December 2026", "Ask the Trimbakeshwar forest range office"],
         ["Penalty", "Both reports say legal action can follow for breaking the order", "Do not look for another way in"],
-        ["Fees, paths, timings", "None confirmed", "Do not rely on an online guide for these"],
+        ["Hours before the closure", "Entry only from 8 am to 4.30 pm (Free Press Journal, 17 July 2026)", "Do not assume the same hours after reopening"],
+        ["Fees and paths", "None confirmed", "Do not rely on an online guide for these"],
     ])
     t2 = kit.table("Why it was closed: where the reports differ", ["Report", "Reason given"], [
         ["Deshdoot, 17 July", "The forest department took note of the attack on tourists at Bhavli Dam near Igatpuri and acted to prevent an unexpected accident"],
@@ -19,7 +20,7 @@ def body(fig):
     return """
     %(fig)s
     <h2 id="open">Is Dugarwadi waterfall open now?</h2>
-    <p>We cannot confirm that it is. Deshdoot reported on 17 July 2026 that the Trimbakeshwar forest range had banned tourist entry to the Dugarwadi waterfall area until further orders, with the order issued that day %(rep)s. Hindusthan Samachar reported on 18 July that the waterfall was closed indefinitely and that anyone who broke the order faced legal action %(rep)s. As of 14 December 2026 we have found no reopening order.</p>
+    <p><strong>No, not that we can confirm.</strong> Deshdoot reported on 17 July 2026 that the Trimbakeshwar forest range had banned tourist entry to the Dugarwadi waterfall area until further orders, with the order issued that day %(rep)s. Hindusthan Samachar reported on 18 July that the waterfall was closed indefinitely and that anyone who broke the order faced legal action %(rep)s. When we checked on 28 December 2026 we found no reopening order.</p>
     %(t)s
     <p>The two reports give different reasons, and we do not know whether one, both or something else was the cause %(dis)s. The closure itself is reported by both, and the safer reading is that access depends on the forest range office, not on the season. Our <a href="/blog/anjaneri-hills-trek-guide-nashik/">Anjaneri guide</a> covers the July 2026 forest guidelines that named Dugarwadi among several places.</p>
     %(t2)s
@@ -34,8 +35,9 @@ def body(fig):
     <p>Follow the route, hours, group limits and any guide rule in the new order. Stay behind barriers, cancel in heavy rain, thunder or poor visibility, and do not assume there is mobile signal, a toilet, parking or a rescue facility. We have verified none of these.</p>
 
     <h2 id="instead">What to do instead</h2>
+    %(acc)s
     <p>Choose an open indoor or heritage outing: the <a href="/discover-nashik/pandavleni-caves/">Pandavleni Caves</a>, the <a href="/blog/coin-museum-anjaneri-money-history/">Coin Museum</a> or the <a href="/discover-nashik/igatpuri/">Igatpuri</a> area, each subject to its own access rules. Do not swap in another waterfall in severe weather. The <a href="/blog/harihar-fort-nashik-trek-safety/">Harihar Fort page</a> shows how another nearby place was closed in August.</p>
-    """ % {"fig": fig, "t": t, "t2": t2, "rep": REP, "nv": NV, "dis": DIS}
+    """ % {"fig": fig, "t": t, "t2": t2, "acc": access.table("dugarwadi"), "rep": REP, "nv": NV, "dis": DIS}
 
 
 SPEC = {
@@ -44,13 +46,13 @@ SPEC = {
     "h1": "Dugarwadi Waterfall Near Nashik: Closure Status and Safety",
     "lede": "What the July 2026 reports say about the forest ban, why the two accounts differ, and how to check before you travel.",
     "desc": "Dugarwadi waterfall near Trimbakeshwar was closed by a forest order in July 2026. What reports say, where they differ and how to confirm access first.",
-    "quick": "Dugarwadi is a waterfall near Trimbakeshwar. Reports of 17 and 18 July 2026 say the forest range banned tourist entry until further orders, and we have found no reopening order. Treat access as closed until the Trimbakeshwar forest range office confirms otherwise.",
+    "quick": "Dugarwadi is a waterfall near Trimbakeshwar. Reports of 17 and 18 July 2026 say the forest range banned tourist entry until further orders, and we found no reopening order on 28 December 2026. Treat access as closed until the Trimbakeshwar forest range office confirms otherwise.",
     "hero": ("/img/blog/dugarwadi-waterfall-nashik-access-safety-hero.webp",
              "AI-generated image of a monsoon waterfall in green Western Ghats hills.",
              "Illustration: AI-generated image, not a photograph of the waterfall, a route or current access."),
     "body": body,
     "faq": [
-        ("Is Dugarwadi waterfall open?", "We cannot confirm it. Reports of 17 and 18 July 2026 describe an entry ban until further orders, and we found no reopening. Check with the Trimbakeshwar forest range office."),
+        ("Is Dugarwadi waterfall open?", "No, not that we can confirm. Reports of 17 and 18 July 2026 describe an entry ban until further orders, and we found no reopening order on 28 December 2026. Check with the Trimbakeshwar forest range office."),
         ("Why was it closed?", "The two reports differ. One cites the Bhavli Dam attack on tourists, and the other a fatal accident at the waterfall."),
         ("Is the monsoon the best time to go?", "It is the most dramatic season, but flash-flood risk and closures are higher. Access and safety come before scenery."),
         ("Can I swim there?", "No. Pools, currents and sudden changes in water level are dangerous."),
@@ -59,6 +61,7 @@ SPEC = {
     ],
     "sources": [("The 17 July 2026 order, the Bhavli Dam reason and the legal-action warning", [DESHDOOT_DUG]),
                 ("The indefinite closure, the fatal accident reason and the Nashik–Trimbak road location", [HS_DUG]),
+                ("Entry hours of 8 am to 4.30 pm, reported the day the closure order was issued", [access.FPJ_JULY]),
                 ("About 30 km west of Nashik near Trimbakeshwar (secondary, location only)", [TRIVIO_DUG])],
     "related": [("/blog/harihar-fort-nashik-trek-safety/", "Harihar Fort"), ("/blog/someshwar-dudhsagar-waterfall-nashik/", "Someshwar waterfall"),
                 ("/blog/anjaneri-hills-trek-guide-nashik/", "Anjaneri Hills guide"), ("/discover-nashik/igatpuri/", "Igatpuri"),
