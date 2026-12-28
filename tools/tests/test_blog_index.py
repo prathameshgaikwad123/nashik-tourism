@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 sys.path.insert(0, TOOLS)
 import posts as P  # noqa: E402
-from nt import lifecycle  # noqa: E402
+from nt import lifecycle, store  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("build_blog", os.path.join(TOOLS, "build-blog.py"))
 B = importlib.util.module_from_spec(spec)
@@ -48,6 +48,33 @@ class TestBlogIndex(unittest.TestCase):
         for i in ids:
             self.assertIn('id="%s" aria-labelledby' % i, self.html)
             self.assertTrue(os.path.isfile(os.path.join(P.ROOT, "img", "topics", i + ".webp")), i)
+
+    def test_snan_dates_come_from_verified_facts_and_move_on_as_they_pass(self):
+        facts = {f["id"]: f for f in store.load("facts")["facts"]}
+        days = [facts[fid]["value"] for fid, _ in B.SNANS]
+        for today, passed, state in (("2026-12-28", 0, "Next"), (days[0], 0, "Today"), ("2027-08-03", 1, "Next"), (days[2], 2, "Today"),
+                                     (days[3], 3, "Today"), ("2027-09-13", 4, None), ("2028-07-25", 4, None)):
+            h = B.snan_board(datetime.date.fromisoformat(today), facts)
+            self.assertEqual(re.findall(r'<time datetime="([^"]+)"', h), days, today)
+            self.assertEqual(h.count(">Passed<"), passed, today)
+            self.assertEqual(re.findall(r'class="sn-state">(Next|Today)<', h), [state] if state else [], today)
+        doubt = dict(facts, **{"kumbh.snan.2": dict(facts["kumbh.snan.2"], status="reported")})
+        self.assertEqual(B.snan_board(datetime.date(2027, 1, 1), doubt), "", "an unverified date must not be shown as fact")
+
+    def test_title_colours_are_dark_enough_for_white_text(self):
+        def lum(rgb):
+            c = [v / 255 for v in rgb]
+            c = [v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4 for v in c]
+            return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+        self.assertTrue(B.TINTS)
+        for slug, rgb in B.TINTS.items():
+            self.assertGreaterEqual(1.05 / (lum([int(v) for v in rgb.split(",")]) + .05), 7, slug)
+
+    def test_swapped_pictures_exist_and_belong_to_a_guide(self):
+        for slug, files in B.ART.items():
+            self.assertIn(slug, self.posts)
+            for f in files:
+                self.assertTrue(os.path.isfile(os.path.join(P.ROOT, f.lstrip("/"))), f)
 
     def test_questions_open_published_guides(self):
         for q, slug, _ in B.QUESTIONS:
