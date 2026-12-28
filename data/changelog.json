@@ -1182,6 +1182,42 @@
       "path": "/kumbh-mela-2027/",
       "type": "updated",
       "summary": "The page now says Amrit Snan and explains the official term Amrut Snan and the older name Shahi Snan. The dates table follows the quick answer. No date or fact changed."
+    },
+    {
+      "date": "2026-12-28",
+      "path": "/blog/kumbh-mela-2027-all-snan-dates/",
+      "type": "corrected",
+      "summary": "Removed the unconfirmed festival and lunar-day rows from the calendar because several dates were wrong, including Ganesh Chaturthi. The table now holds only dates from the Authority. Amrut Snan dates did not change."
+    },
+    {
+      "date": "2026-12-28",
+      "path": "/blog/harihar-fort-nashik-trek-safety/",
+      "type": "updated",
+      "summary": "Rechecked access: no reopening notice found. Added the June 2026 permission, daily limit and 2 pm rules, and a table of which nearby places are closed."
+    },
+    {
+      "date": "2026-12-28",
+      "path": "/blog/dugarwadi-waterfall-nashik-access-safety/",
+      "type": "updated",
+      "summary": "Rechecked access: no reopening order found. Added the entry hours reported before the closure."
+    },
+    {
+      "date": "2026-12-28",
+      "path": "/blog/anjaneri-hills-trek-guide-nashik/",
+      "type": "updated",
+      "summary": "Added what we found about current access, the starting village and a second climbing time."
+    },
+    {
+      "date": "2026-12-28",
+      "path": "/blog/ramshej-fort-nashik-trek-history/",
+      "type": "updated",
+      "summary": "Added what we found about current access, the starting village, the bus route and the climbing time."
+    },
+    {
+      "date": "2026-12-28",
+      "path": "/blog/saptashrungi-funicular-trolley-guide/",
+      "type": "updated",
+      "summary": "Added reported ropeway fares and hours, shown as differing and unofficial, and the operator's maintenance note."
     }
   ]
 }

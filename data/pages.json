@@ -561,7 +561,7 @@
       "template": "article",
       "generated": true,
       "notice": "claims",
-      "lastReviewed": "2026-12-11",
+      "lastReviewed": "2026-12-28",
       "lastVerified": null,
       "verificationStatus": "not_verified",
       "showDates": true,
@@ -570,7 +570,8 @@
       "sources": [
         "incredible-india",
         "maharashtra-tourism",
-        "freepressjournal"
+        "freepressjournal",
+        "trekshitiz"
       ]
     },
     "/blog/nashik-airport-to-city-transport/": {
@@ -838,7 +839,7 @@
       "template": "article",
       "generated": true,
       "notice": "claims",
-      "lastReviewed": "2026-12-11",
+      "lastReviewed": "2026-12-28",
       "lastVerified": null,
       "verificationStatus": "not_verified",
       "showDates": true,
@@ -848,7 +849,9 @@
         "maharashtra-tourism",
         "sgfrl",
         "saptashrung-trust",
-        "nashik-district"
+        "nashik-district",
+        "nashikguide",
+        "tripsaffron"
       ]
     },
     "/blog/khandeshi-food-nashik-kala-masala/": {
@@ -887,7 +890,7 @@
       "template": "article",
       "generated": true,
       "notice": "claims",
-      "lastReviewed": "2026-12-11",
+      "lastReviewed": "2026-12-28",
       "lastVerified": null,
       "verificationStatus": "not_verified",
       "showDates": true,
@@ -898,7 +901,8 @@
         "maharashtra-tourism",
         "loksatta",
         "wikipedia",
-        "ntka-portal"
+        "ntka-portal",
+        "trekshitiz"
       ]
     },
     "/blog/pune-to-nashik-bus-guide/": {
@@ -1325,7 +1329,7 @@
       "template": "article",
       "generated": true,
       "notice": "claims",
-      "lastReviewed": "2026-12-14",
+      "lastReviewed": "2026-12-28",
       "lastVerified": null,
       "verificationStatus": "not_verified",
       "showDates": true,
@@ -1436,7 +1440,7 @@
       "template": "article",
       "generated": true,
       "notice": "claims",
-      "lastReviewed": "2026-12-14",
+      "lastReviewed": "2026-12-28",
       "lastVerified": null,
       "verificationStatus": "not_verified",
       "showDates": true,
@@ -1445,7 +1449,8 @@
       "sources": [
         "deshdoot",
         "hindusthan-samachar",
-        "trivio"
+        "trivio",
+        "freepressjournal"
       ]
     },
     "/blog/tringalwadi-fort-igatpuri-trek-history/": {

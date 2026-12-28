@@ -6,6 +6,27 @@
   "language": "en-IN",
   "items": [
     {
+      "id": "tag:nashiktourism.com,2026:update:2026-12-28-kushavarta-kund-reported-closed-until-31-january",
+      "url": "https://nashiktourism.com/updates/2026-12-28-kushavarta-kund-reported-closed-until-31-january/",
+      "title": "Kushavarta Kund reported closed until 31 January 2027",
+      "content_text": "Deshdoot, a Nashik newspaper, reports that the Nashik Collector's order of 2 December 2026 also closes Kushavarta Tirth (Kushavarta Kund) and the temples next to the Trimbakeshwar temple to the public from 5 December 2026 to 31 January 2027. We have not read the order itself, and the Temple Trust's notice names only the temple. Do not plan a visit or a holy bath there in this period without checking locally first.",
+      "date_published": "2026-12-28T12:06:00+05:30",
+      "date_modified": "2026-12-28T12:06:00+05:30",
+      "tags": [
+        "Government",
+        "trimbakeshwar",
+        "kushavarta",
+        "closure"
+      ],
+      "_source": {
+        "name": "Deshdoot: report of 2 December 2026 on the Nashik Collector's order (in Marathi)",
+        "url": "https://deshdoot.com/nashik-news-trimbakeshwar-temple-closed-for-devotees-from-december-05/",
+        "verified_at": "2026-12-28",
+        "last_checked_at": "2026-12-28",
+        "status": "developing"
+      }
+    },
+    {
       "id": "tag:nashiktourism.com,2026:update:2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31",
       "url": "https://nashiktourism.com/updates/2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31/",
       "title": "Trimbakeshwar temple closed to devotees until 31 January 2027",

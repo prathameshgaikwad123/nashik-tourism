@@ -105,6 +105,9 @@ Copy one block per month. "Cited" = nashiktourism.com appears as a link or liste
 | 2026-12 | 26 | Claude | N | N | — | Trawell |  |
 | 2026-12 | 26 | Google AI Mode | N | N | — | Maharashtra Tourism |  |
 
+**December 2026 by engine (cited / valid checks):** Perplexity 7/10, Google AI Mode 3/10, Gemini 2/9, Claude 1/7, ChatGPT 0/9. **By topic:** distance (1, 2, 5, 10) 8/17,
+Kumbh (13, 14, 15, 17) 4/19 with the two date prompts at 0/10, Bhandardara (22) 0/5, Ramkund aarti (26) 1/4. One answer per check: a first reading, not a rate.
+
 Summary line each month: citations out of (prompts × engines) tested. Watch the distance cluster (1 to 12) and the Kumbh cluster (13 to 21) separately.
 
 ## Referral traffic
@@ -140,6 +143,21 @@ grounding queries for "Nashik tourist places" style questions (about 6.4K citati
 queries we track. It also had only 62 Google impressions at the time. Watch it first.
 
 Source: owner-supplied Search Console figures, 24 Nov 2026. Not independently verified in this repo.
+
+### Update: 28 Sep to 26 Dec 2026
+
+28.3K AI impressions in 90 days, of which 23.1K in the last 28 days (29 Nov to 26 Dec). The two 90-day windows overlap, so do not add them.
+
+| Page | AI impressions (28 Sep to 26 Dec 2026) |
+|---|---|
+| `/transport/shirdi-to-trimbakeshwar/` | 10,608 |
+| `/blog/trimbakeshwar-to-nashik-distance-route/` | 4,628 |
+| `/blog/harihar-fort-nashik-trek-safety/` | 1,074 |
+| `/transport/trimbakeshwar-to-panchavati-ramkund/` | 923 |
+| `/transport/nashik-airport-to-trimbakeshwar/` | 752 |
+
+No Kumbh page is in the top 10. Bing AI Performance, 28 Sep to 27 Dec 2026: 6.6K citations, 5.5K of them to `/blog/is-nashik-worth-visiting/`.
+Source: owner-supplied Search Console and Bing figures, 28 Dec 2026. Not independently verified in this repo.
 
 ## Also check each month
 
