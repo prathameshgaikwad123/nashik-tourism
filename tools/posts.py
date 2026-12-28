@@ -102,6 +102,17 @@ def cloudinary(url, transform):
     return url
 
 
+CARD_WIDTHS = (400, 540, 700)  # the smaller copies beside each 960px card, made by tools/make-image-sizes.py
+
+
+def card_srcset(url):
+    """Our own 960px card plus the smaller copies that exist beside it. Empty for any other picture: its real widths are not known here."""
+    if not (url.startswith("/") and url.endswith("-card.webp")):
+        return ""
+    small = [(w, url.replace("-card.webp", "-card-%d.webp" % w)) for w in CARD_WIDTHS]
+    return ", ".join(["%s %dw" % (u, w) for w, u in small if os.path.isfile(os.path.join(ROOT, u.lstrip("/")))] + ["%s 960w" % url])
+
+
 def short_title(post):
     """Card titles drop the ' | NashikTourism.com' SEO tail."""
     return esc(post["title"].split("|")[0].strip())

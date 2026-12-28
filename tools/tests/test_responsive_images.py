@@ -78,5 +78,24 @@ class ResponsiveImages(unittest.TestCase):
         self.assertEqual(pre, src)
 
 
+class BlogCards(unittest.TestCase):
+    def setUp(self):
+        self.imgs = [i for i in re.findall(r"<img[^>]*>", read("blog/index.html"), re.S) if re.search(r'\bsrc="/img/blog/[^"]+-card\.webp"', i)]
+
+    def test_every_own_card_offers_real_smaller_copies(self):
+        self.assertGreater(len(self.imgs), 50)
+        for img in self.imgs:
+            cs = candidates(re.search(r'srcset="([^"]+)"', img).group(1))
+            self.assertEqual([d for _, d in cs][:4], ["400w", "540w", "700w", "960w"], "run python3 tools/make-image-sizes.py and commit the files: " + img)
+            for url, d in cs:
+                with Image.open(os.path.join(ROOT, url.lstrip("/"))) as im:
+                    self.assertEqual(im.width, int(d[:-1]), url)
+
+    def test_sizes_are_the_drawn_width_not_the_card_width(self):
+        """A 292px poster card draws its picture 530px wide; the old 300px would pick a soft file."""
+        for img in self.imgs:
+            self.assertNotIn("46vw, 300px", img)
+
+
 if __name__ == "__main__":
     unittest.main()

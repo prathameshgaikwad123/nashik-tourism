@@ -352,8 +352,23 @@ CSS = """
     }"""
 
 
+# How wide the picture itself is drawn in each section look, at its widest (closed, opened, filtered or in search results). It is wider than the card
+# wherever a tall card crops the sides, so the card's own width would pick a file that looks soft. Used for our own cards.
+WALL_SIZES = "(max-width: 640px) 320px, (max-width: 1000px) 44vw, 335px"
+LOOK_SIZES = {
+    "lead": "(max-width: 640px) 565px, (max-width: 1000px) 89vw, 715px",
+    "posters": "(max-width: 640px) 470px, 530px",
+    "thali": "(max-width: 640px) 62vw, (max-width: 1000px) 440px, 335px",
+    "arches": "(max-width: 640px) 106vw, (max-width: 1000px) 90vw, 465px",
+    "small": "(max-width: 640px) 320px, (max-width: 1000px) 90vw, 610px",
+}
+
+
 def _img(url, crop, w):
-    """src plus a 2x srcset. A local file has one size, so it gets no srcset."""
+    """src plus the sizes we have: the smaller copies of our own cards, or a 2x Cloudinary version."""
+    own = P.card_srcset(url)
+    if own:
+        return 'src="%s" srcset="%s"' % (url, own)
     one = P.cloudinary(url, "f_auto,q_auto,c_fill,g_auto,%s,w_%d" % (crop, w))
     two = P.cloudinary(url, "f_auto,q_auto,c_fill,g_auto,%s,w_%d" % (crop, 2 * w))
     return 'src="%s"' % one + (' srcset="%s %dw, %s %dw"' % (one, w, two, 2 * w) if two != one else "")
@@ -385,7 +400,7 @@ def _lead_img(post):
     if post["slug"] in ART:
         return 'src="%s" srcset="%s 960w, %s 1600w"' % (ART[post["slug"]][0], ART[post["slug"]][0], ART[post["slug"]][1])
     if hero != post["image"] and os.path.isfile(os.path.join(P.ROOT, hero.lstrip("/"))):
-        return 'src="%s" srcset="%s 960w, %s 1600w"' % (post["image"], post["image"], hero)
+        return 'src="%s" srcset="%s, %s 1600w"' % (post["image"], P.card_srcset(post["image"]), hero)
     return _img(post["image"], "ar_3:2", 800)
 
 
@@ -394,8 +409,12 @@ def _read(slug):
     return "%d min read" % mins if mins else ""
 
 
-def card(post, lead=False):
+def card(post, lead=False, look=""):
     slug = post["slug"]
+    if P.card_srcset(art(post)):
+        sizes = LOOK_SIZES["lead"] if lead else LOOK_SIZES.get(look, WALL_SIZES)
+    else:
+        sizes = "(max-width: 1000px) 92vw, 620px" if lead else "(max-width: 1000px) 46vw, 300px"
     read = _read(slug)
     # alt="" is deliberate: the card's own heading already names the article, so
     # a descriptive alt would simply be announced twice.
@@ -413,7 +432,7 @@ def card(post, lead=False):
         " is-lead" if lead else "", slug, P.CATEGORIES.get(post.get("category", ""), ("", "", "", ""))[1],
         P.esc((post["title"] + " " + post["excerpt"] + " " + post.get("category", "")).lower()), _tint(post),
         _lead_img(post) if lead else _img(art(post), "ar_3:2", 600),
-        "(max-width: 1000px) 92vw, 620px" if lead else "(max-width: 1000px) 46vw, 300px", _title(post), P.trim(post["excerpt"]),
+        sizes, _title(post), P.trim(post["excerpt"]),
         '\n            <p class="gmeta">%s</p>' % read if read else "")
 
 
@@ -503,7 +522,7 @@ def build():
             continue
         _cls, anchor, heading, standfirst = P.CATEGORIES[cat]
         look, first = LOOK.get(cat, LOOK_DEFAULT)
-        card_list = [card(p, lead=k == 0 and look.split()[0] in ("wall", "rows")) for k, p in enumerate(items)]
+        card_list = [card(p, lead=k == 0 and look.split()[0] in ("wall", "rows"), look=look.split()[0]) for k, p in enumerate(items)]
         if cat == "Kumbh Mela":
             for k, sc in enumerate(sponsored_cards()):
                 card_list.insert(min(4 + k, len(card_list)), sc)             # 5th card (and 6th): start of the second row

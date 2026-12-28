@@ -16,6 +16,8 @@ import os
 import re
 import sys
 
+import posts as posts_lib
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "nashiktourism")
 ROOT = os.path.normpath(ROOT)
 HOME = os.path.join(ROOT, "index.html")
@@ -89,13 +91,6 @@ def cloudinary(url, transform):
     return url
 
 
-def local_srcset(url):
-    """Our own 960px card plus the smaller copies that exist beside it (tools/make-image-sizes.py)."""
-    small = [(w, url.replace("-card.webp", "-card-%d.webp" % w)) for w in (400, 540, 700)] if url.endswith("-card.webp") else []
-    found = ["%s %dw" % (u, w) for w, u in small if os.path.isfile(os.path.join(ROOT, u.lstrip("/")))]
-    return ", ".join(found + ["%s 960w" % url])
-
-
 def build_card(post, featured=False):
     slug = post["slug"]
     title = esc(post["title"].split("|")[0].strip())
@@ -113,8 +108,8 @@ def build_card(post, featured=False):
     # The drawn width: a small square-ish thumbnail beside the text up to 1000px, a third of the page above that.
     sizes = "(max-width: 1000px) 36vw, (max-width: 1600px) 30vw, 480px"
     srcset = "%s %dw, %s %dw" % (img, width, img2x, width * 2)
-    if post["image"].startswith("/"):
-        srcset = local_srcset(post["image"])
+    if posts_lib.card_srcset(post["image"]):
+        srcset = posts_lib.card_srcset(post["image"])
 
     read_bit = ""
     if mins:

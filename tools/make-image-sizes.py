@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Make the smaller copies of the homepage pictures and the logos that `srcset` offers to small screens.
+Make the smaller copies of the guide cards, the homepage pictures and the logos that `srcset` offers to small screens.
 
     python3 tools/make-image-sizes.py            # make only what is missing
     python3 tools/make-image-sizes.py --force    # remake everything (after replacing an original)
 
 Run by hand, then commit the files: it is not a build step, because the build uses the standard library only and this needs
-the Pillow pinned in requirements-test.txt. Run it when a new guide becomes one of the homepage's three latest guides, or when
-the "Explore Nashik" cards change; tests/test_responsive_images.py fails until the copies exist.
+the Pillow pinned in requirements-test.txt. Run it when a guide with its own card
+picture is added or the "Explore Nashik" cards change; tests/test_responsive_images.py fails until the copies exist.
 The originals are never changed and stay on offer, so a sharp or large screen gets what it always got.
 """
 import json
@@ -17,8 +17,9 @@ import sys
 
 from PIL import Image
 
+from posts import CARD_WIDTHS  # beside the 960px card
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "nashiktourism"))
-CARD_WIDTHS = (400, 540, 700)   # beside the 960px card
 GRID_WIDTHS = (400, 540)        # beside the 640px place picture
 PHOTO = {"quality": 78, "method": 6}
 LOGO = {"quality": 90, "method": 6}
@@ -30,9 +31,8 @@ def jobs():
     js = open(os.path.join(ROOT, "godavari", "home.js"), encoding="utf-8").read()
     slugs = re.findall(r'"([a-z0-9-]+)"', re.search(r"const cards = \[(.*?)\];", js, re.S).group(1))
     posts = json.load(open(os.path.join(ROOT, "posts.json"), encoding="utf-8"))
-    latest = sorted(posts, key=lambda p: p.get("date", ""), reverse=True)[:3]
     cards = ["img/blog/%s-card.webp" % s for s in slugs]
-    cards += [p["image"].lstrip("/") for p in latest if p["image"].endswith("-card.webp")]
+    cards += [p["image"].lstrip("/") for p in posts if p["image"].endswith("-card.webp")]
     for c in dict.fromkeys(cards):
         for w in CARD_WIDTHS:
             yield c, c.replace("-card.webp", "-card-%d.webp" % w), w, PHOTO
