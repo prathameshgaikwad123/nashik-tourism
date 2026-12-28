@@ -306,6 +306,7 @@ def hub():
     dates = """<section class="sec sec-alt k-sec" id="dates" aria-labelledby="h-dates"><div class="inner">
   <h2 id="h-dates">Amrit Snan dates for 2027</h2>
   %(calendar)s
+  <p class="prose">For the third Amrit Snan, choose your ghat before booking. Ramkund in Nashik and Kushavarta in Trimbakeshwar have different dates. Check the <a href="%(official_calendar)s" data-track="official_source_click" data-track-item="ntka-snan-calendar">official Snan calendar</a> before you <a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">compare places to stay</a>.</p>
   <details class="hub-sources"><summary>Full calendar, sources and verification</summary>
   <p class="sec-sub">%(sub)s (<a href="https://simhasthamahakumbh.maharashtra.gov.in/faqs" rel="noopener noreferrer" data-track="official_source_click" data-track-item="ntka-faq">simhasthamahakumbh.maharashtra.gov.in/faqs</a>, last updated 17 November 2026). Amrit Snan is a common spelling. <a href="https://simhasthamahakumbh.maharashtra.gov.in/faqs" rel="noopener noreferrer" data-track="official_source_click" data-track-item="ntka-faq">The Authority</a> mainly writes Amrut Snan, and these bathing days were traditionally called Shahi Snan. All three names refer to the same days. Arrangements for each day have not been announced.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Table: Kumbh Mela 2027 dates with their status and source">
@@ -314,7 +315,7 @@ def hub():
     <tbody>%(rows)s</tbody></table></div>
   <p class="prose" style="margin-top:var(--s-5);">The Authority&rsquo;s Snan Calendar (last updated 11 December 2026) also has Parvakal Muhurat lists for each site, %(parva)s %(parva_chip)s. These are per-site entries, not additional bathing days: some dates are in both lists and three Ramtirth entries are the Amrit Snan dates themselves. See <a href="/blog/kumbh-mela-2027-all-snan-dates/#authority-parvakal-muhurat-dates">all Amrit Snan dates and these lists by month</a> in our guide. Dates also appear as <a href="/events/">events</a>.</p>
 </details>
-</div></section>""" % {"calendar": bathing_calendar(facts), "rows": date_rows, "sub": statuslang.dates_sec_sub(), "parva": parva_counts(), "parva_chip": aeo.claim(f_("kumbh.snan.parvakal")["status"], short=True)}
+</div></section>""" % {"calendar": bathing_calendar(facts), "official_calendar": render.esc(facts["kumbh.snan.3.nashik"]["calendarCheck"]["url"]), "rows": date_rows, "sub": statuslang.dates_sec_sub(), "parva": parva_counts(), "parva_chip": aeo.claim(f_("kumbh.snan.parvakal")["status"], short=True)}
 
     locations = """<section class="sec k-sec" id="locations" aria-labelledby="h-loc"><div class="inner"><span id="two-locations" class="anchor-alias"></span>
   <h2 id="h-loc">Two locations: Ramkund and Kushavarta</h2>
