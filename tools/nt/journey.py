@@ -48,7 +48,7 @@ def apply(html, path):
     if path not in LINKS:
         return html
     html = re.sub(re.escape(START) + '.*?' + re.escape(END), '', html, flags=re.S)
-    if CSS not in html:
+    if 'href="/godavari/journey.css' not in html:   # with or without its version
         html = html.replace("</head>", CSS + "\n</head>", 1)
     lang = i18n.lang_of(path)
     links = ''.join('<a href="%s">%s</a>' % (url, esc(label)) for url, label in LINKS[path])

@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="font" type="font/woff2" href="/godavari/google-sans-latin-wght-normal.woff2" crossorigin />
   <meta name="theme-color" content="#4D1E57" />
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/style.css?v=cfb818af67" />
 <style>
 #main{margin:auto;width:min(1160px,90%);padding-top:calc(var(--nav-h) + 20px);color:#34241c;line-height:1.55}
 #main .row,#main .stay-note{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -92,7 +92,7 @@
 <nav class="nav solid" id="mainNav" aria-label="Primary">
   <div class="nav-inner">
     <a href="/" class="nav-logo">
-      <img src="/logo-nav-240.webp" srcset="/logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="Nashik Tourism" width="95" height="80" />
+      <img src="/logo-nav-240.webp" srcset="/logo-nav-80.webp 95w, /logo-nav-120.webp 142w, /logo-nav-160.webp 190w, /logo-nav-240.webp 284w, /logo-nav-320.webp 379w" sizes="(min-width: 1200px) 95px, 71px" alt="Nashik Tourism" width="95" height="80" />
     </a>
     <ul class="nav-menu">
       <li class="nav-pill-li" aria-hidden="true"><span class="nav-pill"></span></li>
@@ -261,7 +261,7 @@
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="/logo-white.png" alt="Nashik Tourism" width="112" height="112" loading="lazy" decoding="async" />
+      <img src="/logo-white.png" srcset="/logo-white-112.webp 1x, /logo-white-224.webp 2x, /logo-white-336.webp 3x" alt="Nashik Tourism" width="112" height="112" loading="lazy" decoding="async" />
       <p class="footer-brand-name">Nashik Tourism</p>
       <p>An independent, continuously verified guide to Nashik &mdash; the Godavari ghats, Trimbakeshwar, the vineyards, the Western Ghats and Simhastha Kumbh Mela 2026&ndash;28.</p>
       <p class="footer-follow">Follow us</p>
@@ -341,6 +341,6 @@ const money=n=>'₹'+n.toLocaleString('en-IN');
 stay.oninput=()=>{const rate=room.selectedIndex?5500:3500;price.textContent=money(rate);total.textContent=nights.validity.valid?money(rate*Number(nights.value)):'—'};
 stay.onsubmit=e=>{e.preventDefault();message.textContent='Hello Godavari Courtyard, is your '+room.value.split(' ·')[0].toLowerCase()+' available for '+nights.value+' night'+(nights.value==='1'?'':'s')+(arrival.value?' from '+arrival.value.split('-').reverse().join('/'):' (dates flexible)')+'? The estimate is '+total.textContent+'. Could you confirm the total including taxes, breakfast and your cancellation policy?';enquiry.showModal()};
 </script>
-<script src="/site.js" defer></script>
+<script src="/site.js?v=1dd3087fa8" defer></script>
 </body>
 </html>

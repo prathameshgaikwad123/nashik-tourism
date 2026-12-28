@@ -16,6 +16,8 @@ import os
 import re
 import sys
 
+import posts as posts_lib
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "nashiktourism")
 ROOT = os.path.normpath(ROOT)
 HOME = os.path.join(ROOT, "index.html")
@@ -103,8 +105,11 @@ def build_card(post, featured=False):
     ar, width, height = ("16:10", 800, 500) if featured else ("3:2", 560, 373)
     img = cloudinary(post["image"], "f_auto,q_auto,c_fill,g_auto,ar_%s,w_%d" % (ar, width))
     img2x = cloudinary(post["image"], "f_auto,q_auto,c_fill,g_auto,ar_%s,w_%d" % (ar, width * 2))
-    sizes = ("(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 40vw" if featured
-             else "(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 28vw")
+    # The drawn width: a small square-ish thumbnail beside the text up to 1000px, a third of the page above that.
+    sizes = "(max-width: 1000px) 36vw, (max-width: 1600px) 30vw, 480px"
+    srcset = "%s %dw, %s %dw" % (img, width, img2x, width * 2)
+    if posts_lib.card_srcset(post["image"]):
+        srcset = posts_lib.card_srcset(post["image"])
 
     read_bit = ""
     if mins:
@@ -114,7 +119,7 @@ def build_card(post, featured=False):
     # descriptive alt here would just be read out twice by a screen reader.
     return """      <a href="/blog/%s/" class="bcard fade-up">
         <div class="bcard-img">
-          <img src="%s" srcset="%s %dw, %s %dw" sizes="%s"
+          <img src="%s" srcset="%s" sizes="%s"
                width="%d" height="%d" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="bcard-body">
@@ -126,7 +131,7 @@ def build_card(post, featured=False):
           <p>%s</p>
           <span class="rlink">Read the guide <span aria-hidden="true">&rarr;</span></span>
         </div>
-      </a>""" % (slug, img, img, width, img2x, width * 2, sizes, width, height,
+      </a>""" % (slug, img, srcset, sizes, width, height,
                  cat_cls, category, iso, pretty, read_bit, title, excerpt)
 
 

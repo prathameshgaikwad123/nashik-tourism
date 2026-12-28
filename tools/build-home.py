@@ -197,7 +197,7 @@ def main():
         "/", "Nashik Tourism: what you need to know about Nashik right now",
         "Plan a Nashik trip with temple and vineyard guides, transport options, local updates and official Simhastha Kumbh Mela 2027 dates.",
         body, css=css, jsonld=ld, raw_title=True, page_type="WebPage",
-        extra_head='<link rel="preload" as="image" href="/godavari/ghats-phone.webp" media="(max-width: 740px)" fetchpriority="high" />'
+        extra_head='<link rel="preload" as="image" href="/godavari/ghats-phone.webp" media="(max-width: 740px)" imagesrcset="/godavari/ghats-phone-440.webp 440w, /godavari/ghats-phone-620.webp 620w, /godavari/ghats-phone.webp 828w" imagesizes="(max-width: 345px) 345px, 100vw" fetchpriority="high" />'
         '<link rel="stylesheet" href="/godavari/home.css" />'
         '<script defer src="/godavari/home.js"></script>' +
         '<link rel="alternate" type="application/atom+xml" title="NashikTourism.com verified updates" href="/updates/feed.xml" />')

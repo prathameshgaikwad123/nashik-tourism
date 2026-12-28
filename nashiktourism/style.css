@@ -1644,7 +1644,7 @@ html:has(link[rel="canonical"]:is([href^="https://nashiktourism.com/discover-nas
 
 /* Compact layout for the remaining utilities, route-independent guides and translated pages.
    Keep the search controls close to the top on phones. */
-html:not(:has(link[href="/godavari/services.css"],link[href="/godavari/journey.css"],link[href="/kumbh-mela-2027/hub.css"],link[rel="canonical"][href^="https://nashiktourism.com/blog/"],link[rel="canonical"][href^="https://nashiktourism.com/discover-nashik/"])) #main {
+html:not(:has(link[href^="/godavari/services.css"],link[href^="/godavari/journey.css"],link[href^="/kumbh-mela-2027/hub.css"],link[rel="canonical"][href^="https://nashiktourism.com/blog/"],link[rel="canonical"][href^="https://nashiktourism.com/discover-nashik/"])) #main {
   --compact-edge:max(6vw, (100vw - 1160px) / 2);
   & > :is(.page-head,.doc-hero,.err-wrap):not(:has(.route-actions)) {
     background:linear-gradient(90deg,#fff1db 0%,#fff1dbfc 38%,#fff1dbe6 55%,transparent 77%),

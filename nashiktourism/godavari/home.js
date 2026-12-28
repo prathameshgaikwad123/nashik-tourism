@@ -1,5 +1,13 @@
 (function () {
   "use strict";
+  // This page carries its own CSS (tools/inline-home-css.py). Fetch the shared file for the next page once nothing here needs the line.
+  window.addEventListener("load", () => {
+    const next = document.createElement("link");
+    next.rel = "prefetch";
+    next.as = "style";
+    next.href = document.querySelector('style[data-from^="/style.css"]').dataset.from; // with its version, so the next page finds it
+    document.head.append(next);
+  });
   const controls = document.querySelector("#nt-controls");
   document.querySelector("#mainNav .nav-tools").prepend(controls);
   controls.hidden = false;
@@ -304,6 +312,21 @@
     n >= 9
       ? "/img/hero/" + images[n === 9 ? 2 : 1].replace("-hero", "-grid-640") + ".webp"
       : "/img/blog/" + cards[n] + "-card.webp";
+  // Smaller copies for smaller screens. `sizes` is the drawn width of the picture, which is wider than its card where
+  // object-fit crops the sides. Same values as the static cards in tools/templates/home/godavari.html.
+  const sizesFor = (n) =>
+    n === 9
+      ? "(max-width: 740px) calc(123vw - 49px), (max-width: 990px) 65vw, (max-width: 1700px) 42vw, 687px"
+      : n === 10
+        ? "(max-width: 740px) calc(100vw - 40px), (max-width: 990px) 49vw, (max-width: 1700px) 31vw, 511px"
+        : "(max-width: 740px) calc(104vw - 42px), (max-width: 990px) 55vw, (max-width: 1700px) 35vw, 580px";
+  const srcsetFor = (n) => {
+    const full = imgFor(n),
+      base = full.replace(/(-640)?\.webp$/, "");
+    return (n >= 9 ? [400, 540] : [400, 540, 700])
+      .map((w) => base + "-" + w + ".webp " + w + "w, ")
+      .join("") + full + (n >= 9 ? " 640w" : " 960w");
+  };
   for (const key in features) {
     const f = features[key];
     copy[key].places.push(...f.slice(5, 9));
@@ -329,7 +352,11 @@
     $("#picks").innerHTML = groups[category]
       .map(
         (n) =>
-          '<a class="pick"><img alt="" loading="lazy" ' + (n >= 9 ? 'width="1600" height="900"' : 'width="960" height="640"') + ' src="' +
+          '<a class="pick"><img alt="" loading="lazy" ' + (n >= 9 ? 'width="1600" height="900"' : 'width="960" height="640"') + ' srcset="' +
+          srcsetFor(n) +
+          '" sizes="' +
+          sizesFor(n) +
+          '" src="' +
           imgFor(n) +
           '"><span class="circle">' +
           arrow +

@@ -51,7 +51,7 @@ def assert_devanagari_ready(case, html, page):
     the whole Devanagari block, and the first family of the Marathi/Hindi stacks is that declared family."""
     head = html[:html.index("</head>")]
     case.assertEqual(head.count(pagekit.DEVANAGARI_PRELOAD), 1, "Devanagari-capable font must load on " + page)
-    case.assertIn('<link rel="stylesheet" href="/style.css"', head, page)
+    case.assertIn('<link rel="stylesheet" href="/style.css?v=', head, page)
     href = re.search(r'href="([^"]+)"', pagekit.DEVANAGARI_PRELOAD).group(1)
     assert_font_file(case, href)
     css = stylesheet()
