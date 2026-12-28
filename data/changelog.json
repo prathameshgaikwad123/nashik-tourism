@@ -1182,6 +1182,12 @@
       "path": "/kumbh-mela-2027/",
       "type": "updated",
       "summary": "The page now says Amrit Snan and explains the official term Amrut Snan and the older name Shahi Snan. The dates table follows the quick answer. No date or fact changed."
+    },
+    {
+      "date": "2026-12-28",
+      "path": "/blog/kumbh-mela-2027-all-snan-dates/",
+      "type": "corrected",
+      "summary": "Removed the unconfirmed festival and lunar-day rows from the calendar because several dates were wrong, including Ganesh Chaturthi. The table now holds only dates from the Authority. Amrut Snan dates did not change."
     }
   ]
 }
