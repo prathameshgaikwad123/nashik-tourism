@@ -1,5 +1,13 @@
 (function () {
   "use strict";
+  // This page carries its own CSS (tools/inline-home-css.py). Fetch the shared file for the next page once nothing here needs the line.
+  window.addEventListener("load", () => {
+    const next = document.createElement("link");
+    next.rel = "prefetch";
+    next.as = "style";
+    next.href = "/style.css";
+    document.head.append(next);
+  });
   const controls = document.querySelector("#nt-controls");
   document.querySelector("#mainNav .nav-tools").prepend(controls);
   controls.hidden = false;

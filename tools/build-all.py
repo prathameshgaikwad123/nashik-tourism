@@ -71,6 +71,7 @@ STEPS = [
     ("visitor_questions.py", "visitor answers and question directory"),
     ("apply-hub-spelling.py", "one spelling, Amrit Snan, on the English Kumbh hub"),
     ("build-home-lang.py", "Hindi and Marathi for the homepage language buttons"),
+    ("inline-home-css.py", "the homepage's own CSS inside the page, so its first paint waits for no stylesheet"),
     ("build-search.py", "search index and /search/"),
     ("build-sitemap.py", "sitemap.xml"),
     ("build-seo-files.py", "robots.txt, _redirects, llms.txt, llms-full.txt, IndexNow key"),

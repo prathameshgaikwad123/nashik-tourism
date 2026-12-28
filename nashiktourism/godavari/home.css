@@ -77,6 +77,14 @@
 
 /* ── Header controls: language switch, saved-places count ──────────────── */
 #nt-controls:not([hidden]) { display: flex; align-items: center; background: transparent; }
+/* Just the letters of हिन्दी and मराठी (6 KB), so an English visitor does not fetch the whole Devanagari font (48 KB) for two buttons. Made with
+   pyftsubset (fonttools) from google-sans-devanagari-wght-normal.woff2, all layout features kept; remake it if the words change. */
+@font-face {
+  font-family: "Google Sans Language Names"; font-weight: 400 700; font-style: normal; font-display: swap;
+  src: url(/godavari/google-sans-language-names.woff2) format("woff2");
+  unicode-range: U+0900-097F, U+200C-200D;
+}
+#languages button:is([lang="hi"], [lang="mr"]) { font-family: "Google Sans Language Names", "Google Sans", "Google Sans Fallback", sans-serif; }
 #languages {
   display: flex;
   align-items: center;
@@ -305,6 +313,8 @@
   object-fit: cover;
   transition: 0.5s;
 }
+/* A lazy picture that is not displayed is not downloaded: these start once the hero has arrived. Nothing moves, they fill a fixed box. */
+.nt-river.hero-first .pick img { display: none; }
 .nt-river .pick::before {
   content: "";
   z-index: -1;
