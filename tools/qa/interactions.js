@@ -23,6 +23,27 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
 (async()=>{
  const b=await chromium.launch();
  const errs=[];
+ for(const width of [360,1280]){
+   const c=await ctx(b,width,850,width<768), p=await c.newPage();
+   await p.goto(B+'/transport/shirdi-to-trimbakeshwar/');
+   const panel=p.locator('#shirdi-return'), fields=panel.locator('input');
+   const result=panel.locator('[role=status]'), stay=panel.locator('#shirdi-stay');
+   for(const [i,value] of ['18:00','180','30'].entries()) await fields.nth(i).fill(value);
+   ok('return only '+width,(await result.innerText()).includes('2:30 pm'));
+   await fields.nth(3).fill('11:15');
+   ok('same-day visit '+width,(await result.innerText()).includes('3 h 15 min'));
+   await fields.nth(3).fill('14:30');
+   ok('no visit time '+width,await stay.isVisible());
+   await fields.nth(1).fill('-1');
+   ok('invalid drive clears suggestion '+width,!(await stay.isVisible()));
+   await fields.nth(1).fill('180');
+   await fields.nth(0).fill('01:00');
+   ok('overnight '+width,(await result.innerText()).includes('before the arrival day'));
+   ok('planner fits '+width,await panel.evaluate(el=>el.scrollWidth<=el.clientWidth));
+   await p.goto(B+'/kumbh-mela-2027/');
+   ok('official calendar outside disclosure '+width,await p.locator('#dates a[href$="/snan-calendar"]').first().isVisible());
+   await c.close();
+ }
  const stayPath='/blog/where-to-stay-nashik-kumbh-mela/#stay-finder';
  for(const width of [320,390,1280]){
    const c=await ctx(b,width,850,width<768), p=await c.newPage();
