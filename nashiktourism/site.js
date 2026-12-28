@@ -624,6 +624,11 @@
          <p data-filter-status role="status" class="sr-only"></p>
        </div>
      Starts unfiltered, so the rendered DOM always contains every item.
+     Optional: [data-filter-section] hides with its last item, [data-filter-idle]
+     shows only while nothing is filtered, [data-filter-top] is brought back into
+     view when a filter is used from further down the page, and [data-show-all]
+     unfolds its section. The group carries data-filter-active ("tag" or
+     "search") while filtering, for CSS.
      ───────────────────────────────────────────────────────────────────────── */
   (function filters() {
     $$('[data-filter-group]').forEach(function (group) {
@@ -638,8 +643,13 @@
       }, []);
       var empty = $('[data-filter-empty]', group);
       var status = $('[data-filter-status]', group);
-      var search = $('[data-filter-search]', group);
+      // The search field may sit outside the group (the guide index has it in the hero); it then names its group.
+      var search = $('[data-filter-search]', group) ||
+        $('[data-filter-search="' + group.getAttribute('data-filter-group') + '"]');
       var countEl = $('[data-filter-count]', group);
+      var sections = $$('[data-filter-section]', group);
+      var idle = $$('[data-filter-idle]', group);
+      var listTop = $('[data-filter-top]', group);
 
       var active = 'all';
       var query = '';
@@ -655,6 +665,13 @@
           item.hidden = !on;
           if (on) shown++;
         });
+        var filtering = query ? 'search' : active !== 'all' ? 'tag' : '';
+        if (filtering) group.setAttribute('data-filter-active', filtering);
+        else group.removeAttribute('data-filter-active');
+        idle.forEach(function (el) { el.hidden = !!filtering; });
+        sections.forEach(function (sec) {
+          sec.hidden = !$$('[data-tags]', sec).some(function (item) { return !item.hidden; });
+        });
         if (empty) empty.hidden = shown > 0;
         if (countEl) countEl.textContent = shown === items.length
           ? String(items.length)
@@ -662,7 +679,21 @@
         if (status) {
           status.textContent = shown === 1 ? '1 result' : shown + ' results';
         }
+        // The filter bar is sticky, so it can be used deep in the list: show the
+        // results from the top instead of leaving the reader below them.
+        if (listTop && listTop.getBoundingClientRect().top < 0) {
+          listTop.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
       }
+
+      $$('[data-show-all]', group).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var sec = btn.closest('[data-filter-section]');
+          var next = $('[data-extra]', sec);
+          sec.classList.add('is-open');                // CSS unfolds the cards and removes the button
+          if (next) next.focus();
+        });
+      });
 
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {

@@ -16,6 +16,7 @@ and run `python3 tools/validate-data.py`. Git history is the revision history.
 | `pages.json` | Metadata for hand-written guides (notice type, sources, verification status). |
 | `site-alerts.json` | Which pages show a prominent notice for a published update. The wording, source link, dates and expiry are read from the update record; this file only says where. An alert disappears by itself when its update expires (next build, and in the browser at the expiry time). To add one: publish the update with `tools/cms.py` (a high-risk item needs a named approver), then add its id and pages here. |
 | `kumbh-map.json` | What the painted map says that is not a fact record: the parking table (the same twelve rows as the parking guide; a test compares them) and the wording of the temple notice. New text also needs its Marathi and Hindi in `tools/kumbh-map/text.txt`, or the build stops. |
+| `blog-tints.json` | The dark colour behind each card title on `/blog/`, chosen from its picture by `tools/blog-tints.py`. Decoration only; a guide without one uses the default. |
 | `changelog.json` | Visible revision history; also drives sitemap `lastmod` and the corrections log. |
 | `site-config.json` | Kumbh lifecycle phases, pipeline policy, freshness limits, analytics switch. |
 | `pipeline/candidates/` | Machine- or search-derived leads awaiting a human. **Never published by themselves.** |
