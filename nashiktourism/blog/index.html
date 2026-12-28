@@ -155,139 +155,222 @@
   <style>
 
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-    #main#main .blog-hero { padding-bottom:var(--s-8); }
-
-    /* Search + topics. Sticky: it is a sibling of the results, not their wrapper, so it stays while they scroll. */
-    .guide-bar { background:var(--cream); border-bottom:1px solid var(--guide-line); position:sticky; top:var(--stick-top); transition:top .35s ease; z-index:var(--z-sticky); }
-    .guide-bar-inner { max-width:1160px; width:88%; margin:0 auto; padding:var(--s-3) 0; display:flex; align-items:center; gap:var(--s-5); }
-    .guide-search { position:relative; flex:0 0 220px; }
-    .guide-search input { width:100%; min-height:var(--tap); padding:0 var(--s-4) 0 2.4rem; border:1.5px solid var(--border-strong); border-radius:var(--r-pill); background:var(--white); font-family:var(--font-display); color:var(--ink); }
-    .guide-search input:focus { border-color:var(--primary); }
-    .guide-search svg { position:absolute; left:0.9rem; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--muted); }
-    .guide-bar .chips { flex:1 1 0; min-width:0; flex-wrap:wrap; gap:6px; overflow:visible; }
-    .guide-bar .chip { display:inline-flex; align-items:center; gap:0.3rem; white-space:nowrap; min-height:36px; padding:0 12px; font-size:14px; }
-    .guide-bar .chip .n { font-size:13px; opacity:1; font-weight:500; }
-
-    .guides { max-width:1160px; width:88%; margin:0 auto; padding:var(--s-8) 0 var(--s-16); scroll-margin-top:calc(var(--nav-top) + 102px); }
-    .guide-status { font-weight:600; color:var(--ink); margin-bottom:var(--s-5); }
-    [data-filter-group]:not([data-filter-active="search"]) .guide-status { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); }
-
-    #main .guides section { padding:0; }
-    #main .guides .guide-next { padding-top:var(--s-8); }
-
-    /* Start here: the snan dates beside the questions people arrive with */
-    .start { display:grid; grid-template-columns:1fr 1fr; gap:var(--s-6); margin-bottom:var(--s-12); }
-    [data-filter-active] .start { grid-template-columns:1fr; margin-bottom:var(--s-8); }
-    .start h2 { font-family:var(--font-display); font-size:22px; font-weight:600; letter-spacing:var(--ls-heading); color:var(--title); margin-bottom:var(--s-3); }
-    .feature-band { display:flex; flex-direction:column; }
-    .feature { display:flex; flex-direction:column; flex:1; background:var(--white); border:1px solid; overflow:hidden; color:inherit; text-decoration:none; }
-    .feature-img { flex:1 1 200px; min-height:200px; position:relative; background:var(--light); overflow:hidden; }
-    .feature-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    .feature-body { padding:var(--s-5); }
-    .feature-body h3 { font-family:var(--font-display); font-size:21px; font-weight:600; line-height:1.28; letter-spacing:-.02em; color:var(--ink); margin:0 0 var(--s-2); }
-    .feature-body p:not(.gmeta) { color:var(--muted-strong); font-size:16px; line-height:1.5; }
-    [data-filter-active] .feature { flex-direction:row; }
-    [data-filter-active] .feature-img { flex:0 0 250px; min-height:150px; }
-    .asks { display:flex; flex-direction:column; }
-    .asks ul { flex:1; display:grid; grid-auto-rows:1fr; list-style:none; margin:0; padding:0; border-top:1px solid var(--guide-line); }
-    .asks li { display:grid; border-bottom:1px solid var(--guide-line); }
-    .asks a { display:flex; align-items:center; justify-content:space-between; gap:var(--s-4); min-height:58px; padding:var(--s-2) 0; color:var(--ink); font-weight:600; font-size:17px; line-height:1.35; text-decoration:none; }
-    .asks a:hover { color:var(--primary); text-decoration:underline; text-underline-offset:4px; }
-    .asks a span { color:var(--saffron-deep); flex:none; }
-
-    /* Sections. Short ones share a row; subgrid keeps their headings and cards level. */
-    .guide-groups { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--s-5); }
-    .guide-group { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr); align-content:start; margin-bottom:var(--s-12); scroll-margin-top:calc(var(--nav-top) + 120px); }
-    .guide-group[data-n="1"] { grid-column:span 1; }
-    .guide-group[data-n="2"] { grid-column:span 2; }
-    .guide-group[data-n="3"] { grid-column:span 3; }
-    .guide-group:is([data-n="1"],[data-n="2"],[data-n="3"]) { grid-row:span 3; grid-template-rows:subgrid; }
-    [data-filter-active] .guide-group { grid-column:1 / -1; grid-row:auto; grid-template-rows:none; margin-bottom:var(--s-8); }
-    #main#main .guide-group > h2 { font-family:var(--font-display); font-size:24px; font-weight:600; line-height:1.25; letter-spacing:var(--ls-heading); border:0; margin:0; padding:0; }
-    .guide-group > .gg-sub { color:var(--muted-strong); font-size:16px; line-height:1.45; margin:var(--s-1) 0 var(--s-4); }
-    .guide-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-5); }
-    .guide-group[data-n="1"] .guide-grid { grid-template-columns:minmax(0,1fr); }
-    .guide-group[data-n="2"] .guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .guide-group[data-n="3"] .guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    [data-filter-active] .guide-group .guide-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
-
-    .gcard { display:flex; flex-direction:column; background:var(--white); border:1px solid; overflow:hidden; color:inherit; text-decoration:none; transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
-    .gcard-img { position:relative; background:var(--light); overflow:hidden; }
-    .gcard-img img { display:block; width:100%; height:150px; object-fit:cover; }
-    .gcard-body { padding:var(--s-4); display:flex; flex-direction:column; flex:1 1 auto; }
-    #main#main .gcard-body h3 { font-family:var(--font-display); font-size:17px; font-weight:600; line-height:1.32; letter-spacing:-.01em; color:var(--ink); margin:0; }
-    .gcard-body > p:not(.gmeta) { margin-top:var(--s-2); color:var(--muted-strong); font-size:15px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-    .gmeta { order:9; margin-top:auto; padding-top:var(--s-3); font-family:var(--font-display); font-size:14px; font-weight:500; color:var(--muted-strong); }
-    .feature .gmeta { padding-top:var(--s-3); }
-    .rlink { color:var(--primary); font-weight:600; }
-    @media(hover:hover){
-      .gcard:hover, .feature:hover { transform:translateY(-3px); box-shadow:var(--sh-3); }
-      .gcard:hover h3, .feature:hover h3 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+    #main {
+      --plum:#341336; --forest:#12382C; --turmeric:#FFC65C; --paper:#FFFCF6; --shade:36,11,38;
+      --side:max(6vw, (100% - 1240px) / 2);
+      /* the cusped arch of a Nashik wada doorway */
+      --arch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath d='M0 150V50C0 43 3 38 9 36 7 26 13 18 23 18 25 9 33 4 41 6 45 5 48 3 50 0 52 3 55 5 59 6 67 4 75 9 77 18 87 18 93 26 91 36 97 38 100 43 100 50V150Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     }
-    @media(prefers-reduced-motion:reduce){ .gcard:hover, .feature:hover { transform:none; } }
-    .gcard-spons { border:2px solid #E8731A !important; background:#FFF6DA; }
-    .gcard-spons .gcard-body h3 { color:#3b2a00; }
+
+    /* ---- Opening: a colonnade of topics on plum ---- */
+    #main#main .blog-hero { background:var(--plum); color:#fff; padding:calc(var(--nav-h) + 30px) var(--side) 0; overflow:hidden; }
+    #main#main .blog-hero > * { width:auto; max-width:none; }
+    .blog-hero .breadcrumb, .blog-hero .breadcrumb a { color:rgba(255,255,255,.82); }
+    .hero-top { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(32px,6vw,96px); align-items:end; margin:18px 0 44px; }
+    #main#main .blog-hero h1 { color:var(--ivory); font-size:clamp(56px,7.4vw,108px); font-weight:600; line-height:.92; letter-spacing:-.055em; margin:0; text-wrap:balance; }
+    #main#main .blog-hero .lede { color:rgba(255,255,255,.88); font-size:18px; line-height:1.5; margin:0 0 20px; max-width:46ch; text-wrap:pretty; }
+    .guide-search { position:relative; display:block; }
+    #main#main .guide-search input { width:100%; height:60px; padding:0 22px 0 56px; border:0; border-radius:var(--r-pill); background:#fff; color:var(--ink); font-family:var(--font-display); font-size:18px; scroll-margin-top:calc(var(--nav-top) + 120px); }
+    .guide-search input::placeholder { color:#6B5A66; opacity:1; }
+    #main#main .guide-search input:focus-visible { outline:3px solid var(--turmeric); outline-offset:3px; }
+    .guide-search svg { position:absolute; left:22px; top:20px; color:var(--primary); pointer-events:none; }
+    .arches ul { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:14px; list-style:none; margin:0; padding:0; }
+    .arches a { position:relative; display:block; color:#fff; text-decoration:none; }
+    .arch { display:block; height:clamp(210px,19vw,270px); padding:3px 3px 0; background:var(--turmeric); -webkit-mask:var(--arch); mask:var(--arch); }
+    .arch img { display:block; width:100%; height:100%; object-fit:cover; -webkit-mask:var(--arch); mask:var(--arch); transition:transform .6s var(--ease); }
+    .arch-name { position:absolute; inset:auto 3px 0; padding:56px 6px 14px; text-align:center; font-size:16px; font-weight:600; line-height:1.2; background:linear-gradient(transparent,rgba(38,12,40,.93) 62%); }
+    .arches a:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+    #main:has([data-filter-active="search"]) .arches { display:none; }
+    @media(prefers-reduced-motion:no-preference){
+      .arches li { animation:arch-up .7s cubic-bezier(.2,.8,.2,1) backwards; }
+      .arches li:nth-child(2){animation-delay:.05s} .arches li:nth-child(3){animation-delay:.1s} .arches li:nth-child(4){animation-delay:.15s}
+      .arches li:nth-child(5){animation-delay:.2s} .arches li:nth-child(6){animation-delay:.25s} .arches li:nth-child(7){animation-delay:.3s} .arches li:nth-child(8){animation-delay:.35s}
+      @keyframes arch-up { from { transform:translateY(70px); } }
+    }
+
+    /* ---- Topic bar ---- */
+    .guide-bar { position:sticky; top:var(--stick-top); transition:top .35s ease; z-index:var(--z-sticky); background:var(--paper); border-bottom:1px solid var(--guide-line); }
+    .guide-bar-inner { padding:0 var(--side); display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .guide-bar .chips { display:flex; gap:clamp(14px,1.25vw,19px); min-width:0; overflow-x:auto; }
+    .guide-bar .chip { flex:none; min-height:58px; padding:0; border:0; border-radius:0; background:none; color:var(--muted-strong); font-size:16px; font-weight:500; white-space:nowrap; box-shadow:inset 0 0 0 transparent; }
+    .guide-bar .chip:hover { color:var(--primary); }
+    .guide-bar .chip[aria-pressed="true"] { background:none; color:var(--primary); font-weight:600; box-shadow:inset 0 -3px 0 var(--saffron); }
+    .guide-bar .chip:focus-visible { outline-offset:-3px; }
+    #main#main .guide-jumps { margin:0; flex:none; }
+    #main#main .guide-jumps a { min-height:44px; padding:0 16px; gap:8px; font-size:15px; border-radius:var(--r-pill); }
+
+    /* ---- Start: the bathing dates, and what people ask ---- */
+    .guides { scroll-margin-top:calc(var(--nav-top) + 58px); }
+    #main .guides section { padding:0; }
+    .guide-status { padding:36px var(--side) 0; font-size:24px; font-weight:600; letter-spacing:-.02em; color:var(--title); }
+    [data-filter-group]:not([data-filter-active="search"]) .guide-status { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); }
+    .start { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(28px,4.5vw,64px); padding:56px var(--side) 72px; }
+    .start h2 { font-family:var(--font-display); font-size:clamp(24px,2.2vw,30px); font-weight:600; line-height:1.15; letter-spacing:-.03em; color:var(--title); margin:0 0 16px; }
+    .feature-band { display:flex; flex-direction:column; }
+    #main#main .feature { position:relative; flex:1; display:flex; align-items:flex-end; min-height:520px; border:0; border-radius:26px; overflow:hidden; background:rgb(var(--shade)); color:#fff; text-decoration:none; }
+    .feature-img img { position:absolute; inset:0; width:100%; height:72%; object-fit:cover; transition:transform .8s var(--ease); }
+    .feature-body { position:relative; width:100%; padding:110px clamp(20px,2.6vw,36px) clamp(20px,2.4vw,32px); background:linear-gradient(transparent,rgba(var(--shade),.82) 100px,rgb(var(--shade)) 48%); }
+    .feature h3 { margin:0; }
+    #main#main .feature h3 { font-size:clamp(28px,3.3vw,46px); font-weight:600; line-height:1.1; letter-spacing:-.04em; color:#fff; }
+    .feature h3 .t2 { font-size:.52em; letter-spacing:-.02em; color:var(--turmeric); margin-top:.5em; }
+    .feature-body p { color:rgba(255,255,255,.9); font-size:17px; line-height:1.5; margin:12px 0 0; max-width:56ch; }
+    .feature-body .rlink { color:#fff; font-weight:600; font-size:inherit; margin:0; text-decoration:underline; text-underline-offset:5px; text-decoration-color:var(--turmeric); text-decoration-thickness:2px; }
+    .asks { display:flex; flex-direction:column; }
+    .asks ul { flex:1; display:grid; grid-auto-rows:1fr; list-style:none; margin:0; padding:0; }
+    .asks li { display:grid; border-top:1px solid var(--guide-line); }
+    .asks a { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; padding:8px 0; color:var(--ink); font-size:clamp(18px,1.55vw,21px); font-weight:500; line-height:1.25; letter-spacing:-.015em; text-decoration:none; transition:padding .25s var(--ease),color .2s; }
+    .asks a span { flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--ivory); color:var(--saffron-deep); transition:background .2s,color .2s; }
+    @media(hover:hover){ .asks a:hover { padding-left:10px; color:var(--primary); } .asks a:hover span { background:var(--primary); color:#fff; } }
+
+    /* ---- Cards: a picture and words, no box ---- */
+    .gcard { position:relative; display:flex; flex-direction:column; min-width:0; color:inherit; text-decoration:none; }
+    .gcard-img { position:relative; overflow:hidden; border-radius:18px; background:var(--stone); }
+    .gcard-img img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; transition:transform .8s var(--ease); }
+    .gcard-body { display:flex; flex-direction:column; padding:14px 2px 0; }
+    #main#main .gcard h3 { font-family:var(--font-display); font-size:21px; font-weight:600; line-height:1.14; letter-spacing:-.025em; color:var(--title); margin:0; }
+    :is(.gcard,.feature) h3 > span:not(.sr-only,.nb) { display:block; } .nb { white-space:nowrap; }
+    .gcard h3 .t2 { font-size:16px; font-weight:500; line-height:1.32; letter-spacing:-.01em; color:var(--muted-strong); margin-top:5px; }
+    .gcard h3 .t-over { margin:0 0 5px; }
+    .gcard-body > p:not(.gmeta) { display:none; }
+    .gmeta { margin:8px 0 0; font-family:var(--font-display); font-size:14.5px; font-weight:500; color:var(--muted-strong); }
+    @media(hover:hover) and (prefers-reduced-motion:no-preference){ :is(.gcard,.feature,.arches a):hover img { transform:scale(1.05); } }
+    @media(hover:hover){ .gcard:hover .t1 { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; } }
+    #main#main .gcard-spons { border:2px solid #E8731A; border-radius:18px; background:#FFF6DA; overflow:hidden; }
+    .gcard-spons .gcard-img { border-radius:0; }
     .gcard-spons .gcard-img img { object-position:50% 12%; }
+    .gcard-spons .gcard-body { padding:12px 14px 16px; }
+    #main#main .gcard-spons h3 { color:#3b2a00; font-size:17px; line-height:1.28; letter-spacing:-.01em; }
     .spons-badge { position:absolute; z-index:1; bottom:8px; left:8px; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+
+    /* ---- Sections ---- */
+    .guide-groups { display:grid; column-gap:24px; grid-template-columns:minmax(calc(6vw - 24px),1fr) repeat(4,minmax(0,292px)) minmax(calc(6vw - 24px),1fr); }
+    #main .guide-groups .guide-group { grid-column:1 / -1; min-width:0; padding:60px var(--side); scroll-margin-top:calc(var(--nav-top) + 56px); }
+    .gg-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 40px; margin-bottom:28px; }
+    #main#main .gg-head h2 { font-family:var(--font-display); font-size:clamp(34px,4.1vw,58px); font-weight:600; line-height:1; letter-spacing:-.045em; color:var(--title); border:0; margin:0; padding:0; }
+    .gg-sub { color:var(--muted-strong); font-size:17px; line-height:1.45; margin:0; max-width:44ch; }
+    .guide-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px 24px; }
+
+    /* short sections share a row */
+    #main .guide-groups .is-small { padding:8px 0 64px; display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0; }
+    #main .guide-groups .is-small[data-n="3"] { grid-column:2 / span 3; } #main .guide-groups .is-small[data-n="2"] { grid-column:2 / span 2; }
+    #main .guide-groups .is-small[data-n="1"] { grid-column:span 1 / 6; } #main .guide-groups .is-small[data-n="2"] + .is-small[data-n="1"] { grid-column:span 2 / 6; }
+    .is-small .gg-head { flex-direction:column; justify-content:flex-start; flex-wrap:nowrap; margin-bottom:20px; }
+    #main#main .is-small .gg-head h2 { font-size:clamp(25px,2.2vw,30px); letter-spacing:-.035em; }
+    .is-small .gg-sub { font-size:16px; }
+    .is-small[data-n="3"] .guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .is-small[data-n="2"] .guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .is-small[data-n="1"] .guide-grid { grid-template-columns:minmax(0,1fr); }
+    .is-small[data-n="2"] + .is-small[data-n="1"] .gcard-img img { aspect-ratio:584/190; }
+    #main .guide-groups #planning, #main .guide-groups #nashik-guides { padding-top:72px; }
+
+    [data-filter-group]:not([data-filter-active="search"]) {
+      /* pictures with the title on them */
+      & :is(.is-wall .gcard, .is-posters .gcard, .is-rows .is-lead):not(.gcard-spons) { justify-content:flex-end; border-radius:18px; overflow:hidden; background:rgb(var(--shade)); color:#fff;
+        & .gcard-img { position:absolute; inset:0 0 18%; border-radius:0; }   /* the picture ends behind the words, so its subject sits above them */
+        & .gcard-img img { height:100%; aspect-ratio:auto; }
+        & .gcard-body { position:relative; padding:64px 18px 18px; background:linear-gradient(transparent,rgba(var(--shade),.8) 56px,rgb(var(--shade)) 66%); }
+        & .gmeta { color:rgba(255,255,255,.86); margin-top:7px; }
+        & .t2 { color:rgba(255,255,255,.92); }
+      }
+      & :is(.is-wall, .is-posters, .is-rows) .gcard:not(.gcard-spons):is(.is-lead, .is-wall *, .is-posters *) h3 { color:#fff !important; }
+      & .is-lead.is-lead { border-radius:26px;
+        & .gcard-body { padding:clamp(84px,7vw,100px) clamp(20px,2.3vw,32px) clamp(20px,2.2vw,30px) !important; background:linear-gradient(transparent,rgba(var(--shade),.82) 92px,rgb(var(--shade)) 46%); }
+        & .gcard-img { inset:0 0 30%; }
+        & h3 { font-size:clamp(30px,3.3vw,46px) !important; line-height:1.1 !important; letter-spacing:-.045em !important; }
+        & h3 .t2 { font-size:.52em; letter-spacing:-.015em; margin-top:.35em; color:var(--turmeric) !important; }
+        & .t-over { margin:0 0 .5em; }
+        & .gcard-body > p:not(.gmeta) { display:block; margin:12px 0 0; font-size:17px; line-height:1.45; color:rgba(255,255,255,.9); max-width:48ch; }
+      }
+
+      & .is-wall .guide-grid { gap:20px; grid-auto-rows:minmax(270px,auto); }
+      & .is-wall .is-lead { grid-column:span 2; grid-row:span 2; }
+      & .is-mirror .is-lead { grid-column:3 / span 2; grid-row:1 / span 2; }
+      & .is-wall .gcard-spons .gcard-img { flex:1 1 130px; min-height:130px; }
+      & .is-wall .gcard-spons .gcard-img img { position:absolute; inset:0; height:100%; aspect-ratio:auto; }
+
+      & .is-rows .guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 48px; }
+      & .is-rows .is-lead { grid-row:span 5; min-height:560px; }
+      & .is-rows .gcard:not(.is-lead) { flex-direction:row; align-items:center; gap:20px; padding:12px 0; border-radius:0 !important; border-top:1px solid var(--guide-line);
+        & .gcard-img { flex:0 0 124px; border-radius:14px; } & .gcard-img img { aspect-ratio:auto; height:88px; } & .gcard-body { padding:0; } & .gmeta { margin-top:4px; } }
+
+      & .is-posters { background:var(--forest);
+        & .gg-head h2 { color:#fff !important; } & .gg-sub { color:rgba(255,255,255,.86); }
+        --shade:9,38,28; & .gcard { min-height:430px; } & .gcard .gcard-img { inset:0; }
+        & h3 { font-size:25px !important; line-height:1.12 !important; } }
+
+      & .is-thali { background:var(--turmeric);
+        & .guide-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 20px; }
+        & .gcard { text-align:center; } & .gcard-body { padding:16px 0 0; }
+        & .gcard-img { border-radius:50%; box-shadow:0 0 0 5px var(--turmeric),0 0 0 7px var(--plum),0 18px 30px -8px rgba(80,38,0,.45); margin:7px; } & .gcard-img img { aspect-ratio:1; }
+        & .gg-sub, & .gcard h3 .t2, & .gmeta { color:#4F2A3B; } & h3 { font-size:19px !important; } }
+
+      & .is-arches { background:var(--stone);
+        & .guide-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+        & .gcard-img { border-radius:0; padding:4px 4px 0; background:var(--saffron-deep); -webkit-mask:var(--arch); mask:var(--arch); } & .gcard-img img { aspect-ratio:2/2.8; -webkit-mask:var(--arch); mask:var(--arch); }
+        & .gcard-body { padding-top:16px; } }
+    }
+    #main .guide-groups #seasons-events, #main .guide-groups #travel-guide { padding-block:80px; }
+
+    /* Search: one plain list, whatever section a guide comes from */
+    [data-filter-active="search"] { & :is(.guide-group,.guide-grid) { display:contents !important; } & :is(.gg-head,.guide-more) { display:none !important; }
+      & .guide-groups { padding:24px var(--side) 72px; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px 24px; } }
+    [data-filter-active] { & .start { grid-template-columns:minmax(0,1fr); padding-bottom:0; } & .feature { min-height:300px !important; } & .feature-body > p:not(.gmeta) { display:none; }
+      & .is-small.is-small.is-small { grid-column:1 / -1 !important; display:block; padding:56px var(--side) !important; } & .is-small .guide-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; } & .is-small .gcard-img img { aspect-ratio:3/2 !important; } }
 
     /* Folded cards are always in the HTML. They fold only when scripts run, and never while filtering or when a link lands on the section. */
     .guide-more { display:none; }
-    .js [data-filter-group]:not([data-filter-active]) .guide-group:not(.is-open):not(:target) .gcard[data-extra] { display:none; }
-    .js [data-filter-group]:not([data-filter-active]) .guide-group:not(.is-open):not(:target) .guide-more {
-      display:inline-flex; align-items:center; justify-content:center; justify-self:start; min-height:var(--tap); margin-top:var(--s-4); padding:0 var(--s-5);
-      border:1.5px solid var(--border-strong); border-radius:14px; background:var(--white); color:var(--primary); font-family:var(--font-display); font-size:16px; font-weight:600; cursor:pointer; }
-    .guide-more:hover { border-color:var(--primary) !important; }
+    .js [data-filter-group]:not([data-filter-active]) .guide-group:not(.is-open):not(:target) { & .gcard[data-extra] { display:none; }
+      & .guide-more { display:flex; align-items:center; min-height:52px; margin:36px auto 0; padding:0 28px; border:0; border-radius:var(--r-pill); background:var(--primary); color:#fff; font-family:var(--font-display); font-size:17px; font-weight:600; cursor:pointer; }
+      & .guide-more:hover { background:var(--primary-light); }
+      &.is-posters .guide-more { background:#fff; color:var(--forest); } &.is-posters .guide-more:hover { background:var(--turmeric); } }
 
-    /* Search results are one list: a heading for every single hit would push the next one off the screen. */
-    [data-filter-active="search"] :is(.guide-group, .guide-group .guide-grid) { display:contents; }
-    #main#main [data-filter-active="search"] .guide-group > :is(h2,.gg-sub) { display:none; }
-    [data-filter-active="search"] .guide-groups { row-gap:var(--s-5); margin-bottom:var(--s-8); }
+    .guide-empty { padding:0 var(--side) 80px; font-size:18px; color:var(--muted-strong); }
+    .guide-empty strong { display:block; color:var(--ink); margin-bottom:6px; } .guide-empty a { color:var(--primary); text-decoration:underline; }
+    #main .guides .guide-next { background:var(--ivory); padding:64px var(--side) 56px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px 40px; }
+    .guide-next h2 { font-family:var(--font-display); font-size:clamp(28px,3.2vw,44px); font-weight:600; line-height:1.05; letter-spacing:-.04em; color:var(--title); margin:0; }
+    .guide-next div { display:flex; flex-wrap:wrap; gap:12px; } .guide-next p { flex:1 0 100%; margin:0; font-size:14.5px; color:var(--muted-strong); }
 
-    .guide-empty { padding:var(--s-10) 0; color:var(--muted-strong); }
-    .guide-empty strong { display:block; color:var(--ink); margin-bottom:var(--s-2); }
-    .guide-empty a { color:var(--primary); text-decoration:underline; }
-    .guide-next { border-top:1px solid var(--guide-line); }
-    .guide-next h2 { font-family:var(--font-display); font-size:24px; font-weight:600; color:var(--title); letter-spacing:var(--ls-heading); }
-    .guide-next p { margin:var(--s-2) 0 var(--s-5); color:var(--muted-strong); max-width:60ch; }
-    .guide-next div { display:flex; flex-wrap:wrap; gap:var(--s-3); }
-
-    @media(max-width:1340px){
-      .guide-bar-inner { flex-direction:column; align-items:stretch; gap:var(--s-2); padding:var(--s-3) 0 var(--s-2); }
-      .guide-search { flex:none; }
-      /* the search row scrolls away, the topic row stays */
-      .guide-bar { top:calc(var(--stick-top) - var(--tap) - var(--s-3)); }
-      .guide-bar .chips { flex:none; flex-wrap:nowrap; overflow-x:auto; padding-right:32px; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent); }
-      .guide-bar .chip { flex:none; min-height:var(--tap); font-size:15px; }
-      .guides { scroll-margin-top:calc(var(--nav-top) + 60px); }
-      .guide-group { scroll-margin-top:calc(var(--nav-top) + 76px); }
+    @media(max-width:1400px){
+      .guide-bar .chips { scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); padding-right:36px; }
     }
     @media(max-width:1000px){
-      .guide-group.guide-group { grid-column:1 / -1; grid-row:auto; grid-template-rows:none; }
-      #main .guide-group .guide-grid, [data-filter-active="search"] .guide-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .hero-top { grid-template-columns:minmax(0,1fr); gap:18px; margin:12px 0 28px; }
+      #main#main .blog-hero .arches { margin-inline:calc(var(--side-px) * -1); }
+      .arches ul { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; padding-inline:var(--side-px); scroll-padding-inline:var(--side-px); scroll-snap-type:x proximity; }
+      .arches li { flex:0 0 122px; scroll-snap-align:start; } .arch { height:186px; } .arch-name { font-size:15px; padding-bottom:12px; }
+      #main { --side-px:6vw; }
+      .start { grid-template-columns:minmax(0,1fr); padding-block:36px 44px; gap:40px; }
+      #main#main .feature { min-height:470px; border-radius:22px; }
+      #main .guide-groups .guide-group, #main .guide-groups #seasons-events, #main .guide-groups #travel-guide { padding-block:48px; }
+      .gg-head { margin-bottom:22px; }
+      #main .guide-groups .is-small.is-small { grid-column:1 / -1 !important; display:block; padding:44px var(--side) 0 !important; } #main .guide-groups #international-travel, #main .guide-groups #nashik-guides { padding-bottom:48px !important; }
+      [data-filter-group] .guide-group .guide-grid.guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:24px 14px; }
+      [data-filter-group] .is-wall.is-wall .guide-grid.guide-grid { gap:12px; grid-auto-rows:minmax(226px,auto); }
+      [data-filter-group] .is-wall .is-lead.is-lead { grid-column:span 2; grid-row:auto; min-height:440px; }
+      .is-small[data-n="1"] .gcard, .is-small[data-n="3"] .gcard:first-child { grid-column:span 2; } .is-small[data-n="1"] .gcard-img.gcard-img img { aspect-ratio:3/2; }
+      [data-filter-group] .is-rows .guide-grid.guide-grid.guide-grid { grid-template-columns:minmax(0,1fr) !important; gap:0; }
+      [data-filter-group] .is-rows .is-lead.is-lead { grid-row:auto; min-height:440px; margin-bottom:12px; }
+      [data-filter-group] .is-thali .guide-grid.guide-grid { gap:28px 12px; }
+      [data-filter-active="search"] .guide-groups { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; }
+      /* swipe rails: only while folded, so "Show more" opens a plain grid */
+      .js [data-filter-group]:not([data-filter-active]) :is(.is-posters,.is-arches):not(.is-open):not(:target) .guide-grid.guide-grid { display:flex; gap:12px; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; margin-inline:-6vw; padding-inline:6vw; scroll-padding-inline:6vw;
+        & .gcard { flex:0 0 min(68vw,300px); scroll-snap-align:start; } }
+      .js [data-filter-group]:not([data-filter-active]) .is-arches:not(.is-open):not(:target) .guide-grid.guide-grid .gcard { flex-basis:min(52vw,230px); }
+      .guides { scroll-margin-top:calc(var(--nav-top) + 52px); }
     }
-    @media(max-width:760px){
-      .guide-bar-inner, .guides { width:calc(100% - 36px); }
-      #main#main .blog-hero { padding-bottom:128px; }
-      .guide-jumps a[href="#guide-query"] { display:none !important; }   /* the search field is directly below */
-      .guides { padding:var(--s-6) 0 var(--s-10); }
-      .start { grid-template-columns:minmax(0,1fr); gap:var(--s-8); margin-bottom:var(--s-10); }
-      .guide-group { margin-bottom:var(--s-10); }
-    }
+    @media(min-width:641px) and (max-width:1000px){ [data-filter-group] .is-thali .guide-grid.guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; } }
     @media(max-width:640px){
-      /* Rows, not tiles: the whole title fits beside the picture in the height a clipped tile used */
-      #main .guide-group .guide-grid, [data-filter-active="search"] .guide-groups { grid-template-columns:minmax(0,1fr); gap:var(--s-3); }
-      .gcard { flex-direction:row; min-height:104px; }
-      .gcard-img { flex:0 0 116px; }
-      .gcard-img img { position:absolute; inset:0; height:100%; }
-      .gcard-body { padding:var(--s-3) var(--s-4) var(--s-3) var(--s-3); justify-content:center; min-width:0; }
-      .gcard-body > p:not(.gmeta) { display:none; }
-      .gmeta { margin-top:0; padding-top:var(--s-1); }
-      .spons-badge { bottom:6px; left:6px; font-size:11.5px; letter-spacing:.04em; padding:.15rem .5rem; }
-      .feature-img { flex:none; min-height:0; height:170px; }
-      [data-filter-active] .feature-img { flex:0 0 116px; min-height:0; height:auto; }
-      [data-filter-active] .feature-body { padding:var(--s-3); }
-      [data-filter-active] .feature-body h3 { font-size:17px; }
-      [data-filter-active] .feature-body p:not(.gmeta) { display:none; }
+      #main#main .blog-hero { padding-top:calc(var(--nav-h) + 16px); }
+      #main#main .blog-hero h1 { font-size:clamp(46px,14.2vw,64px); }
+      #main#main .blog-hero .lede { font-size:16.5px; line-height:1.45; margin-bottom:16px; }
+      #main#main .guide-search input { height:54px; font-size:17px; padding-left:50px; } .guide-search svg { left:19px; top:17px; }
+      .guide-bar .chip { min-height:52px; }
+      .asks a { font-size:17px; min-height:58px; }
+      #main#main .guide-jumps a { width:44px; padding:0; justify-content:center; } .guide-jumps a > span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+      #main#main .gcard h3 { font-size:19px; } .gcard h3 .t2 { font-size:15px; }
+      [data-filter-group]:not([data-filter-active="search"]) .is-wall .gcard:not(.is-lead):not(.gcard-spons) .gcard-body { padding:52px 13px 13px; }
+      #main#main .gcard-spons h3 { font-size:16px; } .gcard-spons .gcard-body { padding:10px 12px 12px !important; }
+      .spons-badge { bottom:6px; left:6px; font-size:12px; letter-spacing:.05em; }
+      [data-filter-group] .is-posters .gcard { min-height:380px !important; }
+      .guide-next div, .guide-next .btn { width:100%; }
     }
   </style>
 </head>
@@ -448,37 +531,51 @@
       <a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span>
       <span aria-current="page">Guides</span>
     </nav>
-    <h1>Nashik travel guides</h1>
-    <p class="lede">87 guides to the Simhastha Kumbh Mela 2027, the ghats and temples, vineyards and treks, and how to get to Nashik and find a place to stay.</p>
-    <nav class="guide-jumps" aria-label="Find a guide">
-      <a href="#guide-query">Search all guides</a>
-      <a href="/discover-nashik/">Explore places</a>
-      <a href="/plan-your-trip/">Plan a trip</a>
+    <div class="hero-top">
+      <h1>Nashik travel guides</h1>
+      <div>
+        <p class="lede">87 guides to the Kumbh Mela 2027, the temples and ghats, treks, food and vineyards, and the practical side of getting here.</p>
+        <label class="guide-search">
+          <span class="sr-only">Search the guides</span>
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+          <input type="search" id="guide-query" data-filter-search="guides" placeholder="Try misal, trek or parking" autocomplete="off" />
+        </label>
+      </div>
+    </div>
+    <nav class="arches" aria-label="Guides by topic">
+      <ul>
+        <li><a href="#kumbh-mela"><span class="arch"><img src="/img/topics/kumbh-mela.webp" width="320" height="480" alt="" decoding="async" /></span><span class="arch-name">Kumbh 2027</span></a></li>
+        <li><a href="#travel-tips"><span class="arch"><img src="/img/topics/travel-tips.webp" width="320" height="480" alt="" decoding="async" /></span><span class="arch-name">Getting there</span></a></li>
+        <li><a href="#hotels"><span class="arch"><img src="/img/topics/hotels.webp" width="320" height="480" alt="" decoding="async" /></span><span class="arch-name">Where to stay</span></a></li>
+        <li><a href="#travel-guide"><span class="arch"><img src="/img/topics/travel-guide.webp" width="320" height="480" alt="" decoding="async" /></span><span class="arch-name">Where to go</span></a></li>
+        <li><a href="#nature-adventure"><span class="arch"><img src="/img/topics/nature-adventure.webp" width="320" height="480" alt="" decoding="async" /></span><span class="arch-name">Treks &amp; nature</span></a></li>
+        <li><a href="#food-culture"><span class="arch"><img src="/img/topics/food-culture.webp" width="320" height="480" alt="" decoding="async" /></span><span class="arch-name">Food</span></a></li>
+        <li><a href="#history-heritage"><span class="arch"><img src="/img/topics/history-heritage.webp" width="320" height="480" alt="" decoding="async" /></span><span class="arch-name">Heritage</span></a></li>
+        <li><a href="#seasons-events"><span class="arch"><img src="/img/topics/seasons-events.webp" width="320" height="480" alt="" decoding="async" /></span><span class="arch-name">Festivals</span></a></li>
+      </ul>
     </nav>
   </section>
 
   <div data-filter-group="guides">
   <div class="guide-bar">
     <div class="guide-bar-inner">
-      <label class="guide-search">
-        <span class="sr-only">Search the guides</span>
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
-        <input type="search" id="guide-query" data-filter-search placeholder="Search guides…" autocomplete="off" />
-      </label>
       <div class="chips" role="group" aria-label="Filter guides by topic">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All guides <span class="n">87</span></button>
-          <button class="chip" type="button" id="cat-kumbh-mela" data-filter="kumbh-mela" aria-pressed="false">Kumbh Mela 2027</button>
-          <button class="chip" type="button" id="cat-travel-tips" data-filter="travel-tips" aria-pressed="false">Getting There &amp; Around</button>
-          <button class="chip" type="button" id="cat-hotels" data-filter="hotels" aria-pressed="false">Where to Stay</button>
-          <button class="chip" type="button" id="cat-international-travel" data-filter="international-travel" aria-pressed="false">Visiting from Abroad</button>
-          <button class="chip" type="button" id="cat-travel-guide" data-filter="travel-guide" aria-pressed="false">Where to Go</button>
-          <button class="chip" type="button" id="cat-planning" data-filter="planning" aria-pressed="false">Planning &amp; Budget</button>
-          <button class="chip" type="button" id="cat-nashik-guides" data-filter="nashik-guides" aria-pressed="false">Nashik Place Guides</button>
-          <button class="chip" type="button" id="cat-nature-adventure" data-filter="nature-adventure" aria-pressed="false">Nature &amp; Adventure</button>
-          <button class="chip" type="button" id="cat-food-culture" data-filter="food-culture" aria-pressed="false">Food &amp; Culture</button>
-          <button class="chip" type="button" id="cat-history-heritage" data-filter="history-heritage" aria-pressed="false">History &amp; Heritage</button>
-          <button class="chip" type="button" id="cat-seasons-events" data-filter="seasons-events" aria-pressed="false">Seasons &amp; Events</button>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" id="cat-kumbh-mela" data-filter="kumbh-mela" aria-pressed="false">Kumbh 2027</button>
+          <button class="chip" type="button" id="cat-travel-tips" data-filter="travel-tips" aria-pressed="false">Getting there</button>
+          <button class="chip" type="button" id="cat-hotels" data-filter="hotels" aria-pressed="false">Where to stay</button>
+          <button class="chip" type="button" id="cat-international-travel" data-filter="international-travel" aria-pressed="false">From abroad</button>
+          <button class="chip" type="button" id="cat-nature-adventure" data-filter="nature-adventure" aria-pressed="false">Treks &amp; nature</button>
+          <button class="chip" type="button" id="cat-travel-guide" data-filter="travel-guide" aria-pressed="false">Where to go</button>
+          <button class="chip" type="button" id="cat-food-culture" data-filter="food-culture" aria-pressed="false">Food</button>
+          <button class="chip" type="button" id="cat-planning" data-filter="planning" aria-pressed="false">Planning</button>
+          <button class="chip" type="button" id="cat-nashik-guides" data-filter="nashik-guides" aria-pressed="false">Places</button>
+          <button class="chip" type="button" id="cat-history-heritage" data-filter="history-heritage" aria-pressed="false">Heritage</button>
+          <button class="chip" type="button" id="cat-seasons-events" data-filter="seasons-events" aria-pressed="false">Festivals</button>
       </div>
+      <nav class="guide-jumps" aria-label="Find a guide">
+        <a href="#guide-query"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><span>Search<span class="sr-only"> all guides</span></span></a>
+      </nav>
     </div>
   </div>
 
@@ -489,11 +586,11 @@
         <h2 id="featured-h">The guide most people need first</h2>
         <a class="feature" href="/blog/kumbh-mela-2027-all-snan-dates/">
           <div class="feature-img">
-            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_760/v1776064324/AZ2Frfflqb-f_1dNpsiZtg-AZ2FrfflFzkcfYWeHrpNeA_vbafbk.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_760/v1776064324/AZ2Frfflqb-f_1dNpsiZtg-AZ2FrfflFzkcfYWeHrpNeA_vbafbk.jpg 760w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_1520/v1776064324/AZ2Frfflqb-f_1dNpsiZtg-AZ2FrfflFzkcfYWeHrpNeA_vbafbk.jpg 1520w" sizes="(max-width: 760px) 92vw, 570px"
+            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_900/v1776064324/AZ2Frfflqb-f_1dNpsiZtg-AZ2FrfflFzkcfYWeHrpNeA_vbafbk.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_900/v1776064324/AZ2Frfflqb-f_1dNpsiZtg-AZ2FrfflFzkcfYWeHrpNeA_vbafbk.jpg 900w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1800/v1776064324/AZ2Frfflqb-f_1dNpsiZtg-AZ2FrfflFzkcfYWeHrpNeA_vbafbk.jpg 1800w" sizes="(max-width: 1000px) 92vw, 720px"
                  width="760" height="570" alt="" decoding="async" />
           </div>
           <div class="feature-body">
-            <h3>Simhastha Kumbh Mela 2027 Snan Dates: Amrut Snan Calendar</h3>
+            <h3><span class="t1">Simhastha Kumbh Mela 2027 Snan Dates</span><span class="sr-only">: </span><span class="t2">Amrut Snan Calendar</span></h3>
             <p>Find all four Nashik Kumbh Mela 2027 Amrut Snan dates, including the September split between Nashik and Trimbakeshwar. Download the calendar.</p>
             <p class="gmeta"><span class="rlink">Read the guide <span aria-hidden="true">&rarr;</span></span> &middot; 13 min read</p>
           </div>
@@ -513,18 +610,20 @@
     </div>
 
     <div class="guide-groups">
-      <section class="guide-group" id="kumbh-mela" aria-labelledby="h-kumbh-mela" data-n="many" data-filter-section>
+      <section class="guide-group is-wall" id="kumbh-mela" aria-labelledby="h-kumbh-mela" data-n="many" data-filter-section>
+        <div class="gg-head">
         <h2 id="h-kumbh-mela">Kumbh Mela 2027</h2>
         <p class="gg-sub">Dates, ghats, crowds and what the Simhastha Mela means for a trip to Nashik.</p>
+        </div>
         <div class="guide-grid">
-        <a class="gcard" href="/blog/nashik-kumbh-mela-e-pass-registration-2027/" data-tags="kumbh-mela" data-search="nashik kumbh mela 2027 e-pass and registration updates do you need an e-pass for nashik kumbh mela 2027? check official announcements for pilgrims, volunteers and religious organisations. kumbh mela">
+        <a class="gcard is-lead" href="/blog/nashik-kumbh-mela-e-pass-registration-2027/" data-tags="kumbh-mela" data-search="nashik kumbh mela 2027 e-pass and registration updates do you need an e-pass for nashik kumbh mela 2027? check official announcements for pilgrims, volunteers and religious organisations. kumbh mela">
           <div class="gcard-img">
-            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265909/Indian_pilgrim_holding_smartphone_showing_digital_travel_registration_screen_while_standing_near_Kumbh_Mela_entry_area_police_checkpoint_and_crowd_management_barriers_in_background_volunteers_guiding_people_cdxwo2.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265909/Indian_pilgrim_holding_smartphone_showing_digital_travel_registration_screen_while_standing_near_Kumbh_Mela_entry_area_police_checkpoint_and_crowd_management_barriers_in_background_volunteers_guiding_people_cdxwo2.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1777265909/Indian_pilgrim_holding_smartphone_showing_digital_travel_registration_screen_while_standing_near_Kumbh_Mela_entry_area_police_checkpoint_and_crowd_management_barriers_in_background_volunteers_guiding_people_cdxwo2.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_800/v1777265909/Indian_pilgrim_holding_smartphone_showing_digital_travel_registration_screen_while_standing_near_Kumbh_Mela_entry_area_police_checkpoint_and_crowd_management_barriers_in_background_volunteers_guiding_people_cdxwo2.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_800/v1777265909/Indian_pilgrim_holding_smartphone_showing_digital_travel_registration_screen_while_standing_near_Kumbh_Mela_entry_area_police_checkpoint_and_crowd_management_barriers_in_background_volunteers_guiding_people_cdxwo2.jpg 800w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1600/v1777265909/Indian_pilgrim_holding_smartphone_showing_digital_travel_registration_screen_while_standing_near_Kumbh_Mela_entry_area_police_checkpoint_and_crowd_management_barriers_in_background_volunteers_guiding_people_cdxwo2.jpg 1600w"
+                 sizes="(max-width: 1000px) 92vw, 620px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Kumbh Mela 2027 E-Pass and Registration Updates</h3>
+            <h3><span class="t1">Nashik Kumbh Mela 2027 <span class="nb">E-Pass</span> and Registration Updates</span></h3>
             <p>Do you need an e-pass for Nashik Kumbh Mela 2027? Check official announcements for pilgrims, volunteers and religious organisations.</p>
             <p class="gmeta">12 min read</p>
           </div>
@@ -532,11 +631,11 @@
         <a class="gcard" href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/" data-tags="kumbh-mela" data-search="nashik kumbh mela 2027 parking: routes &amp; shuttle plan find kumbh mela 2027 parking by entry road in nashik and trimbakeshwar, compare outer parking and shuttle drop-offs, and check official maps and updates. kumbh mela">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776062941/AZ2FlfZWP0YLjJrrsq_sjg-AZ2FlfZWv3q0IQZP2xqlZQ_l2sky7.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776062941/AZ2FlfZWP0YLjJrrsq_sjg-AZ2FlfZWv3q0IQZP2xqlZQ_l2sky7.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776062941/AZ2FlfZWP0YLjJrrsq_sjg-AZ2FlfZWv3q0IQZP2xqlZQ_l2sky7.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Kumbh Mela 2027 Parking: Routes &amp; Shuttle Plan</h3>
+            <h3><span class="t1">Nashik Kumbh Mela 2027 Parking</span><span class="sr-only">: </span><span class="t2">Routes &amp; Shuttle Plan</span></h3>
             <p>Find Kumbh Mela 2027 parking by entry road in Nashik and Trimbakeshwar, compare outer parking and shuttle drop-offs, and check official maps and updates.</p>
             <p class="gmeta">12 min read</p>
           </div>
@@ -544,11 +643,11 @@
         <a class="gcard" href="/blog/nashik-kumbh-mela-for-senior-citizens-2027/" data-tags="kumbh-mela" data-search="nashik kumbh mela 2027: accessibility and travel for seniors plan a nashik kumbh mela trip for seniors with shorter walks, rest stops and checks for accessible transport, toilets and medical help. kumbh mela">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265613/Elderly_Indian_couple_visiting_Ramkund_ghat_during_Kumbh_Mela_walking_carefully_with_support_stick_and_family_assistance_clean_accessible_pathway_volunteers_helping_pilgrims_peaceful_crowd_in_background_t_qgomom.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265613/Elderly_Indian_couple_visiting_Ramkund_ghat_during_Kumbh_Mela_walking_carefully_with_support_stick_and_family_assistance_clean_accessible_pathway_volunteers_helping_pilgrims_peaceful_crowd_in_background_t_qgomom.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1777265613/Elderly_Indian_couple_visiting_Ramkund_ghat_during_Kumbh_Mela_walking_carefully_with_support_stick_and_family_assistance_clean_accessible_pathway_volunteers_helping_pilgrims_peaceful_crowd_in_background_t_qgomom.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Kumbh Mela 2027: Accessibility and Travel for Seniors</h3>
+            <h3><span class="t2 t-over">Nashik Kumbh Mela 2027</span><span class="sr-only">: </span><span class="t1">Accessibility and Travel for Seniors</span></h3>
             <p>Plan a Nashik Kumbh Mela trip for seniors with shorter walks, rest stops and checks for accessible transport, toilets and medical help.</p>
             <p class="gmeta">12 min read</p>
           </div>
@@ -556,11 +655,11 @@
         <a class="gcard" href="/blog/sadhugram-nashik-kumbh-mela-2027-visitor-guide/" data-tags="kumbh-mela" data-search="sadhugram at nashik kumbh mela 2027: a visitor guide an independent explainer on sadhugram, the temporary sadhu township at kumbh melas. the authority proposes tapovan for nashik 2027; access and rules are not announced. kumbh mela">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265488/Vast_temporary_tent_city_of_Sadhugram_during_Nashik_Kumbh_Mela_rows_of_colorful_spiritual_camps_and_tents_stretching_into_distance_Naga_sadhus_and_saints_sitting_outside_camps_smoke_from_dhuni_fires_rising_jprad0.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265488/Vast_temporary_tent_city_of_Sadhugram_during_Nashik_Kumbh_Mela_rows_of_colorful_spiritual_camps_and_tents_stretching_into_distance_Naga_sadhus_and_saints_sitting_outside_camps_smoke_from_dhuni_fires_rising_jprad0.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1777265488/Vast_temporary_tent_city_of_Sadhugram_during_Nashik_Kumbh_Mela_rows_of_colorful_spiritual_camps_and_tents_stretching_into_distance_Naga_sadhus_and_saints_sitting_outside_camps_smoke_from_dhuni_fires_rising_jprad0.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Sadhugram at Nashik Kumbh Mela 2027: A Visitor Guide</h3>
+            <h3><span class="t1">Sadhugram at Nashik Kumbh Mela 2027</span><span class="sr-only">: </span><span class="t2">A Visitor Guide</span></h3>
             <p>An independent explainer on Sadhugram, the temporary sadhu township at Kumbh Melas. The Authority proposes Tapovan for Nashik 2027; access and rules&hellip;</p>
             <p class="gmeta">9 min read</p>
           </div>
@@ -586,23 +685,23 @@
         <a class="gcard" href="/blog/kalpavas-nashik-kumbh-mela/" data-tags="kumbh-mela" data-search="what is kalpavas at kumbh mela? nashik explained kalpavas at the nashik kumbh mela: what the authority says the vow involves, kalpavas versus sadhugram, and what is not known about 2027 stays. kumbh mela">
           <div class="gcard-img">
             <img src="/img/blog/kalpavas-nashik-kumbh-mela-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>What Is Kalpavas at Kumbh Mela? Nashik Explained</h3>
+            <h3><span class="t1">What Is Kalpavas at Kumbh Mela? Nashik Explained</span></h3>
             <p>Kalpavas at the Nashik Kumbh Mela: what the Authority says the vow involves, kalpavas versus Sadhugram, and what is not known about 2027 stays.</p>
             <p class="gmeta">7 min read</p>
           </div>
         </a>
-        <a class="gcard" data-extra href="/blog/nashik-kumbh-nagar-pradakshina-2027/" data-tags="kumbh-mela" data-search="nashik nagar pradakshina 2027: date and meaning nashik nagar pradakshina 2027: the authority's 29 july date, how it differs from amrut snan and the ram rath yatra, and what is not yet announced. kumbh mela">
+        <a class="gcard" href="/blog/nashik-kumbh-nagar-pradakshina-2027/" data-tags="kumbh-mela" data-search="nashik nagar pradakshina 2027: date and meaning nashik nagar pradakshina 2027: the authority's 29 july date, how it differs from amrut snan and the ram rath yatra, and what is not yet announced. kumbh mela">
           <div class="gcard-img">
             <img src="/img/blog/nashik-kumbh-nagar-pradakshina-2027-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Nagar Pradakshina 2027: Date and Meaning</h3>
+            <h3><span class="t1">Nashik Nagar Pradakshina 2027</span><span class="sr-only">: </span><span class="t2">Date and Meaning</span></h3>
             <p>Nashik Nagar Pradakshina 2027: the Authority's 29 July date, how it differs from Amrut Snan and the Ram Rath Yatra, and what is not yet announced.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -610,11 +709,11 @@
         <a class="gcard" data-extra href="/blog/nashik-kumbh-dhwajarohan-dhwajavatarana/" data-tags="kumbh-mela" data-search="dhwajarohan and dhwajavatarana: kumbh flag ceremonies dhwajarohan opened the nashik simhastha on 31 october 2026; dhwajavatarana closes it on 24 july 2028. what the flag means and where it is raised. kumbh mela">
           <div class="gcard-img">
             <img src="/img/blog/nashik-kumbh-dhwajarohan-dhwajavatarana-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Dhwajarohan and Dhwajavatarana: Kumbh Flag Ceremonies</h3>
+            <h3><span class="t1">Dhwajarohan and Dhwajavatarana</span><span class="sr-only">: </span><span class="t2">Kumbh Flag Ceremonies</span></h3>
             <p>Dhwajarohan opened the Nashik Simhastha on 31 October 2026; Dhwajavatarana closes it on 24 July 2028. What the flag means and where it is raised.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -622,11 +721,11 @@
         <a class="gcard" data-extra href="/blog/nashik-kumbh-mela-helicopter-tour-2027/" data-tags="kumbh-mela" data-search="nashik kumbh mela 2027 helicopter service – what has been reported check what has been reported about helicopter travel for nashik kumbh mela 2027 and which routes, fares and booking details remain unconfirmed. kumbh mela">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265712/Helicopter_flying_above_Nashik_during_Kumbh_Mela_aerial_view_of_Ramkund_ghats_Godavari_river_massive_pilgrim_crowds_below_temples_and_city_landscape_visible_golden_sunlight_reflecting_on_river_luxury_pil_qfwxdf.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265712/Helicopter_flying_above_Nashik_during_Kumbh_Mela_aerial_view_of_Ramkund_ghats_Godavari_river_massive_pilgrim_crowds_below_temples_and_city_landscape_visible_golden_sunlight_reflecting_on_river_luxury_pil_qfwxdf.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1777265712/Helicopter_flying_above_Nashik_during_Kumbh_Mela_aerial_view_of_Ramkund_ghats_Godavari_river_massive_pilgrim_crowds_below_temples_and_city_landscape_visible_golden_sunlight_reflecting_on_river_luxury_pil_qfwxdf.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Kumbh Mela 2027 Helicopter Service – What Has Been Reported</h3>
+            <h3><span class="t1">Nashik Kumbh Mela 2027 Helicopter Service</span><span class="sr-only"> – </span><span class="t2">What Has Been Reported</span></h3>
             <p>Check what has been reported about helicopter travel for Nashik Kumbh Mela 2027 and which routes, fares and booking details remain unconfirmed.</p>
             <p class="gmeta">8 min read</p>
           </div>
@@ -634,11 +733,11 @@
         <a class="gcard" data-extra href="/blog/pind-daan-nashik-kumbh-mela-2027/" data-tags="kumbh-mela" data-search="pind daan in nashik: ramkund, trimbakeshwar, cost, dates where to do pind daan in nashik (ramkund, trimbakeshwar), what affects the cost, how to find a priest, and 2027 pitru paksha dates with sources. kumbh mela">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265815/Hindu_priest_performing_Pind_Daan_ritual_at_Ramkund_Nashik_beside_Godavari_river_devotee_family_seated_respectfully_ritual_items_like_pind_offerings_flowers_brass_plates_sacred_thread_incense_smoke_risin_obdkyk.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777265815/Hindu_priest_performing_Pind_Daan_ritual_at_Ramkund_Nashik_beside_Godavari_river_devotee_family_seated_respectfully_ritual_items_like_pind_offerings_flowers_brass_plates_sacred_thread_incense_smoke_risin_obdkyk.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1777265815/Hindu_priest_performing_Pind_Daan_ritual_at_Ramkund_Nashik_beside_Godavari_river_devotee_family_seated_respectfully_ritual_items_like_pind_offerings_flowers_brass_plates_sacred_thread_incense_smoke_risin_obdkyk.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Pind Daan in Nashik: Ramkund, Trimbakeshwar, Cost, Dates</h3>
+            <h3><span class="t1">Pind Daan in Nashik</span><span class="sr-only">: </span><span class="t2">Ramkund, Trimbakeshwar, Cost, Dates</span></h3>
             <p>Where to do pind daan in Nashik (Ramkund, Trimbakeshwar), what affects the cost, how to find a priest, and 2027 Pitru Paksha dates with sources.</p>
             <p class="gmeta">11 min read</p>
           </div>
@@ -646,11 +745,11 @@
         <a class="gcard" data-extra href="/blog/nashik-kumbh-mela-vs-prayagraj-kumbh/" data-tags="kumbh-mela" data-search="nashik kumbh mela vs prayagraj kumbh — 10 key differences explained compare nashik and prayagraj kumbh melas, from sacred rivers and bathing sites to the timing, local traditions and travel arrangements. kumbh mela">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776315567/AZ2Upu90mLLO6X8KdR46Ww-AZ2Upu90cCZz0x8kP6ueOg_lj264s.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776315567/AZ2Upu90mLLO6X8KdR46Ww-AZ2Upu90cCZz0x8kP6ueOg_lj264s.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776315567/AZ2Upu90mLLO6X8KdR46Ww-AZ2Upu90cCZz0x8kP6ueOg_lj264s.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Kumbh Mela vs Prayagraj Kumbh — 10 Key Differences Explained</h3>
+            <h3><span class="t1">Nashik Kumbh Mela vs Prayagraj Kumbh</span><span class="sr-only"> — </span><span class="t2">10 Key Differences Explained</span></h3>
             <p>Compare Nashik and Prayagraj Kumbh Melas, from sacred rivers and bathing sites to the timing, local traditions and travel arrangements.</p>
             <p class="gmeta">8 min read</p>
           </div>
@@ -658,30 +757,32 @@
         <a class="gcard" data-extra href="/blog/naga-sadhus-kumbh-mela-nashik-2027/" data-tags="kumbh-mela" data-search="naga sadhus at nashik kumbh mela 2027 – who they are learn who the naga sadhus are, their role in the nashik kumbh mela and how to observe processions respectfully in 2027. kumbh mela">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776315124/AZ2Umt07BEIJ-7Q_ufzPsg-AZ2Umt07FsclNegMlAH-eA_ictvsn.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776315124/AZ2Umt07BEIJ-7Q_ufzPsg-AZ2Umt07FsclNegMlAH-eA_ictvsn.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776315124/AZ2Umt07BEIJ-7Q_ufzPsg-AZ2Umt07FsclNegMlAH-eA_ictvsn.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Naga Sadhus at Nashik Kumbh Mela 2027 – Who They Are</h3>
+            <h3><span class="t1">Naga Sadhus at Nashik Kumbh Mela 2027</span><span class="sr-only"> – </span><span class="t2">Who They Are</span></h3>
             <p>Learn who the Naga Sadhus are, their role in the Nashik Kumbh Mela and how to observe processions respectfully in 2027.</p>
             <p class="gmeta">10 min read</p>
           </div>
         </a>
         </div>
-        <button class="guide-more" type="button" data-show-all>Show 6 more<span class="sr-only"> in Kumbh Mela 2027</span></button>
+        <button class="guide-more" type="button" data-show-all>Show 5 more<span class="sr-only"> in Kumbh Mela 2027</span></button>
       </section>
-      <section class="guide-group" id="travel-tips" aria-labelledby="h-travel-tips" data-n="many" data-filter-section>
+      <section class="guide-group is-rows" id="travel-tips" aria-labelledby="h-travel-tips" data-n="many" data-filter-section>
+        <div class="gg-head">
         <h2 id="h-travel-tips">Getting There &amp; Around</h2>
         <p class="gg-sub">Routes, distances and the practical business of moving around Nashik district.</p>
+        </div>
         <div class="guide-grid">
-        <a class="gcard" href="/blog/trimbakeshwar-to-nashik-distance-route/" data-tags="travel-tips" data-search="nashik to trimbakeshwar distance (and back): 29–30 km starting at nashik cbs, nashik road station or ramkund? compare distances, drive times, bus, cab and jeep options, plus kumbh snan-day parking. travel tips">
+        <a class="gcard is-lead" href="/blog/trimbakeshwar-to-nashik-distance-route/" data-tags="travel-tips" data-search="nashik to trimbakeshwar distance (and back): 29–30 km starting at nashik cbs, nashik road station or ramkund? compare distances, drive times, bus, cab and jeep options, plus kumbh snan-day parking. travel tips">
           <div class="gcard-img">
-            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776064195/AZ2Fq7tSelXiNIJZJrVHQw-AZ2Fq7tS8de_ja1raH8iMw_ubkukq.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776064195/AZ2Fq7tSelXiNIJZJrVHQw-AZ2Fq7tS8de_ja1raH8iMw_ubkukq.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776064195/AZ2Fq7tSelXiNIJZJrVHQw-AZ2Fq7tS8de_ja1raH8iMw_ubkukq.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_800/v1776064195/AZ2Fq7tSelXiNIJZJrVHQw-AZ2Fq7tS8de_ja1raH8iMw_ubkukq.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_800/v1776064195/AZ2Fq7tSelXiNIJZJrVHQw-AZ2Fq7tS8de_ja1raH8iMw_ubkukq.jpg 800w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1600/v1776064195/AZ2Fq7tSelXiNIJZJrVHQw-AZ2Fq7tS8de_ja1raH8iMw_ubkukq.jpg 1600w"
+                 sizes="(max-width: 1000px) 92vw, 620px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik to Trimbakeshwar Distance (and Back): 29–30 km</h3>
+            <h3><span class="t1">Nashik to Trimbakeshwar Distance (and Back)</span><span class="sr-only">: </span><span class="t2">29–30 km</span></h3>
             <p>Starting at Nashik CBS, Nashik Road station or Ramkund? Compare distances, drive times, bus, cab and jeep options, plus Kumbh snan-day parking.</p>
             <p class="gmeta">16 min read</p>
           </div>
@@ -689,11 +790,11 @@
         <a class="gcard" href="/blog/how-to-reach-nashik-for-kumbh-mela/" data-tags="travel-tips" data-search="how to reach nashik for kumbh mela 2027 – train, bus, flight guide compare trains, buses, flights and road routes to nashik for kumbh mela 2027. check special services and traffic restrictions before leaving. travel tips">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776062941/AZ2FlfZWP0YLjJrrsq_sjg-AZ2FlfZWv3q0IQZP2xqlZQ_l2sky7.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776062941/AZ2FlfZWP0YLjJrrsq_sjg-AZ2FlfZWv3q0IQZP2xqlZQ_l2sky7.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776062941/AZ2FlfZWP0YLjJrrsq_sjg-AZ2FlfZWv3q0IQZP2xqlZQ_l2sky7.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>How to Reach Nashik for Kumbh Mela 2027 – Train, Bus, Flight Guide</h3>
+            <h3><span class="t1">How to Reach Nashik for Kumbh Mela 2027</span><span class="sr-only"> – </span><span class="t2">Train, Bus, Flight Guide</span></h3>
             <p>Compare trains, buses, flights and road routes to Nashik for Kumbh Mela 2027. Check special services and traffic restrictions before leaving.</p>
             <p class="gmeta">10 min read</p>
           </div>
@@ -701,11 +802,11 @@
         <a class="gcard" href="/blog/mumbai-to-nashik-train-guide/" data-tags="travel-tips" data-search="mumbai to nashik by train: time, stations, tips mumbai to nashik by train: example journey times of about 3h10 to 3h17 from a listing, the nashik road station, and what to check before booking. travel tips">
           <div class="gcard-img">
             <img src="/img/blog/mumbai-to-nashik-train-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Mumbai to Nashik by Train: Time, Stations, Tips</h3>
+            <h3><span class="t1">Mumbai to Nashik by Train</span><span class="sr-only">: </span><span class="t2">Time, Stations, Tips</span></h3>
             <p>Mumbai to Nashik by train: example journey times of about 3h10 to 3h17 from a listing, the Nashik Road station, and what to check before booking.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -713,35 +814,35 @@
         <a class="gcard" href="/blog/pune-to-nashik-bus-guide/" data-tags="travel-tips" data-search="pune to nashik bus: msrtc booking and boarding pune to nashik by bus: how to book msrtc tickets, the shivajinagar stand listing, an independent 4.5 to 5 hour estimate and what to confirm. travel tips">
           <div class="gcard-img">
             <img src="/img/blog/pune-to-nashik-bus-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Pune to Nashik Bus: MSRTC Booking and Boarding</h3>
+            <h3><span class="t1">Pune to Nashik Bus</span><span class="sr-only">: </span><span class="t2">MSRTC Booking and Boarding</span></h3>
             <p>Pune to Nashik by bus: how to book MSRTC tickets, the Shivajinagar stand listing, an independent 4.5 to 5 hour estimate and what to confirm.</p>
             <p class="gmeta">6 min read</p>
           </div>
         </a>
-        <a class="gcard" data-extra href="/blog/mumbai-to-nashik-by-car-road-trip/" data-tags="travel-tips" data-search="mumbai to nashik by car: routes, roadworks, costs driving from mumbai to nashik: the 190 km highway corridor, 2026 roadworks near igatpuri, the samruddhi interchange and how to work out fuel and tolls. travel tips">
+        <a class="gcard" href="/blog/mumbai-to-nashik-by-car-road-trip/" data-tags="travel-tips" data-search="mumbai to nashik by car: routes, roadworks, costs driving from mumbai to nashik: the 190 km highway corridor, 2026 roadworks near igatpuri, the samruddhi interchange and how to work out fuel and tolls. travel tips">
           <div class="gcard-img">
             <img src="/img/blog/mumbai-to-nashik-by-car-road-trip-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Mumbai to Nashik by Car: Routes, Roadworks, Costs</h3>
+            <h3><span class="t1">Mumbai to Nashik by Car</span><span class="sr-only">: </span><span class="t2">Routes, Roadworks, Costs</span></h3>
             <p>Driving from Mumbai to Nashik: the 190 km highway corridor, 2026 roadworks near Igatpuri, the Samruddhi interchange and how to work out fuel and tolls.</p>
             <p class="gmeta">7 min read</p>
           </div>
         </a>
-        <a class="gcard" data-extra href="/blog/surat-to-nashik-bus-train-road-guide/" data-tags="travel-tips" data-search="surat to nashik: bus, train and road guide surat to nashik by bus, train or car: how to search gsrtc, a kalyan rail change, two road distances via saputara and what to confirm before you book. travel tips">
+        <a class="gcard" href="/blog/surat-to-nashik-bus-train-road-guide/" data-tags="travel-tips" data-search="surat to nashik: bus, train and road guide surat to nashik by bus, train or car: how to search gsrtc, a kalyan rail change, two road distances via saputara and what to confirm before you book. travel tips">
           <div class="gcard-img">
             <img src="/img/blog/surat-to-nashik-bus-train-road-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Surat to Nashik: Bus, Train and Road Guide</h3>
+            <h3><span class="t1">Surat to Nashik</span><span class="sr-only">: </span><span class="t2">Bus, Train and Road Guide</span></h3>
             <p>Surat to Nashik by bus, train or car: how to search GSRTC, a Kalyan rail change, two road distances via Saputara and what to confirm before you book.</p>
             <p class="gmeta">7 min read</p>
           </div>
@@ -749,11 +850,11 @@
         <a class="gcard" data-extra href="/blog/nashik-to-saputara-bus-guide/" data-tags="travel-tips" data-search="nashik to saputara by bus: booking and border stops plan a bus from nashik to saputara in gujarat: how to search gsrtc, why the stop name matters, what we could not verify and how to plan the return. travel tips">
           <div class="gcard-img">
             <img src="/img/blog/nashik-to-saputara-bus-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik to Saputara by Bus: Booking and Border Stops</h3>
+            <h3><span class="t1">Nashik to Saputara by Bus</span><span class="sr-only">: </span><span class="t2">Booking and Border Stops</span></h3>
             <p>Plan a bus from Nashik to Saputara in Gujarat: how to search GSRTC, why the stop name matters, what we could not verify and how to plan the return.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -761,11 +862,11 @@
         <a class="gcard" data-extra href="/blog/nashik-airport-to-city-transport/" data-tags="travel-tips" data-search="nashik airport to city centre: distance &amp; taxi guide landing at ozar airport? the distance to nashik city (sources differ), transfer options, what to confirm with a driver and where to stay on arrival. travel tips">
           <div class="gcard-img">
             <img src="/img/blog/nashik-airport-to-city-transport-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Airport to City Centre: Distance &amp; Taxi Guide</h3>
+            <h3><span class="t1">Nashik Airport to City Centre</span><span class="sr-only">: </span><span class="t2">Distance &amp; Taxi Guide</span></h3>
             <p>Landing at Ozar Airport? The distance to Nashik city (sources differ), transfer options, what to confirm with a driver and where to stay on arrival.</p>
             <p class="gmeta">7 min read</p>
           </div>
@@ -773,11 +874,11 @@
         <a class="gcard" data-extra href="/blog/nashik-citilinc-city-bus-guide/" data-tags="travel-tips" data-search="nashik city bus (citilinc): app, tickets &amp; tips nashik citilinc city bus guide: the nashik city bus app, upi and card tickets reported in june 2026, and what routes and fares we could not verify. travel tips">
           <div class="gcard-img">
             <img src="/img/blog/nashik-citilinc-city-bus-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik City Bus (Citilinc): App, Tickets &amp; Tips</h3>
+            <h3><span class="t1">Nashik City Bus (Citilinc)</span><span class="sr-only">: </span><span class="t2">App, Tickets &amp; Tips</span></h3>
             <p>Nashik Citilinc city bus guide: the Nashik City Bus app, UPI and card tickets reported in June 2026, and what routes and fares we could not verify.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -785,11 +886,11 @@
         <a class="gcard" data-extra href="/blog/kasara-to-nashik-bus-shared-taxi-guide/" data-tags="travel-tips" data-search="kasara to nashik by bus or shared taxi: planning guide kasara to nashik after the mumbai local: bus, shared taxi or cab options, what wikipedia and wikivoyage report, and what to confirm. no fares quoted. travel tips">
           <div class="gcard-img">
             <img src="/img/blog/kasara-to-nashik-bus-shared-taxi-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Kasara to Nashik by Bus or Shared Taxi: Planning Guide</h3>
+            <h3><span class="t1">Kasara to Nashik by Bus or Shared Taxi</span><span class="sr-only">: </span><span class="t2">Planning Guide</span></h3>
             <p>Kasara to Nashik after the Mumbai local: bus, shared taxi or cab options, what Wikipedia and Wikivoyage report, and what to confirm. No fares quoted.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -797,11 +898,11 @@
         <a class="gcard" data-extra href="/blog/nashik-to-shirdi-bus-travel-guide/" data-tags="travel-tips" data-search="nashik to shirdi by bus: msrtc booking and planning nashik to shirdi by msrtc bus: the sansthan lists state buses, an independent guide gives about 85 km and 2-2.5 hours. how to book; no fares quoted. travel tips">
           <div class="gcard-img">
             <img src="/img/blog/nashik-to-shirdi-bus-travel-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik to Shirdi by Bus: MSRTC Booking and Planning</h3>
+            <h3><span class="t1">Nashik to Shirdi by Bus</span><span class="sr-only">: </span><span class="t2">MSRTC Booking and Planning</span></h3>
             <p>Nashik to Shirdi by MSRTC bus: the Sansthan lists state buses, an independent guide gives about 85 km and 2-2.5 hours. How to book; no fares quoted.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -809,30 +910,32 @@
         <a class="gcard" data-extra href="/blog/nashik-kumbh-mela-for-women-solo-travellers/" data-tags="travel-tips" data-search="nashik kumbh mela 2027 for women – solo travel guide &amp; safety tips plan a solo visit to nashik kumbh mela 2027 with practical guidance on accommodation, transport, crowds and where to get help. travel tips">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777184757/Confident_Indian_woman_traveler_walking_near_Ramkund_ghat_during_Kumbh_Mela_modest_and_comfortable_clothing_small_backpack_observing_surroundings_calmly_other_pilgrims_and_security_presence_in_background_b6xdsq.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777184757/Confident_Indian_woman_traveler_walking_near_Ramkund_ghat_during_Kumbh_Mela_modest_and_comfortable_clothing_small_backpack_observing_surroundings_calmly_other_pilgrims_and_security_presence_in_background_b6xdsq.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1777184757/Confident_Indian_woman_traveler_walking_near_Ramkund_ghat_during_Kumbh_Mela_modest_and_comfortable_clothing_small_backpack_observing_surroundings_calmly_other_pilgrims_and_security_presence_in_background_b6xdsq.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Kumbh Mela 2027 for Women – Solo Travel Guide &amp; Safety Tips</h3>
+            <h3><span class="t1">Nashik Kumbh Mela 2027 for Women</span><span class="sr-only"> – </span><span class="t2">Solo Travel Guide &amp; Safety Tips</span></h3>
             <p>Plan a solo visit to Nashik Kumbh Mela 2027 with practical guidance on accommodation, transport, crowds and where to get help.</p>
             <p class="gmeta">10 min read</p>
           </div>
         </a>
         </div>
-        <button class="guide-more" type="button" data-show-all>Show 8 more<span class="sr-only"> in Getting There &amp; Around</span></button>
+        <button class="guide-more" type="button" data-show-all>Show 6 more<span class="sr-only"> in Getting There &amp; Around</span></button>
       </section>
-      <section class="guide-group" id="hotels" aria-labelledby="h-hotels" data-n="3" data-filter-section>
+      <section class="guide-group is-small" id="hotels" aria-labelledby="h-hotels" data-n="3" data-filter-section>
+        <div class="gg-head">
         <h2 id="h-hotels">Where to Stay</h2>
         <p class="gg-sub">Areas, options and what to book early.</p>
+        </div>
         <div class="guide-grid">
         <a class="gcard" href="/blog/where-to-stay-nashik-kumbh-mela/" data-tags="hotels" data-search="nashik kumbh mela 2027 accommodation – hotels, tent cities &amp; areas nashik kumbh mela 2027 accommodation: best areas near ramkund and in trimbakeshwar, hotels, dharamshalas, the reported tent city rules and booking tips. hotels">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776063146/AZ2FmxloqVuO7oyDsuSjZg-AZ2FmxloKD6i_zy6dZ8lrQ_l39ive.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776063146/AZ2FmxloqVuO7oyDsuSjZg-AZ2FmxloKD6i_zy6dZ8lrQ_l39ive.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776063146/AZ2FmxloqVuO7oyDsuSjZg-AZ2FmxloKD6i_zy6dZ8lrQ_l39ive.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Kumbh Mela 2027 Accommodation – Hotels, Tent Cities &amp; Areas</h3>
+            <h3><span class="t1">Nashik Kumbh Mela 2027 Accommodation</span><span class="sr-only"> – </span><span class="t2">Hotels, Tent Cities &amp; Areas</span></h3>
             <p>Nashik Kumbh Mela 2027 accommodation: best areas near Ramkund and in Trimbakeshwar, hotels, dharamshalas, the reported tent city rules and booking tips.</p>
             <p class="gmeta">21 min read</p>
           </div>
@@ -840,11 +943,11 @@
         <a class="gcard" href="/blog/dharamshalas-ashrams-nashik-kumbh-2027/" data-tags="hotels" data-search="dharamshalas &amp; ashrams in nashik for kumbh 2027 dharamshala and ashram stays in nashik for kumbh 2027: what is announced, what to ask before paying, and how to spot booking scams. hotels">
           <div class="gcard-img">
             <img src="/img/blog/dharamshalas-ashrams-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Dharamshalas &amp; Ashrams in Nashik for Kumbh 2027</h3>
+            <h3><span class="t1">Dharamshalas &amp; Ashrams in Nashik for Kumbh 2027</span></h3>
             <p>Dharamshala and ashram stays in Nashik for Kumbh 2027: what is announced, what to ask before paying, and how to spot booking scams.</p>
             <p class="gmeta">10 min read</p>
           </div>
@@ -852,246 +955,51 @@
         <a class="gcard" href="/blog/hotels-near-trimbakeshwar/" data-tags="hotels" data-search="hotels near trimbakeshwar for kumbh 2027: where to stay hotels near trimbakeshwar for kumbh 2027: town or nashik city, snan-day park-and-ride, when to book and what to check before paying. hotels">
           <div class="gcard-img">
             <img src="/img/blog/hotels-near-trimbakeshwar-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Hotels Near Trimbakeshwar for Kumbh 2027: Where to Stay</h3>
+            <h3><span class="t1">Hotels Near Trimbakeshwar for Kumbh 2027</span><span class="sr-only">: </span><span class="t2">Where to Stay</span></h3>
             <p>Hotels near Trimbakeshwar for Kumbh 2027: town or Nashik city, snan-day park-and-ride, when to book and what to check before paying.</p>
             <p class="gmeta">10 min read</p>
           </div>
         </a>
         </div>
       </section>
-      <section class="guide-group" id="international-travel" aria-labelledby="h-international-travel" data-n="1" data-filter-section>
+      <section class="guide-group is-small" id="international-travel" aria-labelledby="h-international-travel" data-n="1" data-filter-section>
+        <div class="gg-head">
         <h2 id="h-international-travel">Visiting from Abroad</h2>
         <p class="gg-sub">Guidance for travellers arriving from outside India.</p>
+        </div>
         <div class="guide-grid">
         <a class="gcard" href="/blog/nashik-kumbh-mela-for-international-tourists/" data-tags="international-travel" data-search="nashik kumbh mela 2027: guide for international visitors plan a nashik kumbh mela 2027 visit from abroad. find official visa sources and practical advice on travel, accommodation and local customs. international travel">
           <div class="gcard-img">
             <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777184897/Foreign_tourists_experiencing_Kumbh_Mela_in_Nashik_interacting_respectfully_with_local_pilgrims_observing_rituals_at_Ramkund_ghat_wearing_casual_travel_clothing_curious_expressions_cultural_exchange_momen_ygeldu.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777184897/Foreign_tourists_experiencing_Kumbh_Mela_in_Nashik_interacting_respectfully_with_local_pilgrims_observing_rituals_at_Ramkund_ghat_wearing_casual_travel_clothing_curious_expressions_cultural_exchange_momen_ygeldu.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1777184897/Foreign_tourists_experiencing_Kumbh_Mela_in_Nashik_interacting_respectfully_with_local_pilgrims_observing_rituals_at_Ramkund_ghat_wearing_casual_travel_clothing_curious_expressions_cultural_exchange_momen_ygeldu.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Kumbh Mela 2027: Guide for International Visitors</h3>
+            <h3><span class="t2 t-over">Nashik Kumbh Mela 2027</span><span class="sr-only">: </span><span class="t1">Guide for International Visitors</span></h3>
             <p>Plan a Nashik Kumbh Mela 2027 visit from abroad. Find official visa sources and practical advice on travel, accommodation and local customs.</p>
             <p class="gmeta">10 min read</p>
           </div>
         </a>
         </div>
       </section>
-      <section class="guide-group" id="travel-guide" aria-labelledby="h-travel-guide" data-n="many" data-filter-section>
-        <h2 id="h-travel-guide">Where to Go</h2>
-        <p class="gg-sub">Wider round-ups across the district.</p>
-        <div class="guide-grid">
-        <a class="gcard" href="/blog/is-nashik-worth-visiting/" data-tags="travel-guide" data-search="15 best places to visit in nashik (2026 guide + hidden gems) our editors' selection of 15 places to visit in nashik, including temples, vineyards, caves and trekking spots. opening hours and prices are not verified; check locally. travel guide">
-          <div class="gcard-img">
-            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777961597/ChatGPT_Image_May_5_2026_11_43_01_AM_xzuxj2.png" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1777961597/ChatGPT_Image_May_5_2026_11_43_01_AM_xzuxj2.png 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1777961597/ChatGPT_Image_May_5_2026_11_43_01_AM_xzuxj2.png 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>15 Best Places to Visit in Nashik (2026 Guide + Hidden Gems)</h3>
-            <p>Our editors' selection of 15 places to visit in Nashik, including temples, vineyards, caves and trekking spots. Opening hours and prices are not&hellip;</p>
-            <p class="gmeta">6 min read</p>
-          </div>
-        </a>
-        <a class="gcard" href="/blog/igatpuri-vs-bhandardara/" data-tags="travel-guide" data-search="igatpuri vs bhandardara: which is better? side-by-side igatpuri vs bhandardara compared: distance from nashik, mumbai and pune, best season, main sights, stay type and crowds, with a clear verdict. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/igatpuri-vs-bhandardara-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Igatpuri vs Bhandardara: Which Is Better? Side-by-Side</h3>
-            <p>Igatpuri vs Bhandardara compared: distance from Nashik, Mumbai and Pune, best season, main sights, stay type and crowds, with a clear verdict.</p>
-            <p class="gmeta">7 min read</p>
-          </div>
-        </a>
-        <a class="gcard" href="/blog/heritage-day-trips-near-nashik/" data-tags="travel-guide" data-search="4 heritage day trips near nashik: temples &amp; caves four heritage day trips from nashik: gondeshwar temple in sinnar, trimbakeshwar, the anjaneri coin museum and pandavleni caves, with listed distances. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/heritage-day-trips-near-nashik-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>4 Heritage Day Trips Near Nashik: Temples &amp; Caves</h3>
-            <p>Four heritage day trips from Nashik: Gondeshwar Temple in Sinnar, Trimbakeshwar, the Anjaneri Coin Museum and Pandavleni Caves, with listed distances.</p>
-            <p class="gmeta">9 min read</p>
-          </div>
-        </a>
-        <a class="gcard" href="/blog/things-to-do-nashik-at-night/" data-tags="travel-guide" data-search="things to do in nashik at night: 8 evening ideas things to do in nashik at night: eight evening ideas from the ghats and old-city snacks to theatre and film, with plans and after-dark safety tips. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/things-to-do-nashik-at-night-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Things to Do in Nashik at Night: 8 Evening Ideas</h3>
-            <p>Things to do in Nashik at night: eight evening ideas from the ghats and old-city snacks to theatre and film, with plans and after-dark safety tips.</p>
-            <p class="gmeta">6 min read</p>
-          </div>
-        </a>
-        <a class="gcard" data-extra href="/blog/nashik-shopping-markets-local-guide/" data-tags="travel-guide" data-search="nashik shopping markets: saraf, tibetan, deolali shopping markets in nashik: what travel sites say about saraf bazaar, tibetan market and deolali camp, where they differ, and practical tips for buying. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/nashik-shopping-markets-local-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Nashik Shopping Markets: Saraf, Tibetan, Deolali</h3>
-            <p>Shopping markets in Nashik: what travel sites say about Saraf Bazaar, Tibetan Market and Deolali Camp, where they differ, and practical tips for buying.</p>
-            <p class="gmeta">6 min read</p>
-          </div>
-        </a>
-        <a class="gcard" data-extra href="/blog/nashik-photography-locations-guide/" data-tags="travel-guide" data-search="nashik photography locations: 8 ideas and rules nashik photography locations: eight heritage, market and landscape ideas, light tips and what the asi says about photography at protected monuments. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/nashik-photography-locations-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Nashik Photography Locations: 8 Ideas and Rules</h3>
-            <p>Nashik photography locations: eight heritage, market and landscape ideas, light tips and what the ASI says about photography at protected monuments.</p>
-            <p class="gmeta">6 min read</p>
-          </div>
-        </a>
-        <a class="gcard" data-extra href="/blog/romantic-things-to-do-nashik-couples/" data-tags="travel-guide" data-search="15 romantic things to do in nashik for couples things to do in nashik for couples: fifteen date ideas from heritage walks and museums to vineyards, with planning notes and what not to rely on. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/romantic-things-to-do-nashik-couples-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>15 Romantic Things to Do in Nashik for Couples</h3>
-            <p>Things to do in Nashik for couples: fifteen date ideas from heritage walks and museums to vineyards, with planning notes and what not to rely on.</p>
-            <p class="gmeta">5 min read</p>
-          </div>
-        </a>
-        <a class="gcard" data-extra href="/blog/gargoti-museum-sinnar-family-guide/" data-tags="travel-guide" data-search="gargoti museum sinnar: tickets, timings &amp; family guide gargoti museum in sinnar: the operator's listed inr 200 ticket, hours that differ between sources, distance from nashik and a family visit plan. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/gargoti-museum-sinnar-family-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Gargoti Museum Sinnar: Tickets, Timings &amp; Family Guide</h3>
-            <p>Gargoti Museum in Sinnar: the operator's listed INR 200 ticket, hours that differ between sources, distance from Nashik and a family visit plan.</p>
-            <p class="gmeta">6 min read</p>
-          </div>
-        </a>
-        <a class="gcard" data-extra href="/blog/yeola-paithani-weaving-nashik-guide/" data-tags="travel-guide" data-search="yeola paithani sarees: weaving and visitor guide yeola paithani sarees: what the district and the gi register say, how a loom visit works, and the questions to ask a seller before you buy. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/yeola-paithani-weaving-nashik-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Yeola Paithani Sarees: Weaving and Visitor Guide</h3>
-            <p>Yeola Paithani sarees: what the district and the GI register say, how a loom visit works, and the questions to ask a seller before you buy.</p>
-            <p class="gmeta">7 min read</p>
-          </div>
-        </a>
-        <a class="gcard" data-extra href="/blog/saptashrungi-funicular-trolley-guide/" data-tags="travel-guide" data-search="saptashrungi funicular trolley: booking and access saptashrungi gad funicular trolley: what the operator, state tourism and the district say, where to book, how far it is and what to confirm. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/saptashrungi-funicular-trolley-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Saptashrungi Funicular Trolley: Booking and Access</h3>
-            <p>Saptashrungi Gad funicular trolley: what the operator, state tourism and the district say, where to book, how far it is and what to confirm.</p>
-            <p class="gmeta">6 min read</p>
-          </div>
-        </a>
-        <a class="gcard" data-extra href="/blog/mangi-tungi-jain-pilgrimage-guide/" data-tags="travel-guide" data-search="mangi tungi jain temple near nashik: visit guide mangi tungi in satana taluka: twin sacred peaks about 125 km from nashik, the 108-foot rishabhdev statue and what to confirm before a jain pilgrimage. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/mangi-tungi-jain-pilgrimage-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Mangi Tungi Jain Temple Near Nashik: Visit Guide</h3>
-            <p>Mangi Tungi in Satana taluka: twin sacred peaks about 125 km from Nashik, the 108-foot Rishabhdev statue and what to confirm before a Jain pilgrimage.</p>
-            <p class="gmeta">5 min read</p>
-          </div>
-        </a>
-        <a class="gcard" data-extra href="/blog/dhamma-giri-igatpuri-vipassana-guide/" data-tags="travel-guide" data-search="dhamma giri igatpuri: visitor rules and vipassana courses dhamma giri, igatpuri: the academy says visitors are not allowed inside. how ten-day vipassana courses work, how to apply and how to reach igatpuri. travel guide">
-          <div class="gcard-img">
-            <img src="/img/blog/dhamma-giri-igatpuri-vipassana-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Dhamma Giri Igatpuri: Visitor Rules and Vipassana Courses</h3>
-            <p>Dhamma Giri, Igatpuri: the academy says visitors are not allowed inside. How ten-day Vipassana courses work, how to apply and how to reach Igatpuri.</p>
-            <p class="gmeta">5 min read</p>
-          </div>
-        </a>
-        </div>
-        <button class="guide-more" type="button" data-show-all>Show 8 more<span class="sr-only"> in Where to Go</span></button>
-      </section>
-      <section class="guide-group" id="planning" aria-labelledby="h-planning" data-n="2" data-filter-section>
-        <h2 id="h-planning">Planning &amp; Budget</h2>
-        <p class="gg-sub">When to come, and how to fit Nashik into two days.</p>
-        <div class="guide-grid">
-        <a class="gcard" href="/blog/nashik-2-day-itinerary/" data-tags="planning" data-search="nashik 2 day itinerary: temples, ghats and vineyards plan two days in nashik with ramkund, trimbakeshwar, sula vineyards and local stops. check opening times and travel options before you go. planning">
-          <div class="gcard-img">
-            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776316140/AZ2UsHQJ5MN-Mv3L4ov5zw-AZ2UsHQJQ--jQQa8zz3_-A_io2xte.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776316140/AZ2UsHQJ5MN-Mv3L4ov5zw-AZ2UsHQJQ--jQQa8zz3_-A_io2xte.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776316140/AZ2UsHQJ5MN-Mv3L4ov5zw-AZ2UsHQJQ--jQQa8zz3_-A_io2xte.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Nashik 2 Day Itinerary: Temples, Ghats and Vineyards</h3>
-            <p>Plan two days in Nashik with Ramkund, Trimbakeshwar, Sula Vineyards and local stops. Check opening times and travel options before you go.</p>
-            <p class="gmeta">8 min read</p>
-          </div>
-        </a>
-        <a class="gcard" href="/blog/best-time-to-visit-nashik/" data-tags="planning" data-search="best time to visit nashik – month by month guide for every traveller when is the best time to visit nashik? a month-by-month guide to the seasons, the kumbh mela and what to expect, in general terms. dates and prices are not verified. planning">
-          <div class="gcard-img">
-            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776315998/AZ2UrVLSKBJLGV7XuoERSg-AZ2UrVLS1F0Ywy2ZOLFcgA_c1slvq.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776315998/AZ2UrVLSKBJLGV7XuoERSg-AZ2UrVLS1F0Ywy2ZOLFcgA_c1slvq.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776315998/AZ2UrVLSKBJLGV7XuoERSg-AZ2UrVLS1F0Ywy2ZOLFcgA_c1slvq.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Best Time to Visit Nashik – Month by Month Guide for Every Traveller</h3>
-            <p>When is the best time to visit Nashik? A month-by-month guide to the seasons, the Kumbh Mela and what to expect, in general terms. Dates and prices are&hellip;</p>
-            <p class="gmeta">6 min read</p>
-          </div>
-        </a>
-        </div>
-      </section>
-      <section class="guide-group" id="nashik-guides" aria-labelledby="h-nashik-guides" data-n="1" data-filter-section>
-        <h2 id="h-nashik-guides">Nashik Place Guides</h2>
-        <p class="gg-sub">Individual places in and around the city, covered in depth.</p>
-        <div class="guide-grid">
-        <a class="gcard" href="/blog/ramkund-ghat-nashik-guide/" data-tags="nashik-guides" data-search="ramkund nashik: goda aarti time, history &amp; visitor guide ramkund (ram ghat) nashik: goda aarti time as reported, history, rules, hotels nearby and kumbh mela 2027 dates. timings not verified; check locally. nashik guides">
-          <div class="gcard-img">
-            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776063623/AZ2FoqnpgFqLszgXJHZxtw-AZ2Foqnpvg5oHJJclXoKfg_giqnbn.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776063623/AZ2FoqnpgFqLszgXJHZxtw-AZ2Foqnpvg5oHJJclXoKfg_giqnbn.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776063623/AZ2FoqnpgFqLszgXJHZxtw-AZ2Foqnpvg5oHJJclXoKfg_giqnbn.jpg 1200w"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
-                 width="600" height="400" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="gcard-body">
-            <h3>Ramkund Nashik: Goda Aarti Time, History &amp; Visitor Guide</h3>
-            <p>Ramkund (Ram Ghat) Nashik: Goda Aarti time as reported, history, rules, hotels nearby and Kumbh Mela 2027 dates. Timings not verified; check locally.</p>
-            <p class="gmeta">17 min read</p>
-          </div>
-        </a>
-        </div>
-      </section>
-      <section class="guide-group" id="nature-adventure" aria-labelledby="h-nature-adventure" data-n="many" data-filter-section>
+      <section class="guide-group is-posters" id="nature-adventure" aria-labelledby="h-nature-adventure" data-n="many" data-filter-section>
+        <div class="gg-head">
         <h2 id="h-nature-adventure">Nature &amp; Adventure</h2>
         <p class="gg-sub">Hills, treks and wildlife, with honest notes on access and safety.</p>
+        </div>
         <div class="guide-grid">
         <a class="gcard" href="/blog/harihar-fort-nashik-trek-safety/" data-tags="nature-adventure" data-search="harihar fort trek: closure, steps and safety harihar fort near trimbakeshwar was closed to tourists by a forest order in august 2026. what reports say, why the steps are risky and what to check first. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/harihar-fort-nashik-trek-safety-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Harihar Fort Trek: Closure, Steps and Safety</h3>
+            <h3><span class="t1">Harihar Fort Trek</span><span class="sr-only">: </span><span class="t2">Closure, Steps and Safety</span></h3>
             <p>Harihar Fort near Trimbakeshwar was closed to tourists by a forest order in August 2026. What reports say, why the steps are risky and what to check first.</p>
             <p class="gmeta">7 min read</p>
           </div>
@@ -1099,11 +1007,11 @@
         <a class="gcard" href="/blog/anjaneri-hills-trek-guide-nashik/" data-tags="nature-adventure" data-search="anjaneri hills trek near nashik: guide &amp; forest rules anjaneri hills near nashik: about 20 km away, the hanuman tradition, seasons, trek difficulty, camping and the july 2026 forest-department curbs. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/anjaneri-hills-trek-guide-nashik-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Anjaneri Hills Trek Near Nashik: Guide &amp; Forest Rules</h3>
+            <h3><span class="t1">Anjaneri Hills Trek Near Nashik</span><span class="sr-only">: </span><span class="t2">Guide &amp; Forest Rules</span></h3>
             <p>Anjaneri Hills near Nashik: about 20 km away, the Hanuman tradition, seasons, trek difficulty, camping and the July 2026 forest-department curbs.</p>
             <p class="gmeta">9 min read</p>
           </div>
@@ -1111,11 +1019,11 @@
         <a class="gcard" href="/blog/nandur-madhmeshwar-bird-sanctuary-guide/" data-tags="nature-adventure" data-search="nandur madhmeshwar bird sanctuary: birding guide nandur madhmeshwar bird sanctuary in nashik district: ramsar status, october to march season, birds the sources name and a beginner's visit plan. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/nandur-madhmeshwar-bird-sanctuary-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nandur Madhmeshwar Bird Sanctuary: Birding Guide</h3>
+            <h3><span class="t1">Nandur Madhmeshwar Bird Sanctuary</span><span class="sr-only">: </span><span class="t2">Birding Guide</span></h3>
             <p>Nandur Madhmeshwar bird sanctuary in Nashik district: Ramsar status, October to March season, birds the sources name and a beginner's visit plan.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1123,11 +1031,11 @@
         <a class="gcard" href="/blog/gangapur-dam-nashik-boating-sunset/" data-tags="nature-adventure" data-search="gangapur dam nashik: boating status and sunset gangapur dam near nashik: the mtdc boat club was reported closed in november 2026. what the sources say, what is unconfirmed, and how to plan safely. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/gangapur-dam-nashik-boating-sunset-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Gangapur Dam Nashik: Boating Status and Sunset</h3>
+            <h3><span class="t1">Gangapur Dam Nashik</span><span class="sr-only">: </span><span class="t2">Boating Status and Sunset</span></h3>
             <p>Gangapur Dam near Nashik: the MTDC boat club was reported closed in November 2026. What the sources say, what is unconfirmed, and how to plan safely.</p>
             <p class="gmeta">7 min read</p>
           </div>
@@ -1135,11 +1043,11 @@
         <a class="gcard" data-extra href="/blog/dugarwadi-waterfall-nashik-access-safety/" data-tags="nature-adventure" data-search="dugarwadi waterfall nashik: closure and safety dugarwadi waterfall near trimbakeshwar was closed by a forest order in july 2026. what reports say, where they differ and how to confirm access first. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/dugarwadi-waterfall-nashik-access-safety-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Dugarwadi Waterfall Nashik: Closure and Safety</h3>
+            <h3><span class="t1">Dugarwadi Waterfall Nashik</span><span class="sr-only">: </span><span class="t2">Closure and Safety</span></h3>
             <p>Dugarwadi waterfall near Trimbakeshwar was closed by a forest order in July 2026. What reports say, where they differ and how to confirm access first.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1147,11 +1055,11 @@
         <a class="gcard" data-extra href="/blog/tringalwadi-fort-igatpuri-trek-history/" data-tags="nature-adventure" data-search="tringalwadi fort igatpuri: history and trek notes tringalwadi fort near igatpuri: its attributed 1594 date, thal ghat trade route, the protected jain temple and practical notes for a safe trek. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/tringalwadi-fort-igatpuri-trek-history-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Tringalwadi Fort Igatpuri: History and Trek Notes</h3>
+            <h3><span class="t1">Tringalwadi Fort Igatpuri</span><span class="sr-only">: </span><span class="t2">History and Trek Notes</span></h3>
             <p>Tringalwadi Fort near Igatpuri: its attributed 1594 date, Thal Ghat trade route, the protected Jain temple and practical notes for a safe trek.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1159,11 +1067,11 @@
         <a class="gcard" data-extra href="/blog/dhodap-fort-nashik-trek-hatti/" data-tags="nature-adventure" data-search="dhodap fort trek: hatti route and safety guide plan a dhodap fort trek from hatti near chandwad: where published distances, times and difficulty differ, what to carry and why to avoid technical rock. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/dhodap-fort-nashik-trek-hatti-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Dhodap Fort Trek: Hatti Route and Safety Guide</h3>
+            <h3><span class="t1">Dhodap Fort Trek</span><span class="sr-only">: </span><span class="t2">Hatti Route and Safety Guide</span></h3>
             <p>Plan a Dhodap Fort trek from Hatti near Chandwad: where published distances, times and difficulty differ, what to carry and why to avoid technical rock.</p>
             <p class="gmeta">7 min read</p>
           </div>
@@ -1171,11 +1079,11 @@
         <a class="gcard" data-extra href="/blog/ramshej-fort-nashik-trek-history/" data-tags="nature-adventure" data-search="ramshej fort, nashik: history and trek planning ramshej fort near nashik: its maratha-mughal siege history, where the sources differ, an hour's climb per state tourism and safe-visit tips. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/ramshej-fort-nashik-trek-history-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Ramshej Fort, Nashik: History and Trek Planning</h3>
+            <h3><span class="t1">Ramshej Fort, Nashik</span><span class="sr-only">: </span><span class="t2">History and Trek Planning</span></h3>
             <p>Ramshej Fort near Nashik: its Maratha-Mughal siege history, where the sources differ, an hour's climb per state tourism and safe-visit tips.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1183,11 +1091,11 @@
         <a class="gcard" data-extra href="/blog/mamdapur-conservation-reserve-blackbuck-nashik/" data-tags="nature-adventure" data-search="mamdapur conservation reserve near yeola: blackbuck mamdapur conservation reserve near yeola: 54.46 sq km, notified 24 june 2014, with blackbuck reported nearby. check access and safari details locally. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/mamdapur-conservation-reserve-blackbuck-nashik-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Mamdapur Conservation Reserve Near Yeola: Blackbuck</h3>
+            <h3><span class="t1">Mamdapur Conservation Reserve Near Yeola</span><span class="sr-only">: </span><span class="t2">Blackbuck</span></h3>
             <p>Mamdapur Conservation Reserve near Yeola: 54.46 sq km, notified 24 June 2014, with blackbuck reported nearby. Check access and safari details locally.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1195,11 +1103,11 @@
         <a class="gcard" data-extra href="/blog/someshwar-dudhsagar-waterfall-nashik/" data-tags="nature-adventure" data-search="someshwar waterfall nashik (dudhsagar): visit safely someshwar (dudhsagar) waterfall in nashik is about 8 km from the city near someshwar temple. not the goa falls. river safety and what is unverified. nature &amp; adventure">
           <div class="gcard-img">
             <img src="/img/blog/someshwar-dudhsagar-waterfall-nashik-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Someshwar Waterfall Nashik (Dudhsagar): Visit Safely</h3>
+            <h3><span class="t1">Someshwar Waterfall Nashik (Dudhsagar)</span><span class="sr-only">: </span><span class="t2">Visit Safely</span></h3>
             <p>Someshwar (Dudhsagar) Waterfall in Nashik is about 8 km from the city near Someshwar Temple. Not the Goa falls. River safety and what is unverified.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1207,18 +1115,173 @@
         </div>
         <button class="guide-more" type="button" data-show-all>Show 6 more<span class="sr-only"> in Nature &amp; Adventure</span></button>
       </section>
-      <section class="guide-group" id="food-culture" aria-labelledby="h-food-culture" data-n="many" data-filter-section>
+      <section class="guide-group is-wall is-mirror" id="travel-guide" aria-labelledby="h-travel-guide" data-n="many" data-filter-section>
+        <div class="gg-head">
+        <h2 id="h-travel-guide">Where to Go</h2>
+        <p class="gg-sub">Wider round-ups across the district.</p>
+        </div>
+        <div class="guide-grid">
+        <a class="gcard is-lead" href="/blog/is-nashik-worth-visiting/" data-tags="travel-guide" data-search="15 best places to visit in nashik (2026 guide + hidden gems) our editors' selection of 15 places to visit in nashik, including temples, vineyards, caves and trekking spots. opening hours and prices are not verified; check locally. travel guide">
+          <div class="gcard-img">
+            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_800/v1777961597/ChatGPT_Image_May_5_2026_11_43_01_AM_xzuxj2.png" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_800/v1777961597/ChatGPT_Image_May_5_2026_11_43_01_AM_xzuxj2.png 800w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1600/v1777961597/ChatGPT_Image_May_5_2026_11_43_01_AM_xzuxj2.png 1600w"
+                 sizes="(max-width: 1000px) 92vw, 620px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">15 Best Places to Visit in Nashik (2026 Guide + Hidden Gems)</span></h3>
+            <p>Our editors' selection of 15 places to visit in Nashik, including temples, vineyards, caves and trekking spots. Opening hours and prices are not&hellip;</p>
+            <p class="gmeta">6 min read</p>
+          </div>
+        </a>
+        <a class="gcard" href="/blog/igatpuri-vs-bhandardara/" data-tags="travel-guide" data-search="igatpuri vs bhandardara: which is better? side-by-side igatpuri vs bhandardara compared: distance from nashik, mumbai and pune, best season, main sights, stay type and crowds, with a clear verdict. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/igatpuri-vs-bhandardara-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Igatpuri vs Bhandardara</span><span class="sr-only">: </span><span class="t2">Which Is Better? Side-by-Side</span></h3>
+            <p>Igatpuri vs Bhandardara compared: distance from Nashik, Mumbai and Pune, best season, main sights, stay type and crowds, with a clear verdict.</p>
+            <p class="gmeta">7 min read</p>
+          </div>
+        </a>
+        <a class="gcard" href="/blog/heritage-day-trips-near-nashik/" data-tags="travel-guide" data-search="4 heritage day trips near nashik: temples &amp; caves four heritage day trips from nashik: gondeshwar temple in sinnar, trimbakeshwar, the anjaneri coin museum and pandavleni caves, with listed distances. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/heritage-day-trips-near-nashik-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">4 Heritage Day Trips Near Nashik</span><span class="sr-only">: </span><span class="t2">Temples &amp; Caves</span></h3>
+            <p>Four heritage day trips from Nashik: Gondeshwar Temple in Sinnar, Trimbakeshwar, the Anjaneri Coin Museum and Pandavleni Caves, with listed distances.</p>
+            <p class="gmeta">9 min read</p>
+          </div>
+        </a>
+        <a class="gcard" href="/blog/things-to-do-nashik-at-night/" data-tags="travel-guide" data-search="things to do in nashik at night: 8 evening ideas things to do in nashik at night: eight evening ideas from the ghats and old-city snacks to theatre and film, with plans and after-dark safety tips. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/things-to-do-nashik-at-night-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Things to Do in Nashik at Night</span><span class="sr-only">: </span><span class="t2">8 Evening Ideas</span></h3>
+            <p>Things to do in Nashik at night: eight evening ideas from the ghats and old-city snacks to theatre and film, with plans and after-dark safety tips.</p>
+            <p class="gmeta">6 min read</p>
+          </div>
+        </a>
+        <a class="gcard" href="/blog/nashik-shopping-markets-local-guide/" data-tags="travel-guide" data-search="nashik shopping markets: saraf, tibetan, deolali shopping markets in nashik: what travel sites say about saraf bazaar, tibetan market and deolali camp, where they differ, and practical tips for buying. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/nashik-shopping-markets-local-guide-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Nashik Shopping Markets</span><span class="sr-only">: </span><span class="t2">Saraf, Tibetan, Deolali</span></h3>
+            <p>Shopping markets in Nashik: what travel sites say about Saraf Bazaar, Tibetan Market and Deolali Camp, where they differ, and practical tips for buying.</p>
+            <p class="gmeta">6 min read</p>
+          </div>
+        </a>
+        <a class="gcard" data-extra href="/blog/nashik-photography-locations-guide/" data-tags="travel-guide" data-search="nashik photography locations: 8 ideas and rules nashik photography locations: eight heritage, market and landscape ideas, light tips and what the asi says about photography at protected monuments. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/nashik-photography-locations-guide-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Nashik Photography Locations</span><span class="sr-only">: </span><span class="t2">8 Ideas and Rules</span></h3>
+            <p>Nashik photography locations: eight heritage, market and landscape ideas, light tips and what the ASI says about photography at protected monuments.</p>
+            <p class="gmeta">6 min read</p>
+          </div>
+        </a>
+        <a class="gcard" data-extra href="/blog/romantic-things-to-do-nashik-couples/" data-tags="travel-guide" data-search="15 romantic things to do in nashik for couples things to do in nashik for couples: fifteen date ideas from heritage walks and museums to vineyards, with planning notes and what not to rely on. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/romantic-things-to-do-nashik-couples-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">15 Romantic Things to Do in Nashik for Couples</span></h3>
+            <p>Things to do in Nashik for couples: fifteen date ideas from heritage walks and museums to vineyards, with planning notes and what not to rely on.</p>
+            <p class="gmeta">5 min read</p>
+          </div>
+        </a>
+        <a class="gcard" data-extra href="/blog/gargoti-museum-sinnar-family-guide/" data-tags="travel-guide" data-search="gargoti museum sinnar: tickets, timings &amp; family guide gargoti museum in sinnar: the operator's listed inr 200 ticket, hours that differ between sources, distance from nashik and a family visit plan. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/gargoti-museum-sinnar-family-guide-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Gargoti Museum Sinnar</span><span class="sr-only">: </span><span class="t2">Tickets, Timings &amp; Family Guide</span></h3>
+            <p>Gargoti Museum in Sinnar: the operator's listed INR 200 ticket, hours that differ between sources, distance from Nashik and a family visit plan.</p>
+            <p class="gmeta">6 min read</p>
+          </div>
+        </a>
+        <a class="gcard" data-extra href="/blog/yeola-paithani-weaving-nashik-guide/" data-tags="travel-guide" data-search="yeola paithani sarees: weaving and visitor guide yeola paithani sarees: what the district and the gi register say, how a loom visit works, and the questions to ask a seller before you buy. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/yeola-paithani-weaving-nashik-guide-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Yeola Paithani Sarees</span><span class="sr-only">: </span><span class="t2">Weaving and Visitor Guide</span></h3>
+            <p>Yeola Paithani sarees: what the district and the GI register say, how a loom visit works, and the questions to ask a seller before you buy.</p>
+            <p class="gmeta">7 min read</p>
+          </div>
+        </a>
+        <a class="gcard" data-extra href="/blog/saptashrungi-funicular-trolley-guide/" data-tags="travel-guide" data-search="saptashrungi funicular trolley: booking and access saptashrungi gad funicular trolley: what the operator, state tourism and the district say, where to book, how far it is and what to confirm. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/saptashrungi-funicular-trolley-guide-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Saptashrungi Funicular Trolley</span><span class="sr-only">: </span><span class="t2">Booking and Access</span></h3>
+            <p>Saptashrungi Gad funicular trolley: what the operator, state tourism and the district say, where to book, how far it is and what to confirm.</p>
+            <p class="gmeta">6 min read</p>
+          </div>
+        </a>
+        <a class="gcard" data-extra href="/blog/mangi-tungi-jain-pilgrimage-guide/" data-tags="travel-guide" data-search="mangi tungi jain temple near nashik: visit guide mangi tungi in satana taluka: twin sacred peaks about 125 km from nashik, the 108-foot rishabhdev statue and what to confirm before a jain pilgrimage. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/mangi-tungi-jain-pilgrimage-guide-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Mangi Tungi Jain Temple Near Nashik</span><span class="sr-only">: </span><span class="t2">Visit Guide</span></h3>
+            <p>Mangi Tungi in Satana taluka: twin sacred peaks about 125 km from Nashik, the 108-foot Rishabhdev statue and what to confirm before a Jain pilgrimage.</p>
+            <p class="gmeta">5 min read</p>
+          </div>
+        </a>
+        <a class="gcard" data-extra href="/blog/dhamma-giri-igatpuri-vipassana-guide/" data-tags="travel-guide" data-search="dhamma giri igatpuri: visitor rules and vipassana courses dhamma giri, igatpuri: the academy says visitors are not allowed inside. how ten-day vipassana courses work, how to apply and how to reach igatpuri. travel guide">
+          <div class="gcard-img">
+            <img src="/img/blog/dhamma-giri-igatpuri-vipassana-guide-card.webp"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Dhamma Giri Igatpuri</span><span class="sr-only">: </span><span class="t2">Visitor Rules and Vipassana Courses</span></h3>
+            <p>Dhamma Giri, Igatpuri: the academy says visitors are not allowed inside. How ten-day Vipassana courses work, how to apply and how to reach Igatpuri.</p>
+            <p class="gmeta">5 min read</p>
+          </div>
+        </a>
+        </div>
+        <button class="guide-more" type="button" data-show-all>Show 7 more<span class="sr-only"> in Where to Go</span></button>
+      </section>
+      <section class="guide-group is-thali" id="food-culture" aria-labelledby="h-food-culture" data-n="many" data-filter-section>
+        <div class="gg-head">
         <h2 id="h-food-culture">Food &amp; Culture</h2>
         <p class="gg-sub">What to eat in Nashik and the stories behind it.</p>
+        </div>
         <div class="guide-grid">
         <a class="gcard" href="/blog/nashik-misal-pav-food-guide/" data-tags="food-culture" data-search="nashik misal pav: what it is &amp; where to try it nashik misal pav explained: matki usal, sev, rassa and tarri, the origin claim, how to order, and three eateries named in the incredible india food guide. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/nashik-misal-pav-food-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Misal Pav: What It Is &amp; Where to Try It</h3>
+            <h3><span class="t1">Nashik Misal Pav</span><span class="sr-only">: </span><span class="t2">What It Is &amp; Where to Try It</span></h3>
             <p>Nashik misal pav explained: matki usal, sev, rassa and tarri, the origin claim, how to order, and three eateries named in the Incredible India food guide.</p>
             <p class="gmeta">8 min read</p>
           </div>
@@ -1226,11 +1289,11 @@
         <a class="gcard" href="/blog/maharashtrian-thali-nashik-food-guide/" data-tags="food-culture" data-search="maharashtrian thali in nashik: what to order maharashtrian thali in nashik: the dishes to expect, khandeshi pithla and bharli vangi, how to ask about spice and allergies, and how to choose a meal. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/maharashtrian-thali-nashik-food-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Maharashtrian Thali in Nashik: What to Order</h3>
+            <h3><span class="t1">Maharashtrian Thali in Nashik</span><span class="sr-only">: </span><span class="t2">What to Order</span></h3>
             <p>Maharashtrian thali in Nashik: the dishes to expect, Khandeshi pithla and bharli vangi, how to ask about spice and allergies, and how to choose a meal.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1238,11 +1301,11 @@
         <a class="gcard" href="/blog/nashik-vada-pav-sweet-sour-chutney/" data-tags="food-culture" data-search="nashik vada pav: chutneys and local street food nashik-style vada pav: what is inside, how the sweet and sour chutneys vary, how to ask for less spice and what to check about allergies and fasting. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/nashik-vada-pav-sweet-sour-chutney-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Vada Pav: Chutneys and Local Street Food</h3>
+            <h3><span class="t1">Nashik Vada Pav</span><span class="sr-only">: </span><span class="t2">Chutneys and Local Street Food</span></h3>
             <p>Nashik-style vada pav: what is inside, how the sweet and sour chutneys vary, how to ask for less spice and what to check about allergies and fasting.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1250,35 +1313,35 @@
         <a class="gcard" href="/blog/nashik-chivda-local-food-souvenir/" data-tags="food-culture" data-search="nashik chivda: local snack, makers &amp; buying tips nashik chivda explained: how it differs from poha, makers named in a maharashtra times feature, and how to check labels and allergens when you buy. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/nashik-chivda-local-food-souvenir-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Chivda: Local Snack, Makers &amp; Buying Tips</h3>
+            <h3><span class="t1">Nashik Chivda</span><span class="sr-only">: </span><span class="t2">Local Snack, Makers &amp; Buying Tips</span></h3>
             <p>Nashik chivda explained: how it differs from poha, makers named in a Maharashtra Times feature, and how to check labels and allergens when you buy.</p>
             <p class="gmeta">6 min read</p>
           </div>
         </a>
-        <a class="gcard" data-extra href="/blog/nashik-cafes-for-couples-weekend/" data-tags="food-culture" data-search="cafes in nashik for couples: how to pick one cafes in nashik for couples: how to choose one, questions to ask before you go, a simple budget example and outings to pair it with on gangapur road. food &amp; culture">
+        <a class="gcard" href="/blog/nashik-cafes-for-couples-weekend/" data-tags="food-culture" data-search="cafes in nashik for couples: how to pick one cafes in nashik for couples: how to choose one, questions to ask before you go, a simple budget example and outings to pair it with on gangapur road. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/nashik-cafes-for-couples-weekend-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Cafes in Nashik for Couples: How to Pick One</h3>
+            <h3><span class="t1">Cafes in Nashik for Couples</span><span class="sr-only">: </span><span class="t2">How to Pick One</span></h3>
             <p>Cafes in Nashik for couples: how to choose one, questions to ask before you go, a simple budget example and outings to pair it with on Gangapur Road.</p>
             <p class="gmeta">6 min read</p>
           </div>
         </a>
-        <a class="gcard" data-extra href="/blog/nashik-saraf-bazaar-silver-jewellery/" data-tags="food-culture" data-search="saraf bazaar nashik: silver jewellery buying guide saraf bazaar in nashik: what it is known for, how silver hallmarks and huid work, how the two pib releases differ and how to compare quotes. food &amp; culture">
+        <a class="gcard" href="/blog/nashik-saraf-bazaar-silver-jewellery/" data-tags="food-culture" data-search="saraf bazaar nashik: silver jewellery buying guide saraf bazaar in nashik: what it is known for, how silver hallmarks and huid work, how the two pib releases differ and how to compare quotes. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/nashik-saraf-bazaar-silver-jewellery-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Saraf Bazaar Nashik: Silver Jewellery Buying Guide</h3>
+            <h3><span class="t1">Saraf Bazaar Nashik</span><span class="sr-only">: </span><span class="t2">Silver Jewellery Buying Guide</span></h3>
             <p>Saraf Bazaar in Nashik: what it is known for, how silver hallmarks and HUID work, how the two PIB releases differ and how to compare quotes.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1286,11 +1349,11 @@
         <a class="gcard" data-extra href="/blog/lasalgaon-onion-market-nashik/" data-tags="food-culture" data-search="lasalgaon onion market: gi tag and how prices work lasalgaon onion market near nashik: the gi registration details, how to read a price in rupees per quintal, and why visiting needs permission. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/lasalgaon-onion-market-nashik-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Lasalgaon Onion Market: GI Tag and How Prices Work</h3>
+            <h3><span class="t1">Lasalgaon Onion Market</span><span class="sr-only">: </span><span class="t2">GI Tag and How Prices Work</span></h3>
             <p>Lasalgaon onion market near Nashik: the GI registration details, how to read a price in rupees per quintal, and why visiting needs permission.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1298,11 +1361,11 @@
         <a class="gcard" data-extra href="/blog/khandeshi-food-nashik-kala-masala/" data-tags="food-culture" data-search="khandeshi food in nashik: kala masala and bhakri khandeshi food in nashik: kaala masala, mutton bhakri and other dishes as described by incredible india, plus tips for first-time visitors. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/khandeshi-food-nashik-kala-masala-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Khandeshi Food in Nashik: Kala Masala and Bhakri</h3>
+            <h3><span class="t1">Khandeshi Food in Nashik</span><span class="sr-only">: </span><span class="t2">Kala Masala and Bhakri</span></h3>
             <p>Khandeshi food in Nashik: kaala masala, mutton bhakri and other dishes as described by Incredible India, plus tips for first-time visitors.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1310,11 +1373,11 @@
         <a class="gcard" data-extra href="/blog/old-nashik-sweets-jalebi-khurchan-wadi/" data-tags="food-culture" data-search="old nashik sweets: jalebi, khurchan wadi and mithai old nashik sweets: mangesh mithai on main road for khurchan wadi, budha halwaai for jalebi in bhadrakali, and what to ask before you buy. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/old-nashik-sweets-jalebi-khurchan-wadi-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Old Nashik Sweets: Jalebi, Khurchan Wadi and Mithai</h3>
+            <h3><span class="t1">Old Nashik Sweets</span><span class="sr-only">: </span><span class="t2">Jalebi, Khurchan Wadi and Mithai</span></h3>
             <p>Old Nashik sweets: Mangesh Mithai on Main Road for khurchan wadi, Budha Halwaai for jalebi in Bhadrakali, and what to ask before you buy.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1322,30 +1385,84 @@
         <a class="gcard" data-extra href="/blog/nashik-upvas-food-sabudana-bhagar/" data-tags="food-culture" data-search="upvas food in nashik: sabudana, bhagar and farali snacks upvas food in nashik: sabudana khichdi and vada, bhagar and rajgira near panchavati, plus marathi phrases to ask about ingredients, peanuts and shared oil. food &amp; culture">
           <div class="gcard-img">
             <img src="/img/blog/nashik-upvas-food-sabudana-bhagar-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Upvas Food in Nashik: Sabudana, Bhagar and Farali Snacks</h3>
+            <h3><span class="t1">Upvas Food in Nashik</span><span class="sr-only">: </span><span class="t2">Sabudana, Bhagar and Farali Snacks</span></h3>
             <p>Upvas food in Nashik: sabudana khichdi and vada, bhagar and rajgira near Panchavati, plus Marathi phrases to ask about ingredients, peanuts and shared oil.</p>
             <p class="gmeta">5 min read</p>
           </div>
         </a>
         </div>
-        <button class="guide-more" type="button" data-show-all>Show 6 more<span class="sr-only"> in Food &amp; Culture</span></button>
+        <button class="guide-more" type="button" data-show-all>Show 4 more<span class="sr-only"> in Food &amp; Culture</span></button>
       </section>
-      <section class="guide-group" id="history-heritage" aria-labelledby="h-history-heritage" data-n="many" data-filter-section>
+      <section class="guide-group is-small" id="planning" aria-labelledby="h-planning" data-n="2" data-filter-section>
+        <div class="gg-head">
+        <h2 id="h-planning">Planning &amp; Budget</h2>
+        <p class="gg-sub">When to come, and how to fit Nashik into two days.</p>
+        </div>
+        <div class="guide-grid">
+        <a class="gcard" href="/blog/nashik-2-day-itinerary/" data-tags="planning" data-search="nashik 2 day itinerary: temples, ghats and vineyards plan two days in nashik with ramkund, trimbakeshwar, sula vineyards and local stops. check opening times and travel options before you go. planning">
+          <div class="gcard-img">
+            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776316140/AZ2UsHQJ5MN-Mv3L4ov5zw-AZ2UsHQJQ--jQQa8zz3_-A_io2xte.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776316140/AZ2UsHQJ5MN-Mv3L4ov5zw-AZ2UsHQJQ--jQQa8zz3_-A_io2xte.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776316140/AZ2UsHQJ5MN-Mv3L4ov5zw-AZ2UsHQJQ--jQQa8zz3_-A_io2xte.jpg 1200w"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Nashik 2 Day Itinerary</span><span class="sr-only">: </span><span class="t2">Temples, Ghats and Vineyards</span></h3>
+            <p>Plan two days in Nashik with Ramkund, Trimbakeshwar, Sula Vineyards and local stops. Check opening times and travel options before you go.</p>
+            <p class="gmeta">8 min read</p>
+          </div>
+        </a>
+        <a class="gcard" href="/blog/best-time-to-visit-nashik/" data-tags="planning" data-search="best time to visit nashik – month by month guide for every traveller when is the best time to visit nashik? a month-by-month guide to the seasons, the kumbh mela and what to expect, in general terms. dates and prices are not verified. planning">
+          <div class="gcard-img">
+            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776315998/AZ2UrVLSKBJLGV7XuoERSg-AZ2UrVLS1F0Ywy2ZOLFcgA_c1slvq.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776315998/AZ2UrVLSKBJLGV7XuoERSg-AZ2UrVLS1F0Ywy2ZOLFcgA_c1slvq.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776315998/AZ2UrVLSKBJLGV7XuoERSg-AZ2UrVLS1F0Ywy2ZOLFcgA_c1slvq.jpg 1200w"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Best Time to Visit Nashik</span><span class="sr-only"> – </span><span class="t2">Month by Month Guide for Every Traveller</span></h3>
+            <p>When is the best time to visit Nashik? A month-by-month guide to the seasons, the Kumbh Mela and what to expect, in general terms. Dates and prices are&hellip;</p>
+            <p class="gmeta">6 min read</p>
+          </div>
+        </a>
+        </div>
+      </section>
+      <section class="guide-group is-small" id="nashik-guides" aria-labelledby="h-nashik-guides" data-n="1" data-filter-section>
+        <div class="gg-head">
+        <h2 id="h-nashik-guides">Nashik Place Guides</h2>
+        <p class="gg-sub">Individual places in and around the city, covered in depth.</p>
+        </div>
+        <div class="guide-grid">
+        <a class="gcard" href="/blog/ramkund-ghat-nashik-guide/" data-tags="nashik-guides" data-search="ramkund nashik: goda aarti time, history &amp; visitor guide ramkund (ram ghat) nashik: goda aarti time as reported, history, rules, hotels nearby and kumbh mela 2027 dates. timings not verified; check locally. nashik guides">
+          <div class="gcard-img">
+            <img src="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776063623/AZ2FoqnpgFqLszgXJHZxtw-AZ2Foqnpvg5oHJJclXoKfg_giqnbn.jpg" srcset="https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600/v1776063623/AZ2FoqnpgFqLszgXJHZxtw-AZ2Foqnpvg5oHJJclXoKfg_giqnbn.jpg 600w, https://res.cloudinary.com/duhuxaukd/image/upload/f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200/v1776063623/AZ2FoqnpgFqLszgXJHZxtw-AZ2Foqnpvg5oHJJclXoKfg_giqnbn.jpg 1200w"
+                 sizes="(max-width: 1000px) 46vw, 300px"
+                 width="600" height="400" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="gcard-body">
+            <h3><span class="t1">Ramkund Nashik</span><span class="sr-only">: </span><span class="t2">Goda Aarti Time, History &amp; Visitor Guide</span></h3>
+            <p>Ramkund (Ram Ghat) Nashik: Goda Aarti time as reported, history, rules, hotels nearby and Kumbh Mela 2027 dates. Timings not verified; check locally.</p>
+            <p class="gmeta">17 min read</p>
+          </div>
+        </a>
+        </div>
+      </section>
+      <section class="guide-group is-arches" id="history-heritage" aria-labelledby="h-history-heritage" data-n="many" data-filter-section>
+        <div class="gg-head">
         <h2 id="h-history-heritage">History &amp; Heritage</h2>
         <p class="gg-sub">The people, inscriptions and monuments behind Nashik's past.</p>
+        </div>
         <div class="guide-grid">
         <a class="gcard" href="/blog/pandavleni-caves-history-nashik/" data-tags="history-heritage" data-search="pandavleni caves history: who built them? pandavleni caves history: no single builder, satavahana and kshaharata donors, how old the caves are, the key caves 3, 10 and 18, and the water tanks. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/pandavleni-caves-history-nashik-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Pandavleni Caves History: Who Built Them?</h3>
+            <h3><span class="t1">Pandavleni Caves History</span><span class="sr-only">: </span><span class="t2">Who Built Them?</span></h3>
             <p>Pandavleni Caves history: no single builder, Satavahana and Kshaharata donors, how old the caves are, the key caves 3, 10 and 18, and the water tanks.</p>
             <p class="gmeta">8 min read</p>
           </div>
@@ -1353,11 +1470,11 @@
         <a class="gcard" href="/blog/why-nashik-wine-capital-india/" data-tags="history-heritage" data-search="why nashik is the wine capital of india why nashik is called the wine capital of india: its grape-growing base, the first wineries, the 2001 policy, tourism, and where sources differ on its size. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/why-nashik-wine-capital-india-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Why Nashik Is the Wine Capital of India</h3>
+            <h3><span class="t1">Why Nashik Is the Wine Capital of India</span></h3>
             <p>Why Nashik is called the wine capital of India: its grape-growing base, the first wineries, the 2001 policy, tourism, and where sources differ on its size.</p>
             <p class="gmeta">7 min read</p>
           </div>
@@ -1365,11 +1482,11 @@
         <a class="gcard" href="/blog/sita-gufa-nashik-ramayana-visitor-guide/" data-tags="history-heritage" data-search="sita gufa nashik: ramayana story and visit tips sita gufa in panchavati, nashik: the ramayana tradition, what district and state tourism pages say, and practical notes on its narrow staircase. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/sita-gufa-nashik-ramayana-visitor-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Sita Gufa Nashik: Ramayana Story and Visit Tips</h3>
+            <h3><span class="t1">Sita Gufa Nashik</span><span class="sr-only">: </span><span class="t2">Ramayana Story and Visit Tips</span></h3>
             <p>Sita Gufa in Panchavati, Nashik: the Ramayana tradition, what district and state tourism pages say, and practical notes on its narrow staircase.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1377,23 +1494,23 @@
         <a class="gcard" href="/blog/how-nashik-got-its-name-history/" data-tags="history-heritage" data-search="how nashik got its name: nasika, nine peaks, history how nashik got its name: the ramayana nasika story, the nine-peaks nav shikhan view, older names like gulshanabad, and where district pages differ on dates. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/how-nashik-got-its-name-history-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>How Nashik Got Its Name: Nasika, Nine Peaks, History</h3>
+            <h3><span class="t1">How Nashik Got Its Name</span><span class="sr-only">: </span><span class="t2">Nasika, Nine Peaks, History</span></h3>
             <p>How Nashik got its name: the Ramayana nasika story, the nine-peaks Nav Shikhan view, older names like Gulshanabad, and where district pages differ on&hellip;</p>
             <p class="gmeta">6 min read</p>
           </div>
         </a>
-        <a class="gcard" data-extra href="/blog/nashik-tambat-ali-copper-craft/" data-tags="history-heritage" data-search="old tambat ali nashik: copper and brass craft old tambat ali in nashik: what a 2017 heritage study says about its copper and brass craft, why it is declining and how to visit respectfully. history &amp; heritage">
+        <a class="gcard" href="/blog/nashik-tambat-ali-copper-craft/" data-tags="history-heritage" data-search="old tambat ali nashik: copper and brass craft old tambat ali in nashik: what a 2017 heritage study says about its copper and brass craft, why it is declining and how to visit respectfully. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/nashik-tambat-ali-copper-craft-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Old Tambat Ali Nashik: Copper and Brass Craft</h3>
+            <h3><span class="t1">Old Tambat Ali Nashik</span><span class="sr-only">: </span><span class="t2">Copper and Brass Craft</span></h3>
             <p>Old Tambat Ali in Nashik: what a 2017 heritage study says about its copper and brass craft, why it is declining and how to visit respectfully.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1401,11 +1518,11 @@
         <a class="gcard" data-extra href="/blog/kapaleshwar-temple-nashik-nandi-tradition/" data-tags="history-heritage" data-search="kapaleshwar temple nashik: the nandi tradition kapaleshwar mahadev temple near ramkund: the tradition of shiva with no nandi facing him, the differing accounts and how to visit respectfully. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/kapaleshwar-temple-nashik-nandi-tradition-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Kapaleshwar Temple Nashik: The Nandi Tradition</h3>
+            <h3><span class="t1">Kapaleshwar Temple Nashik</span><span class="sr-only">: </span><span class="t2">The Nandi Tradition</span></h3>
             <p>Kapaleshwar Mahadev temple near Ramkund: the tradition of Shiva with no Nandi facing him, the differing accounts and how to visit respectfully.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1413,11 +1530,11 @@
         <a class="gcard" data-extra href="/blog/muktidham-nashik-marble-temple-jyotirlingas/" data-tags="history-heritage" data-search="muktidham nashik: jyotirlinga replicas and visitor guide muktidham near nashik road station: its white marble architecture, the twelve jyotirlinga replicas, gita inscriptions and what to check before visiting. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/muktidham-nashik-marble-temple-jyotirlingas-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Muktidham Nashik: Jyotirlinga Replicas and Visitor Guide</h3>
+            <h3><span class="t1">Muktidham Nashik</span><span class="sr-only">: </span><span class="t2">Jyotirlinga Replicas and Visitor Guide</span></h3>
             <p>Muktidham near Nashik Road station: its white marble architecture, the twelve Jyotirlinga replicas, Gita inscriptions and what to check before visiting.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1425,11 +1542,11 @@
         <a class="gcard" data-extra href="/blog/gondeshwar-temple-sinnar-panchayatana-architecture/" data-tags="history-heritage" data-search="gondeshwar temple sinnar: panchayatana architecture gondeshwar temple in sinnar: the five-shrine plan, the bhumija tower, the 12th-century dating and what to check before visiting. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/gondeshwar-temple-sinnar-panchayatana-architecture-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Gondeshwar Temple Sinnar: Panchayatana Architecture</h3>
+            <h3><span class="t1">Gondeshwar Temple Sinnar</span><span class="sr-only">: </span><span class="t2">Panchayatana Architecture</span></h3>
             <p>Gondeshwar Temple in Sinnar: the five-shrine plan, the Bhumija tower, the 12th-century dating and what to check before visiting.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1437,11 +1554,11 @@
         <a class="gcard" data-extra href="/blog/kalaram-temple-satyagraha-nashik-1930/" data-tags="history-heritage" data-search="kalaram temple satyagraha, nashik: the 1930 movement kalaram temple satyagraha in nashik: dr ambedkar's 3 march 1930 temple-entry movement, the local leaders named, and what the sources do not settle. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/kalaram-temple-satyagraha-nashik-1930-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Kalaram Temple Satyagraha, Nashik: The 1930 Movement</h3>
+            <h3><span class="t1">Kalaram Temple Satyagraha, Nashik</span><span class="sr-only">: </span><span class="t2">The 1930 Movement</span></h3>
             <p>Kalaram Temple Satyagraha in Nashik: Dr Ambedkar's 3 March 1930 temple-entry movement, the local leaders named, and what the sources do not settle.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1449,11 +1566,11 @@
         <a class="gcard" data-extra href="/blog/deolali-doolally-history-nashik/" data-tags="history-heritage" data-search="deolali and 'doolally': the nashik town behind the word deolali near nashik and the british slang word doolally: what the oxford dictionary and the national army museum say about the transit camp. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/deolali-doolally-history-nashik-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Deolali and 'Doolally': The Nashik Town Behind the Word</h3>
+            <h3><span class="t1">Deolali and 'Doolally'</span><span class="sr-only">: </span><span class="t2">The Nashik Town Behind the Word</span></h3>
             <p>Deolali near Nashik and the British slang word doolally: what the Oxford dictionary and the National Army Museum say about the transit camp.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1461,11 +1578,11 @@
         <a class="gcard" data-extra href="/blog/salher-fort-unesco-nashik-guide/" data-tags="history-heritage" data-search="salher fort, nashik: world heritage listing explained salher fort in nashik district is one of 12 maratha forts in the 2025 unesco listing. what pib reports, and what to check before a visit. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/salher-fort-unesco-nashik-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Salher Fort, Nashik: World Heritage Listing Explained</h3>
+            <h3><span class="t1">Salher Fort, Nashik</span><span class="sr-only">: </span><span class="t2">World Heritage Listing Explained</span></h3>
             <p>Salher Fort in Nashik district is one of 12 Maratha forts in the 2025 UNESCO listing. What PIB reports, and what to check before a visit.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1473,11 +1590,11 @@
         <a class="gcard" data-extra href="/blog/trimbakeshwar-genealogy-family-records/" data-tags="history-heritage" data-search="trimbakeshwar genealogy records: tracing your family trimbakeshwar genealogy registers (namavali): what a 2015 report and the district page say, what to bring and what is unconfirmed. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/trimbakeshwar-genealogy-family-records-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Trimbakeshwar Genealogy Records: Tracing Your Family</h3>
+            <h3><span class="t1">Trimbakeshwar Genealogy Records</span><span class="sr-only">: </span><span class="t2">Tracing Your Family</span></h3>
             <p>Trimbakeshwar genealogy registers (namavali): what a 2015 report and the district page say, what to bring and what is unconfirmed.</p>
             <p class="gmeta">7 min read</p>
           </div>
@@ -1485,11 +1602,11 @@
         <a class="gcard" data-extra href="/blog/dadasaheb-phalke-nashik-cinema-history/" data-tags="history-heritage" data-search="dadasaheb phalke and nashik: cinema history guide dadasaheb phalke and nashik: raja harishchandra (1913), the memorial on mumbai road, a birthplace the sources dispute and redevelopment news. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/dadasaheb-phalke-nashik-cinema-history-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Dadasaheb Phalke and Nashik: Cinema History Guide</h3>
+            <h3><span class="t1">Dadasaheb Phalke and Nashik</span><span class="sr-only">: </span><span class="t2">Cinema History Guide</span></h3>
             <p>Dadasaheb Phalke and Nashik: Raja Harishchandra (1913), the memorial on Mumbai Road, a birthplace the sources dispute and redevelopment news.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1497,11 +1614,11 @@
         <a class="gcard" data-extra href="/blog/naroshankar-bell-nashik-portuguese-history/" data-tags="history-heritage" data-search="naroshankar temple bell nashik: portuguese church story the naroshankar temple bell in panchavati is said to come from a portuguese church after the vasai campaign. what is reported and what is not verified. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/naroshankar-bell-nashik-portuguese-history-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Naroshankar Temple Bell Nashik: Portuguese Church Story</h3>
+            <h3><span class="t1">Naroshankar Temple Bell Nashik</span><span class="sr-only">: </span><span class="t2">Portuguese Church Story</span></h3>
             <p>The Naroshankar Temple bell in Panchavati is said to come from a Portuguese church after the Vasai campaign. What is reported and what is not verified.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1509,11 +1626,11 @@
         <a class="gcard" data-extra href="/blog/coin-museum-anjaneri-money-history/" data-tags="history-heritage" data-search="coin museum near anjaneri, nashik: money and history the coin museum near anjaneri, now the shanti-krishna museum of money &amp; history, is 19 km from nashik. what it holds, reported hours and what to confirm. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/coin-museum-anjaneri-money-history-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Coin Museum Near Anjaneri, Nashik: Money and History</h3>
+            <h3><span class="t1">Coin Museum Near Anjaneri, Nashik</span><span class="sr-only">: </span><span class="t2">Money and History</span></h3>
             <p>The Coin Museum near Anjaneri, now the Shanti-Krishna Museum of Money &amp; History, is 19 km from Nashik. What it holds, reported hours and what to confirm.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1521,30 +1638,32 @@
         <a class="gcard" data-extra href="/blog/chandwad-rang-mahal-ahilyabai-holkar/" data-tags="history-heritage" data-search="rang mahal chandwad: ahilyabai holkar's palace rang mahal in chandwad, built by ahilyabai holkar in the 18th century, with stepwells and carved pillars. access is unverified after a 2025 closure report. history &amp; heritage">
           <div class="gcard-img">
             <img src="/img/blog/chandwad-rang-mahal-ahilyabai-holkar-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Rang Mahal Chandwad: Ahilyabai Holkar's Palace</h3>
+            <h3><span class="t1">Rang Mahal Chandwad</span><span class="sr-only">: </span><span class="t2">Ahilyabai Holkar's Palace</span></h3>
             <p>Rang Mahal in Chandwad, built by Ahilyabai Holkar in the 18th century, with stepwells and carved pillars. Access is unverified after a 2025 closure report.</p>
             <p class="gmeta">5 min read</p>
           </div>
         </a>
         </div>
-        <button class="guide-more" type="button" data-show-all>Show 12 more<span class="sr-only"> in History &amp; Heritage</span></button>
+        <button class="guide-more" type="button" data-show-all>Show 11 more<span class="sr-only"> in History &amp; Heritage</span></button>
       </section>
-      <section class="guide-group" id="seasons-events" aria-labelledby="h-seasons-events" data-n="many" data-filter-section>
+      <section class="guide-group is-wall" id="seasons-events" aria-labelledby="h-seasons-events" data-n="many" data-filter-section>
+        <div class="gg-head">
         <h2 id="h-seasons-events">Seasons &amp; Events</h2>
         <p class="gg-sub">What is in season around Nashik, and which events are and are not confirmed.</p>
+        </div>
         <div class="guide-grid">
-        <a class="gcard" href="/blog/nashik-grape-harvest-season-2027/" data-tags="seasons-events" data-search="nashik grape harvest season 2027: best months to visit nashik grape harvest season 2027: february to april per the district, farm visit questions, table vs wine grapes, and why no 2027 festival date is confirmed. seasons &amp; events">
+        <a class="gcard is-lead" href="/blog/nashik-grape-harvest-season-2027/" data-tags="seasons-events" data-search="nashik grape harvest season 2027: best months to visit nashik grape harvest season 2027: february to april per the district, farm visit questions, table vs wine grapes, and why no 2027 festival date is confirmed. seasons &amp; events">
           <div class="gcard-img">
-            <img src="/img/blog/nashik-grape-harvest-season-2027-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+            <img src="/img/blog/nashik-grape-harvest-season-2027-card.webp" srcset="/img/blog/nashik-grape-harvest-season-2027-card.webp 960w, /img/blog/nashik-grape-harvest-season-2027-hero.webp 1600w"
+                 sizes="(max-width: 1000px) 92vw, 620px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Grape Harvest Season 2027: Best Months to Visit</h3>
+            <h3><span class="t1">Nashik Grape Harvest Season 2027</span><span class="sr-only">: </span><span class="t2">Best Months to Visit</span></h3>
             <p>Nashik grape harvest season 2027: February to April per the district, farm visit questions, table vs wine grapes, and why no 2027 festival date is&hellip;</p>
             <p class="gmeta">8 min read</p>
           </div>
@@ -1552,11 +1671,11 @@
         <a class="gcard" href="/blog/nashik-rang-panchami-rahad-festival/" data-tags="seasons-events" data-search="nashik rang panchami 2027: rahad festival guide nashik rahad festival explained: the peshwa-era colour pits of old nashik, how 2026 reports differ and what to confirm before a 2027 rang panchami visit. seasons &amp; events">
           <div class="gcard-img">
             <img src="/img/blog/nashik-rang-panchami-rahad-festival-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Rang Panchami 2027: Rahad Festival Guide</h3>
+            <h3><span class="t1">Nashik Rang Panchami 2027</span><span class="sr-only">: </span><span class="t2">Rahad Festival Guide</span></h3>
             <p>Nashik Rahad festival explained: the Peshwa-era colour pits of Old Nashik, how 2026 reports differ and what to confirm before a 2027 Rang Panchami visit.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1564,11 +1683,11 @@
         <a class="gcard" href="/blog/nashik-ram-rath-yatra-2027-guide/" data-tags="seasons-events" data-search="nashik ram rath yatra 2027: chariots of panchavati nashik ram rath yatra 2027: the shri ram rath and garud rath processions from kalaram mandir, past-year reports and what is not yet announced. seasons &amp; events">
           <div class="gcard-img">
             <img src="/img/blog/nashik-ram-rath-yatra-2027-guide-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Nashik Ram Rath Yatra 2027: Chariots of Panchavati</h3>
+            <h3><span class="t1">Nashik Ram Rath Yatra 2027</span><span class="sr-only">: </span><span class="t2">Chariots of Panchavati</span></h3>
             <p>Nashik Ram Rath Yatra 2027: the Shri Ram Rath and Garud Rath processions from Kalaram Mandir, past-year reports and what is not yet announced.</p>
             <p class="gmeta">6 min read</p>
           </div>
@@ -1576,23 +1695,23 @@
         <a class="gcard" href="/blog/bhandardara-fireflies-season-2027/" data-tags="seasons-events" data-search="bhandardara fireflies 2027: season, rules, viewing bhandardara fireflies 2027: the reported may to june season, the 2026 cap of 2,000 a day, why 2027 dates and rules are unconfirmed and how to watch responsibly. seasons &amp; events">
           <div class="gcard-img">
             <img src="/img/blog/bhandardara-fireflies-season-2027-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Bhandardara Fireflies 2027: Season, Rules, Viewing</h3>
+            <h3><span class="t1">Bhandardara Fireflies 2027</span><span class="sr-only">: </span><span class="t2">Season, Rules, Viewing</span></h3>
             <p>Bhandardara fireflies 2027: the reported May to June season, the 2026 cap of 2,000 a day, why 2027 dates and rules are unconfirmed and how to watch&hellip;</p>
             <p class="gmeta">6 min read</p>
           </div>
         </a>
-        <a class="gcard" data-extra href="/blog/marathi-theatre-nashik-kalidas-kalamandir/" data-tags="seasons-events" data-search="marathi theatre in nashik: kalidas kalamandir guide marathi theatre in nashik: the venues on a ticketing listing, the december 2026 kalidas kalamandir booking change and tips for visitors. seasons &amp; events">
+        <a class="gcard" href="/blog/marathi-theatre-nashik-kalidas-kalamandir/" data-tags="seasons-events" data-search="marathi theatre in nashik: kalidas kalamandir guide marathi theatre in nashik: the venues on a ticketing listing, the december 2026 kalidas kalamandir booking change and tips for visitors. seasons &amp; events">
           <div class="gcard-img">
             <img src="/img/blog/marathi-theatre-nashik-kalidas-kalamandir-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Marathi Theatre in Nashik: Kalidas Kalamandir Guide</h3>
+            <h3><span class="t1">Marathi Theatre in Nashik</span><span class="sr-only">: </span><span class="t2">Kalidas Kalamandir Guide</span></h3>
             <p>Marathi theatre in Nashik: the venues on a ticketing listing, the December 2026 Kalidas Kalamandir booking change and tips for visitors.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1600,11 +1719,11 @@
         <a class="gcard" data-extra href="/blog/marathi-bhasha-gaurav-din-nashik-kusumagraj/" data-tags="seasons-events" data-search="marathi bhasha gaurav din 2027 in nashik: kusumagraj marathi bhasha gaurav din on 27 february 2027: the kusumagraj link, his nashik connection and what visitors should confirm. no 2027 programme is announced. seasons &amp; events">
           <div class="gcard-img">
             <img src="/img/blog/marathi-bhasha-gaurav-din-nashik-kusumagraj-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Marathi Bhasha Gaurav Din 2027 in Nashik: Kusumagraj</h3>
+            <h3><span class="t1">Marathi Bhasha Gaurav Din 2027 in Nashik</span><span class="sr-only">: </span><span class="t2">Kusumagraj</span></h3>
             <p>Marathi Bhasha Gaurav Din on 27 February 2027: the Kusumagraj link, his Nashik connection and what visitors should confirm. No 2027 programme is announced.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1612,11 +1731,11 @@
         <a class="gcard" data-extra href="/blog/bohada-mask-festival-surgana-nashik/" data-tags="seasons-events" data-search="bohada masks of surgana: nashik's ritual theatre bohada masks of surgana: mtdc on the 52 sohang masks, the 2-4 october 2026 festival at pimpalsond and chinchpada, and what to confirm before visiting. seasons &amp; events">
           <div class="gcard-img">
             <img src="/img/blog/bohada-mask-festival-surgana-nashik-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Bohada Masks of Surgana: Nashik's Ritual Theatre</h3>
+            <h3><span class="t1">Bohada Masks of Surgana</span><span class="sr-only">: </span><span class="t2">Nashik's Ritual Theatre</span></h3>
             <p>Bohada masks of Surgana: MTDC on the 52 Sohang masks, the 2-4 October 2026 festival at Pimpalsond and Chinchpada, and what to confirm before visiting.</p>
             <p class="gmeta">5 min read</p>
           </div>
@@ -1624,17 +1743,17 @@
         <a class="gcard" data-extra href="/blog/nashik-dev-deepawali-tripurari-purnima/" data-tags="seasons-events" data-search="dev deepawali in nashik: tripurari purnima at ramkund dev deepawali in nashik: lamps at ramkund, gandhi talav and panchavati temples on 24 november 2026, what tripurari purnima means and safe participation. seasons &amp; events">
           <div class="gcard-img">
             <img src="/img/blog/nashik-dev-deepawali-tripurari-purnima-card.webp"
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="(max-width: 1000px) 46vw, 300px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <h3>Dev Deepawali in Nashik: Tripurari Purnima at Ramkund</h3>
+            <h3><span class="t1">Dev Deepawali in Nashik</span><span class="sr-only">: </span><span class="t2">Tripurari Purnima at Ramkund</span></h3>
             <p>Dev Deepawali in Nashik: lamps at Ramkund, Gandhi Talav and Panchavati temples on 24 November 2026, what Tripurari Purnima means and safe participation.</p>
             <p class="gmeta">6 min read</p>
           </div>
         </a>
         </div>
-        <button class="guide-more" type="button" data-show-all>Show 4 more<span class="sr-only"> in Seasons &amp; Events</span></button>
+        <button class="guide-more" type="button" data-show-all>Show 3 more<span class="sr-only"> in Seasons &amp; Events</span></button>
       </section>
     </div>
     <p class="guide-empty" data-filter-empty hidden>
@@ -1643,11 +1762,12 @@
     </p>
     <section class="guide-next" aria-labelledby="next-h" data-filter-idle>
       <h2 id="next-h">Put your trip together</h2>
-      <p>Pick a one, two or three-day plan for Nashik, or see everything about the Kumbh Mela in one place.</p>
       <div>
         <a class="btn btn-primary" href="/plan-your-trip/">Plan a trip</a>
+        <a class="btn btn-outline" href="/discover-nashik/">Explore places</a>
         <a class="btn btn-outline" href="/kumbh-mela-2027/">Kumbh Mela 2027</a>
       </div>
+      <p>Illustrative images created with AI</p>
     </section>
   </div>
   </div>

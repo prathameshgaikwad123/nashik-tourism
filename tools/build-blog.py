@@ -28,6 +28,7 @@ Usage:  python3 tools/build-blog.py
 """
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -42,14 +43,25 @@ OUT = os.path.join(P.ROOT, "blog", "index.html")
 TITLE = "Nashik Travel Guides &amp; Kumbh Mela 2027 Articles"
 META = "Browse Nashik guides to temples, caves, vineyards and Kumbh Mela 2027. Compare routes, places to stay, travel costs and seasons."
 
-# How many cards a section shows before "Show N more". Kumbh shows two desktop rows, so the paid cards in slots 5-7 stay in view.
-FIRST = {"Kumbh Mela": 8}
-FIRST_DEFAULT = 4
+# Each topic has its own look (see CSS): category -> (layout, cards shown before "Show N more"). The counts fill that layout's grid.
+#   wall     one large painting and a wall of smaller ones     rows    a large painting beside a list
+#   posters  tall pictures on forest green                     thali   round plates on turmeric
+#   arches   pictures framed as wada doorways                  small   short sections that share a row
+# Kumbh shows nine, so the paid cards in slots 5-7 are never folded.
+LOOK = {"Kumbh Mela": ("wall", 9), "Travel Tips": ("rows", 6), "Travel Guide": ("wall is-mirror", 5), "Nature & Adventure": ("posters", 4),
+        "Food & Culture": ("thali", 6), "History & Heritage": ("arches", 5), "Seasons & Events": ("wall", 5)}
+LOOK_DEFAULT = ("small", 4)
+
+# The arches at the top, and the short names in the topic bar.
+SHORT = {"Kumbh Mela": "Kumbh 2027", "Travel Tips": "Getting there", "Hotels": "Where to stay", "International Travel": "From abroad",
+         "Travel Guide": "Where to go", "Planning": "Planning", "Nashik Guides": "Places", "Nature & Adventure": "Treks & nature",
+         "Food & Culture": "Food", "History & Heritage": "Heritage", "Seasons & Events": "Festivals"}
+ARCHES = ["Kumbh Mela", "Travel Tips", "Hotels", "Travel Guide", "Nature & Adventure", "Food & Culture", "History & Heritage", "Seasons & Events"]
 
 # Reading order of the sections on this page: the trip first (dates, getting there, a bed), then what to see. Every category in posts.py is listed
 # (a test checks it). Short sections sit next to each other so they share a row instead of leaving a mostly empty one.
-SECTION_ORDER = ["Kumbh Mela", "Travel Tips", "Hotels", "International Travel", "Travel Guide", "Planning", "Nashik Guides",
-                 "Nature & Adventure", "Food & Culture", "History & Heritage", "Seasons & Events"]
+SECTION_ORDER = ["Kumbh Mela", "Travel Tips", "Hotels", "International Travel", "Nature & Adventure", "Travel Guide", "Food & Culture",
+                 "Planning", "Nashik Guides", "History & Heritage", "Seasons & Events"]
 
 # The guides most visitors need lead their section; the rest follow newest first. By date alone, the Kumbh section opened on flag ceremonies and hid
 # the e-pass guide (second by clicks in GSC-HANDOFF.md) near the end.
@@ -83,139 +95,222 @@ QUESTIONS_SHOWN = 6
 # "#main#main" outranks the shared hero and card rules in style.css, which are scoped through html:has(...).
 CSS = """
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-    #main#main .blog-hero { padding-bottom:var(--s-8); }
-
-    /* Search + topics. Sticky: it is a sibling of the results, not their wrapper, so it stays while they scroll. */
-    .guide-bar { background:var(--cream); border-bottom:1px solid var(--guide-line); position:sticky; top:var(--stick-top); transition:top .35s ease; z-index:var(--z-sticky); }
-    .guide-bar-inner { max-width:1160px; width:88%; margin:0 auto; padding:var(--s-3) 0; display:flex; align-items:center; gap:var(--s-5); }
-    .guide-search { position:relative; flex:0 0 220px; }
-    .guide-search input { width:100%; min-height:var(--tap); padding:0 var(--s-4) 0 2.4rem; border:1.5px solid var(--border-strong); border-radius:var(--r-pill); background:var(--white); font-family:var(--font-display); color:var(--ink); }
-    .guide-search input:focus { border-color:var(--primary); }
-    .guide-search svg { position:absolute; left:0.9rem; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--muted); }
-    .guide-bar .chips { flex:1 1 0; min-width:0; flex-wrap:wrap; gap:6px; overflow:visible; }
-    .guide-bar .chip { display:inline-flex; align-items:center; gap:0.3rem; white-space:nowrap; min-height:36px; padding:0 12px; font-size:14px; }
-    .guide-bar .chip .n { font-size:13px; opacity:1; font-weight:500; }
-
-    .guides { max-width:1160px; width:88%; margin:0 auto; padding:var(--s-8) 0 var(--s-16); scroll-margin-top:calc(var(--nav-top) + 102px); }
-    .guide-status { font-weight:600; color:var(--ink); margin-bottom:var(--s-5); }
-    [data-filter-group]:not([data-filter-active="search"]) .guide-status { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); }
-
-    #main .guides section { padding:0; }
-    #main .guides .guide-next { padding-top:var(--s-8); }
-
-    /* Start here: the snan dates beside the questions people arrive with */
-    .start { display:grid; grid-template-columns:1fr 1fr; gap:var(--s-6); margin-bottom:var(--s-12); }
-    [data-filter-active] .start { grid-template-columns:1fr; margin-bottom:var(--s-8); }
-    .start h2 { font-family:var(--font-display); font-size:22px; font-weight:600; letter-spacing:var(--ls-heading); color:var(--title); margin-bottom:var(--s-3); }
-    .feature-band { display:flex; flex-direction:column; }
-    .feature { display:flex; flex-direction:column; flex:1; background:var(--white); border:1px solid; overflow:hidden; color:inherit; text-decoration:none; }
-    .feature-img { flex:1 1 200px; min-height:200px; position:relative; background:var(--light); overflow:hidden; }
-    .feature-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    .feature-body { padding:var(--s-5); }
-    .feature-body h3 { font-family:var(--font-display); font-size:21px; font-weight:600; line-height:1.28; letter-spacing:-.02em; color:var(--ink); margin:0 0 var(--s-2); }
-    .feature-body p:not(.gmeta) { color:var(--muted-strong); font-size:16px; line-height:1.5; }
-    [data-filter-active] .feature { flex-direction:row; }
-    [data-filter-active] .feature-img { flex:0 0 250px; min-height:150px; }
-    .asks { display:flex; flex-direction:column; }
-    .asks ul { flex:1; display:grid; grid-auto-rows:1fr; list-style:none; margin:0; padding:0; border-top:1px solid var(--guide-line); }
-    .asks li { display:grid; border-bottom:1px solid var(--guide-line); }
-    .asks a { display:flex; align-items:center; justify-content:space-between; gap:var(--s-4); min-height:58px; padding:var(--s-2) 0; color:var(--ink); font-weight:600; font-size:17px; line-height:1.35; text-decoration:none; }
-    .asks a:hover { color:var(--primary); text-decoration:underline; text-underline-offset:4px; }
-    .asks a span { color:var(--saffron-deep); flex:none; }
-
-    /* Sections. Short ones share a row; subgrid keeps their headings and cards level. */
-    .guide-groups { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--s-5); }
-    .guide-group { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr); align-content:start; margin-bottom:var(--s-12); scroll-margin-top:calc(var(--nav-top) + 120px); }
-    .guide-group[data-n="1"] { grid-column:span 1; }
-    .guide-group[data-n="2"] { grid-column:span 2; }
-    .guide-group[data-n="3"] { grid-column:span 3; }
-    .guide-group:is([data-n="1"],[data-n="2"],[data-n="3"]) { grid-row:span 3; grid-template-rows:subgrid; }
-    [data-filter-active] .guide-group { grid-column:1 / -1; grid-row:auto; grid-template-rows:none; margin-bottom:var(--s-8); }
-    #main#main .guide-group > h2 { font-family:var(--font-display); font-size:24px; font-weight:600; line-height:1.25; letter-spacing:var(--ls-heading); border:0; margin:0; padding:0; }
-    .guide-group > .gg-sub { color:var(--muted-strong); font-size:16px; line-height:1.45; margin:var(--s-1) 0 var(--s-4); }
-    .guide-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-5); }
-    .guide-group[data-n="1"] .guide-grid { grid-template-columns:minmax(0,1fr); }
-    .guide-group[data-n="2"] .guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .guide-group[data-n="3"] .guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    [data-filter-active] .guide-group .guide-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
-
-    .gcard { display:flex; flex-direction:column; background:var(--white); border:1px solid; overflow:hidden; color:inherit; text-decoration:none; transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
-    .gcard-img { position:relative; background:var(--light); overflow:hidden; }
-    .gcard-img img { display:block; width:100%; height:150px; object-fit:cover; }
-    .gcard-body { padding:var(--s-4); display:flex; flex-direction:column; flex:1 1 auto; }
-    #main#main .gcard-body h3 { font-family:var(--font-display); font-size:17px; font-weight:600; line-height:1.32; letter-spacing:-.01em; color:var(--ink); margin:0; }
-    .gcard-body > p:not(.gmeta) { margin-top:var(--s-2); color:var(--muted-strong); font-size:15px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-    .gmeta { order:9; margin-top:auto; padding-top:var(--s-3); font-family:var(--font-display); font-size:14px; font-weight:500; color:var(--muted-strong); }
-    .feature .gmeta { padding-top:var(--s-3); }
-    .rlink { color:var(--primary); font-weight:600; }
-    @media(hover:hover){
-      .gcard:hover, .feature:hover { transform:translateY(-3px); box-shadow:var(--sh-3); }
-      .gcard:hover h3, .feature:hover h3 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+    #main {
+      --plum:#341336; --forest:#12382C; --turmeric:#FFC65C; --paper:#FFFCF6; --shade:36,11,38;
+      --side:max(6vw, (100% - 1240px) / 2);
+      /* the cusped arch of a Nashik wada doorway */
+      --arch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath d='M0 150V50C0 43 3 38 9 36 7 26 13 18 23 18 25 9 33 4 41 6 45 5 48 3 50 0 52 3 55 5 59 6 67 4 75 9 77 18 87 18 93 26 91 36 97 38 100 43 100 50V150Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     }
-    @media(prefers-reduced-motion:reduce){ .gcard:hover, .feature:hover { transform:none; } }
-    .gcard-spons { border:2px solid #E8731A !important; background:#FFF6DA; }
-    .gcard-spons .gcard-body h3 { color:#3b2a00; }
+
+    /* ---- Opening: a colonnade of topics on plum ---- */
+    #main#main .blog-hero { background:var(--plum); color:#fff; padding:calc(var(--nav-h) + 30px) var(--side) 0; overflow:hidden; }
+    #main#main .blog-hero > * { width:auto; max-width:none; }
+    .blog-hero .breadcrumb, .blog-hero .breadcrumb a { color:rgba(255,255,255,.82); }
+    .hero-top { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(32px,6vw,96px); align-items:end; margin:18px 0 44px; }
+    #main#main .blog-hero h1 { color:var(--ivory); font-size:clamp(56px,7.4vw,108px); font-weight:600; line-height:.92; letter-spacing:-.055em; margin:0; text-wrap:balance; }
+    #main#main .blog-hero .lede { color:rgba(255,255,255,.88); font-size:18px; line-height:1.5; margin:0 0 20px; max-width:46ch; text-wrap:pretty; }
+    .guide-search { position:relative; display:block; }
+    #main#main .guide-search input { width:100%; height:60px; padding:0 22px 0 56px; border:0; border-radius:var(--r-pill); background:#fff; color:var(--ink); font-family:var(--font-display); font-size:18px; scroll-margin-top:calc(var(--nav-top) + 120px); }
+    .guide-search input::placeholder { color:#6B5A66; opacity:1; }
+    #main#main .guide-search input:focus-visible { outline:3px solid var(--turmeric); outline-offset:3px; }
+    .guide-search svg { position:absolute; left:22px; top:20px; color:var(--primary); pointer-events:none; }
+    .arches ul { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:14px; list-style:none; margin:0; padding:0; }
+    .arches a { position:relative; display:block; color:#fff; text-decoration:none; }
+    .arch { display:block; height:clamp(210px,19vw,270px); padding:3px 3px 0; background:var(--turmeric); -webkit-mask:var(--arch); mask:var(--arch); }
+    .arch img { display:block; width:100%; height:100%; object-fit:cover; -webkit-mask:var(--arch); mask:var(--arch); transition:transform .6s var(--ease); }
+    .arch-name { position:absolute; inset:auto 3px 0; padding:56px 6px 14px; text-align:center; font-size:16px; font-weight:600; line-height:1.2; background:linear-gradient(transparent,rgba(38,12,40,.93) 62%); }
+    .arches a:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+    #main:has([data-filter-active="search"]) .arches { display:none; }
+    @media(prefers-reduced-motion:no-preference){
+      .arches li { animation:arch-up .7s cubic-bezier(.2,.8,.2,1) backwards; }
+      .arches li:nth-child(2){animation-delay:.05s} .arches li:nth-child(3){animation-delay:.1s} .arches li:nth-child(4){animation-delay:.15s}
+      .arches li:nth-child(5){animation-delay:.2s} .arches li:nth-child(6){animation-delay:.25s} .arches li:nth-child(7){animation-delay:.3s} .arches li:nth-child(8){animation-delay:.35s}
+      @keyframes arch-up { from { transform:translateY(70px); } }
+    }
+
+    /* ---- Topic bar ---- */
+    .guide-bar { position:sticky; top:var(--stick-top); transition:top .35s ease; z-index:var(--z-sticky); background:var(--paper); border-bottom:1px solid var(--guide-line); }
+    .guide-bar-inner { padding:0 var(--side); display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .guide-bar .chips { display:flex; gap:clamp(14px,1.25vw,19px); min-width:0; overflow-x:auto; }
+    .guide-bar .chip { flex:none; min-height:58px; padding:0; border:0; border-radius:0; background:none; color:var(--muted-strong); font-size:16px; font-weight:500; white-space:nowrap; box-shadow:inset 0 0 0 transparent; }
+    .guide-bar .chip:hover { color:var(--primary); }
+    .guide-bar .chip[aria-pressed="true"] { background:none; color:var(--primary); font-weight:600; box-shadow:inset 0 -3px 0 var(--saffron); }
+    .guide-bar .chip:focus-visible { outline-offset:-3px; }
+    #main#main .guide-jumps { margin:0; flex:none; }
+    #main#main .guide-jumps a { min-height:44px; padding:0 16px; gap:8px; font-size:15px; border-radius:var(--r-pill); }
+
+    /* ---- Start: the bathing dates, and what people ask ---- */
+    .guides { scroll-margin-top:calc(var(--nav-top) + 58px); }
+    #main .guides section { padding:0; }
+    .guide-status { padding:36px var(--side) 0; font-size:24px; font-weight:600; letter-spacing:-.02em; color:var(--title); }
+    [data-filter-group]:not([data-filter-active="search"]) .guide-status { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); }
+    .start { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(28px,4.5vw,64px); padding:56px var(--side) 72px; }
+    .start h2 { font-family:var(--font-display); font-size:clamp(24px,2.2vw,30px); font-weight:600; line-height:1.15; letter-spacing:-.03em; color:var(--title); margin:0 0 16px; }
+    .feature-band { display:flex; flex-direction:column; }
+    #main#main .feature { position:relative; flex:1; display:flex; align-items:flex-end; min-height:520px; border:0; border-radius:26px; overflow:hidden; background:rgb(var(--shade)); color:#fff; text-decoration:none; }
+    .feature-img img { position:absolute; inset:0; width:100%; height:72%; object-fit:cover; transition:transform .8s var(--ease); }
+    .feature-body { position:relative; width:100%; padding:110px clamp(20px,2.6vw,36px) clamp(20px,2.4vw,32px); background:linear-gradient(transparent,rgba(var(--shade),.82) 100px,rgb(var(--shade)) 48%); }
+    .feature h3 { margin:0; }
+    #main#main .feature h3 { font-size:clamp(28px,3.3vw,46px); font-weight:600; line-height:1.1; letter-spacing:-.04em; color:#fff; }
+    .feature h3 .t2 { font-size:.52em; letter-spacing:-.02em; color:var(--turmeric); margin-top:.5em; }
+    .feature-body p { color:rgba(255,255,255,.9); font-size:17px; line-height:1.5; margin:12px 0 0; max-width:56ch; }
+    .feature-body .rlink { color:#fff; font-weight:600; font-size:inherit; margin:0; text-decoration:underline; text-underline-offset:5px; text-decoration-color:var(--turmeric); text-decoration-thickness:2px; }
+    .asks { display:flex; flex-direction:column; }
+    .asks ul { flex:1; display:grid; grid-auto-rows:1fr; list-style:none; margin:0; padding:0; }
+    .asks li { display:grid; border-top:1px solid var(--guide-line); }
+    .asks a { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; padding:8px 0; color:var(--ink); font-size:clamp(18px,1.55vw,21px); font-weight:500; line-height:1.25; letter-spacing:-.015em; text-decoration:none; transition:padding .25s var(--ease),color .2s; }
+    .asks a span { flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--ivory); color:var(--saffron-deep); transition:background .2s,color .2s; }
+    @media(hover:hover){ .asks a:hover { padding-left:10px; color:var(--primary); } .asks a:hover span { background:var(--primary); color:#fff; } }
+
+    /* ---- Cards: a picture and words, no box ---- */
+    .gcard { position:relative; display:flex; flex-direction:column; min-width:0; color:inherit; text-decoration:none; }
+    .gcard-img { position:relative; overflow:hidden; border-radius:18px; background:var(--stone); }
+    .gcard-img img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; transition:transform .8s var(--ease); }
+    .gcard-body { display:flex; flex-direction:column; padding:14px 2px 0; }
+    #main#main .gcard h3 { font-family:var(--font-display); font-size:21px; font-weight:600; line-height:1.14; letter-spacing:-.025em; color:var(--title); margin:0; }
+    :is(.gcard,.feature) h3 > span:not(.sr-only,.nb) { display:block; } .nb { white-space:nowrap; }
+    .gcard h3 .t2 { font-size:16px; font-weight:500; line-height:1.32; letter-spacing:-.01em; color:var(--muted-strong); margin-top:5px; }
+    .gcard h3 .t-over { margin:0 0 5px; }
+    .gcard-body > p:not(.gmeta) { display:none; }
+    .gmeta { margin:8px 0 0; font-family:var(--font-display); font-size:14.5px; font-weight:500; color:var(--muted-strong); }
+    @media(hover:hover) and (prefers-reduced-motion:no-preference){ :is(.gcard,.feature,.arches a):hover img { transform:scale(1.05); } }
+    @media(hover:hover){ .gcard:hover .t1 { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; } }
+    #main#main .gcard-spons { border:2px solid #E8731A; border-radius:18px; background:#FFF6DA; overflow:hidden; }
+    .gcard-spons .gcard-img { border-radius:0; }
     .gcard-spons .gcard-img img { object-position:50% 12%; }
+    .gcard-spons .gcard-body { padding:12px 14px 16px; }
+    #main#main .gcard-spons h3 { color:#3b2a00; font-size:17px; line-height:1.28; letter-spacing:-.01em; }
     .spons-badge { position:absolute; z-index:1; bottom:8px; left:8px; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+
+    /* ---- Sections ---- */
+    .guide-groups { display:grid; column-gap:24px; grid-template-columns:minmax(calc(6vw - 24px),1fr) repeat(4,minmax(0,292px)) minmax(calc(6vw - 24px),1fr); }
+    #main .guide-groups .guide-group { grid-column:1 / -1; min-width:0; padding:60px var(--side); scroll-margin-top:calc(var(--nav-top) + 56px); }
+    .gg-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 40px; margin-bottom:28px; }
+    #main#main .gg-head h2 { font-family:var(--font-display); font-size:clamp(34px,4.1vw,58px); font-weight:600; line-height:1; letter-spacing:-.045em; color:var(--title); border:0; margin:0; padding:0; }
+    .gg-sub { color:var(--muted-strong); font-size:17px; line-height:1.45; margin:0; max-width:44ch; }
+    .guide-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px 24px; }
+
+    /* short sections share a row */
+    #main .guide-groups .is-small { padding:8px 0 64px; display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0; }
+    #main .guide-groups .is-small[data-n="3"] { grid-column:2 / span 3; } #main .guide-groups .is-small[data-n="2"] { grid-column:2 / span 2; }
+    #main .guide-groups .is-small[data-n="1"] { grid-column:span 1 / 6; } #main .guide-groups .is-small[data-n="2"] + .is-small[data-n="1"] { grid-column:span 2 / 6; }
+    .is-small .gg-head { flex-direction:column; justify-content:flex-start; flex-wrap:nowrap; margin-bottom:20px; }
+    #main#main .is-small .gg-head h2 { font-size:clamp(25px,2.2vw,30px); letter-spacing:-.035em; }
+    .is-small .gg-sub { font-size:16px; }
+    .is-small[data-n="3"] .guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .is-small[data-n="2"] .guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .is-small[data-n="1"] .guide-grid { grid-template-columns:minmax(0,1fr); }
+    .is-small[data-n="2"] + .is-small[data-n="1"] .gcard-img img { aspect-ratio:584/190; }
+    #main .guide-groups #planning, #main .guide-groups #nashik-guides { padding-top:72px; }
+
+    [data-filter-group]:not([data-filter-active="search"]) {
+      /* pictures with the title on them */
+      & :is(.is-wall .gcard, .is-posters .gcard, .is-rows .is-lead):not(.gcard-spons) { justify-content:flex-end; border-radius:18px; overflow:hidden; background:rgb(var(--shade)); color:#fff;
+        & .gcard-img { position:absolute; inset:0 0 18%; border-radius:0; }   /* the picture ends behind the words, so its subject sits above them */
+        & .gcard-img img { height:100%; aspect-ratio:auto; }
+        & .gcard-body { position:relative; padding:64px 18px 18px; background:linear-gradient(transparent,rgba(var(--shade),.8) 56px,rgb(var(--shade)) 66%); }
+        & .gmeta { color:rgba(255,255,255,.86); margin-top:7px; }
+        & .t2 { color:rgba(255,255,255,.92); }
+      }
+      & :is(.is-wall, .is-posters, .is-rows) .gcard:not(.gcard-spons):is(.is-lead, .is-wall *, .is-posters *) h3 { color:#fff !important; }
+      & .is-lead.is-lead { border-radius:26px;
+        & .gcard-body { padding:clamp(84px,7vw,100px) clamp(20px,2.3vw,32px) clamp(20px,2.2vw,30px) !important; background:linear-gradient(transparent,rgba(var(--shade),.82) 92px,rgb(var(--shade)) 46%); }
+        & .gcard-img { inset:0 0 30%; }
+        & h3 { font-size:clamp(30px,3.3vw,46px) !important; line-height:1.1 !important; letter-spacing:-.045em !important; }
+        & h3 .t2 { font-size:.52em; letter-spacing:-.015em; margin-top:.35em; color:var(--turmeric) !important; }
+        & .t-over { margin:0 0 .5em; }
+        & .gcard-body > p:not(.gmeta) { display:block; margin:12px 0 0; font-size:17px; line-height:1.45; color:rgba(255,255,255,.9); max-width:48ch; }
+      }
+
+      & .is-wall .guide-grid { gap:20px; grid-auto-rows:minmax(270px,auto); }
+      & .is-wall .is-lead { grid-column:span 2; grid-row:span 2; }
+      & .is-mirror .is-lead { grid-column:3 / span 2; grid-row:1 / span 2; }
+      & .is-wall .gcard-spons .gcard-img { flex:1 1 130px; min-height:130px; }
+      & .is-wall .gcard-spons .gcard-img img { position:absolute; inset:0; height:100%; aspect-ratio:auto; }
+
+      & .is-rows .guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 48px; }
+      & .is-rows .is-lead { grid-row:span 5; min-height:560px; }
+      & .is-rows .gcard:not(.is-lead) { flex-direction:row; align-items:center; gap:20px; padding:12px 0; border-radius:0 !important; border-top:1px solid var(--guide-line);
+        & .gcard-img { flex:0 0 124px; border-radius:14px; } & .gcard-img img { aspect-ratio:auto; height:88px; } & .gcard-body { padding:0; } & .gmeta { margin-top:4px; } }
+
+      & .is-posters { background:var(--forest);
+        & .gg-head h2 { color:#fff !important; } & .gg-sub { color:rgba(255,255,255,.86); }
+        --shade:9,38,28; & .gcard { min-height:430px; } & .gcard .gcard-img { inset:0; }
+        & h3 { font-size:25px !important; line-height:1.12 !important; } }
+
+      & .is-thali { background:var(--turmeric);
+        & .guide-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 20px; }
+        & .gcard { text-align:center; } & .gcard-body { padding:16px 0 0; }
+        & .gcard-img { border-radius:50%; box-shadow:0 0 0 5px var(--turmeric),0 0 0 7px var(--plum),0 18px 30px -8px rgba(80,38,0,.45); margin:7px; } & .gcard-img img { aspect-ratio:1; }
+        & .gg-sub, & .gcard h3 .t2, & .gmeta { color:#4F2A3B; } & h3 { font-size:19px !important; } }
+
+      & .is-arches { background:var(--stone);
+        & .guide-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+        & .gcard-img { border-radius:0; padding:4px 4px 0; background:var(--saffron-deep); -webkit-mask:var(--arch); mask:var(--arch); } & .gcard-img img { aspect-ratio:2/2.8; -webkit-mask:var(--arch); mask:var(--arch); }
+        & .gcard-body { padding-top:16px; } }
+    }
+    #main .guide-groups #seasons-events, #main .guide-groups #travel-guide { padding-block:80px; }
+
+    /* Search: one plain list, whatever section a guide comes from */
+    [data-filter-active="search"] { & :is(.guide-group,.guide-grid) { display:contents !important; } & :is(.gg-head,.guide-more) { display:none !important; }
+      & .guide-groups { padding:24px var(--side) 72px; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px 24px; } }
+    [data-filter-active] { & .start { grid-template-columns:minmax(0,1fr); padding-bottom:0; } & .feature { min-height:300px !important; } & .feature-body > p:not(.gmeta) { display:none; }
+      & .is-small.is-small.is-small { grid-column:1 / -1 !important; display:block; padding:56px var(--side) !important; } & .is-small .guide-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; } & .is-small .gcard-img img { aspect-ratio:3/2 !important; } }
 
     /* Folded cards are always in the HTML. They fold only when scripts run, and never while filtering or when a link lands on the section. */
     .guide-more { display:none; }
-    .js [data-filter-group]:not([data-filter-active]) .guide-group:not(.is-open):not(:target) .gcard[data-extra] { display:none; }
-    .js [data-filter-group]:not([data-filter-active]) .guide-group:not(.is-open):not(:target) .guide-more {
-      display:inline-flex; align-items:center; justify-content:center; justify-self:start; min-height:var(--tap); margin-top:var(--s-4); padding:0 var(--s-5);
-      border:1.5px solid var(--border-strong); border-radius:14px; background:var(--white); color:var(--primary); font-family:var(--font-display); font-size:16px; font-weight:600; cursor:pointer; }
-    .guide-more:hover { border-color:var(--primary) !important; }
+    .js [data-filter-group]:not([data-filter-active]) .guide-group:not(.is-open):not(:target) { & .gcard[data-extra] { display:none; }
+      & .guide-more { display:flex; align-items:center; min-height:52px; margin:36px auto 0; padding:0 28px; border:0; border-radius:var(--r-pill); background:var(--primary); color:#fff; font-family:var(--font-display); font-size:17px; font-weight:600; cursor:pointer; }
+      & .guide-more:hover { background:var(--primary-light); }
+      &.is-posters .guide-more { background:#fff; color:var(--forest); } &.is-posters .guide-more:hover { background:var(--turmeric); } }
 
-    /* Search results are one list: a heading for every single hit would push the next one off the screen. */
-    [data-filter-active="search"] :is(.guide-group, .guide-group .guide-grid) { display:contents; }
-    #main#main [data-filter-active="search"] .guide-group > :is(h2,.gg-sub) { display:none; }
-    [data-filter-active="search"] .guide-groups { row-gap:var(--s-5); margin-bottom:var(--s-8); }
+    .guide-empty { padding:0 var(--side) 80px; font-size:18px; color:var(--muted-strong); }
+    .guide-empty strong { display:block; color:var(--ink); margin-bottom:6px; } .guide-empty a { color:var(--primary); text-decoration:underline; }
+    #main .guides .guide-next { background:var(--ivory); padding:64px var(--side) 56px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px 40px; }
+    .guide-next h2 { font-family:var(--font-display); font-size:clamp(28px,3.2vw,44px); font-weight:600; line-height:1.05; letter-spacing:-.04em; color:var(--title); margin:0; }
+    .guide-next div { display:flex; flex-wrap:wrap; gap:12px; } .guide-next p { flex:1 0 100%; margin:0; font-size:14.5px; color:var(--muted-strong); }
 
-    .guide-empty { padding:var(--s-10) 0; color:var(--muted-strong); }
-    .guide-empty strong { display:block; color:var(--ink); margin-bottom:var(--s-2); }
-    .guide-empty a { color:var(--primary); text-decoration:underline; }
-    .guide-next { border-top:1px solid var(--guide-line); }
-    .guide-next h2 { font-family:var(--font-display); font-size:24px; font-weight:600; color:var(--title); letter-spacing:var(--ls-heading); }
-    .guide-next p { margin:var(--s-2) 0 var(--s-5); color:var(--muted-strong); max-width:60ch; }
-    .guide-next div { display:flex; flex-wrap:wrap; gap:var(--s-3); }
-
-    @media(max-width:1340px){
-      .guide-bar-inner { flex-direction:column; align-items:stretch; gap:var(--s-2); padding:var(--s-3) 0 var(--s-2); }
-      .guide-search { flex:none; }
-      /* the search row scrolls away, the topic row stays */
-      .guide-bar { top:calc(var(--stick-top) - var(--tap) - var(--s-3)); }
-      .guide-bar .chips { flex:none; flex-wrap:nowrap; overflow-x:auto; padding-right:32px; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent); }
-      .guide-bar .chip { flex:none; min-height:var(--tap); font-size:15px; }
-      .guides { scroll-margin-top:calc(var(--nav-top) + 60px); }
-      .guide-group { scroll-margin-top:calc(var(--nav-top) + 76px); }
+    @media(max-width:1400px){
+      .guide-bar .chips { scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); padding-right:36px; }
     }
     @media(max-width:1000px){
-      .guide-group.guide-group { grid-column:1 / -1; grid-row:auto; grid-template-rows:none; }
-      #main .guide-group .guide-grid, [data-filter-active="search"] .guide-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .hero-top { grid-template-columns:minmax(0,1fr); gap:18px; margin:12px 0 28px; }
+      #main#main .blog-hero .arches { margin-inline:calc(var(--side-px) * -1); }
+      .arches ul { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; padding-inline:var(--side-px); scroll-padding-inline:var(--side-px); scroll-snap-type:x proximity; }
+      .arches li { flex:0 0 122px; scroll-snap-align:start; } .arch { height:186px; } .arch-name { font-size:15px; padding-bottom:12px; }
+      #main { --side-px:6vw; }
+      .start { grid-template-columns:minmax(0,1fr); padding-block:36px 44px; gap:40px; }
+      #main#main .feature { min-height:470px; border-radius:22px; }
+      #main .guide-groups .guide-group, #main .guide-groups #seasons-events, #main .guide-groups #travel-guide { padding-block:48px; }
+      .gg-head { margin-bottom:22px; }
+      #main .guide-groups .is-small.is-small { grid-column:1 / -1 !important; display:block; padding:44px var(--side) 0 !important; } #main .guide-groups #international-travel, #main .guide-groups #nashik-guides { padding-bottom:48px !important; }
+      [data-filter-group] .guide-group .guide-grid.guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:24px 14px; }
+      [data-filter-group] .is-wall.is-wall .guide-grid.guide-grid { gap:12px; grid-auto-rows:minmax(226px,auto); }
+      [data-filter-group] .is-wall .is-lead.is-lead { grid-column:span 2; grid-row:auto; min-height:440px; }
+      .is-small[data-n="1"] .gcard, .is-small[data-n="3"] .gcard:first-child { grid-column:span 2; } .is-small[data-n="1"] .gcard-img.gcard-img img { aspect-ratio:3/2; }
+      [data-filter-group] .is-rows .guide-grid.guide-grid.guide-grid { grid-template-columns:minmax(0,1fr) !important; gap:0; }
+      [data-filter-group] .is-rows .is-lead.is-lead { grid-row:auto; min-height:440px; margin-bottom:12px; }
+      [data-filter-group] .is-thali .guide-grid.guide-grid { gap:28px 12px; }
+      [data-filter-active="search"] .guide-groups { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; }
+      /* swipe rails: only while folded, so "Show more" opens a plain grid */
+      .js [data-filter-group]:not([data-filter-active]) :is(.is-posters,.is-arches):not(.is-open):not(:target) .guide-grid.guide-grid { display:flex; gap:12px; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; margin-inline:-6vw; padding-inline:6vw; scroll-padding-inline:6vw;
+        & .gcard { flex:0 0 min(68vw,300px); scroll-snap-align:start; } }
+      .js [data-filter-group]:not([data-filter-active]) .is-arches:not(.is-open):not(:target) .guide-grid.guide-grid .gcard { flex-basis:min(52vw,230px); }
+      .guides { scroll-margin-top:calc(var(--nav-top) + 52px); }
     }
-    @media(max-width:760px){
-      .guide-bar-inner, .guides { width:calc(100% - 36px); }
-      #main#main .blog-hero { padding-bottom:128px; }
-      .guide-jumps a[href="#guide-query"] { display:none !important; }   /* the search field is directly below */
-      .guides { padding:var(--s-6) 0 var(--s-10); }
-      .start { grid-template-columns:minmax(0,1fr); gap:var(--s-8); margin-bottom:var(--s-10); }
-      .guide-group { margin-bottom:var(--s-10); }
-    }
+    @media(min-width:641px) and (max-width:1000px){ [data-filter-group] .is-thali .guide-grid.guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; } }
     @media(max-width:640px){
-      /* Rows, not tiles: the whole title fits beside the picture in the height a clipped tile used */
-      #main .guide-group .guide-grid, [data-filter-active="search"] .guide-groups { grid-template-columns:minmax(0,1fr); gap:var(--s-3); }
-      .gcard { flex-direction:row; min-height:104px; }
-      .gcard-img { flex:0 0 116px; }
-      .gcard-img img { position:absolute; inset:0; height:100%; }
-      .gcard-body { padding:var(--s-3) var(--s-4) var(--s-3) var(--s-3); justify-content:center; min-width:0; }
-      .gcard-body > p:not(.gmeta) { display:none; }
-      .gmeta { margin-top:0; padding-top:var(--s-1); }
-      .spons-badge { bottom:6px; left:6px; font-size:11.5px; letter-spacing:.04em; padding:.15rem .5rem; }
-      .feature-img { flex:none; min-height:0; height:170px; }
-      [data-filter-active] .feature-img { flex:0 0 116px; min-height:0; height:auto; }
-      [data-filter-active] .feature-body { padding:var(--s-3); }
-      [data-filter-active] .feature-body h3 { font-size:17px; }
-      [data-filter-active] .feature-body p:not(.gmeta) { display:none; }
+      #main#main .blog-hero { padding-top:calc(var(--nav-h) + 16px); }
+      #main#main .blog-hero h1 { font-size:clamp(46px,14.2vw,64px); }
+      #main#main .blog-hero .lede { font-size:16.5px; line-height:1.45; margin-bottom:16px; }
+      #main#main .guide-search input { height:54px; font-size:17px; padding-left:50px; } .guide-search svg { left:19px; top:17px; }
+      .guide-bar .chip { min-height:52px; }
+      .asks a { font-size:17px; min-height:58px; }
+      #main#main .guide-jumps a { width:44px; padding:0; justify-content:center; } .guide-jumps a > span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+      #main#main .gcard h3 { font-size:19px; } .gcard h3 .t2 { font-size:15px; }
+      [data-filter-group]:not([data-filter-active="search"]) .is-wall .gcard:not(.is-lead):not(.gcard-spons) .gcard-body { padding:52px 13px 13px; }
+      #main#main .gcard-spons h3 { font-size:16px; } .gcard-spons .gcard-body { padding:10px 12px 12px !important; }
+      .spons-badge { bottom:6px; left:6px; font-size:12px; letter-spacing:.05em; }
+      [data-filter-group] .is-posters .gcard { min-height:380px !important; }
+      .guide-next div, .guide-next .btn { width:100%; }
     }"""
 
 
@@ -226,20 +321,40 @@ def _img(url, crop, w):
     return 'src="%s"' % one + (' srcset="%s %dw, %s %dw"' % (one, w, two, 2 * w) if two != one else "")
 
 
+def _title(post):
+    """The card title in two sizes: "Harihar Fort Trek" large, "Closure, Steps and Safety" small. The words are the post's own title, unchanged. Where the
+    first half is only "Nashik Kumbh Mela 2027" it is the small part, or every Kumbh card would open with the same words."""
+    title = P.short_title(post).replace("E-Pass", '<span class="nb">E-Pass</span>')
+    m = re.match(r"(.+?)(: | \u2013 | \u2014 )(.+)$", title)
+    if not m:
+        return '<span class="t1">%s</span>' % title
+    head, sep, tail = m.groups()
+    big, small = ("t2 t-over", "t1") if head == "Nashik Kumbh Mela 2027" else ("t1", "t2")
+    return '<span class="%s">%s</span><span class="sr-only">%s</span><span class="%s">%s</span>' % (big, head, sep, small, tail)
+
+
+def _lead_img(post):
+    """The large painting of a section: the 1600px version when the site has one."""
+    hero = post["image"].replace("-card.webp", "-hero.webp")
+    if hero != post["image"] and os.path.isfile(os.path.join(P.ROOT, hero.lstrip("/"))):
+        return 'src="%s" srcset="%s 960w, %s 1600w"' % (post["image"], post["image"], hero)
+    return _img(post["image"], "ar_3:2", 800)
+
+
 def _read(slug):
     mins = P.reading_time(slug)
     return "%d min read" % mins if mins else ""
 
 
-def card(post):
+def card(post, lead=False):
     slug = post["slug"]
     read = _read(slug)
     # alt="" is deliberate: the card's own heading already names the article, so
     # a descriptive alt would simply be announced twice.
-    return """        <a class="gcard" href="/blog/%s/" data-tags="%s" data-search="%s">
+    return """        <a class="gcard%s" href="/blog/%s/" data-tags="%s" data-search="%s">
           <div class="gcard-img">
             <img %s
-                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
+                 sizes="%s"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
@@ -247,9 +362,10 @@ def card(post):
             <p>%s</p>%s
           </div>
         </a>""" % (
-        slug, P.CATEGORIES.get(post.get("category", ""), ("", "", "", ""))[1],
+        " is-lead" if lead else "", slug, P.CATEGORIES.get(post.get("category", ""), ("", "", "", ""))[1],
         P.esc((post["title"] + " " + post["excerpt"] + " " + post.get("category", "")).lower()),
-        _img(post["image"], "ar_3:2", 600), P.short_title(post), P.trim(post["excerpt"]),
+        _lead_img(post) if lead else _img(post["image"], "ar_3:2", 600),
+        "(max-width: 1000px) 92vw, 620px" if lead else "(max-width: 1000px) 46vw, 300px", _title(post), P.trim(post["excerpt"]),
         '\n            <p class="gmeta">%s</p>' % read if read else "")
 
 
@@ -302,11 +418,11 @@ def build():
 
     # Chips are built from categories that actually have posts — an empty filter
     # is never offered.
-    chips = ['          <button class="chip" type="button" data-filter="all" aria-pressed="true">All guides <span class="n">%d</span></button>' % len(all_posts)]
+    chips = ['          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>']
     for cat in SECTION_ORDER:
         if counts.get(cat):
             chips.append('          <button class="chip" type="button" id="cat-%s" data-filter="%s" aria-pressed="false">%s</button>'
-                         % (P.CATEGORIES[cat][1], P.CATEGORIES[cat][1], P.CATEGORIES[cat][2]))   # the section's own heading
+                         % (P.CATEGORIES[cat][1], P.CATEGORIES[cat][1], P.esc(SHORT[cat])))
 
     groups = []
     for cat in SECTION_ORDER:
@@ -314,26 +430,30 @@ def build():
         if not items:
             continue
         _cls, anchor, heading, standfirst = P.CATEGORIES[cat]
-        card_list = [card(p) for p in items]
+        look, first = LOOK.get(cat, LOOK_DEFAULT)
+        card_list = [card(p, lead=k == 0 and look.split()[0] in ("wall", "rows")) for k, p in enumerate(items)]
         if cat == "Kumbh Mela":
             for k, sc in enumerate(sponsored_cards()):
                 card_list.insert(min(4 + k, len(card_list)), sc)             # 5th card (and 6th): start of the second row
-        first = FIRST.get(cat, FIRST_DEFAULT)
         extra = len(card_list) - first
         card_list = card_list[:first] + [c.replace(' href="', ' data-extra href="', 1) for c in card_list[first:]]
         more = """
         <button class="guide-more" type="button" data-show-all>Show %d more<span class="sr-only"> in %s</span></button>""" % (extra, heading) if extra > 0 else ""
-        groups.append("""      <section class="guide-group" id="%s" aria-labelledby="h-%s" data-n="%s" data-filter-section>
+        groups.append("""      <section class="guide-group is-%s" id="%s" aria-labelledby="h-%s" data-n="%s" data-filter-section>
+        <div class="gg-head">
         <h2 id="h-%s">%s</h2>
         <p class="gg-sub">%s</p>
+        </div>
         <div class="guide-grid">
 %s
         </div>%s
-      </section>""" % (anchor, anchor, len(card_list) if len(card_list) < 4 else "many", anchor, heading, standfirst, "\n".join(card_list), more))
+      </section>""" % (look, anchor, anchor, len(card_list) if len(card_list) < 4 else "many", anchor, heading, standfirst, "\n".join(card_list), more))
 
     asks = "\n".join('            <li><a href="/blog/%s/">%s <span aria-hidden="true">&rarr;</span></a></li>' % (slug, P.esc(q))
                      for q, slug in questions({p["slug"] for p in all_posts}, lifecycle.profile()["id"]))
     f_read = _read(featured["slug"])
+    arches = "\n".join('        <li><a href="#%s"><span class="arch"><img src="/img/topics/%s.webp" width="320" height="480" alt="" decoding="async" /></span><span class="arch-name">%s</span></a></li>'
+                       % (P.CATEGORIES[c][1], P.CATEGORIES[c][1], P.esc(SHORT[c])) for c in ARCHES if counts.get(c))
 
     # ItemList makes the index itself machine-readable: the order and the URL of
     # every guide, which the client-rendered version could not express at all.
@@ -348,26 +468,33 @@ def build():
       <a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span>
       <span aria-current="page">Guides</span>
     </nav>
-    <h1>Nashik travel guides</h1>
-    <p class="lede">%d guides to the Simhastha Kumbh Mela 2027, the ghats and temples, vineyards and treks, and how to get to Nashik and find a place to stay.</p>
-    <nav class="guide-jumps" aria-label="Find a guide">
-      <a href="#guide-query">Search all guides</a>
-      <a href="/discover-nashik/">Explore places</a>
-      <a href="/plan-your-trip/">Plan a trip</a>
+    <div class="hero-top">
+      <h1>Nashik travel guides</h1>
+      <div>
+        <p class="lede">%d guides to the Kumbh Mela 2027, the temples and ghats, treks, food and vineyards, and the practical side of getting here.</p>
+        <label class="guide-search">
+          <span class="sr-only">Search the guides</span>
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+          <input type="search" id="guide-query" data-filter-search="guides" placeholder="Try misal, trek or parking" autocomplete="off" />
+        </label>
+      </div>
+    </div>
+    <nav class="arches" aria-label="Guides by topic">
+      <ul>
+%s
+      </ul>
     </nav>
   </section>
 
   <div data-filter-group="guides">
   <div class="guide-bar">
     <div class="guide-bar-inner">
-      <label class="guide-search">
-        <span class="sr-only">Search the guides</span>
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
-        <input type="search" id="guide-query" data-filter-search placeholder="Search guides…" autocomplete="off" />
-      </label>
       <div class="chips" role="group" aria-label="Filter guides by topic">
 %s
       </div>
+      <nav class="guide-jumps" aria-label="Find a guide">
+        <a href="#guide-query"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><span>Search<span class="sr-only"> all guides</span></span></a>
+      </nav>
     </div>
   </div>
 
@@ -378,7 +505,7 @@ def build():
         <h2 id="featured-h">The guide most people need first</h2>
         <a class="feature" href="/blog/%s/">
           <div class="feature-img">
-            <img %s sizes="(max-width: 760px) 92vw, 570px"
+            <img %s sizes="(max-width: 1000px) 92vw, 720px"
                  width="760" height="570" alt="" decoding="async" />
           </div>
           <div class="feature-body">
@@ -405,19 +532,20 @@ def build():
     </p>
     <section class="guide-next" aria-labelledby="next-h" data-filter-idle>
       <h2 id="next-h">Put your trip together</h2>
-      <p>Pick a one, two or three-day plan for Nashik, or see everything about the Kumbh Mela in one place.</p>
       <div>
         <a class="btn btn-primary" href="/plan-your-trip/">Plan a trip</a>
+        <a class="btn btn-outline" href="/discover-nashik/">Explore places</a>
         <a class="btn btn-outline" href="/kumbh-mela-2027/">Kumbh Mela 2027</a>
       </div>
+      <p>Illustrative images created with AI</p>
     </section>
   </div>
   </div>
-""" % (len(all_posts), "\n".join(chips),
+""" % (len(all_posts), arches, "\n".join(chips),
        P.CATEGORIES.get(featured.get("category", ""), ("", "", "", ""))[1],
        P.esc((featured["title"] + " " + featured["excerpt"]).lower()),
-       featured["slug"], _img(featured["image"], "ar_4:3", 760),
-       P.short_title(featured), P.trim(featured["excerpt"], 210), " &middot; " + f_read if f_read else "",
+       featured["slug"], _img(featured["image"], "ar_3:2", 900),
+       _title(featured), P.trim(featured["excerpt"], 210), " &middot; " + f_read if f_read else "",
        asks, "\n".join(groups), len(all_posts))
 
     return HEAD % {

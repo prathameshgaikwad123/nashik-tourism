@@ -643,7 +643,9 @@
       }, []);
       var empty = $('[data-filter-empty]', group);
       var status = $('[data-filter-status]', group);
-      var search = $('[data-filter-search]', group);
+      // The search field may sit outside the group (the guide index has it in the hero); it then names its group.
+      var search = $('[data-filter-search]', group) ||
+        $('[data-filter-search="' + group.getAttribute('data-filter-group') + '"]');
       var countEl = $('[data-filter-count]', group);
       var sections = $$('[data-filter-section]', group);
       var idle = $$('[data-filter-idle]', group);
@@ -689,7 +691,7 @@
           var sec = btn.closest('[data-filter-section]');
           var next = $('[data-extra]', sec);
           sec.classList.add('is-open');                // CSS unfolds the cards and removes the button
-          if (next) next.focus({ preventScroll: true });
+          if (next) next.focus();
         });
       });
 

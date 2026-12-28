@@ -28,13 +28,26 @@ class TestBlogIndex(unittest.TestCase):
         self.assertEqual(sorted(B.SECTION_ORDER), sorted(P.CATEGORIES))
 
     def test_every_guide_has_exactly_one_card(self):
-        cards = re.findall(r'<a class="(?:gcard|feature)"[^>]*href="/blog/([^"/]+)/"', self.html)
+        cards = re.findall(r'<a class="(?:gcard(?: is-lead)?|feature)"[^>]*href="/blog/([^"/]+)/"', self.html)
         self.assertEqual(sorted(cards), sorted(self.posts))
 
     def test_lead_guides_exist_in_their_category(self):
         for cat, slugs in B.LEAD.items():
             for slug in slugs:
                 self.assertEqual(self.posts[slug]["category"], cat, slug)
+
+    def test_card_titles_keep_every_word_of_the_guide_title(self):
+        for post in self.posts.values():
+            self.assertEqual(re.sub(r"<[^>]+>", "", B._title(post)), P.short_title(post))
+
+    def test_every_arch_opens_a_section_and_has_its_picture(self):
+        nav = self.html[self.html.index('<nav class="arches"'):]
+        nav = nav[:nav.index("</nav>")]
+        ids = re.findall(r'href="#([^"]+)"', nav)
+        self.assertEqual(len(ids), len(B.ARCHES))
+        for i in ids:
+            self.assertIn('id="%s" aria-labelledby' % i, self.html)
+            self.assertTrue(os.path.isfile(os.path.join(P.ROOT, "img", "topics", i + ".webp")), i)
 
     def test_questions_open_published_guides(self):
         for q, slug, _ in B.QUESTIONS:

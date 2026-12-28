@@ -9,7 +9,7 @@ const B='http://127.0.0.1:8099';
 let pass=0, fail=0;
 function ok(name,cond,extra){ if(cond){pass++;console.log('  PASS  '+name);} else {fail++;console.log('  FAIL  '+name+(extra?'  ['+extra+']':''));} }
 async function ctx(b,w=1280,h=900,mobile=false,opts={}){
-  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile,javaScriptEnabled:opts.javaScriptEnabled!==false});
+  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile,javaScriptEnabled:opts.javaScriptEnabled!==false,reducedMotion:opts.reducedMotion||null});
   ctx.weather=opts.weather||null;
   await c.route('**/*',async r=>{const u=r.request().url();
     if(u.startsWith('https://fonts.googleapis.com/'))return r.fulfill({status:200,contentType:'text/css',body:FONT_CSS});
@@ -78,7 +78,8 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
  {
-   const c=await ctx(b,1280,900,false,{javaScriptEnabled:false}),p=await c.newPage();
+   // reducedMotion: stayPath ends in #stay-finder, and the smooth scroll to it was still running when the summary was measured, so the click landed where it had been.
+   const c=await ctx(b,1280,900,false,{javaScriptEnabled:false,reducedMotion:'reduce'}),p=await c.newPage();
    await p.goto(B+stayPath,{waitUntil:'load'});
    const list=p.locator('#sf-list'), summary=list.locator('summary');
    ok('without scripts finder controls stay hidden and native list starts closed',await p.locator('#sf-controls').isHidden() && await list.getAttribute('open')===null);
