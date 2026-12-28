@@ -230,6 +230,7 @@ footer{background: var(--dark); padding: var(--s-16) var(--gutter) var(--s-8); c
 .st{display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.6rem; border-radius: var(--r-pill); font-family: var(--font-display); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.3; border: 1px solid transparent; vertical-align: middle;}
 .st-i{font-size: 0.8em; line-height: 1;}
 .st-verified, .st-confirmed, .st-verified_accessible, .st-completed{background: #E3F3EC; color: #0B5B3D; border-color: rgba(15,105,72,0.3);}
+.st-reported, .st-developing, .st-partially_accessible, .st-rescheduled, .st-postponed{background: #FFF1D3; color: #6E4F12; border-color: rgba(127,92,24,0.35);}
 .st-not_verified, .st-accessibility_unknown, .st-scheduled, .st-archived{background: var(--stone); color: var(--stone-ink); border-color: var(--border-strong);}
 .st-i:empty{display: none;}
 .st-disputed, .st-changed, .st-accessibility_varies_by_event{background: #FCE6D8; color: #8F3B0E; border-color: rgba(169,70,17,0.4);}
@@ -746,7 +747,7 @@ html:not(:has(link[href="/godavari/services.css"],link[href="/godavari/journey.c
 <main id="main">
 <div class="live-band" data-phase-flag="liveBand" hidden role="region" aria-label="Kumbh live status">
   <div class="lb-inner"><span class="lb-tag"><span class="lb-dot" aria-hidden="true"></span>Nashik &mdash; Live</span>
-  <span class="lb-text">Latest: <a class="lb-link" href="/updates/#u-2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31">Trimbakeshwar temple closed to devotees until 31 January 2027</a></span></div></div>
+  <span class="lb-text">Latest: <a class="lb-link" href="/updates/#u-2026-12-28-kushavarta-kund-reported-closed-until-31-january">Kushavarta Kund reported closed until 31 January 2027</a></span></div></div>
 <div class="nt-river" id="nt-controls" hidden="" lang="en"><div id="languages"><button lang="en" aria-pressed="true">English</button><button lang="hi" aria-pressed="false">हिन्दी</button><button lang="mr" aria-pressed="false">मराठी</button></div></div><div id="nt-river" class="nt-river" lang="en"><script>/* before the first paint, so the header does not move; home.js brings the buttons to life */(function(c,t){if(t){t.prepend(c);c.hidden=false;document.getElementById("nt-river").classList.add("interactive")}})(document.getElementById("nt-controls"),document.querySelector("#mainNav .nav-tools"))</script>
 <section id="hero"><picture><source media="(max-width: 740px)" srcset="/godavari/ghats-phone-440.webp 440w, /godavari/ghats-phone-620.webp 620w, /godavari/ghats-phone.webp 828w" sizes="(max-width: 345px) 345px, 100vw" width="828" height="588"><source media="(max-width: 1200px) and (max-resolution: 1.4dppx)" srcset="/godavari/ghats-1200.webp" width="1200" height="480"><img id="scene" width="1983" height="793" srcset="/godavari/ghats-1600.webp 1600w, /godavari/ghats.webp 1983w" sizes="(max-width: 1200px) 1190px, 100vw" src="/godavari/ghats.webp" alt="" fetchpriority="high"></picture><script>/* the pictures further down wait for this one; see #picks in home.css */(function(r,i){function go(){r.classList.remove("hero-first")}if(!i.complete){r.classList.add("hero-first");i.addEventListener("load",go);i.addEventListener("error",go);addEventListener("load",go)}})(document.getElementById("nt-river"),document.getElementById("scene"))</script><div class="wrap">
 <div id="story" aria-live="polite"><div id="kicker"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M1 18h38M8 22h24M10 18a10 10 0 0 1 20 0M20 1v3M9 4l2 3M2 10l4 2M31 4l-2 3M38 10l-4 2"></path></svg>Maharashtra, India</div><h1>Nashik</h1><p>Explore the ghats of Panchavati, the vineyards of Sula and the hills of Igatpuri.</p><div class="actions"><a class="button" id="primary" href="/kumbh-mela-2027/">Kumbh 2027 guide<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></a><button aria-haspopup="dialog" id="itineraries"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"></path></svg>Build a day plan</button></div></div>
@@ -793,7 +794,14 @@ html:not(:has(link[href="/godavari/services.css"],link[href="/godavari/journey.c
   <div class="home-now-grid">
     <div>
       <h3 class="home-now-h" id="up-h">Latest updates</h3>
-      <div class="update-list"><article class="update-card" id="u-2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31" data-status="confirmed" data-expires="2027-02-01T23:59:59+05:30">
+      <div class="update-list"><article class="update-card" id="u-2026-12-28-kushavarta-kund-reported-closed-until-31-january" data-status="developing" data-expires="2027-02-01T23:59:59+05:30">
+      <div class="uc-top"><span class="st st-update st-developing"><span class="st-i" aria-hidden="true">◔</span>Developing</span><span>Last checked</span> <time datetime="2026-12-28">28 Dec 2026</time></div>
+      <h4 class="uc-title"><a href="/updates/2026-12-28-kushavarta-kund-reported-closed-until-31-january/">Kushavarta Kund reported closed until 31 January 2027</a></h4>
+      <details><summary>Details and source</summary>
+        <p class="uc-summary">Deshdoot, a Nashik newspaper, reports that the Nashik Collector&#x27;s order of 2 December 2026 also closes Kushavarta Tirth (Kushavarta Kund) and the temples next to the Trimbakeshwar temple to the public from 5 December 2026 to 31 January 2027. We have not read the order itself, and the Temple Trust&#x27;s notice names only the temple. Do not plan a visit or a holy bath there in this period without checking locally first.</p>
+        <p><span>Source</span> &middot; <a href="https://deshdoot.com/nashik-news-trimbakeshwar-temple-closed-for-devotees-from-december-05/" rel="noopener noreferrer" data-track="official_source_click" data-track-item="2026-12-28-kushavarta-kund-reported-closed-until-31-january">Deshdoot: report of 2 December 2026 on the Nashik Collector&#x27;s order (in Marathi)</a></p>
+      </details>
+    </article><article class="update-card" id="u-2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31" data-status="confirmed" data-expires="2027-02-01T23:59:59+05:30">
       <div class="uc-top"><span class="st st-update st-confirmed"><span class="st-i" aria-hidden="true">✓</span>Confirmed</span><span>Last checked</span> <time datetime="2026-12-14">14 Dec 2026</time></div>
       <h4 class="uc-title"><a href="/updates/2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31/">Trimbakeshwar temple closed to devotees until 31 January 2027</a></h4>
       <details><summary>Details and source</summary>
@@ -831,7 +839,7 @@ html:not(:has(link[href="/godavari/services.css"],link[href="/godavari/journey.c
         <div class="bcard-body">
           <div class="bmeta">
             <span class="bcat cat-hotels">Nature &amp; Adventure</span>
-            <time datetime="2026-12-14">14 December 2026</time><span class="bread">6 min read</span>
+            <time datetime="2026-12-14">14 December 2026</time><span class="bread">8 min read</span>
           </div>
           <h3>Harihar Fort Trek: Closure, Steps and Safety</h3>
           <p>Harihar Fort near Trimbakeshwar was closed to tourists by a forest order in August 2026. What reports say, why the steps are risky and what to check first.</p>

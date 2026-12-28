@@ -99,8 +99,9 @@ class BuiltPages(unittest.TestCase):
             n += 1
             with self.subTest(page=p):
                 h = page(p)
-                self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT -->"), 1)
-                self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT-CHIP -->"), 1)
+                due = len(sitealert.live_for(p))                          # a page can carry one notice per live update that names it
+                self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT -->"), due)
+                self.assertEqual(h.count("<!-- BEGIN:NT-SITE-ALERT-CHIP -->"), due)
                 body = re.search(r'<(?:article class="(?:article-body|dest-body)"|section aria-labelledby="q-h"|div class="places-wrap")[^>]*>\n?(.*)', h, re.S).group(1)   # the places hub has places-wrap, not an article
                 self.assertTrue(body.lstrip().startswith("<!-- BEGIN:NT-SITE-ALERT -->"), "the full notice is the first element of the article body")
                 # the chip is directly under the page title, and links to this page's full notice
@@ -114,7 +115,7 @@ class BuiltPages(unittest.TestCase):
         for p, u in self.live_pairs():
             with self.subTest(page=p):
                 h = page(p)
-                block = re.search(r'<section class="site-alert".*?</section>', h, re.S).group(0)
+                block = re.search(r'<section class="site-alert" id="site-alert-%s".*?</section>' % re.escape(u["id"]), h, re.S).group(0)
                 t = text(block)
                 self.assertIn(text(u["title"]), t)
                 self.assertIn(text(u["summary"]), t)
@@ -129,17 +130,43 @@ class BuiltPages(unittest.TestCase):
         for p, u in self.live_pairs():
             with self.subTest(page=p):
                 h = page(p)
-                shown = text(re.search(r'<section class="site-alert".*?</section>', h, re.S).group(0)) + " " + text(re.search(r'<p class="sa-chip".*?</p>', h, re.S).group(0))
+                shown = (text(re.search(r'<section class="site-alert" id="site-alert-%s".*?</section>' % re.escape(u["id"]), h, re.S).group(0)) + " "
+                         + text(re.search(r'<p class="sa-chip" data-site-alert="%s".*?</p>' % re.escape(u["id"]), h, re.S).group(0)))
                 self.assertNotRegex(shown, r"(?i)\b(re-?open(s|ed|ing)?|will open|resum(e|es|ed)|back to normal|reopening)\b")
                 self.assertIn("no information about what happens after", shown)
 
     def test_pages_it_was_not_asked_for_do_not_carry_it(self):
         named = set(sitealert.pages())
-        for p in ("/discover-nashik/kushavarta-kund/", "/mr/trimbakeshwar-te-nashik-antar/", "/hi/trimbakeshwar-se-nashik-doori/",
+        for p in ("/discover-nashik/panchavati/", "/mr/trimbakeshwar-te-nashik-antar/", "/hi/trimbakeshwar-se-nashik-doori/",
                   "/"):
             with self.subTest(page=p):
                 self.assertNotIn(p, named)
                 self.assertNotIn("NT-SITE-ALERT", page(p))
+
+    def test_kushavarta_notice_is_attributed_and_only_where_asked(self):
+        """The Trust's notice names only the temple, so the Kushavarta closure must stay a report with its source and its limits."""
+        uid = "2026-12-28-kushavarta-kund-reported-closed-until-31-january"
+        where = ("/discover-nashik/kushavarta-kund/", "/discover-nashik/trimbakeshwar/", "/discover-nashik/things-to-do-in-trimbakeshwar/")
+        for p in sitealert.pages():
+            with self.subTest(page=p):
+                h = page(p)
+                self.assertEqual('id="site-alert-%s"' % uid in h, p in where)
+        t = text(page(where[0]))
+        self.assertIn("Kushavarta Kund reported closed until 31 January 2027", t)
+        self.assertIn("We have not read the order itself", t)
+
+
+class AccessTable(unittest.TestCase):
+    """The open-or-closed table (tools/articles/access.py) is written once and must read the same on every guide it names."""
+
+    def test_every_guide_in_the_table_shows_the_same_dated_statuses(self):
+        from articles import access
+        for _key, path, _name, _status, _todo in access.ROWS:
+            with self.subTest(page=path):
+                t = text(page(path))
+                self.assertIn("checked " + access.CHECKED_TEXT, t)
+                for _k, _p, name, status, todo in access.ROWS:
+                    self.assertIn(text("%s %s %s" % (name, status, todo)), t)
 
 
 SPONSORED = ("/blog/trimbakeshwar-pilgrimage-guide-kaal-sarp-pitra-dosh-puja/", "/blog/kaal-sarp-dosh-types-remedies-puja-trimbakeshwar/")

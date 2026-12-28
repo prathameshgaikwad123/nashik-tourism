@@ -186,7 +186,8 @@ def update_page(u):
     snippet = {
         "2026-10-04-kumbh-figure-withdrawn": "Why NashikTourism.com removed an unsourced Kumbh infrastructure figure and how to compare official figures for projects of different sizes.",
         "2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31": "The temple Trust announced a darshan closure from 5 December 2026 through 31 January 2027. Check the latest notice before travelling.",
-    }.get(u["id"]) if u["status"] in ("confirmed", "changed") else None
+        "2026-12-28-kushavarta-kund-reported-closed-until-31-january": "Deshdoot reports that Kushavarta Kund in Trimbakeshwar is closed to the public from 5 December 2026 to 31 January 2027. Check locally before you go.",
+    }.get(u["id"]) if u["status"] in ("confirmed", "changed", "developing") else None
     html = pagekit.render(path, u["title"], snippet or u["summary"][:200], body, raw_title=len(u["title"]) > 50, crumbs=[("Home", "/"), ("Updates", "/updates/"), (u["title"], path)],
                           css=CSS, jsonld=[art, aeo.organization_ld()], page_type="WebPage", modified=modified, published=published,
                           og_image=img["url"], og_alt=img["alt"])

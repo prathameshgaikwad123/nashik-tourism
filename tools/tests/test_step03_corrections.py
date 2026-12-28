@@ -81,6 +81,27 @@ class Calendar(unittest.TestCase):
             self.assertIn('<time datetime="%s">' % ver, h, "the visible byline keeps the verification date")
 
 
+class KeyDates(unittest.TestCase):
+    """The dates guide once listed about thirty 'unconfirmed' festival rows; several were two weeks out. Only verified facts may be listed."""
+
+    def test_the_key_dates_table_holds_only_dates_from_verified_facts(self):
+        import datetime as dt
+        with open(os.path.join(REPO, "data", "facts.json"), encoding="utf-8") as fh:
+            facts = json.load(fh)["facts"]
+        known = {d for f in facts if f["id"].startswith("kumbh.") and f["status"] == "verified"
+                 for d in re.findall(r"\d{4}-\d{2}-\d{2}", str(f.get("value")))}
+        table = re.search(r'<table class="snan-table">.*?</table>', page(SNAN), re.S).group(0)
+        rows = [[visible(c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)] for r in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S)]
+        rows = [r for r in rows if r]
+        self.assertGreaterEqual(len(rows), 6)
+        for r in rows:
+            with self.subTest(row=r[0]):
+                d = dt.datetime.strptime(r[0], "%d %b %Y")
+                self.assertIn(d.date().isoformat(), known)
+                self.assertEqual(d.strftime("%A"), r[1])
+        self.assertNotIn("unconfirmed", visible(table))
+
+
 class Parking(unittest.TestCase):
     STALE = ("No official parking or traffic plan for the Mela has been located", "The names and map of the parking locations",
              "locations have not been published", "have not been named in the reports we read")
