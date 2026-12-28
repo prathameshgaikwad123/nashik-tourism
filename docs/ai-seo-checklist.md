@@ -14,8 +14,8 @@ Status is from the built site and this repository on 27 Dec 2026 (145 indexable 
 | 2 | Schema optimization | Machine-readable labels in the page code | **Yes.** JSON-LD on all 145 pages, checked by `tools/seo-check.py` | Schema must match visible, sourced text. Google needs no special schema for AI answers, so do not add types "for AI" |
 | 3 | OBLs (outbound links) | Links from our pages to other sites | **Yes.** 134 pages link out from the main content, most often to government sites. The other 11 are mainly about, policy and index pages | Link each important claim to its source, official first. Sponsored links keep `rel="sponsored nofollow"` |
 | 4 | Entity stacking | Same business facts everywhere online | **Partly.** One Organization name in our schema, with Facebook and Instagram in `sameAs`. Profiles on other sites have not been checked | Always "NashikTourism.com", described as independent and not an official body. Add a profile to `data/seo.json` only when the owner confirms it |
-| 5 | Non-branded mentions | AI names us when the user did not | **Not measured.** The 30 prompts are non-branded, but the log is empty | Run the monthly check and fill the log. Never buy or fake mentions |
-| 6 | Citation seed sites | Sites AI cites again and again | **Not yet.** The log has a "Competing sources cited" column, with no data | Build the list from our own log, then earn a place with useful, accurate information. No spam posting |
+| 5 | Non-branded mentions | AI names us when the user did not | **Partly measured.** First check, 28 Dec 2026: cited in 13 of 46 valid checks (10 of the 30 prompts); ChatGPT 0 of 10 | Run the monthly check and fill the log. Never buy or fake mentions |
+| 6 | Citation seed sites | Sites AI cites again and again | **Not yet.** The log now shows which sites are cited (official Simhastha portal, TripSaffron, Home Cab Booking and several Kumbh sites); no work to earn a place on them has started | Build the list from our own log, then earn a place with useful, accurate information. No spam posting |
 | 7 | Semantic content networks | Linked pages covering a topic in depth | **Yes.** Kumbh, Trimbakeshwar, transport and destination pages interlink; 138 pages link to the Kumbh hub | Link every new page to and from its hub with descriptive text. Check with `python3 tools/internal-links.py` |
 | 8 | Passage optimization | A section that answers one question on its own | **Yes.** Quick-answer blocks on 116 pages; FAQ schema on 114 | Put the answer first and name the place or event instead of "it". Do not chop text into tiny pieces: Google says that is not needed |
 | 9 | Semantic triples | A fact as subject, verb, object | **Partly.** Used in quick answers and key facts; not measured across the site | State key facts in one plain sentence, e.g. "The first Amrut Snan is on 2 August 2027." Keep the status and source with it |
@@ -34,7 +34,7 @@ In the task summary, say which of the 11 the change touched, and "not applicable
 
 ## Open owner actions
 
-- [ ] Run the first monthly check in `docs/aeo-tracking.md` (terms 5 and 6).
-- [ ] In Search Console, confirm the site is included in "Search generative AI features". Google requires this for its AI features.
+- [ ] Finish the December check in `docs/aeo-tracking.md`: 20 prompts not run, and 3 Claude answers to repeat with web search (terms 5 and 6).
+- [x] In Search Console, confirm the site is included in "Search generative AI features" (seen as "Include" on 28 Dec 2026). Google requires this for its AI features.
 - [ ] Check that the name and description match on Facebook, Instagram and any other profile (term 4).
 - [ ] Supply a press email for `data/press.json` (term 11), then decide whether to do outreach (term 10).

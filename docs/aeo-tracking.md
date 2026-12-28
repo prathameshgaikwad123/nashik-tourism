@@ -50,11 +50,61 @@ Copy one block per month. "Cited" = nashiktourism.com appears as a link or liste
 
 | Month | Prompt # | Engine | Cited (Y/N) | Named (Y/N) | Page cited | Competing sources cited | Notes |
 |---|---|---|---|---|---|---|---|
-| 2026-12 | 1 | ChatGPT | | | | | |
-| 2026-12 | 1 | Gemini | | | | | |
-| 2026-12 | 1 | Perplexity | | | | | |
-| 2026-12 | 1 | Claude | | | | | |
-| 2026-12 | 1 | Google AI Mode | | | | | |
+| 2026-12 | 1 | ChatGPT | N | N |  | nashik.gov.in; Maharashtra Tourism; Shri Gajanan Maharaj Sansthan |  |
+| 2026-12 | 1 | Gemini | N | N |  | tripsaffron.com; homecabservice.com |  |
+| 2026-12 | 1 | Perplexity | Y | N | `/discover-nashik/trimbakeshwar/` | nashik.gov.in; maharashtratourism.gov.in | Called our closure notice unverified |
+| 2026-12 | 1 | Claude | INVALID |  |  |  | No web search used |
+| 2026-12 | 1 | Google AI Mode | N | N |  | Google Maps |  |
+| 2026-12 | 2 | ChatGPT | N | N |  | nashik.gov.in; Shri Gajanan Sansthan; Maharashtra Tourism |  |
+| 2026-12 | 2 | Gemini | Y | N | `/blog/trimbakeshwar-to-nashik-distance-route/` | tripsaffron.com; homecabservice.com |  |
+| 2026-12 | 2 | Perplexity | Y | N | `/transport/nashik-cbs-to-trimbakeshwar/` | gocabish.com; thetrimbakeshwar.in |  |
+| 2026-12 | 2 | Claude | INVALID |  |  |  | No web search used |
+| 2026-12 | 2 | Google AI Mode | Y | N | `/blog/trimbakeshwar-to-nashik-distance-route/` | Uber; TripSaffron; Home Cab Booking |  |
+| 2026-12 | 5 | ChatGPT | N | N |  | Trimbakeshwar Trust; Times of India |  |
+| 2026-12 | 5 | Gemini | Y | N | `/blog/trimbakeshwar-to-nashik-distance-route/` |  |  |
+| 2026-12 | 5 | Perplexity | Y | N | `/transport/nashik-road-station-to-trimbakeshwar/` | Shri Gajanan Maharaj Sansthan; Home Cab Booking; Trimbakeshwar City | Called our closure notice unconfirmed |
+| 2026-12 | 5 | Claude | N | N |  | Punekar News; Housing; HexaHome; eRail; Uber |  |
+| 2026-12 | 5 | Google AI Mode | N | N |  | TripSaffron; 40kmph; NMC; TripAdvisor; MakeMyTrip |  |
+| 2026-12 | 10 | ChatGPT | N | N |  | nashik.gov.in; trimbakeshwartrust.chintamaninashik.org |  |
+| 2026-12 | 10 | Gemini | N | N |  | tripsaffron.com; homecabservice.com |  |
+| 2026-12 | 10 | Perplexity | Y | N | `/hi/trimbakeshwar-se-nashik-door/` | nashik.gov.in; maharashtratourism.gov.in; Nivruttinath Maharaj Sansthan | Source list only; Hindi page for a Marathi question |
+| 2026-12 | 10 | Claude | INVALID |  |  |  | No web search used |
+| 2026-12 | 10 | Google AI Mode | Y | N | `/blog/trimbakeshwar-to-nashik-distance-route/` | TripSaffron; Gocabish; Google Maps; Home Cab Booking |  |
+| 2026-12 | 13 | ChatGPT | N | N |  | simhasthamahakumbh.maharashtra.gov.in |  |
+| 2026-12 | 13 | Gemini | N | N |  | Maharashtra Simhastha portal; Thrill On Hills |  |
+| 2026-12 | 13 | Perplexity | N | N |  | Maharashtra Simhastha portal; thenashikkumbh.com; kumbhmeladates.com |  |
+| 2026-12 | 13 | Claude | N | N |  | tourmyindia.com; deccanchronicle.com; patrika.com; hindu-blog.com; oneindia.com |  |
+| 2026-12 | 13 | Google AI Mode | N | N |  | Maharashtra Simhastha portal; trimbakeshwar.org; Thrill On Hills; nashikkumbhmela.org |  |
+| 2026-12 | 14 | ChatGPT | N | N |  | Maharashtra Simhastha portal |  |
+| 2026-12 | 14 | Gemini | N | N |  | Maharashtra Simhastha portal |  |
+| 2026-12 | 14 | Perplexity | N | N |  | Maharashtra Simhastha portal; thenashikkumbh.com; kumbhmela.com; Teerthayan; LiveMint |  |
+| 2026-12 | 14 | Claude | N | N |  | DMC Quote; Deccan Chronicle; English Lokshahi; India TV News; Patrika |  |
+| 2026-12 | 14 | Google AI Mode | N | N |  | Maharashtra Simhastha portal; kumbhguidenashik.in; Teerthayan; trimbakeshwar.org |  |
+| 2026-12 | 15 | ChatGPT | N | N |  | Maharashtra Simhastha portal; The Nashik Kumbh Mela |  |
+| 2026-12 | 15 | Gemini | N | N |  | nskkumbhmela.com |  |
+| 2026-12 | 15 | Perplexity | Y | N | `/kumbh-mela-2027/` and `/mr/kumbhmela-e-pass/` | thenashikkumbhmela; nskkumbhmela; kumbhguidenashik |  |
+| 2026-12 | 15 | Claude | Y | N | `/blog/nashik-kumbh-mela-2027-complete-guide/` | kumbhmelanashik; blog.yatradham.org; nashikkumbhmela | Old URL; redirects to the Kumbh hub |
+| 2026-12 | 15 | Google AI Mode | Y | N | `/blog/nashik-kumbh-mela-e-pass-registration-2027/` | kumbhguidenashik.in; nskkumbhmela.com; Maharashtra Simhastha portal |  |
+| 2026-12 | 17 | ChatGPT | N | N |  | Maharashtra Simhastha portal; Tent Tales | Source list not fully checked |
+| 2026-12 | 17 | Gemini | N | N |  | Pulp Hotels; Trimbakeshwar Tent City; TripSaffron; kumbhguidenashik.in |  |
+| 2026-12 | 17 | Perplexity | Y | N | `/blog/where-to-stay-nashik-kumbh-mela/` | Pulp Hotels; GentlyYonder; NashikGuide; KumbhGuide Nashik; Simhastha portal | Source list only |
+| 2026-12 | 17 | Claude | N | N |  | Tour My India; Patrika; Nashik Kumbh Mela; Dekhodham; blog.yatradham.org |  |
+| 2026-12 | 17 | Google AI Mode | N | N |  | kumbhguidenashik.in; pulphotels.com; kumbhgangaretreat.com; TripSaffron; NashikKumbhMela.org |  |
+| 2026-12 | 22 | ChatGPT | N | N |  | Ahilyanagar district; Maharashtra Tourism; Treks and Trails India; withsakhi.com |  |
+| 2026-12 | 22 | Gemini | N | N |  | MakeMyTrip; JustWravel; LBB; Hire A Camp |  |
+| 2026-12 | 22 | Perplexity | N | N |  | travelplacestovisit.com; treksandtrails.org; maharashtratourism.gov.in; beautyofbharat.com; makemytrip.com |  |
+| 2026-12 | 22 | Claude | N | N |  | treksandtrails.org; thrillophilia.com |  |
+| 2026-12 | 22 | Google AI Mode | N | N |  | thrillophilia.com; lbb.in; Google Maps |  |
+| 2026-12 | 26 | ChatGPT | N | N |  | Godaseva; Nashik Kumbh Mela 2026; Trivio |  |
+| 2026-12 | 26 | Gemini | UNVERIFIED |  |  | Nashik Kumbh Yatri; TripSaffron; Nashik Kumbh Mela | Our page title was listed; the link did not open |
+| 2026-12 | 26 | Perplexity | Y | N | `/blog/ramkund-ghat-nashik-guide/` | godaseva.in; nashikkumbhyatri.com; nashikkumbhmela; nashik.sooubh.in; stateexpressindia |  |
+| 2026-12 | 26 | Claude | N | N |  | trawell.in; myholidayhappiness.com |  |
+| 2026-12 | 26 | Google AI Mode | N | N |  | NashikKumbhMela.org; Maharashtra Tourism on X; TripSaffron; nashik.sooubh.in |  |
+
+**December 2026 (28 Dec): cited in 13 of 46 valid checks.** Perplexity 7/10, Google AI Mode 3/10, Gemini 2/9, Claude 1/7, ChatGPT 0/10.
+By topic: distance (1, 2, 5, 10) 8/17; Kumbh (13, 14, 15, 17) 4/20, of which the two date prompts 0/10; Bhandardara (22) 0/5; Ramkund aarti (26) 1/4.
+Not counted: Claude 1, 2 and 10 (no web search used) and Gemini 26 (link not verified). The other 20 prompts were not run. One answer per check, so treat this as a first
+reading, not a rate. Collected by the owner's browser agent; not independently re-run. "Cited" includes pages that appear only in a source list.
 
 Summary line each month: citations out of (prompts × engines) tested. Watch the distance cluster (1 to 12) and the Kumbh cluster (13 to 21) separately.
 
@@ -91,6 +141,21 @@ grounding queries for "Nashik tourist places" style questions (about 6.4K citati
 queries we track. It also had only 62 Google impressions at the time. Watch it first.
 
 Source: owner-supplied Search Console figures, 24 Nov 2026. Not independently verified in this repo.
+
+### Update: 28 Sep to 26 Dec 2026
+
+28.3K AI impressions in 90 days, of which 23.1K in the last 28 days (29 Nov to 26 Dec). The two 90-day windows overlap, so do not add them.
+
+| Page | AI impressions (28 Sep to 26 Dec 2026) |
+|---|---|
+| `/transport/shirdi-to-trimbakeshwar/` | 10,608 |
+| `/blog/trimbakeshwar-to-nashik-distance-route/` | 4,628 |
+| `/blog/harihar-fort-nashik-trek-safety/` | 1,074 |
+| `/transport/trimbakeshwar-to-panchavati-ramkund/` | 923 |
+| `/transport/nashik-airport-to-trimbakeshwar/` | 752 |
+
+No Kumbh page is in the top 10. Bing AI Performance, 28 Sep to 27 Dec 2026: 6.6K citations, 5.5K of them to `/blog/is-nashik-worth-visiting/`.
+Source: owner-supplied Search Console and Bing figures, 28 Dec 2026. Not independently verified in this repo.
 
 ## Also check each month
 
