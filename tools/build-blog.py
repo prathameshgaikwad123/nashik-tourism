@@ -33,6 +33,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
 import posts as P  # noqa: E402
+from nt import lifecycle  # noqa: E402
 from nt.pagekit import FONT_PRELOAD, THEME_META  # noqa: E402
 
 SITE = "https://nashiktourism.com"
@@ -41,134 +42,226 @@ OUT = os.path.join(P.ROOT, "blog", "index.html")
 TITLE = "Nashik Travel Guides &amp; Kumbh Mela 2027 Articles"
 META = "Browse Nashik guides to temples, caves, vineyards and Kumbh Mela 2027. Compare routes, places to stay, travel costs and seasons."
 
-CSS = """
-    /* Featured guide — one editorial moment, not another card in the grid */
-    .feature { display:grid; grid-template-columns:1.15fr 1fr; gap:0; background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; max-width:var(--wrap); margin:0 auto; }
-    .feature-img { position:relative; background:var(--light); }
-    .feature-img img { width:100%; height:100%; object-fit:cover; }
-    .feature-body { padding:var(--s-10); display:flex; flex-direction:column; justify-content:center; }
-    .feature-body h2 { font-family:var(--font-display); font-size:clamp(1.3rem,2.4vw,1.9rem); font-weight:600; line-height:1.25; letter-spacing:var(--ls-heading); margin:var(--s-3) 0 var(--s-3); }
-    .feature-body p { color:var(--muted); line-height:var(--lh-body); font-size:var(--t-small); }
+# How many cards a section shows before "Show N more". Kumbh shows two desktop rows, so the paid cards in slots 5-7 stay in view.
+FIRST = {"Kumbh Mela": 8}
+FIRST_DEFAULT = 4
 
-    /* Filter + search bar */
-    .guide-bar { background:var(--cream); border-bottom:1px solid var(--border); position:sticky; top:var(--stick-top); transition:top .35s ease; z-index:var(--z-sticky); }
-    .guide-bar-inner { max-width:var(--wrap); margin:0 auto; padding:var(--s-3) var(--gutter); display:flex; align-items:center; gap:var(--s-3); flex-wrap:wrap; }
-    .chips { display:flex; gap:var(--s-2); overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; flex:1 1 auto; }
-    .chips::-webkit-scrollbar { display:none; }
-    .chip { display:inline-flex; align-items:center; gap:0.3rem; white-space:nowrap; min-height:var(--tap); padding:0 var(--s-4); border:1.5px solid var(--border-strong); border-radius:var(--r-pill); background:var(--white); color:var(--muted); font-family:var(--font-display); font-size:var(--t-eyebrow); font-weight:600; cursor:pointer; transition:background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
-    .chip:hover { border-color:var(--primary); color:var(--primary); }
-    .chip[aria-pressed="true"] { background:var(--primary); border-color:var(--primary); color:#fff; }
-    .chip .n { font-size:0.86rem; opacity:1; font-weight:600; }
-    .guide-search { position:relative; flex:0 1 260px; }
-    .guide-search input { width:100%; min-height:var(--tap); padding:0 var(--s-4) 0 2.4rem; border:1.5px solid var(--border-strong); border-radius:var(--r-pill); background:var(--white); font-family:var(--font-display); font-size:var(--t-meta); color:var(--ink); }
+# Reading order of the sections on this page: the trip first (dates, getting there, a bed), then what to see. Every category in posts.py is listed
+# (a test checks it). Short sections sit next to each other so they share a row instead of leaving a mostly empty one.
+SECTION_ORDER = ["Kumbh Mela", "Travel Tips", "Hotels", "International Travel", "Travel Guide", "Planning", "Nashik Guides",
+                 "Nature & Adventure", "Food & Culture", "History & Heritage", "Seasons & Events"]
+
+# The guides most visitors need lead their section; the rest follow newest first. By date alone, the Kumbh section opened on flag ceremonies and hid
+# the e-pass guide (second by clicks in GSC-HANDOFF.md) near the end.
+LEAD = {
+    "Kumbh Mela": ["nashik-kumbh-mela-e-pass-registration-2027", "nashik-kumbh-mela-2027-parking-shuttle-bus",
+                   "nashik-kumbh-mela-for-senior-citizens-2027", "sadhugram-nashik-kumbh-mela-2027-visitor-guide"],
+    "Travel Tips": ["trimbakeshwar-to-nashik-distance-route", "how-to-reach-nashik-for-kumbh-mela", "mumbai-to-nashik-train-guide", "pune-to-nashik-bus-guide"],
+    "Hotels": ["where-to-stay-nashik-kumbh-mela"],
+    "Travel Guide": ["is-nashik-worth-visiting", "igatpuri-vs-bhandardara", "heritage-day-trips-near-nashik", "things-to-do-nashik-at-night"],
+    "Nature & Adventure": ["harihar-fort-nashik-trek-safety", "anjaneri-hills-trek-guide-nashik", "nandur-madhmeshwar-bird-sanctuary-guide", "gangapur-dam-nashik-boating-sunset"],
+    "Food & Culture": ["nashik-misal-pav-food-guide", "maharashtrian-thali-nashik-food-guide", "nashik-vada-pav-sweet-sour-chutney", "nashik-chivda-local-food-souvenir"],
+    "History & Heritage": ["pandavleni-caves-history-nashik", "why-nashik-wine-capital-india", "sita-gufa-nashik-ramayana-visitor-guide", "how-nashik-got-its-name-history"],
+    "Seasons & Events": ["nashik-grape-harvest-season-2027", "nashik-rang-panchami-rahad-festival", "nashik-ram-rath-yatra-2027-guide", "bhandardara-fireflies-season-2027"],
+}
+
+# Real visitor questions, each answered at the top of the guide it opens. No answers here, so no fact is repeated that could go stale.
+# (question, slug, Kumbh only). Kumbh-only questions drop out once the Mela has closed and the next ones move up.
+QUESTIONS = [
+    ("How far is Trimbakeshwar from Nashik?", "trimbakeshwar-to-nashik-distance-route", False),
+    ("Do I need an e-pass for the Kumbh Mela?", "nashik-kumbh-mela-e-pass-registration-2027", True),
+    ("How do I reach Nashik for the Kumbh?", "how-to-reach-nashik-for-kumbh-mela", True),
+    ("Where should I stay during the Kumbh?", "where-to-stay-nashik-kumbh-mela", True),
+    ("When is the Goda Aarti at Ramkund?", "ramkund-ghat-nashik-guide", False),
+    ("What can I see in Nashik in 2 days?", "nashik-2-day-itinerary", False),
+    ("What is the best time to visit Nashik?", "best-time-to-visit-nashik", False),
+    ("Which places in Nashik are worth visiting?", "is-nashik-worth-visiting", False),
+    ("Igatpuri or Bhandardara: which is better?", "igatpuri-vs-bhandardara", False),
+]
+QUESTIONS_SHOWN = 6
+
+# "#main#main" outranks the shared hero and card rules in style.css, which are scoped through html:has(...).
+CSS = """
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    #main#main .blog-hero { padding-bottom:var(--s-8); }
+
+    /* Search + topics. Sticky: it is a sibling of the results, not their wrapper, so it stays while they scroll. */
+    .guide-bar { background:var(--cream); border-bottom:1px solid var(--guide-line); position:sticky; top:var(--stick-top); transition:top .35s ease; z-index:var(--z-sticky); }
+    .guide-bar-inner { max-width:1160px; width:88%; margin:0 auto; padding:var(--s-3) 0; display:flex; align-items:center; gap:var(--s-5); }
+    .guide-search { position:relative; flex:0 0 220px; }
+    .guide-search input { width:100%; min-height:var(--tap); padding:0 var(--s-4) 0 2.4rem; border:1.5px solid var(--border-strong); border-radius:var(--r-pill); background:var(--white); font-family:var(--font-display); color:var(--ink); }
     .guide-search input:focus { border-color:var(--primary); }
     .guide-search svg { position:absolute; left:0.9rem; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--muted); }
+    .guide-bar .chips { flex:1 1 0; min-width:0; flex-wrap:wrap; gap:6px; overflow:visible; }
+    .guide-bar .chip { display:inline-flex; align-items:center; gap:0.3rem; white-space:nowrap; min-height:36px; padding:0 12px; font-size:14px; }
+    .guide-bar .chip .n { font-size:13px; opacity:1; font-weight:500; }
 
-    /* Grid */
-    .guides { max-width:var(--wrap); margin:0 auto; padding:var(--s-12) var(--gutter) var(--s-20); }
-    .guide-group { margin-bottom:var(--s-16); scroll-margin-top:calc(var(--nav-h) + 72px); }
-    .guide-group > h2 { font-family:var(--font-display); font-size:1.35rem; font-weight:600; letter-spacing:var(--ls-heading); color:var(--ink); padding-bottom:var(--s-3); border-bottom:2px solid var(--border); margin-bottom:var(--s-2); }
-    .guide-group > p.gg-sub { color:var(--muted); font-size:var(--t-small); margin-bottom:var(--s-6); max-width:60ch; }
-    .guide-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr)); gap:var(--s-6); }
+    .guides { max-width:1160px; width:88%; margin:0 auto; padding:var(--s-8) 0 var(--s-16); scroll-margin-top:calc(var(--nav-top) + 102px); }
+    .guide-status { font-weight:600; color:var(--ink); margin-bottom:var(--s-5); }
+    [data-filter-group]:not([data-filter-active="search"]) .guide-status { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); }
 
-    .gcard { display:flex; flex-direction:column; background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
-    .gcard:hover { transform:translateY(-4px); box-shadow:var(--sh-3); }
-    .gcard-img { background:var(--light); overflow:hidden; }
-    .gcard-img img { width:100%; height:186px; object-fit:cover; transition:transform var(--dur-slow) var(--ease); }
-    .gcard:hover .gcard-img img { transform:scale(1.05); }
-    .gcard-body { padding:var(--s-5); display:flex; flex-direction:column; flex:1 1 auto; }
-    .gcard h3 { font-family:var(--font-display); font-size:1rem; font-weight:600; line-height:1.38; letter-spacing:-0.01em; color:var(--ink); margin-bottom:var(--s-2); }
-    .gcard p { font-size:var(--t-small); color:var(--muted); line-height:1.6; flex:1 1 auto; }
+    #main .guides section { padding:0; }
+    #main .guides .guide-next { padding-top:var(--s-8); }
 
-    .gmeta { display:flex; align-items:center; gap:var(--s-2); flex-wrap:wrap; font-family:var(--font-display); font-size:0.86rem; font-weight:600; color:var(--muted-strong); margin-bottom:var(--s-3); }
-    .bcat { border-radius:var(--r-pill); padding:0.2rem 0.6rem; }
-    .cat-kumbh   { background:rgba(169,70,17,0.10);  color:var(--saffron-deep); }
-    .cat-travel  { background:rgba(77,30,87,0.09);  color:var(--primary); }
-    .cat-hotels  { background:rgba(15,105,72,0.11);  color:var(--vine); }
-    .cat-planning{ background:rgba(127,92,24,0.13);  color:var(--gold-deep); }
-    .cat-nashik  { background:rgba(90,81,64,0.12);   color:var(--stone-ink); }
-    .cat-intl    { background:rgba(77,30,87,0.09);  color:var(--primary); }
-    .cat-default { background:var(--light); color:var(--muted-strong); }
-    .featured-flag { background:var(--saffron-deep); color:#fff; border-radius:var(--r-pill); padding:0.2rem 0.6rem; }
+    /* Start here: the snan dates beside the questions people arrive with */
+    .start { display:grid; grid-template-columns:1fr 1fr; gap:var(--s-6); margin-bottom:var(--s-12); }
+    [data-filter-active] .start { grid-template-columns:1fr; margin-bottom:var(--s-8); }
+    .start h2 { font-family:var(--font-display); font-size:22px; font-weight:600; letter-spacing:var(--ls-heading); color:var(--title); margin-bottom:var(--s-3); }
+    .feature-band { display:flex; flex-direction:column; }
+    .feature { display:flex; flex-direction:column; flex:1; background:var(--white); border:1px solid; overflow:hidden; color:inherit; text-decoration:none; }
+    .feature-img { flex:1 1 200px; min-height:200px; position:relative; background:var(--light); overflow:hidden; }
+    .feature-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .feature-body { padding:var(--s-5); }
+    .feature-body h3 { font-family:var(--font-display); font-size:21px; font-weight:600; line-height:1.28; letter-spacing:-.02em; color:var(--ink); margin:0 0 var(--s-2); }
+    .feature-body p:not(.gmeta) { color:var(--muted-strong); font-size:16px; line-height:1.5; }
+    [data-filter-active] .feature { flex-direction:row; }
+    [data-filter-active] .feature-img { flex:0 0 250px; min-height:150px; }
+    .asks { display:flex; flex-direction:column; }
+    .asks ul { flex:1; display:grid; grid-auto-rows:1fr; list-style:none; margin:0; padding:0; border-top:1px solid var(--guide-line); }
+    .asks li { display:grid; border-bottom:1px solid var(--guide-line); }
+    .asks a { display:flex; align-items:center; justify-content:space-between; gap:var(--s-4); min-height:58px; padding:var(--s-2) 0; color:var(--ink); font-weight:600; font-size:17px; line-height:1.35; text-decoration:none; }
+    .asks a:hover { color:var(--primary); text-decoration:underline; text-underline-offset:4px; }
+    .asks a span { color:var(--saffron-deep); flex:none; }
 
-    .rlink { display:inline-flex; align-items:center; gap:0.3rem; margin-top:var(--s-4); font-family:var(--font-display); font-size:var(--t-eyebrow); font-weight:600; color:var(--primary); transition:gap var(--dur) var(--ease); }
-    .gcard:hover .rlink, .feature:hover .rlink { gap:0.6rem; }
+    /* Sections. Short ones share a row; subgrid keeps their headings and cards level. */
+    .guide-groups { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--s-5); }
+    .guide-group { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr); align-content:start; margin-bottom:var(--s-12); scroll-margin-top:calc(var(--nav-top) + 120px); }
+    .guide-group[data-n="1"] { grid-column:span 1; }
+    .guide-group[data-n="2"] { grid-column:span 2; }
+    .guide-group[data-n="3"] { grid-column:span 3; }
+    .guide-group:is([data-n="1"],[data-n="2"],[data-n="3"]) { grid-row:span 3; grid-template-rows:subgrid; }
+    [data-filter-active] .guide-group { grid-column:1 / -1; grid-row:auto; grid-template-rows:none; margin-bottom:var(--s-8); }
+    #main#main .guide-group > h2 { font-family:var(--font-display); font-size:24px; font-weight:600; line-height:1.25; letter-spacing:var(--ls-heading); border:0; margin:0; padding:0; }
+    .guide-group > .gg-sub { color:var(--muted-strong); font-size:16px; line-height:1.45; margin:var(--s-1) 0 var(--s-4); }
+    .guide-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-5); }
+    .guide-group[data-n="1"] .guide-grid { grid-template-columns:minmax(0,1fr); }
+    .guide-group[data-n="2"] .guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .guide-group[data-n="3"] .guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    [data-filter-active] .guide-group .guide-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 
-    .guide-empty { padding:var(--s-16) 0; text-align:center; color:var(--muted); }
-    .guide-empty h2 { font-family:var(--font-display); font-size:1.15rem; color:var(--ink); margin-bottom:var(--s-2); }
-    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-
-    @media(max-width:860px){
-      .feature { grid-template-columns:1fr; }
-      .feature-img img { height:220px; }
-      .feature-body { padding:var(--s-6); }
-      .guide-bar-inner { padding:var(--s-2) var(--gutter); }
-      .guide-search { flex:1 1 100%; order:-1; }
+    .gcard { display:flex; flex-direction:column; background:var(--white); border:1px solid; overflow:hidden; color:inherit; text-decoration:none; transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+    .gcard-img { position:relative; background:var(--light); overflow:hidden; }
+    .gcard-img img { display:block; width:100%; height:150px; object-fit:cover; }
+    .gcard-body { padding:var(--s-4); display:flex; flex-direction:column; flex:1 1 auto; }
+    #main#main .gcard-body h3 { font-family:var(--font-display); font-size:17px; font-weight:600; line-height:1.32; letter-spacing:-.01em; color:var(--ink); margin:0; }
+    .gcard-body > p:not(.gmeta) { margin-top:var(--s-2); color:var(--muted-strong); font-size:15px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .gmeta { order:9; margin-top:auto; padding-top:var(--s-3); font-family:var(--font-display); font-size:14px; font-weight:500; color:var(--muted-strong); }
+    .feature .gmeta { padding-top:var(--s-3); }
+    .rlink { color:var(--primary); font-weight:600; }
+    @media(hover:hover){
+      .gcard:hover, .feature:hover { transform:translateY(-3px); box-shadow:var(--sh-3); }
+      .gcard:hover h3, .feature:hover h3 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
     }
-    /* ---- compact layout: thumbnails reachable without a long scroll ---- */
-    .feature-band { padding:var(--s-6) var(--gutter) var(--s-4) !important; }
-    .feature-band > div:first-child { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }   /* kept for the heading outline and aria-labelledby, not shown */
-    .feature { grid-template-columns:340px 1fr; }
-    .feature-img img { height:100%; min-height:190px; }
-    .feature-body { padding:var(--s-5) var(--s-6); }
-    .feature-body h2 { font-size:1.25rem; }
-    .feature-body p:not(.gmeta) { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .guides { padding-top:var(--s-6); }
-    .guide-group { margin-bottom:var(--s-8); padding:0 !important; }
-    .guide-group > h2 { font-size:1.1rem; margin-bottom:var(--s-3); }
-    .guide-group > p.gg-sub { display:none; }
-    .guide-grid { grid-template-columns:repeat(4,1fr); gap:var(--s-4); }
-    .gcard-img img { height:120px; }
-    .gcard-body { padding:var(--s-3); }
-    .gcard h3 { font-size:0.90rem; line-height:1.3; margin-bottom:0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-    .gcard-body > p:not(.gmeta), .gcard .rlink { display:none; }
-    .gcard .gmeta { display:none; }
-    .guides { padding-top:var(--s-3) !important; }
-    .guide-bar { margin-bottom:0; }
-    .gcard-img { position:relative; }
-    .gcard-spons { border:2px solid #E8731A; background:#FFF6DA; }
+    @media(prefers-reduced-motion:reduce){ .gcard:hover, .feature:hover { transform:none; } }
+    .gcard-spons { border:2px solid #E8731A !important; background:#FFF6DA; }
     .gcard-spons .gcard-body h3 { color:#3b2a00; }
     .gcard-spons .gcard-img img { object-position:50% 12%; }
-    .spons-badge { position:absolute; bottom:8px; left:8px; box-shadow:0 1px 3px rgba(0,0,0,.25); }
-    @media(max-width:1000px){ .guide-grid { grid-template-columns:repeat(3,1fr); } }
+    .spons-badge { position:absolute; z-index:1; bottom:8px; left:8px; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+
+    /* Folded cards are always in the HTML. They fold only when scripts run, and never while filtering or when a link lands on the section. */
+    .guide-more { display:none; }
+    .js [data-filter-group]:not([data-filter-active]) .guide-group:not(.is-open):not(:target) .gcard[data-extra] { display:none; }
+    .js [data-filter-group]:not([data-filter-active]) .guide-group:not(.is-open):not(:target) .guide-more {
+      display:inline-flex; align-items:center; justify-content:center; justify-self:start; min-height:var(--tap); margin-top:var(--s-4); padding:0 var(--s-5);
+      border:1.5px solid var(--border-strong); border-radius:14px; background:var(--white); color:var(--primary); font-family:var(--font-display); font-size:16px; font-weight:600; cursor:pointer; }
+    .guide-more:hover { border-color:var(--primary) !important; }
+
+    /* Search results are one list: a heading for every single hit would push the next one off the screen. */
+    [data-filter-active="search"] :is(.guide-group, .guide-group .guide-grid) { display:contents; }
+    #main#main [data-filter-active="search"] .guide-group > :is(h2,.gg-sub) { display:none; }
+    [data-filter-active="search"] .guide-groups { row-gap:var(--s-5); margin-bottom:var(--s-8); }
+
+    .guide-empty { padding:var(--s-10) 0; color:var(--muted-strong); }
+    .guide-empty strong { display:block; color:var(--ink); margin-bottom:var(--s-2); }
+    .guide-empty a { color:var(--primary); text-decoration:underline; }
+    .guide-next { border-top:1px solid var(--guide-line); }
+    .guide-next h2 { font-family:var(--font-display); font-size:24px; font-weight:600; color:var(--title); letter-spacing:var(--ls-heading); }
+    .guide-next p { margin:var(--s-2) 0 var(--s-5); color:var(--muted-strong); max-width:60ch; }
+    .guide-next div { display:flex; flex-wrap:wrap; gap:var(--s-3); }
+
+    @media(max-width:1340px){
+      .guide-bar-inner { flex-direction:column; align-items:stretch; gap:var(--s-2); padding:var(--s-3) 0 var(--s-2); }
+      .guide-search { flex:none; }
+      /* the search row scrolls away, the topic row stays */
+      .guide-bar { top:calc(var(--stick-top) - var(--tap) - var(--s-3)); }
+      .guide-bar .chips { flex:none; flex-wrap:nowrap; overflow-x:auto; padding-right:32px; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent); }
+      .guide-bar .chip { flex:none; min-height:var(--tap); font-size:15px; }
+      .guides { scroll-margin-top:calc(var(--nav-top) + 60px); }
+      .guide-group { scroll-margin-top:calc(var(--nav-top) + 76px); }
+    }
+    @media(max-width:1000px){
+      .guide-group.guide-group { grid-column:1 / -1; grid-row:auto; grid-template-rows:none; }
+      #main .guide-group .guide-grid, [data-filter-active="search"] .guide-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:760px){
+      .guide-bar-inner, .guides { width:calc(100% - 36px); }
+      #main#main .blog-hero { padding-bottom:128px; }
+      .guide-jumps a[href="#guide-query"] { display:none !important; }   /* the search field is directly below */
+      .guides { padding:var(--s-6) 0 var(--s-10); }
+      .start { grid-template-columns:minmax(0,1fr); gap:var(--s-8); margin-bottom:var(--s-10); }
+      .guide-group { margin-bottom:var(--s-10); }
+    }
     @media(max-width:640px){
-      .feature { grid-template-columns:120px 1fr; }
-      .feature-body { padding:var(--s-3); }
-      .feature-body h2 { font-size:0.95rem; }
-      .feature-body p:not(.gmeta), .feature .rlink { display:none; }
-      .feature-img img { min-height:110px; }
-      .guide-grid { grid-template-columns:repeat(2,1fr); gap:var(--s-3); }
-      .gcard-img img { height:92px; }
-        }"""
+      /* Rows, not tiles: the whole title fits beside the picture in the height a clipped tile used */
+      #main .guide-group .guide-grid, [data-filter-active="search"] .guide-groups { grid-template-columns:minmax(0,1fr); gap:var(--s-3); }
+      .gcard { flex-direction:row; min-height:104px; }
+      .gcard-img { flex:0 0 116px; }
+      .gcard-img img { position:absolute; inset:0; height:100%; }
+      .gcard-body { padding:var(--s-3) var(--s-4) var(--s-3) var(--s-3); justify-content:center; min-width:0; }
+      .gcard-body > p:not(.gmeta) { display:none; }
+      .gmeta { margin-top:0; padding-top:var(--s-1); }
+      .spons-badge { bottom:6px; left:6px; font-size:11.5px; letter-spacing:.04em; padding:.15rem .5rem; }
+      .feature-img { flex:none; min-height:0; height:170px; }
+      [data-filter-active] .feature-img { flex:0 0 116px; min-height:0; height:auto; }
+      [data-filter-active] .feature-body { padding:var(--s-3); }
+      [data-filter-active] .feature-body h3 { font-size:17px; }
+      [data-filter-active] .feature-body p:not(.gmeta) { display:none; }
+    }"""
 
 
-def card(post, cat_cls, featured=False):
-    slug = post["slug"]
+def _img(url, crop, w):
+    """src plus a 2x srcset. A local file has one size, so it gets no srcset."""
+    one = P.cloudinary(url, "f_auto,q_auto,c_fill,g_auto,%s,w_%d" % (crop, w))
+    two = P.cloudinary(url, "f_auto,q_auto,c_fill,g_auto,%s,w_%d" % (crop, 2 * w))
+    return 'src="%s"' % one + (' srcset="%s %dw, %s %dw"' % (one, w, two, 2 * w) if two != one else "")
+
+
+def _read(slug):
     mins = P.reading_time(slug)
-    pretty, iso = P.fmt_date(post.get("date", ""))
-    img = P.cloudinary(post["image"], "f_auto,q_auto,c_fill,g_auto,ar_3:2,w_600")
-    img2 = P.cloudinary(post["image"], "f_auto,q_auto,c_fill,g_auto,ar_3:2,w_1200")
-    read = '<span>%d min read</span>' % mins if mins else ""
+    return "%d min read" % mins if mins else ""
+
+
+def card(post):
+    slug = post["slug"]
+    read = _read(slug)
     # alt="" is deliberate: the card's own heading already names the article, so
     # a descriptive alt would simply be announced twice.
     return """        <a class="gcard" href="/blog/%s/" data-tags="%s" data-search="%s">
           <div class="gcard-img">
-            <img src="%s" srcset="%s 600w, %s 1200w"
-                 sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+            <img %s
+                 sizes="(max-width: 640px) 116px, (max-width: 1000px) 46vw, 275px"
                  width="600" height="400" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="gcard-body">
-            <p class="gmeta"><span class="bcat %s">%s</span>%s<time datetime="%s">%s</time>%s</p>
             <h3>%s</h3>
-            <p>%s</p>
-            <span class="rlink">Read the guide <span aria-hidden="true">&rarr;</span></span>
+            <p>%s</p>%s
           </div>
         </a>""" % (
         slug, P.CATEGORIES.get(post.get("category", ""), ("", "", "", ""))[1],
         P.esc((post["title"] + " " + post["excerpt"] + " " + post.get("category", "")).lower()),
-        img, img, img2, cat_cls, P.esc(post.get("category", "")),
-        '<span class="featured-flag">Featured</span>' if featured else "",
-        iso, pretty, read, P.short_title(post), P.trim(post["excerpt"]))
+        _img(post["image"], "ar_3:2", 600), P.short_title(post), P.trim(post["excerpt"]),
+        '\n            <p class="gmeta">%s</p>' % read if read else "")
+
+
+def in_order(category, items):
+    """The section's lead guides first, then the rest in the order given (newest first). A lead that is no longer published is skipped."""
+    lead = [p for slug in LEAD.get(category, []) for p in items if p["slug"] == slug]
+    return lead + [p for p in items if p not in lead]
+
+
+def questions(published, phase):
+    after = phase in ("post_kumbh", "evergreen")
+    return [(q, slug) for q, slug, kumbh in QUESTIONS if slug in published and not (kumbh and after)][:QUESTIONS_SHOWN]
 
 
 def _sponsored_card(module_file, cfg_file):
@@ -210,36 +303,37 @@ def build():
     # Chips are built from categories that actually have posts — an empty filter
     # is never offered.
     chips = ['          <button class="chip" type="button" data-filter="all" aria-pressed="true">All guides <span class="n">%d</span></button>' % len(all_posts)]
-    for cat in P.CATEGORY_ORDER:
+    for cat in SECTION_ORDER:
         if counts.get(cat):
-            chips.append('          <button class="chip" type="button" id="cat-%s" data-filter="%s" aria-pressed="false">%s <span class="n">%d</span></button>'
-                         % (P.CATEGORIES[cat][1], P.CATEGORIES[cat][1], P.esc(cat), counts[cat]))
+            chips.append('          <button class="chip" type="button" id="cat-%s" data-filter="%s" aria-pressed="false">%s</button>'
+                         % (P.CATEGORIES[cat][1], P.CATEGORIES[cat][1], P.CATEGORIES[cat][2]))   # the section's own heading
 
     groups = []
-    for cat in P.CATEGORY_ORDER:
-        items = [p for p in rest if p.get("category") == cat]
+    for cat in SECTION_ORDER:
+        items = in_order(cat, [p for p in rest if p.get("category") == cat])
         if not items:
             continue
-        cls, anchor, heading, standfirst = P.CATEGORIES[cat]
-        card_list = [card(p, cls) for p in items]
+        _cls, anchor, heading, standfirst = P.CATEGORIES[cat]
+        card_list = [card(p) for p in items]
         if cat == "Kumbh Mela":
             for k, sc in enumerate(sponsored_cards()):
                 card_list.insert(min(4 + k, len(card_list)), sc)             # 5th card (and 6th): start of the second row
-        cards = "\n".join(card_list)
-        groups.append("""      <section class="guide-group" id="%s" aria-labelledby="h-%s">
+        first = FIRST.get(cat, FIRST_DEFAULT)
+        extra = len(card_list) - first
+        card_list = card_list[:first] + [c.replace(' href="', ' data-extra href="', 1) for c in card_list[first:]]
+        more = """
+        <button class="guide-more" type="button" data-show-all>Show %d more<span class="sr-only"> in %s</span></button>""" % (extra, heading) if extra > 0 else ""
+        groups.append("""      <section class="guide-group" id="%s" aria-labelledby="h-%s" data-n="%s" data-filter-section>
         <h2 id="h-%s">%s</h2>
         <p class="gg-sub">%s</p>
         <div class="guide-grid">
 %s
-        </div>
-      </section>""" % (anchor, anchor, anchor, heading, standfirst, cards))
+        </div>%s
+      </section>""" % (anchor, anchor, len(card_list) if len(card_list) < 4 else "many", anchor, heading, standfirst, "\n".join(card_list), more))
 
-
-    f_cls = P.CATEGORIES.get(featured.get("category", ""), ("cat-default",))[0]
-    f_mins = P.reading_time(featured["slug"])
-    f_pretty, f_iso = P.fmt_date(featured.get("date", ""))
-    f_img = P.cloudinary(featured["image"], "f_auto,q_auto,c_fill,g_auto,ar_4:3,w_760")
-    f_img2 = P.cloudinary(featured["image"], "f_auto,q_auto,c_fill,g_auto,ar_4:3,w_1520")
+    asks = "\n".join('            <li><a href="/blog/%s/">%s <span aria-hidden="true">&rarr;</span></a></li>' % (slug, P.esc(q))
+                     for q, slug in questions({p["slug"] for p in all_posts}, lifecycle.profile()["id"]))
+    f_read = _read(featured["slug"])
 
     # ItemList makes the index itself machine-readable: the order and the URL of
     # every guide, which the client-rendered version could not express at all.
@@ -255,7 +349,7 @@ def build():
       <span aria-current="page">Guides</span>
     </nav>
     <h1>Nashik travel guides</h1>
-    <p class="lede">%d guides covering Simhastha Kumbh Mela 2027, the ghats and temples, the vineyards, the Western Ghats, and the practical business of getting to Nashik and finding somewhere to sleep.</p>
+    <p class="lede">%d guides to the Simhastha Kumbh Mela 2027, the ghats and temples, vineyards and treks, and how to get to Nashik and find a place to stay.</p>
     <nav class="guide-jumps" aria-label="Find a guide">
       <a href="#guide-query">Search all guides</a>
       <a href="/discover-nashik/">Explore places</a>
@@ -264,28 +358,6 @@ def build():
   </section>
 
   <div data-filter-group="guides">
-  <div data-filter-items>
-  <section aria-labelledby="featured-h" class="feature-band" data-tags="%s" data-search="%s"
-           style="padding:var(--s-12) var(--gutter) var(--s-8);background:var(--stone);">
-    <div style="max-width:var(--wrap);margin:0 auto var(--s-6);">
-      <p class="section-eyebrow">Start Here</p>
-      <h2 class="section-title" id="featured-h" style="margin-bottom:0;">The guide most people need first</h2>
-    </div>
-    <a class="feature" href="/blog/%s/">
-      <div class="feature-img">
-        <img src="%s" srcset="%s 760w, %s 1520w" sizes="(max-width: 860px) 100vw, 52vw"
-             width="760" height="570" alt="" loading="lazy" decoding="async" />
-      </div>
-      <div class="feature-body">
-        <p class="gmeta"><span class="bcat %s">%s</span><span class="featured-flag">Featured</span><time datetime="%s">%s</time>%s</p>
-        <h2>%s</h2>
-        <p>%s</p>
-        <span class="rlink">Read the guide <span aria-hidden="true">&rarr;</span></span>
-      </div>
-    </a>
-  </section>
-  </div>
-
   <div class="guide-bar">
     <div class="guide-bar-inner">
       <label class="guide-search">
@@ -293,28 +365,60 @@ def build():
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
         <input type="search" id="guide-query" data-filter-search placeholder="Search guides…" autocomplete="off" />
       </label>
-      <div class="chips" role="group" aria-label="Filter guides by category">
+      <div class="chips" role="group" aria-label="Filter guides by topic">
 %s
       </div>
-      <p class="sr-only" data-filter-status role="status"></p>
-    </div>
-
-    <div class="guides" data-filter-items>
-%s
-      <p class="guide-empty" data-filter-empty hidden>
-        <span style="display:block;font-family:var(--font-display);font-weight:600;color:var(--ink);margin-bottom:0.5rem;">No guides match that search</span>
-        Try a different word, or <a href="/blog/" style="color:var(--primary);text-decoration:underline;">browse all %d guides</a>.
-      </p>
     </div>
   </div>
-""" % (len(all_posts),
+
+  <div class="guides" data-filter-items data-filter-top>
+    <p class="guide-status" data-filter-status role="status"></p>
+    <div class="start" data-filter-section>
+      <section aria-labelledby="featured-h" class="feature-band" data-tags="%s" data-search="%s">
+        <h2 id="featured-h">The guide most people need first</h2>
+        <a class="feature" href="/blog/%s/">
+          <div class="feature-img">
+            <img %s sizes="(max-width: 760px) 92vw, 570px"
+                 width="760" height="570" alt="" decoding="async" />
+          </div>
+          <div class="feature-body">
+            <h3>%s</h3>
+            <p>%s</p>
+            <p class="gmeta"><span class="rlink">Read the guide <span aria-hidden="true">&rarr;</span></span>%s</p>
+          </div>
+        </a>
+      </section>
+      <section class="asks" aria-labelledby="asks-h" data-filter-idle>
+        <h2 id="asks-h">Quick questions</h2>
+        <ul>
+%s
+        </ul>
+      </section>
+    </div>
+
+    <div class="guide-groups">
+%s
+    </div>
+    <p class="guide-empty" data-filter-empty hidden>
+      <strong>No guides match that search</strong>
+      Try a different word, or <a href="/blog/">browse all %d guides</a>.
+    </p>
+    <section class="guide-next" aria-labelledby="next-h" data-filter-idle>
+      <h2 id="next-h">Put your trip together</h2>
+      <p>Pick a one, two or three-day plan for Nashik, or see everything about the Kumbh Mela in one place.</p>
+      <div>
+        <a class="btn btn-primary" href="/plan-your-trip/">Plan a trip</a>
+        <a class="btn btn-outline" href="/kumbh-mela-2027/">Kumbh Mela 2027</a>
+      </div>
+    </section>
+  </div>
+  </div>
+""" % (len(all_posts), "\n".join(chips),
        P.CATEGORIES.get(featured.get("category", ""), ("", "", "", ""))[1],
        P.esc((featured["title"] + " " + featured["excerpt"]).lower()),
-       featured["slug"],
-       f_img, f_img, f_img2, f_cls, P.esc(featured.get("category", "")),
-       f_iso, f_pretty, '<span>%d min read</span>' % f_mins if f_mins else "",
-       P.short_title(featured), P.trim(featured["excerpt"], 210),
-       "\n".join(chips), "\n".join(groups), len(all_posts))
+       featured["slug"], _img(featured["image"], "ar_4:3", 760),
+       P.short_title(featured), P.trim(featured["excerpt"], 210), " &middot; " + f_read if f_read else "",
+       asks, "\n".join(groups), len(all_posts))
 
     return HEAD % {
         "title": TITLE, "meta": META, "url": SITE + "/blog/", "site": SITE, "font_preload": FONT_PRELOAD, "theme": THEME_META,
