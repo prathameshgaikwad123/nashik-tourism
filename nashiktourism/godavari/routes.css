@@ -40,3 +40,10 @@
   #main .route-actions a, #main .route-book {font-size:15px; padding:8px 11px}
   #main .route-hotel .aff-mark {margin:6px 0 0}
 }
+
+#shirdi-return {background:#fff9ef; border:1px solid #e7d7c5; border-radius:16px; padding:1rem}
+#shirdi-return label {display:block; color:var(--title); font-weight:600; min-width:0}
+#shirdi-return > label {margin-top:1rem}
+#shirdi-return input {display:block; width:100%; min-width:0; min-height:48px; box-sizing:border-box;
+  border:1px solid #927861; background:white; color:#28211c; border-radius:8px; padding:8px; margin-top:4px; font-size:1rem}
+#shirdi-return [role=status] {font-weight:600; color:var(--title); margin-bottom:0}
