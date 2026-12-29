@@ -176,6 +176,24 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  }
 
 
+ // A page without the homepage language picker must not move the desktop links.
+ for (const w of [1200,1329,1330,1440]) {
+   const c = await ctx(b,w,900), p = await c.newPage();
+   const positions = () => p.evaluate(async () => {
+     await document.fonts.ready;
+     return Array.from(document.querySelectorAll('#mainNav .nav-logo, #mainNav .nav-menu > li > a, #mainNav .nav-cta, #mainNav .nav-search'),
+       el => el.getBoundingClientRect().left);
+   });
+   await p.goto(B+'/',{waitUntil:'load'});
+   const home = await positions();
+   await p.goto(B+'/discover-nashik/',{waitUntil:'load'});
+   const discover = await positions();
+   ok('desktop '+w+'px: navigation stays aligned from Home to Discover',
+     home.length>3 && home.length===discover.length && home.every((x,i)=>Math.abs(x-discover[i])<=1),
+     JSON.stringify({home,discover}));
+   await c.close();
+ }
+
  // ── Approved compact homepage layout and intact primary navigation.
  console.log('\nHOMEPAGE LAYOUT  /');
  for (const w of [1920,1440,1280,1024,768,430,390,320]) {
