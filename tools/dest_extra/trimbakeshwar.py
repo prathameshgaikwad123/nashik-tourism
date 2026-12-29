@@ -2,27 +2,37 @@
 
 SOURCING RULE (standing): nothing here is marked Verified. A timing or rule that no source we hold supports reads "Not yet verified",
 with the reason and the date we reviewed it. Kumbh statements are read from data/facts.json at build time, with the fact's own status.
-No price, no distance (the transport pages and distances.json own those), no invented timing. The ritual descriptions are general,
+No distance (the transport pages and distances.json own those). A price or clock time only if data/temple-status.json records it with the Trust page it was read from. The ritual descriptions are general,
 tradition-level descriptions and say so.
 """
-from nt import aeo, render
+from nt import aeo, render, temple_status
 from nt.render import esc
 
 REVIEWED = "2026-12-07"
 PUBLISHED = "2026-11-21"           # first commit of this page
 NV = aeo.claim("not_verified", short=True)
+REP = aeo.claim("reported", short=True)
+STATUS = temple_status.texts()                     # closed, unconfirmed, reopened or normal (data/temple-status.json)
+_CFG = temple_status.config()
+OF = {k: v["value"] for k, v in _CFG["officialFacts"].items()}
+URL = {k: v["source"] for k, v in _CFG["officialFacts"].items()}
+TRUST_CHECKED = _CFG["officialFactsCheckedAt"]
+STAY_URL = "https://trimbakeshwartrust.com/bhaktniwas"
 
-NAV = [("darshan-timings", "Darshan"), ("dress-and-entry-rules", "Dress and entry"), ("pujas-at-trimbakeshwar", "Pujas"),
+NAV = [("darshan-timings", "Is it open?"), ("darshan-pass", "Darshan pass"), ("dress-and-entry-rules", "Dress and entry"), ("pujas-at-trimbakeshwar", "Pujas"),
        ("kushavarta-and-nearby-temples", "Kushavarta"), ("where-to-stay-near-trimbakeshwar", "Where to stay"),
        ("kumbh-2027-changes-at-trimbakeshwar", "Kumbh 2027 changes")]
 
-TITLE = "Trimbakeshwar Temple Guide: Darshan, Pujas, How to Reach"
-DESCRIPTION = "Trimbakeshwar temple guide: darshan timings and queue, dress rules, Kaal Sarp and Narayan Nagbali pujas, how to reach, Kushavarta and Kumbh 2027."
+TITLE = STATUS["title"]
+DESCRIPTION = STATUS["description"]
 
 # Questions added to the FAQ (the visible FAQ and the FAQPage schema both read destinations.json > faqs; these are appended there).
 FAQS = [
+    ("Is Trimbakeshwar temple open now?", STATUS["faq"]),
     ("What are the Trimbakeshwar temple timings?",
-     "We have not verified the temple's opening hours, aarti times or any special-darshan timings, so we do not publish any. Check the temple trust's latest notice before you travel, particularly around festival dates."),
+     "Reported (the temple Trust's website): the morning puja is from %(pujaMorningFrom)s to %(pujaMorningTo)s and the midday puja from %(pujaMiddayFrom)s to %(pujaMiddayTo)s, and times can change on festival days. These are puja times. The pages we read do not give the temple's opening and closing hours, so confirm those with the Trust." % OF),
+    ("How much is the Trimbakeshwar darshan pass?",
+     "Reported (the temple Trust's website): the donation darshan pass is %(passPrice)s per person, and children under 10 are exempt. Bring photo ID. Check the Trust's site for the current amount and whether passes are being issued." % OF),
     ("How long is the darshan queue at Trimbakeshwar?",
      "We have no verified queue time. Queues lengthen considerably on auspicious days, so an ordinary weekday is very different from a festival day. If your dates are flexible, avoid festival and Amrut Snan dates."),
     ("Is there a dress code at Trimbakeshwar temple?",
@@ -54,21 +64,21 @@ def fact_line(fid, lead=None):
 
 
 def rules_table(caption, rows):
-    body = "".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (label, text, NV) for label, text in rows)
+    body = "".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (row[0], row[1], row[2] if len(row) > 2 else NV) for row in rows)
     return ('<div class="table-scroll" tabindex="0" role="region" aria-label="%s"><table class="key-facts"><caption>%s</caption>'
             '<thead><tr><th scope="col">Item</th><th scope="col">What we can say</th><th scope="col">Status</th></tr></thead><tbody>%s</tbody></table></div>'
             % (esc("Table: " + caption), esc(caption), body))
 
 
-def checked_note(what):
+def checked_note(what, day=REVIEWED):
     return ('<p class="prose"><strong>Source and last check.</strong> %s See the temple trust in '
-            '<a href="/sources/">our sources</a> for current notices. Reviewed %s.</p>' % (what, esc(render.fmt_date(REVIEWED, short=True))))
+            '<a href="/sources/">our sources</a> for current notices. Reviewed %s.</p>' % (what, esc(render.fmt_date(day, short=True))))
 
 
 def after_history():
     darshan = """      <section id="darshan-timings">
         <h2>Is Trimbakeshwar Temple open today for darshan?</h2>
-        <p>Check the <a href="https://www.trimbakeshwartrust.com/news_feed_grid">temple Trust&rsquo;s latest notices</a> before leaving for Trimbakeshwar. Look for an order covering your travel date and check for any extension. If a closure has just ended, confirm that darshan has resumed before booking transport. A closure end date alone does not confirm reopening.</p>
+        %s
         %s
         <p>On days when the temple is open, allow time for the queue, a meal and the return journey to Nashik. Check your last bus before joining the queue (see <a href="/blog/trimbakeshwar-to-nashik-distance-route/#by-msrtc-bus">by MSRTC bus</a>).</p>
         <h3>Planning around the queue (general advice, not an official rule)</h3>
@@ -79,13 +89,30 @@ def after_history():
           <li>Travel with a companion if you are elderly, unwell or with small children, and agree a meeting point in case you are separated.</li>
         </ul>
         %s
-      </section>""" % (rules_table("Trimbakeshwar darshan: what we can and cannot say", [
-        ("Temple opening and closing hours", "No source we hold gives them. Not published here."),
-        ("Aarti and abhishek times", "No source we hold gives them. Not published here."),
-        ("Special or paid darshan lines", "We have not verified whether a separate line exists, how it works or what it costs."),
+      </section>""" % (STATUS["html"], rules_table("Trimbakeshwar darshan: what we can and cannot say", [
+        ("Temple opening and closing hours", "The Trust pages we read do not give them. Not published here."),
+        ("Morning and midday puja", "%s to %s and %s to %s, on the Trust&rsquo;s <a href=\"%s\">daily programme</a>. It says times can change on festival days." % (OF["pujaMorningFrom"], OF["pujaMorningTo"], OF["pujaMiddayFrom"], OF["pujaMiddayTo"], URL["pujaMorningFrom"]), REP),
+        ("Evening puja", "The Trust&rsquo;s page prints the same hours as the morning puja, which looks like a mistake, so we do not repeat them."),
+        ("Paid darshan line", "The Trust issues a donation darshan pass; see <a href=\"#darshan-pass\">how the pass works</a>.", REP),
         ("Queue length on an ordinary day", "No verified figure. Expect it to be shorter on a weekday than on a festival day."),
         ("Festival-day closures", "Check for a special order covering the festival date before planning your visit.")]),
-        checked_note("We could not confirm any timing in this section, so check before you go."))
+        checked_note("Puja times are the Trust&rsquo;s own; we could not confirm opening hours, so check before you go.", TRUST_CHECKED))
+
+    passes = """      <section id="darshan-pass">
+        <h2>How does the Trimbakeshwar darshan pass work?</h2>
+        <p>The temple Trust issues a paid &ldquo;donation darshan&rdquo; pass. This is what its own pages said on %(when)s %(rep)s. On that day, during the closure, the page showed online booking as out of service, so check that passes are being issued before you travel.</p>
+        <ul>
+          <li><strong>Cost:</strong> %(passPrice)s per person.</li>
+          <li><strong>Who is exempt:</strong> both Trust pages list children under 10 and disabled visitors (Divyangjan); the online page asks for UDID or certificate proof. The <a href="%(counters)s">counter page</a> also lists people above 65 and women more than six months pregnant, which the online page does not.</li>
+          <li><strong>Where to get it:</strong> <a href="%(online)s">online from the Trust</a>, or at its counters %(passCounters)s.</li>
+          <li><strong>What to bring:</strong> photo ID. The counter page names Aadhaar card, PAN card or passport.</li>
+          <li><strong>Where to enter:</strong> the Uttar Mahadwar gate, where the pass and ID are checked.</li>
+          <li><strong>Validity:</strong> the same date only, with last entry at %(passLastEntry)s, and it cannot be transferred.</li>
+        </ul>
+        <p>Buy only from the Trust&rsquo;s site or its counters. We found no official figure for how much waiting time the pass saves.</p>
+        %(note)s
+      </section>""" % dict(OF, rep=REP, when=esc(render.fmt_date(TRUST_CHECKED)), online=URL["passPrice"], counters=URL["passCounters"],
+                           note=checked_note("The Trust can change the amount, the exemptions or the counters, so check before you go.", TRUST_CHECKED))
 
     dress = """      <section id="dress-and-entry-rules">
         <h2>What are the dress and entry rules?</h2>
@@ -129,7 +156,7 @@ def after_history():
         </ul>
         <p>Kushavarta is a short distance from the temple, and most visitors combine the two; our <a href="/discover-nashik/kushavarta-kund/">Kushavarta Kund guide</a> covers rules and what changes on snan days. Other places commonly mentioned along or near the Nashik&ndash;Trimbakeshwar road include Brahmagiri mountain, traditionally associated with the source of the Godavari, and Anjaneri Hill; we have not verified distances to them, and the <a href="/blog/trimbakeshwar-to-nashik-distance-route/#what-you-pass-on-the-way">route guide</a> lists what you pass. For the full list of what to do around the temple, see <a href="/discover-nashik/things-to-do-in-trimbakeshwar/">things to do in Trimbakeshwar</a>. Back in Nashik city, <a href="/discover-nashik/panchavati/">Panchavati and Ramkund</a> is the other half of the Kumbh, and <a href="/discover-nashik/pandavleni-caves/">Pandavleni Caves</a> and <a href="/discover-nashik/igatpuri/">Igatpuri</a> make quieter half-days.</p>
       </section>""" % (fact_line("kumbh.kushavarta.description", "Kushavarta Kund:"), fact_line("kumbh.kushavarta.timings", "Visiting hours:"))
-    return darshan + "\n\n" + dress + "\n\n" + pujas + "\n\n" + kush
+    return darshan + "\n\n" + passes + "\n\n" + dress + "\n\n" + pujas + "\n\n" + kush
 
 
 def reach():
@@ -148,13 +175,13 @@ def reach():
 def stay():
     return """      <section id="where-to-stay-near-trimbakeshwar">
         <h2>Where should you stay near Trimbakeshwar?</h2>
-        <p>Trimbakeshwar is a compact temple town, so staying close saves the queue-and-travel squeeze of a day trip from Nashik, particularly if you are booking a ritual or want to visit before the crowds. The choice is between a room in Trimbakeshwar and a base in Nashik with a long day each way; our <a href="/blog/hotels-near-trimbakeshwar/">hotels near Trimbakeshwar guide</a> sets out the trade-off, the <a href="/blog/dharamshalas-ashrams-nashik-kumbh-2027/">dharamshalas and ashrams guide</a> covers pilgrim stays, and <a href="/blog/where-to-stay-nashik-kumbh-mela/">where to stay for the Nashik Kumbh Mela</a> compares areas. We do not track availability or prices.</p>
+        <p>Trimbakeshwar is a compact temple town, so staying close saves the queue-and-travel squeeze of a day trip from Nashik, particularly if you are booking a ritual or want to visit before the crowds. The choice is between a room in Trimbakeshwar and a base in Nashik with a long day each way; our <a href="/blog/hotels-near-trimbakeshwar/">hotels near Trimbakeshwar guide</a> sets out the trade-off, the <a href="/blog/dharamshalas-ashrams-nashik-kumbh-2027/">dharamshalas and ashrams guide</a> covers pilgrim stays, and <a href="/blog/where-to-stay-nashik-kumbh-mela/">where to stay for the Nashik Kumbh Mela</a> compares areas. The temple Trust also runs its own lodging, Shivprasad Bhaktaniwas, near the Trimbakeshwar bus stand. Its <a href="%s">booking page</a> says rooms are for families, not single guests, and that bookings cannot be cancelled or refunded %s. We do not track availability or prices.</p>
         <ul>
           %s
           %s
           %s
         </ul>
-      </section>""" % (fact_line("kumbh.stay.official-advice", "Official advice:"), fact_line("kumbh.stay.official-tentcity", "Official tent city:"), fact_line("kumbh.stay.private-tentcity", "Private tent cities:"))
+      </section>""" % (STAY_URL, REP, fact_line("kumbh.stay.official-advice", "Official advice:"), fact_line("kumbh.stay.official-tentcity", "Official tent city:"), fact_line("kumbh.stay.private-tentcity", "Private tent cities:"))
 
 
 def kumbh_changes():

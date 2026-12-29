@@ -18,7 +18,7 @@ def body(fig):
     ])
     areas = table("Where pilgrim stays are looked for, by area", ["Area", "Why pilgrims look here", "What we can and cannot say"], [
         ["Panchavati", "Ramtirth, the Vaishnava akhadas' bathing site, is in Panchavati.", "We have no sourced list of dharamshalas here and have not named any. Distances from our <a href=\"/blog/where-to-stay-nashik-kumbh-mela/#area-by-area\">area table</a>."],
-        ["Trimbakeshwar", "The temple and Kushavarta Tirth, where the Shaiva akhadas bathe, are in the town.", "No sourced list and none named. Read <a href=\"/blog/hotels-near-trimbakeshwar/\">hotels near Trimbakeshwar</a> for the snan-day trade-offs."],
+        ["Trimbakeshwar", "The temple and Kushavarta Tirth, where the Shaiva akhadas bathe, are in the town.", "The temple Trust runs one, Shivprasad Bhaktaniwas; see <a href=\"/blog/hotels-near-trimbakeshwar/#temple-trust-lodging\">what its booking page says</a>. We have no sourced list of others."],
         ["Nashik Road", "The main railway station is here. The official portal also names Deolali, Odha, Kherwadi and Kasbe Sukene stations near Nashik.", "No sourced list and none named. On snan days the Authority says to arrive the day before, not on the morning."],
     ])
     return """

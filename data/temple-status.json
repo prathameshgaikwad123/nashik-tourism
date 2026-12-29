@@ -1,0 +1,15 @@
+{
+  "_about": "What /discover-nashik/trimbakeshwar/ says about whether the temple is open (tools/nt/temple_status.py). The page title, description, the 'Is it open?' section and its FAQ answer follow this file, data/updates.json and the build date. closureUpdateId: the closure notice. To extend a closure, edit that update's title, summary and expiresAt (the day after the last closed day). reopenedUpdateId: stays null until the Trust or the Collector confirms that darshan has resumed; then publish an approved, confirmed update that says so and put its id here. The end of a closure never counts as a reopening: with no such update the page says 'not confirmed'. officialFacts: every price and clock time the page may print, with the Trust page it was read from; a test refuses any other.",
+  "closureUpdateId": "2026-12-14-trimbakeshwar-temple-closed-to-devotees-until-31",
+  "reopenedUpdateId": null,
+  "officialFactsCheckedAt": "2026-12-29",
+  "officialFacts": {
+    "passPrice": {"value": "₹200", "source": "https://trimbakeshwartrust.com/onlinevip"},
+    "passLastEntry": {"value": "9:00 pm", "source": "https://trimbakeshwartrust.com/onlinevip"},
+    "passCounters": {"value": "near Kushavarta Chowk and at Shivprasad Bhaktaniwas", "source": "https://trimbakeshwartrust.com/vip-pass-counter"},
+    "pujaMorningFrom": {"value": "7:00 am", "source": "https://trimbakeshwartrust.com/daily_programme"},
+    "pujaMorningTo": {"value": "8:30 am", "source": "https://trimbakeshwartrust.com/daily_programme"},
+    "pujaMiddayFrom": {"value": "10:45 am", "source": "https://trimbakeshwartrust.com/daily_programme"},
+    "pujaMiddayTo": {"value": "12:30 pm", "source": "https://trimbakeshwartrust.com/daily_programme"}
+  }
+}

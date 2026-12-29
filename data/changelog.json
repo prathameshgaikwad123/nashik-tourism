@@ -1224,6 +1224,24 @@
       "path": "/kumbh-mela-2027/",
       "type": "updated",
       "summary": "Added bus times and starting fares from six departure cities, with dated sources, stay advice and a route to the enquiry form."
+    },
+    {
+      "date": "2026-12-29",
+      "path": "/discover-nashik/trimbakeshwar/",
+      "type": "updated",
+      "summary": "Added a dated answer on whether the temple is open, and the temple Trust's own details of the darshan pass, puja times and lodging, read on 29 December 2026 and shown as reported."
+    },
+    {
+      "date": "2026-12-29",
+      "path": "/blog/hotels-near-trimbakeshwar/",
+      "type": "updated",
+      "summary": "Added what the temple Trust's booking page says about its own lodging, Shivprasad Bhaktaniwas."
+    },
+    {
+      "date": "2026-12-29",
+      "path": "/blog/dharamshalas-ashrams-nashik-kumbh-2027/",
+      "type": "updated",
+      "summary": "Named the temple Trust's lodging in Trimbakeshwar, with a link to what its booking page says."
     }
   ]
 }
