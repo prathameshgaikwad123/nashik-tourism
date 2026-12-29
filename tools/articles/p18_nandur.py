@@ -33,10 +33,10 @@ def body(fig):
 
 SPEC = {
     "path": PATH, "parent": ("Guides", "/blog/"), "label": "Nature", "published": CHECKED,
-    "title": "Nandur Madhmeshwar Bird Sanctuary: Birding Guide",
+    "title": "Nandur Madhmeshwar Bird Sanctuary: Best Time to Visit",
     "h1": "Nandur Madhmeshwar Bird Sanctuary: A First-Time Birdwatcher's Guide",
     "lede": "Maharashtra's first Ramsar site, in Niphad taluka: when to go, which birds the sources name, where they disagree on figures, and how to watch responsibly.",
-    "desc": "Nandur Madhmeshwar bird sanctuary in Nashik district: Ramsar status, October to March season, birds the sources name and a beginner's visit plan.",
+    "desc": "Best time to visit Nandur Madhmeshwar bird sanctuary: tourism bodies say October to March. Birds to look for, a beginner's plan and what to confirm first.",
     "quick": "Nandur Madhmeshwar is a bird sanctuary in Niphad taluka of Nashik district and, per the PIB, Maharashtra's first Ramsar site. Maharashtra Tourism and Incredible India give October to March as the best period. Sources differ on its founding year and area, and we have not verified fees, hours or watchtower access.",
     "hero": ("/img/blog/nandur-madhmeshwar-bird-sanctuary-guide-hero.webp",
              "AI-generated image of a birdwatcher with a camera and cap watching white wading birds in a reedy wetland at sunset, with low hills behind.",
@@ -55,6 +55,6 @@ SPEC = {
         ("Maharashtra's first Ramsar site; Niphad taluka; 100 sq km; sanctuary formed in 1986", [PIB_RAMSAR]),
         ("1,765 hectares; the bird species named; October to March; the two-day March bird festival", [II_NANDUR]),
     ],
-    "related": [("/blog/anjaneri-hills-trek-guide-nashik/", "Anjaneri Hills trek guide"), ("/discover-nashik/", "Discover Nashik"),
+    "related": [("/blog/mamdapur-conservation-reserve-blackbuck-nashik/", "Mamdapur blackbuck reserve"), ("/blog/anjaneri-hills-trek-guide-nashik/", "Anjaneri Hills trek guide"), ("/discover-nashik/", "Discover Nashik"),
                 ("/blog/best-time-to-visit-nashik/", "Best time to visit Nashik"), ("/blog/nashik-2-day-itinerary/", "Nashik in two days")],
 }

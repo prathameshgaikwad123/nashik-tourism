@@ -124,6 +124,7 @@ def section_html():
 
       <h2 id="plan-your-days">Plan your days in Nashik</h2>
       <p>Turn this list into a trip with our <a href="/plan-your-trip/#itineraries">1, 2 and 3-day itineraries</a>, the <a href="/blog/nashik-2-day-itinerary/">two-day itinerary</a>, the <a href="/blog/best-time-to-visit-nashik/">best time to visit Nashik</a> and the <a href="/blog/is-nashik-worth-visiting/">15 best places to visit in Nashik</a>. Travelling between sites? See <a href="/blog/trimbakeshwar-to-nashik-distance-route/">Nashik to Trimbakeshwar distance and routes</a> and the <a href="/transport/">transport hub</a>.</p>
+      <p>Travelling as a couple, or looking for evening plans? See our guides to <a href="/blog/romantic-things-to-do-nashik-couples/">places to visit in Nashik for couples</a> and <a href="/blog/things-to-do-nashik-at-night/">things to do in Nashik at night</a>.</p>
 
       <h2 id="places-faq">Places to visit in Nashik: frequently asked questions</h2>
       %(faq)s
