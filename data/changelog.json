@@ -1218,6 +1218,12 @@
       "path": "/blog/saptashrungi-funicular-trolley-guide/",
       "type": "updated",
       "summary": "Added reported ropeway fares and hours, shown as differing and unofficial, and the operator's maintenance note."
+    },
+    {
+      "date": "2026-12-29",
+      "path": "/kumbh-mela-2027/",
+      "type": "updated",
+      "summary": "Added bus times and starting fares from six departure cities, with dated sources, stay advice and a route to the enquiry form."
     }
   ]
 }

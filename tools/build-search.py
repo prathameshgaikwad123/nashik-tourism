@@ -48,6 +48,7 @@ KUMBH_SECTIONS = [
     ("at-a-glance", "Kumbh Mela at a glance", "What the Simhastha is, where, when, whether you need a pass and how to get there.", "kumbh simhastha mela overview what is when where"),
     ("dates", "Kumbh 2027 dates and calendar", "Official opening, closing and Amrut Snan dates, verified against the Authority's official FAQ, with sources.", "kumbh dates calendar snan amrit shahi schedule 2027 2 august 31 august 11 september"),
     ("locations", "Ramkund and Kushavarta: the two Kumbh locations", "The Mela spans Ramkund in Nashik and Kushavarta Tirtha at Trimbakeshwar.", "ramkund kushavarta trimbakeshwar locations ghat"),
+    ("from-your-city", "Nashik Kumbh from your city", "Compare bus times, fares and stays from Surat, Ahmedabad, Indore, Hyderabad, Bengaluru and Delhi.", "kumbh departure bangalore bus tickets trip cost"),
     ("getting-here", "Getting to the Kumbh", "Rail, road and air, and what special services have and have not been announced.", "kumbh transport reach trains buses special trains shuttle how to reach"),
     ("passes", "Kumbh passes and registration", "No general-visitor pass has been announced in sources we could locate; what has been reported.", "kumbh pass epass e-pass registration permit entry free charge"),
     ("parking-roads", "Kumbh parking, roads and traffic", "No official parking or traffic plan has been located; where to check.", "kumbh parking roads traffic diversion vehicle restriction"),

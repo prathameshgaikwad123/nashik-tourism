@@ -9,11 +9,12 @@ enquiry). site.js submits it without leaving the page; with JavaScript off it is
 Consent: a required checkbox with the plain wording below. Nothing is shared by the site itself: a person at NashikTourism.com reads each
 enquiry and passes it on only to a partner, only when the enquirer ticked the box.
 """
+import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import aeo, analytics, pagekit, statuslang, store, trip_budget  # noqa: E402
+from nt import aeo, analytics, departures, pagekit, statuslang, store, trip_budget  # noqa: E402
 from nt.render import esc, fmt_date  # noqa: E402
 
 PATH = "/kumbh-mela-2027/plan-my-trip/"
@@ -40,7 +41,7 @@ CSS = """    .enq { max-width: 720px; }
 
 BUDGET = ["Under ₹10,000", "₹10,000 to ₹25,000", "₹25,000 to ₹50,000", "Above ₹50,000"]
 STAYS = [("dharamshala_ashram", "Dharamshala or ashram"), ("budget_hotel", "Budget hotel"), ("mid_hotel", "Mid-range hotel"),
-         ("premium_hotel", "Premium hotel"), ("undecided", "Undecided")]
+         ("premium_hotel", "Premium hotel"), ("undecided", "Undecided"), ("none", "No accommodation needed")]
 LANGS = [("hindi", "Hindi"), ("marathi", "Marathi"), ("gujarati", "Gujarati"), ("english", "English")]
 
 
@@ -79,10 +80,11 @@ def form_html(action=None):
   </div>
   <div class="field"><label for="email">Email <span class="opt">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" /></div>
   <div class="row2">
-    <div class="field"><label for="from">Travelling from (city and state)</label><input id="from" name="travelling_from" type="text" required autocomplete="address-level2" /></div>
+    <div class="field"><label for="from">Travelling from (city and state)</label><input id="from" name="travelling_from" data-origins="%(origins)s" type="text" required autocomplete="address-level2" /></div>
     <div class="field"><label for="group">Group size</label><input id="group" name="group_size" type="number" min="1" max="200" inputmode="numeric" required /></div>
   </div>
   %(dates)s
+  %(quote)s
   %(budget)s
   %(stay)s
   <fieldset hidden id="sf-review" style="min-width:0;border:1px solid var(--border-strong);border-radius:12px;padding:16px">
@@ -99,6 +101,12 @@ def form_html(action=None):
   <p class="fine">NashikTourism.com does not take bookings or payments and does not sell anything on this page. See the <a href="/privacy/">privacy notice</a>.</p>
 </form>
 <div id="enqSuccess" class="enq ok" role="status" hidden><p><strong>Thank you. We have your enquiry.</strong> A person at NashikTourism.com reads each one. With your permission, we may share your enquiry with up to three verified travel partners who can contact you by phone.</p></div>""" % {
+        "origins": esc(json.dumps(departures.origins())),
+        "quote": select("quote_for", "What would you like a quote for?", [
+            ("general", "General planning only"), ("cab_one_way", "One-way cab to Nashik"),
+            ("cab_return", "Return cab trip"), ("stay", "Accommodation only"),
+            ("package", "Transport and stay package"), ("local", "Local transfers in Nashik")],
+            required=False, note='<p class="fine">We check requests manually. Quotes depend on partner coverage and availability.</p>'),
         "choices": choices, "action": esc(action), "dates": dates,
         "budget": select("budget", "Budget for the whole trip, per person, not counting travel to Nashik", [(b, b) for b in BUDGET]),
         "stay": select("accommodation", "Accommodation type", STAYS), "lang": select("language", "Language you prefer to be contacted in", LANGS),
@@ -135,7 +143,7 @@ def enquiry_page():
 </div></section>
 """ % {"note": facts_note, "form": form_html(), "calculator": trip_budget.HTML.strip()}
     html = pagekit.render(PATH, "Plan my Kumbh trip: enquiry form", "Send a short Kumbh Mela 2027 trip enquiry: dates, group size, budget and stay type. With your consent, a verified travel partner may contact you.",
-                          body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", PATH)], css=CSS + trip_budget.CSS, extra_head='<script src="/trip-budget.js" defer></script><script src="/stay-finder.js" defer></script>', raw_title=True)
+                          body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", PATH)], css=CSS + trip_budget.CSS, extra_head='<script src="/trip-origin.js" defer></script><script src="/trip-budget.js" defer></script><script src="/stay-finder.js" defer></script>', raw_title=True)
     pagekit.write(PATH, html)
 
 
@@ -143,7 +151,7 @@ PRIVACY = """
 <section class="sec"><div class="inner prose" style="max-width:760px">
   <p>This notice covers the details you give us through the contact form and the Kumbh trip enquiry form. NashikTourism.com is an independent travel guide, published by the NashikTourism.com Editorial Team.</p>
   <h2 id="what-we-collect">What we collect</h2>
-  <p><strong>Contact form:</strong> your name, email address, optional phone number, topic, optional advertising choice and message. <strong>Trip enquiry form:</strong> your name, WhatsApp phone number, email (if you give one), where you are travelling from, group size, approximate dates, budget band, accommodation type and preferred language, plus whether you ticked the consent box. Forms are handled by Formspree, which passes each submission to us by email. We keep no database of enquiries.</p>
+  <p><strong>Contact form:</strong> your name, email address, optional phone number, topic, optional advertising choice and message. <strong>Trip enquiry form:</strong> your name, WhatsApp phone number, email (if you give one), where you are travelling from, group size, approximate dates, budget band, requested service, accommodation type and preferred language, plus whether you ticked the consent box. Forms are handled by Formspree, which passes each submission to us by email. We keep no database of enquiries.</p>
   <p>Stay Finder keeps saved property names in this tab’s session storage when available. Untick Save to remove a property. Only properties you tick on the enquiry form are included when you submit it. We do not send your shortlist to analytics.</p>
   <h2 id="travel-partners">Sharing with travel partners</h2>
   <p>If you tick the consent box on the trip enquiry form, we may share those details with up to three verified travel partners, who will contact you about your trip. A person at NashikTourism.com does this by hand, enquiry by enquiry. We do not share the details of anyone who did not tick the box, and we do not sell your details. Partners decide their own prices and terms; we do not take bookings or payments, and a partner never changes what we publish or how we verify it (see our <a href="/editorial-policy/#affiliate">editorial policy</a>).</p>

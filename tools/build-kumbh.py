@@ -23,7 +23,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import aeo, content, kumbhcal, lifecycle, pagekit, render, statuslang, store  # noqa: E402
+from nt import aeo, content, departures, kumbhcal, lifecycle, pagekit, render, statuslang, store  # noqa: E402
 import chrome  # noqa: E402
 
 CSS = """    .k-sec h2 { font-family: var(--font-display); font-size: clamp(1.3rem, 4.6vw, 1.9rem); font-weight:600; letter-spacing: var(--ls-heading); line-height: var(--lh-heading); color: var(--ink); margin-bottom: var(--s-2); scroll-margin-top: calc(var(--nav-h) + var(--tap) + var(--s-3)); }
@@ -228,7 +228,7 @@ def hub():
     modified = max([(stamp or HUB_PUBLISHED)[:10]] + [e["date"] for e in store.load("changelog")["entries"] if e["path"].split("#")[0] == "/kumbh-mela-2027/"])
     nav = "".join('<li><a href="#%s">%s</a></li>' % (i, l) for i, l in [
         ("dates", "Bathing dates"), ("find-a-stay", "Hotels"), ("map", "Map"),
-        ("getting-here", "Travel"), ("passes", "Passes"), ("parking-roads", "Parking"),
+        ("from-your-city", "From your city"), ("getting-here", "Travel"), ("passes", "Passes"), ("parking-roads", "Parking"),
         ("safety", "Safety"), ("faqs", "FAQs")])
 
     head = pagekit.page_head(
@@ -457,6 +457,7 @@ def hub():
 
     body = (head + live_band(prof, on_hub=True) + '\n<nav class="sec-nav" aria-label="On this page" data-section-nav><ul>%s</ul></nav>\n' % nav
             + answer + dates + hotel + guide_panel(stay) + map_block
+            + '<div class="inner">' + departures.panel("en") + "</div>"
             + '<div class="hub-heading"><h2>Plan your visit</h2><a href="/kumbh-mela-2027/live-updates/">Live updates &rarr;</a></div>'
             + "".join(guide_panel(part) for part in (locations, getting, passes, parking, access, tips, guides)) + pack
             + safety + guide_panel(latest) + guide_panel(glance) + guide_panel(quick) + guide_panel(figures)
@@ -471,7 +472,7 @@ def hub():
                             HUB_PUBLISHED, modified, pagekit.OG_DEFAULT)
     html = pagekit.render(
         "/kumbh-mela-2027/", TITLE, hub_desc,
-        body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/")], extra_head='<link rel="stylesheet" href="/kumbh-mela-2027/hub.css" />'
+        body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/")], extra_head=departures.HEAD + '<link rel="stylesheet" href="/kumbh-mela-2027/hub.css" />'
                    '<script src="/kumbh-mela-2027/hub.js" defer></script>',
         css=CSS + HUB_CSS, jsonld=[art_ld, faq_ld, aeo.organization_ld()], raw_title=True,
         modified=modified, published=HUB_PUBLISHED)
