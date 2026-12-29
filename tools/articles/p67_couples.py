@@ -42,10 +42,10 @@ def body(fig):
 
 SPEC = {
     "path": PATH, "parent": ("Guides", "/blog/"), "label": "Things to do for couples", "published": CHECKED,
-    "title": "15 Romantic Things to Do in Nashik for Couples",
-    "h1": "15 Romantic Things to Do in Nashik for Couples: Heritage Walks to Vineyard Views",
-    "lede": "Fifteen date ideas around Nashik, each linked to a guide that says what is and is not confirmed, plus three ways to plan the day.",
-    "desc": "Things to do in Nashik for couples: fifteen date ideas from heritage walks and museums to vineyards, with planning notes and what not to rely on.",
+    "title": "Places to Visit in Nashik for Couples: 15 Date Ideas",
+    "h1": "Places to Visit in Nashik for Couples: 15 Date Ideas, from Heritage Walks to Vineyard Views",
+    "lede": "Fifteen romantic date ideas around Nashik, each linked to a guide that says what is and is not confirmed, plus three ways to plan the day.",
+    "desc": "Places to visit in Nashik for couples: 15 date ideas, from vineyards and riverside walks to caves and museums, with what to check first and what to avoid.",
     "quick": "Couples can combine a vineyard visit, a riverside heritage walk, a museum, a theatre evening or a countryside drive in Nashik. Choose one area and one activity plus a meal, rather than a long day of travel, and confirm access and bookings before you go.",
     "hero": ("/img/blog/romantic-things-to-do-nashik-couples-hero.webp",
              "AI-generated image of a couple at a vineyard table at sunset.",
