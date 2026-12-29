@@ -3,6 +3,7 @@
 NashikTourism.com is a static site. `data/` + `tools/` generate `nashiktourism/`, which the host (Cloudflare Pages) serves **as committed**.
 Architecture, URLs, SEO/AEO, analytics, multilingual pages and sponsored content are not to be changed unless the task says so.
 Background: `docs/DEPLOYMENT.md`, `README.md`, `VERIFY.md`.
+Goals: read and follow `docs/project-goals.md`; before a task, name the goal it should move.
 
 ## Before you push (all of it, every time)
 

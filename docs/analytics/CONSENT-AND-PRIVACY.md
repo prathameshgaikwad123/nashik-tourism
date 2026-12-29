@@ -44,7 +44,8 @@ page  ─ inline block (tools/nt/analytics.py) ─►  dataLayer + queue (window
     Accept. More complete modelled data, but "decline" no longer means "nothing sent". The notice and `/privacy/` change wording to match.
 * **Address and referrer.** `page_location` is `origin + path` plus only `utm_source|medium|campaign|term|content`; query strings,
   fragments and everything else are dropped. It is read by the inline block before any other script runs, so the search page's own
-  address rewrite cannot lose campaign parameters. `page_referrer` is cleaned the same way. `page_view` is sent once, by hand
+  address rewrite cannot lose campaign parameters. `page_referrer` is cleaned the same way. An arrival from an Android app (`android-app://…`, e.g. the Google app)
+  is sent as the app name only. `page_view` is sent once, by hand
   (`send_page_view:false`), after the consent decision.
 * **The event gate (`NTA.track(name, params, opts)`).** Drops events when blocked or without consent; scrubs parameters (URLs lose
   query strings and fragments; emails → `[email]`; runs of 6+ digits and phone-shaped runs → `[number]`; strings capped at 100
