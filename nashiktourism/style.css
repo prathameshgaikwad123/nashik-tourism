@@ -190,7 +190,7 @@ html.nav-off { --stick-top: var(--strip-h); }
 .nav-menu > li { position: relative; display: flex; align-items: center; }
 .nav-menu > li > a { position: relative; z-index: 1; display: flex; align-items: center; min-height: var(--tap); padding: 0 clamp(0.6rem, 0.95vw, 1rem); color: var(--primary); font-family: var(--font-display); font-size: 0.95rem; font-weight: 500; letter-spacing: normal; text-transform: none; border-radius: var(--r-md); white-space: nowrap; }
 .nav-menu > li > a:hover { color: var(--title); }
-.nav-menu > li > a.active { font-weight: 600; color: var(--title); }
+.nav-menu > li > a.active { color: var(--title); }
 .nav-menu > li > a.active::after { content: ""; position: absolute; left: clamp(0.6rem, 0.95vw, 1rem); right: clamp(0.6rem, 0.95vw, 1rem); bottom: 5px; height: 3px; border-radius: 3px; background: var(--saffron); }
 /* Sliding highlight (positioned by site.js; invisible without JS) */
 .nav-menu > .nav-pill-li { position: absolute; left: 0; top: 0; bottom: 0; width: 0; display: block; pointer-events: none; }
@@ -267,7 +267,13 @@ html.nav-off { --stick-top: var(--strip-h); }
   .nav-inner { padding: 0 clamp(1.5rem, 2.9vw, 3rem); }
   .nav-logo img { height: 72px; }
   .nav-menu { display: flex; }
+  /* Keep the same space for the language picker even on pages without it.
+     The larger slot includes the desktop Plan my trip button from 1330px. */
+  .nav-tools { min-width: 216px; justify-content: flex-end; }
   .hamburger, .mobile-menu { display: none; }
+}
+@media (min-width: 1330px) {
+  .nav-tools { min-width: 384px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav-progress, .nav-pill, .dropdown, .mc-img img { transition: none !important; }
