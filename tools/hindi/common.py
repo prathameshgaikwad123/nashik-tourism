@@ -6,7 +6,7 @@ distances.json), so a Hindi page can never carry a stronger label than its Engli
 
 The pages are noindex (no hreflang, out of the sitemap) until data/site-config.json > i18n.hindiIndexable is set after a native-speaker proofread.
 """
-from nt import aeo, i18n, pagekit, store
+from nt import aeo, departures, i18n, pagekit, store
 from nt.render import FACT_BADGES, esc, ext_link
 
 PUBLISHED = "2026-12-01"
@@ -195,6 +195,8 @@ def build(path, *, title, h1, lede, description, quick_html, body, faq_pairs, si
     org = aeo.organization_ld()
     robots = "index, follow, max-image-preview:large" if i18n.hindi_live() else "noindex, follow"
     html = pagekit.render(path, title, description, head + "\n" + article, crumbs=cr, jsonld=[art, faq_ld, org], raw_title=True,
+                          extra_head=departures.HEAD + '<script src="/kumbh-mela-2027/hub.js" defer></script>' if path == "/hi/kumbh-mela-2027/" else
+                          ('<script src="/trip-origin.js" defer></script>' if path == departures.STAY["hi"] else ""),
                           page_type="WebPage", modified=mod, published=PUBLISHED, lang="hi", robots=robots)
     html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />', 1)
     pagekit.write(path, html)

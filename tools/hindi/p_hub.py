@@ -1,5 +1,5 @@
 """/hi/kumbh-mela-2027/ — original Hindi Kumbh hub; English twin: /kumbh-mela-2027/"""
-from nt import i18n
+from nt import departures, i18n
 
 from . import common as c
 
@@ -33,6 +33,7 @@ def dates_table():
 def build():
     quick = ("नाशिक कुंभ मेला 2027 (सिंहस्थ) 31 अक्टूबर 2026 को ध्वजारोहण से शुरू हुआ और 24 जुलाई 2028 को समाप्त होगा। अमृत स्नान की तिथियाँ 2 अगस्त, 31 अगस्त, 11 सितंबर (रामतीर्थ, नाशिक) और 12 सितंबर 2027 (त्र्यंबकेश्वर) हैं, प्राधिकरण के आधिकारिक प्रश्नोत्तर के अनुसार। आम श्रद्धालुओं के लिए कोई पास घोषित नहीं हुआ है।")
     body = """
+    <p><a href="#from-your-city">अपने शहर से यात्रा का खर्च देखें</a></p>
     <h2 id="kya-hai">सिंहस्थ कुंभ मेला क्या है?</h2>
     <p>सिंहस्थ कुंभ मेला भारत में क्रम से लगने वाले चार कुंभ मेलों में से एक है। यह बृहस्पति के सिंह राशि में होने पर गोदावरी के तट पर नाशिक और त्र्यंबकेश्वर में लगता है। पारंपरिक कथा के अनुसार अमृत की बूँदें नाशिक में गिरीं, और इस काल में गोदावरी में स्नान को पुण्यदायी माना जाता है।</p>
 
@@ -57,6 +58,7 @@ def build():
       <li><strong>रेल अवसंरचना कार्यों की अनुमानित लागत:</strong> 1,011 करोड़ रुपये से अधिक (अनुमानित)। %(c_invest)s</li>
     </ul>
 
+    %(departures)s
     <h2 id="pass">पास और पंजीकरण</h2>
     <p>यह सबसे ज़्यादा पूछा जाने वाला प्रश्न है, और इसका उत्तर हम अंदाज़े से नहीं देंगे।</p>
     <ul>
@@ -114,7 +116,7 @@ def build():
 """ % {
         "faq": c.src(*c.SRC["ntka-faq"]), "dates": dates_table(), "chip_dist": c.chip("verified", "2026-11-22"), "chip_nv": c.chip("not_verified"),
         "c_special": c.fchip("kumbh.transport.special-services"), "c_stations": c.fchip("kumbh.rail.stations"), "c_invest": c.fchip("kumbh.rail.invest"),
-        "c_pass": c.fchip("kumbh.pass.general"), "c_portal": c.fchip("kumbh.portal.status"), "c_charge": c.fchip("kumbh.entry.charge"),
+        "departures": departures.panel("hi"), "c_pass": c.fchip("kumbh.pass.general"), "c_portal": c.fchip("kumbh.portal.status"), "c_charge": c.fchip("kumbh.entry.charge"),
         "c_kd": c.chip("reported"), "c_park": c.fchip("kumbh.parking.plan"), "c_112": c.fchip("safety.emergency.number"),
         "c_health": c.fchip("kumbh.health.plan"), "c_att": c.fchip("kumbh.attendance.estimate"), "c_dev": c.fchip("kumbh.devplan.amount"),
         "pib": c.s("pib-upgrade"), "fpj": c.s("fpj-live"), "pk": c.s("punekar-live"), "kd": c.s("punekar-kd"), "buses": c.s("fpj-buses"),

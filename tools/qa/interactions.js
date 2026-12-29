@@ -609,6 +609,21 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  }
 
 
+ // Check the localized handoff with no submissions.
+ for (const path of ['/kumbh-mela-2027/', '/hi/kumbh-mela-2027/', '/mr/kumbhmela-2027/']) {
+   const c = await ctx(b,390,900,true), p = await c.newPage();
+   await p.goto(B+path+'#from-indore',{waitUntil:'load'});
+   ok(path+' city deep link', await p.locator('#from-indore').evaluate(e=>e.open));
+   const quote = await p.locator('#from-indore a[href*="origin="]').getAttribute('href');
+   await p.goto(B+quote,{waitUntil:'load'});
+   if(!quote.includes('/plan-my-trip/')) {
+     const onward = await p.locator('#trip-enquiry a[href*="origin="]').getAttribute('href');
+     await p.goto(new URL(onward,B).href,{waitUntil:'load'});
+   }
+   ok(path+' prefill with consent untouched', await p.locator('#from').inputValue()==='Indore, Madhya Pradesh' && !await p.locator('#consent').isChecked());
+   await c.close();
+ }
+
  // ── Quote-based trip budget calculator: no price defaults or live submissions.
  console.log('\nKUMBH TRIP BUDGET');
  for (const w of [1440, 390, 320]) {
