@@ -97,9 +97,12 @@ def body(fig):
       <li><strong>Access.</strong> For elderly or disabled guests, ask about ground-floor rooms and lifts. See our <a href="/kumbh-mela-2027/elderly-children-wheelchair-guide/">guide for elderly pilgrims, children and wheelchair users</a>.</li>
       <li><strong>Who you are paying.</strong> Pay the business or its listed booking platform, not a personal account. The Authority warns of fake booking websites and agents.</li>
     </ul>
+    <h2 id="temple-trust-lodging">Does the temple Trust run its own rooms?</h2>
+    <p>Yes. The Shri Trimbakeshwar Devasthan Trust lists AC and non-AC rooms at Shivprasad Bhaktaniwas, near the Trimbakeshwar bus stand on Mahadevi Road. Its <a href="https://trimbakeshwartrust.com/bhaktniwas">booking page</a>, read on 29 December 2026, says online bookings are for families and not for single guests, check-in is after 1:00 pm and check-out is by 12 noon, and that a booking cannot be cancelled, refunded, transferred or moved to other dates %(rep)s. Rooms are also given on the spot, first come, first served, if any are free. We have not stayed there, and we have not found its arrangements for the Kumbh.</p>
+
     <p>If you would rather stay in a trust-run place, read our guide to <a href="/blog/dharamshalas-ashrams-nashik-kumbh-2027/">dharamshalas and ashrams</a>. For help comparing options for your dates, use our <a href="/kumbh-mela-2027/plan-my-trip/">trip enquiry form</a>; it is an enquiry, not a booking.</p>
     %(slot)s
-    """ % {"booking": aeo.booking_stay_card("Find a stay near Trimbakeshwar", "Compare rooms, prices and availability on Booking.com before your visit.", [("Trimbakeshwar", "trimbak-stay", "Search Trimbakeshwar hotels")], anchor="find-a-stay"), "fig": fig, "trade": trade, "routes": routes, "hotel_routes": hotel_route_table(), "slot": slot, "c_two": chip("kumbh.sites.two"), "c_d": chip("kumbh.snan.3.trimbak"),
+    """ % {"booking": aeo.booking_stay_card("Find a stay near Trimbakeshwar", "Compare rooms, prices and availability on Booking.com before your visit.", [("Trimbakeshwar", "trimbak-stay", "Search Trimbakeshwar hotels")], anchor="find-a-stay"), "fig": fig, "trade": trade, "routes": routes, "hotel_routes": hotel_route_table(), "slot": slot, "rep": aeo.claim("reported", short=True), "c_two": chip("kumbh.sites.two"), "c_d": chip("kumbh.snan.3.trimbak"),
            "c_park": chip("kumbh.parking.official"), "c_plan": chip("kumbh.parking.plan"), "c_adv": chip("kumbh.stay.official-advice"),
            "d3": kit.snan_date("kumbh.snan.3.nashik"), "d4": kit.snan_date("kumbh.snan.3.trimbak")}
 
@@ -119,7 +122,7 @@ SPEC = {
         ("Can I drive to a hotel in Trimbakeshwar on a snan day?", "Not announced for individual roads. The Authority says vehicles are kept away from the ghats on snan days and other busy days under park-and-ride. Ask your hotel which parking guests use and check the live updates the day before."),
         ("How much do Trimbakeshwar hotels cost during Kumbh?", "We have no sourced prices and show none. Rates vary by season and rise around festival dates. Ask for the all-in price with taxes and the cancellation rule in writing."),
         ("When should I book a hotel near Trimbakeshwar?", "As early as you can. The Authority advises booking months ahead and arriving the day before an Amrut Snan. It gives no figure for how early rooms fill."),
-        ("Are there dharamshalas in Trimbakeshwar?", "Possibly, but no official list has been published and we have not named any. Read our guide to dharamshalas and ashrams for what to ask before paying."),
+        ("Are there dharamshalas in Trimbakeshwar?", "The temple Trust runs Shivprasad Bhaktaniwas near the bus stand (Reported, from its website). We have found no official list of others. Read our guide to dharamshalas and ashrams for what to ask before paying."),
     ],
     "sources": [
         ("Two bathing sites about 28 km apart; stay-in-one-place advice; arrive the day before; rooms near Ramtirth fill early", [kit.NTKMA_FAQ]),
@@ -127,6 +130,7 @@ SPEC = {
         ("Kushavarta Tirth near the temple; Nashik and Trimbakeshwar journey time in the Mela", [kit.NTKMA_PARIKRAMA, kit.NTKMA_TRANSPORT]),
         ("Third Amrut Snan: 11 September at Ramtirth, 12 September at Kushavarta", [kit.NTKMA_SNAN]),
         ("Nashik CBS to Trimbakeshwar temple, 29–30 km (our measurement, 22 November 2026)", [("Google Maps: Nashik CBS to Trimbakeshwar Jyotirling Mandir", "https://www.google.com/maps/dir/?api=1&origin=Nashik+Central+Bus+Stand&destination=Trimbakeshwar+Jyotirling+Mandir&travelmode=driving")]),
+        ("Shivprasad Bhaktaniwas: location, who can book, check-in and check-out times, no cancellation", [("Shri Trimbakeshwar Devasthan Trust: Bhaktniwas booking", "https://trimbakeshwartrust.com/bhaktniwas")]),
         ("About 4,500 MSRTC shuttle buses (press planning figure)", [("Free Press Journal: 4,500 buses planned for Simhastha 2027", "https://www.freepressjournal.in/pune/nashik-4500-buses-planned-for-simhastha-kumbh-mela-2027-over-33-lakh-devotees-to-get-daily-transport")]),
     ],
     "related": [("/blog/where-to-stay-nashik-kumbh-mela/", "Where to stay in Nashik for Kumbh 2027"), ("/blog/dharamshalas-ashrams-nashik-kumbh-2027/", "Dharamshalas and ashrams"),

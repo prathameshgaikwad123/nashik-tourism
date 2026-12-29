@@ -44,7 +44,7 @@ class TrimbakeshwarGuide(unittest.TestCase):
             self.assertIn(t, types)
         art = next(n for n in nodes if n["@type"] == "Article")
         self.assertEqual(art["author"]["@type"], "Organization")
-        self.assertEqual(art["dateModified"], "2026-12-07")
+        self.assertEqual(art["dateModified"], "2026-12-29")
         faq = next(n for n in nodes if n["@type"] == "FAQPage")
         visible = len(re.findall(r'<details class="faq-item">', page()))
         self.assertEqual(len(faq["mainEntity"]), visible)
@@ -58,9 +58,16 @@ class TrimbakeshwarGuide(unittest.TestCase):
 
     def test_nothing_unsourced_is_stated_as_fact(self):
         t = article_text(page())
-        self.assertNotIn("₹", t)                                   # no prices
+        # A price or clock time may appear only if data/temple-status.json records it with the Trust page it was read from,
+        # and that page is linked here. Anything else is still refused.
+        official = json.load(open(os.path.join(REPO, "data", "temple-status.json"), encoding="utf-8"))["officialFacts"]
+        allowed = {f["value"] for f in official.values()}
+        found = re.findall(r"₹\s?[\d,]*", t) + re.findall(r"(?i)\b\d{1,2}[:.]\d{2}\s?(?:am|pm)\b", t)
+        self.assertEqual([x for x in found if x.strip() not in allowed], [], "a price or time with no recorded source")
         self.assertNotRegex(t, r"(?i)\bRs\.? ?\d|\bINR\b")
-        self.assertNotRegex(t, r"\b\d{1,2}[:.]\d{2}\s?(am|pm|AM|PM)\b")       # no invented clock times
+        for f in official.values():
+            self.assertRegex(f["source"], r"^https://trimbakeshwartrust\.com/")
+            self.assertIn('href="%s"' % f["source"], page())
         sec = re.search(r'<section id="darshan-timings">.*?</section>', page(), re.S).group(0)
         self.assertIn("Check before you go", sec)
         self.assertNotIn("st-verified", sec)

@@ -43,7 +43,7 @@ def _kf():
     d = kit.dist("cbs")
     rows = [
         ("Distance from Nashik CBS", esc(d["km"]) + "; " + esc(d["time"].lower()), d["status"], ("Google Maps, measured by us", d["sources"][0]["url"]), d["measuredOn"]),
-        ("Trimbakeshwar temple timings", "Not verified; see the temple guide", "not_verified", ("No source found", None), None),
+        ("Trimbakeshwar temple timings", "The Trust lists puja times, not opening hours; see the temple guide", "reported", ("Temple Trust: daily programme", "https://trimbakeshwartrust.com/daily_programme"), "2026-12-29"),
         ("Kushavarta Kund hours", "Not yet announced", kit.F("kumbh.kushavarta.timings")["status"], ("NTKMA portal", kit.PORTAL), CHECKED),
         ("Gangadwar and Brahmagiri", "On the Brahmagiri plateau; source of the Godavari per the Authority", "reported", ("NTKMA: Parikrama and Pilgrimage Routes", kit.PORTAL + "parikrama-and-pilgrimage-routes"), CHECKED),
         ("Third Amrut Snan at Kushavarta", kit.snan_date("kumbh.snan.3.trimbak"), kit.F("kumbh.snan.3.trimbak")["status"], ("NTKMA calendar", kit.PORTAL + "amrut-snan-calendar-2027"), kit.F("kumbh.snan.3.trimbak").get("verifiedAt")),
@@ -61,7 +61,7 @@ def body(fig):
     %(kf)s
 
     <h2 id="trimbakeshwar-temple">Trimbakeshwar temple</h2>
-    <p>The Jyotirlinga temple is the main reason people come. We keep its darshan, dress rules, pujas and queue advice in one place, so read the <a href="/discover-nashik/trimbakeshwar/">Trimbakeshwar temple guide</a> rather than a summary here. We have no verified darshan timings %(nv)s.</p>
+    <p>The Jyotirlinga temple is the main reason people come. We keep its darshan, dress rules, pujas and queue advice in one place, so read the <a href="/discover-nashik/trimbakeshwar/">Trimbakeshwar temple guide</a> rather than a summary here. It also says whether the temple is open and how the darshan pass works.</p>
 
     <h2 id="kushavarta-kund">Kushavarta Kund</h2>
     <p>A short distance from the temple is Kushavarta Tirth, which the Authority&rsquo;s portal calls the visible source of the Godavari, a square tank with stone ghats and a mandapa %(c_k)s. The Shaiva akhadas bathe here during the Kumbh. Visiting hours are %(c_t)s. See the <a href="/discover-nashik/kushavarta-kund/">Kushavarta Kund guide</a> for rules and what changes on snan days.</p>
