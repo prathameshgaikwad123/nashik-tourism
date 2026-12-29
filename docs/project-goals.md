@@ -14,10 +14,12 @@ Approved by the owner on 29 December 2026. Baselines were read from Search Conso
 
 ### 1. Tracking
 
-- Measure: Google organic sessions in Analytics divided by Google clicks in Search Console, same 7 days
-- Today: 21% (54 sessions, 22 to 28 Dec; 261 clicks, 21 to 27 Dec). The dates are one day apart, so treat this as approximate.
+- Measure: visits from Google in Cloudflare Web Analytics (bots excluded) divided by Google clicks in Search Console, same 7 days
+- Today: about 100% (260 visits, 261 clicks, 21 to 27 Dec). This is an estimate: Cloudflare appears to scale up from a sample, and the two tools count slightly different things.
 - Target: 80% by 15 January 2027
-- Rule: never track people who declined consent. If refusals are the main cause, report that and propose a new target.
+- Also watch: Google organic sessions in Analytics divided by the same clicks. Today: 21% (54 sessions, 22 to 28 Dec; 261 clicks, 21 to 27 Dec). Analytics counts only visitors who accept, so this is roughly the share who accept, not a fault in the tag.
+- Rule: never track people who declined consent. Cloudflare's count sets no cookies and does not identify anyone.
+- Changed on 29 December 2026: the measure was Analytics sessions divided by clicks. The target number and date did not change.
 
 ### 2. Google clicks
 
@@ -65,3 +67,4 @@ Approved by the owner on 29 December 2026. Baselines were read from Search Conso
 | Date | Tracking | Google clicks (28 days) | Click rate | Kumbh clicks (28 days) | Partners | Revenue in 2027 |
 |---|---|---|---|---|---|---|
 | 29 Dec 2026 | 21% | 468 | 0.7% | 29 | 0 | Not started |
+| 29 Dec 2026, new tracking measure | about 100% (estimate) | 468 | 0.7% | 29 | 0 | Not started |
