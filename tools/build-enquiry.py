@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nt import aeo, analytics, departures, pagekit, statuslang, store, trip_budget  # noqa: E402
+from nt import aeo, analytics, departures, packages, pagekit, statuslang, store, trip_budget  # noqa: E402
 from nt.render import esc, fmt_date  # noqa: E402
 
 PATH = "/kumbh-mela-2027/plan-my-trip/"
@@ -74,6 +74,7 @@ def form_html(action=None):
   <input type="hidden" name="_subject" value="Kumbh trip enquiry" />
   <input type="hidden" name="topic" value="kumbh_trip_enquiry" />
   <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+  %(quote)s
   <div class="row2">
     <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" required autocomplete="name" /></div>
     <div class="field"><label for="phone">Phone (WhatsApp)</label><input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></div>
@@ -84,7 +85,6 @@ def form_html(action=None):
     <div class="field"><label for="group">Group size</label><input id="group" name="group_size" type="number" min="1" max="200" inputmode="numeric" required /></div>
   </div>
   %(dates)s
-  %(quote)s
   %(budget)s
   %(stay)s
   <fieldset hidden id="sf-review" style="min-width:0;border:1px solid var(--border-strong);border-radius:12px;padding:16px">
@@ -116,11 +116,18 @@ def form_html(action=None):
 def enquiry_page():
     pf = statuslang.facts(["kumbh.pass.general"])[0]
     facts_note = "A general-visitor Kumbh pass: %s." % esc(statuslang.label(pf["status"], pf.get("verifiedAt")))
-    body = pagekit.page_head("Plan my Kumbh trip", "Estimate your trip with your own quotes, or tell us when and how you want to come. With your consent, a verified travel partner may contact you.",
+    body = pagekit.page_head("Plan my Kumbh trip", "Compare a stay, a return cab or a combined trip. With your permission, a verified travel partner may contact you.",
                              crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", None)], eyebrow="Kumbh Mela 2027") + """
 <section class="sec"><div class="inner">
-  <p>Travelling by road? <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">Find the published parking arrangement for your arrival route</a> before estimating your trip.</p>
+  %(packages)s
 %(calculator)s
+  <div id="trip-fields" tabindex="-1">
+  <h2>Send a trip enquiry</h2>
+  <div class="status-notice" role="note"><p class="sn-title">Before you send</p>
+  <p>%(note)s This form is not a booking and not a pass. See <a href="/kumbh-mela-2027/#passes">passes and registration</a>. Anyone who asks you to pay for a Kumbh &ldquo;pass&rdquo; is not acting for the Authority.</p></div>
+  %(form)s
+  </div>
+  <p>Travelling by road? <a href="/blog/nashik-kumbh-mela-2027-parking-shuttle-bus/#parking-route-finder">Find the published parking arrangement for your arrival route</a> before estimating your trip.</p>
   <section aria-labelledby="family-trip-budget">
     <h2 id="family-trip-budget">Can a family of four visit Nashik Kumbh from Mumbai for ₹30,000?</h2>
     <p class="prose">For three days and two nights, subtract your Mumbai–Nashik return fares and a reserve from ₹30,000 first. The rest must cover rooms, meals and local travel for all four people. The calculator above leaves out the journey to and from Nashik.</p>
@@ -136,14 +143,10 @@ def enquiry_page():
     <p class="prose"><strong>Day 2.</strong> Make the chosen ghat your only fixed outing. Agree on a meeting point before joining the approach route. Leave the afternoon free if the return walk takes longer than expected.</p>
     <p class="prose"><strong>Day 3.</strong> Keep the return train as your first priority. If it leaves early, <a href="/blog/where-to-stay-nashik-kumbh-mela/#early-return-train">choose your last night’s stay around station access</a>.</p>
   </section>
-  <h2 id="trip-enquiry">Send a trip enquiry</h2>
-  <div class="status-notice" role="note"><p class="sn-title">Before you send</p>
-  <p>%(note)s This form is not a booking and not a pass. See <a href="/kumbh-mela-2027/#passes">passes and registration</a>. Anyone who asks you to pay for a Kumbh &ldquo;pass&rdquo; is not acting for the Authority.</p></div>
-  %(form)s
 </div></section>
-""" % {"note": facts_note, "form": form_html(), "calculator": trip_budget.HTML.strip()}
-    html = pagekit.render(PATH, "Plan my Kumbh trip: enquiry form", "Send a short Kumbh Mela 2027 trip enquiry: dates, group size, budget and stay type. With your consent, a verified travel partner may contact you.",
-                          body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", PATH)], css=CSS + trip_budget.CSS, extra_head='<script src="/trip-origin.js" defer></script><script src="/trip-budget.js" defer></script><script src="/stay-finder.js" defer></script>', raw_title=True)
+""" % {"note": facts_note, "packages": packages.panel(), "form": form_html(), "calculator": trip_budget.HTML.strip()}
+    html = pagekit.render(PATH, "Plan my Kumbh trip: enquiry form", "Compare Nashik Kumbh 2027 stay and transport options, estimate your budget and request a quote in English, Hindi or Marathi.",
+                          body, crumbs=[("Home", "/"), ("Kumbh Mela 2027", "/kumbh-mela-2027/"), ("Plan my trip", PATH)], css=CSS + trip_budget.CSS, extra_head='<link rel="stylesheet" href="/godavari/packages.css" /><script src="/packages.js" defer></script><script src="/trip-origin.js" defer></script><script src="/trip-budget.js" defer></script><script src="/stay-finder.js" defer></script>', raw_title=True)
     pagekit.write(PATH, html)
 
 

@@ -1,0 +1,28 @@
+.pkg, #trip-fields { scroll-margin-top: 9rem; }
+.pkg { background: linear-gradient(145deg,#fff8eb,#faebdc); border:1px solid #ead2b3; padding:clamp(16px,3vw,36px); border-radius:22px; color:#381538; margin-bottom:32px; }
+.pkg .pkg-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; color:#93420d; font-weight:700; }
+.pkg h2 { margin:14px 0 6px; line-height:1.24; font-size:clamp(1.55rem,3vw,2.15rem); }
+.pkg p { margin:0; line-height:1.55; }
+.pkg-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:22px 0 16px; }
+.pkg article { display:flex; flex-direction:column; background:#fffefa; padding:20px; border-radius:16px; border:1px solid #e4ceb7; gap:12px; }
+.pkg article h3 { font-size:1.26rem; margin:0; line-height:1.4 }
+.pkg article p:first-of-type { color:#93420d; font-weight:600; }
+.pkg article p:last-of-type { padding-bottom:8px; }
+.pkg a { color:#551e53; text-decoration:underline; text-underline-offset:3px; font-weight:600; }
+.pkg article a { margin-top:auto; background:#50204e; color:white; padding:12px; border-radius:10px; text-decoration:none; text-align:center; }
+.pkg article a:hover,.pkg article a[aria-current=true] { background:#853c16; }
+.pkg article:has([aria-current=true]) { outline:2px solid #853c16; }
+.pkg .pkg-tip { margin-bottom:10px; }
+.pkg button { padding:10px 13px; min-height:44px; border:1px solid #cbb4bb; color:#43183f; background:white; border-radius:24px; font:inherit; cursor:pointer; }
+.pkg button[aria-pressed=true] { color:white; background:#50204e; }
+.pkg :focus-visible { outline:3px solid #a64c0d; outline-offset:3px; }
+#trip-fields { max-width:720px; }
+#trip-fields :is(.field,.row2,.enq,select,input) { min-width:0; max-width:100%; }
+#trip-fields .field { grid-template-columns:minmax(0,1fr); }
+#trip-fields select { text-overflow:ellipsis; }
+#trip-fields .field:has(#quote_for) { background:#fff5e4; padding:16px; border-radius:14px; }
+@media(max-width:800px){
+  .pkg-grid { grid-template-columns:1fr; }
+  .pkg article { padding:16px;gap:7px; }
+  .pkg button {padding:9px 10px;font-size:.93rem;}
+}
