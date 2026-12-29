@@ -29,6 +29,8 @@ https://:project.pages.dev/*
 # Pages load these with ?v=<hash of the file>, so a changed file has a new address.
 /analytics.js
   Cache-Control: public, max-age=31536000, immutable
+/godavari/departures.css
+  Cache-Control: public, max-age=31536000, immutable
 /godavari/home.css
   Cache-Control: public, max-age=31536000, immutable
 /godavari/home.js
@@ -56,6 +58,8 @@ https://:project.pages.dev/*
 /style.css
   Cache-Control: public, max-age=31536000, immutable
 /trip-budget.js
+  Cache-Control: public, max-age=31536000, immutable
+/trip-origin.js
   Cache-Control: public, max-age=31536000, immutable
 /visitor-questions.css
   Cache-Control: public, max-age=31536000, immutable

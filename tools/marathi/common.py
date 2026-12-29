@@ -8,7 +8,7 @@ never carry a stronger label than its English twin. Dates come from data/facts.j
 import json
 import os
 
-from nt import aeo, i18n, pagekit, store
+from nt import aeo, departures, i18n, pagekit, store
 from nt.paths import SITE
 from nt.render import FACT_BADGES, esc, ext_link
 
@@ -198,6 +198,8 @@ def build(path, *, title, h1, lede, description, quick_html, body, faq_pairs, si
     org = aeo.organization_ld()
     org["name"] = aeo.seo()["organization"]["name"]
     html = pagekit.render(path, title, description, head + "\n" + article, crumbs=cr, jsonld=[art, faq_ld, org], raw_title=True,
+                          extra_head=departures.HEAD + '<script src="/kumbh-mela-2027/hub.js" defer></script>' if path == "/mr/kumbhmela-2027/" else
+                          ('<script src="/trip-origin.js" defer></script>' if path == departures.STAY["mr"] else ""),
                           page_type="WebPage", modified=mod, published=PUBLISHED, lang="mr")
     html = html.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />', 1)
     pagekit.write(path, html)
