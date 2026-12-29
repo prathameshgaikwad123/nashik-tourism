@@ -277,7 +277,7 @@ def hub():
       %s
       <div class="stay-help"><div><h2>Travelling with family or a group?</h2>
       <p>Share your dates, group size and budget. This is an enquiry, not a reservation.</p></div>
-      <a class="btn btn-primary" href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Send a trip enquiry &rarr;</a></div>
+      <a class="btn btn-primary" href="/kumbh-mela-2027/plan-my-trip/#trip-enquiry">Compare trip options &amp; enquire &rarr;</a></div>
       <div class="stay-tools"><a href="/blog/where-to-stay-nashik-kumbh-mela/#stay-finder">Compare stay areas</a>
       <a href="/kumbh-mela-2027/plan-my-trip/#trip-budget">Estimate trip budget</a>
       <a href="/blog/dharamshalas-ashrams-nashik-kumbh-2027/">Dharamshalas &amp; ashrams</a></div>

@@ -624,6 +624,43 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
    await c.close();
  }
 
+ // Compare options in all languages. Never send visitor data to the live endpoint.
+ {
+   const c = await ctx(b,320,880,true), p = await c.newPage();
+   let posts = 0;
+   await c.route('https://formspree.io/**', r => {
+     posts++;
+     return r.fulfill({status: posts === 1 ? 500 : 200, body:'{}'});
+   });
+   await p.goto(B+'/kumbh-mela-2027/plan-my-trip/?origin=surat&lang=hi#trip-enquiry',{waitUntil:'load'});
+   const decline = p.locator('[data-nt-consent=decline]');
+   if (await decline.isVisible()) await decline.click();
+   ok('Hindi form on arrival', (await p.locator('label[for=name]').innerText()).includes('आपका'));
+   for (const choice of ['stay','cab_return','package']) {
+     await p.locator('[data-quote="'+choice+'"]').click();
+     ok('request '+choice, await p.inputValue('#quote_for')===choice && posts===0);
+   }
+   await p.fill('#group','4');
+   await p.locator('#pkg-lang button[lang=mr]').click();
+   ok('Marathi preserves choices without consent', (await p.locator('label[for=name]').innerText()).includes('तुमचे') &&
+     await p.inputValue('#from')==='Surat, Gujarat' && await p.inputValue('#group')==='4' &&
+     await p.inputValue('#quote_for')==='package' && !await p.isChecked('#consent'));
+   await p.fill('#name','QA');
+   await p.fill('#phone','0000000000');
+   for (const id of ['dates','budget','accommodation','language']) await p.selectOption('#'+id,{index:1});
+   const send = p.locator('#enquiryForm button[type=submit]');
+   await send.click();
+   ok('no submission before permission',posts===0);
+   await p.check('#consent');
+   await send.click();
+   await p.locator('#enqError').waitFor({state:'visible'});
+   ok('localized failure preserves request', (await p.innerText('#enqError')).includes('चौकशी') && await p.inputValue('#quote_for')==='package');
+   await send.click();
+   await p.locator('#enqSuccess').waitFor({state:'visible'});
+   ok('localized confirmation after retry',posts===2 && (await p.innerText('#enqSuccess')).includes('धन्यवाद'));
+   await c.close();
+ }
+
  // ── Quote-based trip budget calculator: no price defaults or live submissions.
  console.log('\nKUMBH TRIP BUDGET');
  for (const w of [1440, 390, 320]) {

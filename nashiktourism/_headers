@@ -37,6 +37,8 @@ https://:project.pages.dev/*
   Cache-Control: public, max-age=31536000, immutable
 /godavari/journey.css
   Cache-Control: public, max-age=31536000, immutable
+/godavari/packages.css
+  Cache-Control: public, max-age=31536000, immutable
 /godavari/routes.css
   Cache-Control: public, max-age=31536000, immutable
 /godavari/services.css
@@ -46,6 +48,8 @@ https://:project.pages.dev/*
 /kumbh-mela-2027/hub.js
   Cache-Control: public, max-age=31536000, immutable
 /now.js
+  Cache-Control: public, max-age=31536000, immutable
+/packages.js
   Cache-Control: public, max-age=31536000, immutable
 /shirdi-return.js
   Cache-Control: public, max-age=31536000, immutable
