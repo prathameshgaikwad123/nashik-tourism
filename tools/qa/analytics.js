@@ -248,6 +248,27 @@ const banner = page => page.locator('#nt-consent');
     await ctx.close();
   }
 
+  console.log('\n[9] arrival from an Android app (the Google app): the source is kept as the app name, never "null/", and nothing else is kept');
+  for (const [from, want] of [
+    ['android-app://com.google.android.googlequicksearchbox/', 'android-app://com.google.android.googlequicksearchbox/'],
+    ['android-app://com.example.app/https/example.org/private?token=1#x', 'android-app://com.example.app/'],
+    ['https://www.google.com/search?q=secret', 'https://www.google.com/search'],
+  ]) {
+    for (const choice of ['accept', 'decline']) {
+      const { ctx, seen } = await context(browser, { width: 360, height: 740, mobile: true });
+      await ctx.addInitScript(r => Object.defineProperty(document, 'referrer', { get: () => r }), from);
+      const page = await ctx.newPage();
+      await page.goto(PROD + '/blog/'); await page.waitForSelector('#nt-consent');
+      ok(seen.gtag === 0, from.slice(0, 40) + ': nothing requested before a choice', seen);
+      await banner(page).locator('[data-nt-consent=' + choice + ']').click(); await page.waitForTimeout(200);
+      const pv = events(await dl(page), 'page_view');
+      if (choice === 'accept') {
+        ok(pv.length === 1 && pv[0][2].page_referrer === want, 'after Accept: page_referrer is the clean source', pv);
+      } else { ok(pv.length === 0 && seen.gtag === 0, 'after Decline: nothing sent', [pv, seen]); }
+      await ctx.close();
+    }
+  }
+
   await browser.close();
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);

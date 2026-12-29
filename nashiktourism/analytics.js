@@ -66,6 +66,8 @@
   function cleanUrl(u) {
     try {
       var x = new URL(u, location.href), keep = [];
+      // an Android app (the Google app sends android-app://com.google.android.googlequicksearchbox/) has no web origin: keep the app name only
+      if (x.protocol === 'android-app:') { return 'android-app://' + x.host + '/'; }
       x.searchParams.forEach(function (v, k) { if (UTM.test(k)) { keep.push(k + '=' + encodeURIComponent(v.slice(0, 80))); } });
       return x.origin + x.pathname + (keep.length ? '?' + keep.join('&') : '');
     } catch (e) {
