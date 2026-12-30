@@ -8,6 +8,7 @@ const STUB=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4
 const B='http://127.0.0.1:8099';
 let pass=0, fail=0;
 function ok(name,cond,extra){ if(cond){pass++;console.log('  PASS  '+name);} else {fail++;console.log('  FAIL  '+name+(extra?'  ['+extra+']':''));} }
+const good=r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({current:{temperature_2m:27.4,apparent_temperature:29.1,relative_humidity_2m:61,precipitation:0,weather_code:2,wind_speed_10m:9},daily:{time:['2026-10-04','2026-10-05','2026-10-06','2026-10-07'],weather_code:[2,3,61,1],temperature_2m_max:[31,30,28,32],temperature_2m_min:[21,20,20,21],precipitation_probability_max:[10,30,70,5]}})});
 async function ctx(b,w=1280,h=900,mobile=false,opts={}){
   const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile,javaScriptEnabled:opts.javaScriptEnabled!==false,reducedMotion:opts.reducedMotion||null});
   ctx.weather=opts.weather||null;
@@ -253,14 +254,44 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
 
  // ── The homepage language buttons translate the whole page, and English comes back unchanged.
  console.log('\nHOMEPAGE LANGUAGES  /');
- for(const w of [1440,1200,390,320]) for(const l of ['hi','mr']){
-   const c=await ctx(b,w,900,w<700), p=await c.newPage();
+ {
+   const c=await ctx(b), p=await c.newPage();
+   await p.goto(B+'/');
+   for (const width of [390,1023,1024,1440,390]) {
+     await p.setViewportSize({width,height:850});
+     const wide=width>=1024;
+     await p.locator('footer .footer-top').waitFor({state:wide?'hidden':'visible'});
+     if (width<=640) {
+       const toggle=p.locator('footer .footer-col:has([data-privacy-choices]) button.footer-toggle');
+       await toggle.waitFor();
+       ok('footer '+width+'px: privacy starts inside the closed mobile group',
+         await toggle.getAttribute('aria-expanded')==='false' && await p.locator('footer [data-privacy-choices]').isHidden());
+       await toggle.evaluate(b=>b.click());
+     }
+     ok('footer '+width+'px: one visible layout and one privacy control',
+       await p.locator('footer .pc-wrap').count()===Number(wide) &&
+       await p.locator('footer [data-privacy-choices]:visible').count()===1);
+     if (wide) {
+       ok('footer '+width+'px: four groups, search and trip comparison',
+         await p.locator('.pc-pages h3:visible').count()===4 &&
+         await p.locator('.pc-find form[action="/search/"] input[name=q]').isVisible() &&
+         await p.locator('.pc-links a[href$="#trip-enquiry"]').isVisible());
+     }
+   }
+   await c.close();
+ }
+ // A real forecast can fail before reload and succeed afterwards, changing both
+ // the weather text and the IMD link. Exercise each state across the full round trip.
+ for(const weather of [good, r=>r.abort()]) for(const w of [1440,1200,390,320]) for(const l of ['hi','mr']){
+   const c=await ctx(b,w,900,w<700,{weather}), p=await c.newPage();
    p.on('pageerror',e=>errs.push('home '+l+' '+w+': '+e.message));
    await p.goto(B+'/',{waitUntil:'load'});
    await p.waitForSelector('[data-weather-ready]',{state:'attached'});
    const text=()=>p.evaluate(()=>[document.title,document.querySelector('header').textContent,document.querySelector('main').textContent,document.querySelector('footer').textContent].join(' ').replace(/\s+/g,' '));
    const hrefs=()=>p.evaluate(()=>[...document.querySelectorAll('a')].filter(a=>!a.closest('#plan')).map(a=>a.getAttribute('href')).join(' '));
    const en=await text(), links=await hrefs();
+   ok('homepage '+w+'px: language test starts with expected weather state',
+     weather===good ? en.includes('27°C') : en.includes('Weather is not available'));
    await p.locator('#languages button[lang="'+l+'"]').evaluate(e=>e.click());
    await p.waitForFunction(x=>document.documentElement.lang===x,l);
    const left=await p.evaluate(()=>{ const o=[], t=document.createTreeWalker(document.body,4);
@@ -520,7 +551,7 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
 
  // ── Weather: success and graceful failure
  console.log('\nWEATHER');
- { const good=r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({current:{temperature_2m:27.4,apparent_temperature:29.1,relative_humidity_2m:61,precipitation:0,weather_code:2,wind_speed_10m:9},daily:{time:['2026-10-04','2026-10-05','2026-10-06','2026-10-07'],weather_code:[2,3,61,1],temperature_2m_max:[31,30,28,32],temperature_2m_min:[21,20,20,21],precipitation_probability_max:[10,30,70,5]}})});
+ {
    const c=await ctx(b,1280,900,false,{weather:good}); const p=await c.newPage();
    await p.goto(B+'/nashik-now/',{waitUntil:'load'}); await p.waitForTimeout(800);
    const t=await p.textContent('[data-weather]');

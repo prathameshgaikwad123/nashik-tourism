@@ -932,3 +932,156 @@
     if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
   })();
 })();
+
+// Desktop enhancement. Retain the server-rendered navigation for small screens,
+// printing and no-JS readers. Do not request the postcard on compact layouts.
+(function postcardFooter() {
+  'use strict';
+  const footer = document.querySelector('footer');
+  if (!footer || !footer.querySelector('.footer-cols')) return;
+  const wide = matchMedia('(min-width: 1024px)');
+  const codes = ['en', 'mr', 'hi'];
+  const home = document.querySelector('#languages');
+  const packages = document.querySelector('#pkg-lang');
+  const privacy = footer.querySelector('[data-privacy-choices]');
+  const slot = privacy && privacy.parentNode;
+  const originalPrivacy = privacy && privacy.textContent;
+  const originalLinks = new Map(Array.from(footer.querySelectorAll('a'), a => [a.getAttribute('href'), a]));
+  let root, selected;
+  // Labels follow the same en/mr/hi order as the language picker.
+  const groups = [
+  ['Discover Nashik|नाशिक फिरा|नाशिक घूमें',
+  'discover-nashik/ All destinations|सर्व ठिकाणे|सभी जगहें',
+  'discover-nashik/trimbakeshwar/ Trimbakeshwar|त्र्यंबकेश्वर|त्र्यंबकेश्वर',
+  'discover-nashik/panchavati/ Panchavati & Ramkund|पंचवटी व रामकुंड|पंचवटी और रामकुंड',
+  'discover-nashik/sula-vineyards/ Sula Vineyards|सुला व्हाइनयार्ड्स|सुला वाइनयार्ड्स',
+  'events/ Events in Nashik|नाशिकमधील कार्यक्रम|नाशिक के कार्यक्रम',
+  'blog/ Travel guides|प्रवास मार्गदर्शिका|यात्रा गाइड'],
+  ['Plan a visit|प्रवासाचे नियोजन|यात्रा की योजना',
+  'plan-your-trip/ Trip planner|सहल आखा|यात्रा की योजना बनाएं',
+  'transport/ Transport & routes|वाहतूक व मार्ग|परिवहन और रास्ते',
+  'blog/trimbakeshwar-to-nashik-distance-route/,mr/trimbakeshwar-te-nashik-antar/,hi/trimbakeshwar-se-nashik-doori/ Trimbak route|त्र्यंबकचा मार्ग|त्र्यंबक का रास्ता',
+  'blog/best-time-to-visit-nashik/ When to visit|कधी यावे|कब आएं',
+  'accessible-nashik/ Accessible travel|सुलभ प्रवास|सुलभ यात्रा',
+  'nashik-now/ Nashik now|आजचे नाशिक|आज का नाशिक'],
+  ['Kumbh 2027|कुंभमेळा २०२७|कुंभ मेला २०२७',
+  'kumbh-mela-2027/#dates,mr/kumbhmela-2027-snan-tarkha/,hi/kumbh-mela-2027-snan-tithiyan/ Bathing dates|स्नानाच्या तारखा|स्नान की तिथियां',
+  'kumbh-mela-2027/map/ Interactive map|कुंभमेळा नकाशा|कुंभ का नक्शा',
+  'blog/where-to-stay-nashik-kumbh-mela/,mr/kumbhmela-nivas-vyavastha/,hi/kumbh-mela-mein-rehne-ki-vyavastha/ Where to stay|कुठे राहावे|कहां ठहरें',
+  'blog/nashik-kumbh-mela-e-pass-registration-2027/,mr/kumbhmela-e-pass/,hi/kumbh-mela-e-pass/ E-pass & registration|ई-पास व नोंदणी|ई-पास और पंजीकरण',
+  'kumbh-mela-2027/live-updates/ Latest updates|ताज्या घडामोडी|ताज़ा जानकारी',
+  'kumbh-mela-2027/plan-my-trip/#trip-enquiry,kumbh-mela-2027/plan-my-trip/?lang=mr#trip-enquiry,kumbh-mela-2027/plan-my-trip/?lang=hi#trip-enquiry Compare trip options →|पर्यायांची तुलना करा →|विकल्पों की तुलना करें →'],
+  ['About & contact|आमच्याविषयी|हमारे बारे में',
+  'about/ About us|आमची ओळख|हमारी जानकारी',
+  'contact/ Contact us|संपर्क करा|संपर्क करें',
+  'editorial-policy/ Editorial policy|संपादकीय धोरण|संपादकीय नीति',
+  'sources/ Our sources|माहितीचे स्रोत|हमारे स्रोत',
+  'press/ Press & media|प्रसारमाध्यमे|प्रेस और मीडिया',
+  'updates/ Site updates|नवीन माहिती|नई जानकारी']];
+  function display(code) {
+    selected = codes.includes(code) ? code : 'en';
+    const i = codes.indexOf(selected);
+    const t = labels => labels.split('|')[i];
+    const q = sel => root.querySelector(sel);
+    root.lang = selected;
+    q('.pc-langs').setAttribute('role', 'group');
+    q('.pc-langs').setAttribute('aria-label', t('Guide language|मार्गदर्शिकेची भाषा|गाइड की भाषा'));
+    root.querySelectorAll('.pc-langs button').forEach(b => b.setAttribute('aria-pressed', b.lang === selected));
+    q('#pc-ask').textContent = t('Find your way around Nashik|नाशिकमध्ये काय शोधत आहात?|नाशिक में क्या ढूंढ रहे हैं?');
+    q('#aboutN').textContent = t('An independent travel guide to Nashik. No government affiliation.|नाशिकसाठी स्वतंत्र प्रवास मार्गदर्शिका. शासकीय संकेतस्थळ नाही.|नाशिक की स्वतंत्र यात्रा गाइड। यह सरकारी वेबसाइट नहीं है।');
+    q('strong').textContent = t('Nashik Tourism|नाशिक पर्यटन|नाशिक पर्यटन');
+    q('small').textContent = '© 2026 ' + t('NashikTourism.com|नाशिक पर्यटन|नाशिक पर्यटन');
+    q('input').placeholder = t('Temples, routes, stays…|मंदिरे, मार्ग, निवास शोधा…|मंदिर, रास्ते, ठहरने की जगह खोजें…');
+    q('input').setAttribute('aria-label', q('input').placeholder);
+    q('form button').setAttribute('aria-label', t('Search|शोधा|खोजें'));
+    q('.pc-top').setAttribute('aria-label', t('Back to top|वर जा|ऊपर जाएं'));
+    q('nav').setAttribute('aria-label', t('Footer|तळातील दुवे|फ़ुटर'));
+    function link(item) {
+      const split = item.indexOf(' ');
+      const paths = item.slice(0, split).split(',');
+      const path = '/' + (paths[i] || paths[0]);
+      const source = originalLinks.get(path);
+      const a = source ? source.cloneNode(false) : document.createElement('a');
+      if (!source) a.href = path;
+      a.textContent = t(item.slice(split + 1));
+      return a;
+    }
+    q('nav').replaceChildren(...groups.map(([heading,...items], index) => {
+      const column = document.createElement('section');
+      const title = document.createElement('h3');
+      title.textContent = t(heading);
+      const links = document.createElement('div');
+      links.className = 'pc-links';
+      if (index === 3 && !document.querySelector('.home-partnership')) {
+        items[items.length - 1] = 'advertise/ Advertise with us →|जाहिरात द्या →|विज्ञापन दें →';
+      }
+      links.append(...items.map(link));
+      column.append(title, links);
+      return column;
+    }));
+    const social = q('.pc-social');
+    social.replaceChildren();
+    for (const [name, labels] of [['instagram','Instagram|इन्स्टाग्राम|इंस्टाग्राम'],['facebook','Facebook|फेसबुक|फ़ेसबुक']]) {
+      const src = footer.querySelector('.footer-social a[href*="' + name + '"]');
+      if (!src) continue;
+      const a = document.createElement('a');
+      a.href = src.href;
+      a.textContent = t(labels);
+      social.append(a);
+    }
+    const legal = q('.pc-legal');
+    const bottom = [link('privacy/ Privacy|गोपनीयता|गोपनीयता')];
+    if (privacy) {
+      if (!home) privacy.textContent = t('Privacy choices|गोपनीयता पर्याय|गोपनीयता विकल्प');
+      bottom.push(privacy);
+    }
+    bottom.push(link('disclaimer/ Disclaimer|अस्वीकरण|अस्वीकरण'));
+    legal.replaceChildren(q('small'), ...bottom, q('.pc-top'));
+  }
+  function sync() {
+    if (!wide.matches) {
+      if (!root) return;
+      if (privacy) {
+        if (!home) privacy.textContent = originalPrivacy;
+        slot.append(privacy);
+      }
+      root.remove();
+      root = null;
+      footer.classList.remove('has-postcard');
+      return;
+    }
+    if (!root) {
+      const template = document.createElement('template');
+      template.innerHTML = `<div class="pc-wrap">
+<div class="pc-find"><b id="pc-ask"></b><form action="/search/" role="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input name="q" required><button aria-label="Search">→</button></form>
+      <div class="pc-langs"><button aria-label="English" lang="en">EN</button><button lang="mr">मराठी</button><button lang="hi">हिन्दी</button></div></div>
+<div class="pc-pages">
+      <div class="pc-post"><a class="pc-card" href="/"><img alt="" src="/godavari/ghats-phone-440.webp" loading="lazy" width="440" height="312"><strong></strong><svg class="pc-stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="pc-ring" d="M15 50a35 35 0 1 1 70 0a35 35 0 1 1-70 0"/></defs><circle cx="50" cy="50" r="47" fill="#fff2da" stroke="#a1431c" stroke-width="2"/><circle cx="50" cy="50" r="30" stroke="#a1431c" fill="none"/><text fill="#963818" font-size="12" letter-spacing="2.25" font-weight="700"><textPath href="#pc-ring">NASHIK • MAHARASHTRA • </textPath></text><text x="50" y="55" text-anchor="middle" font-size="18" font-weight="700" fill="#963818">नाशिक</text><path d="M34 62Q42 59 50 62T66 62M34 66Q42 63 50 66T66 66" fill="none" stroke="#963818"/></svg></a><p id="aboutN"></p>
+      <div class="pc-social"></div></div><nav></nav></div>
+<div class="pc-legal"><small></small><button class="pc-top" aria-label="Back to top" >↑</button></div></div>`;
+      root = template.content.firstElementChild;
+      root.querySelector('.pc-top').onclick = () => window.scrollTo(0, 0);
+      root.querySelectorAll('.pc-langs button').forEach(b => b.onclick = () => {
+        const picker = home || packages;
+        const alternate = document.querySelector('.lang-toggle a[hreflang="' + b.lang + '"]');
+        if (!picker && alternate) {
+          alternate.click();
+          return;
+        }
+        if (picker) picker.querySelector('button[lang="' + b.lang + '"]').click();
+        if (!home) display(b.lang);
+      });
+      footer.append(root);
+    }
+    const trip = packages && document.querySelector('#trip-enquiry');
+    const pageLang = document.documentElement.lang.split('-')[0];
+    display(home ? pageLang : (trip && trip.lang) || selected || pageLang);
+    footer.classList.add('has-postcard');
+  }
+  if (wide.addEventListener) wide.addEventListener('change', sync);
+  else wide.addListener(sync);
+  document.addEventListener('nt-lang', sync);
+  if (packages) packages.addEventListener('click', sync);
+  if (packages) window.addEventListener('load', sync);
+  sync();
+})();
