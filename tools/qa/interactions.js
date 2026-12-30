@@ -272,6 +272,17 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
        await p.locator('footer .pc-wrap').count()===Number(wide) &&
        await p.locator('footer [data-privacy-choices]:visible').count()===1);
      if (wide) {
+       ok('footer '+width+'px: social icons align with Travel guides', await p.evaluate(()=>{
+         const mid=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2;};
+         const guide=document.querySelector('.pc-links a[href="/blog/"]');
+         const icons=[...document.querySelectorAll('.pc-social a')];
+         return guide && icons.length===2 && icons.every((a,i)=>{
+           const svg=a.querySelector('svg');
+           return svg && a.hostname.endsWith(i?'facebook.com':'instagram.com') &&
+             a.getAttribute('aria-label') && !a.textContent.trim() && a.offsetWidth>=44 &&
+             a.offsetHeight>=44 && Math.abs(mid(svg)-mid(guide))<1;
+         });
+       }));
        ok('footer '+width+'px: four groups, search and trip comparison',
          await p.locator('.pc-pages h3:visible').count()===4 &&
          await p.locator('.pc-find form[action="/search/"] input[name=q]').isVisible() &&

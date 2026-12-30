@@ -1021,12 +1021,13 @@
     }));
     const social = q('.pc-social');
     social.replaceChildren();
+    // Localised guides keep the shared icons in a template to preserve their compact footer.
+    const profiles = footer.querySelector('.postcard-profiles')?.content || footer.querySelector('.footer-social');
     for (const [name, labels] of [['instagram','Instagram|इन्स्टाग्राम|इंस्टाग्राम'],['facebook','Facebook|फेसबुक|फ़ेसबुक']]) {
-      const src = footer.querySelector('.footer-social a[href*="' + name + '"]');
+      const src = profiles?.querySelector('a[href*="' + name + '"]');
       if (!src) continue;
-      const a = document.createElement('a');
-      a.href = src.href;
-      a.textContent = t(labels);
+      const a = src.cloneNode(true);
+      a.setAttribute('aria-label', t(labels) + t(' (opens in a new tab)| (नवीन टॅबमध्ये उघडेल)| (नए टैब में खुलेगा)'));
       social.append(a);
     }
     const legal = q('.pc-legal');

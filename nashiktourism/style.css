@@ -1708,8 +1708,14 @@ footer.has-postcard h3 { margin:0 0 13px; font-size:18px; letter-spacing:-.025em
 .pc-card strong { font-size:21px; letter-spacing:-.055em; font-weight:720}
 .pc-stamp { position:absolute; right:-33px; top:-19px; transform:rotate(17deg); width:82px}
 .pc-post p { font-size:14px; line-height:1.5; color:#634c54; margin:0; max-width:235px}
-.pc-social { gap:16px}
-.pc-social a { display:flex; align-items:center; gap:5px; min-height:44px; font-size:14px; font-weight:600}
+/* Anchor the social buttons and final guide links to the same 44px row. */
+.pc-pages .pc-post, .pc-pages nav section { align-self:stretch; display:flex; flex-direction:column }
+.pc-pages .pc-links { display:flex; flex-direction:column; flex:1 }
+.pc-pages .pc-links a:last-child, .pc-social { margin-top:auto }
+.pc-social { gap:10px }
+.pc-social a { display:grid; place-items:center; width:44px; height:44px; border:1px solid #d8c3ae; border-radius:50% }
+.pc-social svg { width:23px; height:23px }
+footer.has-postcard .pc-social a:is(:hover,:focus-visible) { background:var(--wine); border-color:var(--wine); color:white }
 .pc-legal { gap:24px; flex-wrap:wrap; min-height:82px; border-top:1px solid #ddcdbb; font-size:14px}
 .pc-legal small { margin-right:auto; font-size:14px}
 .pc-legal a { display:flex; align-items:center; min-height:44px}
