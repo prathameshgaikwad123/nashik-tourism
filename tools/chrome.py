@@ -283,6 +283,9 @@ def nav_html_loc(page):
 def footer_html_loc(page):
     L = LOCALE[i18n.lang_of(page)]
     links = "".join('<li><a href="%s">%s</a></li>' % (h, l) for h, l, _s in L["nav"])
+    # Inert until mounted on desktop. site.js supplies the active language's accessible names.
+    profiles = "".join('<a href="%s" target="_blank" rel="noopener noreferrer me">%s</a>' % (url, icon)
+                       for _, url, icon in SOCIAL_LINKS)
     return """<footer>
   <div class="footer-top">
     <div class="footer-brand">
@@ -302,7 +305,8 @@ def footer_html_loc(page):
     <span>&copy; 2026 NashikTourism.com &mdash; %(legal)s</span>
     <span>%(love)s</span>
   </div>
-</footer>""" % dict(L, links=links)
+  <template class="postcard-profiles">%(social)s</template>
+</footer>""" % dict(L, links=links, social=profiles)
 
 
 def nav_html(page="/"):
