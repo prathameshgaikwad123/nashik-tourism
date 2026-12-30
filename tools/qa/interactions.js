@@ -253,6 +253,32 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
 
  // ── The homepage language buttons translate the whole page, and English comes back unchanged.
  console.log('\nHOMEPAGE LANGUAGES  /');
+ {
+   const c=await ctx(b), p=await c.newPage();
+   await p.goto(B+'/');
+   for (const width of [390,1023,1024,1440,390]) {
+     await p.setViewportSize({width,height:850});
+     const wide=width>=1024;
+     await p.locator('footer .footer-top').waitFor({state:wide?'hidden':'visible'});
+     if (width<=640) {
+       const toggle=p.locator('footer .footer-col:has([data-privacy-choices]) button.footer-toggle');
+       await toggle.waitFor();
+       ok('footer '+width+'px: privacy starts inside the closed mobile group',
+         await toggle.getAttribute('aria-expanded')==='false' && await p.locator('footer [data-privacy-choices]').isHidden());
+       await toggle.evaluate(b=>b.click());
+     }
+     ok('footer '+width+'px: one visible layout and one privacy control',
+       await p.locator('footer .pc-wrap').count()===Number(wide) &&
+       await p.locator('footer [data-privacy-choices]:visible').count()===1);
+     if (wide) {
+       ok('footer '+width+'px: four groups, search and trip comparison',
+         await p.locator('.pc-pages h3:visible').count()===4 &&
+         await p.locator('.pc-find form[action="/search/"] input[name=q]').isVisible() &&
+         await p.locator('.pc-links a[href$="#trip-enquiry"]').isVisible());
+     }
+   }
+   await c.close();
+ }
  for(const w of [1440,1200,390,320]) for(const l of ['hi','mr']){
    const c=await ctx(b,w,900,w<700), p=await c.newPage();
    p.on('pageerror',e=>errs.push('home '+l+' '+w+': '+e.message));
