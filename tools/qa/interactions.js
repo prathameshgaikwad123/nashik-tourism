@@ -390,10 +390,15 @@ async function ctx(b,w=1280,h=900,mobile=false,opts={}){
  { const c=await ctx(b); const p=await c.newPage();
    p.on('pageerror',e=>errs.push('blog: '+e.message));
    await p.goto(B+'/blog/',{waitUntil:'load'}); await p.waitForTimeout(600);
-   ok('guide search shortcut targets the filter field',await p.evaluate(()=>{
-     const link=document.querySelector('.guide-jumps a[href="#guide-query"]');
-     return !!link && document.querySelector(link.hash)?.matches('input[data-filter-search]');
-   }));
+   for (const width of [360,1280]) {
+     await p.setViewportSize({width,height:900});
+     ok('guide topics have no duplicate search at '+width,await p.evaluate(()=>
+       !!document.querySelector('.guide-bar [data-filter="all"]') &&
+       !document.querySelector('.guide-bar a[href="#guide-query"], .guide-bar .guide-jumps')));
+     ok('guide filter and site search visible at '+width,
+       await p.locator('#guide-query[data-filter-search="guides"]').isVisible() &&
+       await p.locator('#searchOpen[href="/search/"]').isVisible());
+   }
    // Expected counts come from the source data, never hard-coded: every posts.json entry plus each live sponsored
    // post (build-blog.py lists those only here, in the Kumbh Mela group) is one card.
    const posts=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','nashiktourism','posts.json'),'utf8'));

@@ -142,14 +142,12 @@ CSS = """
 
     /* ---- Topic bar ---- */
     .guide-bar { position:sticky; top:var(--stick-top); transition:top .35s ease; z-index:var(--z-sticky); background:var(--paper); border-bottom:1px solid var(--guide-line); }
-    .guide-bar-inner { padding:0 var(--side); display:flex; align-items:center; justify-content:space-between; gap:16px; }
-    .guide-bar .chips { display:flex; gap:clamp(14px,1.25vw,19px); min-width:0; overflow-x:auto; }
+    .guide-bar-inner { padding:0 var(--side); }
+    .guide-bar .chips { display:flex; justify-content:space-between; gap:clamp(14px,1.25vw,19px); min-width:0; overflow-x:auto; }
     .guide-bar .chip { flex:none; min-height:58px; padding:0; border:0; border-radius:0; background:none; color:var(--muted-strong); font-size:16px; font-weight:500; white-space:nowrap; box-shadow:inset 0 0 0 transparent; }
     .guide-bar .chip:hover { color:var(--primary); }
     .guide-bar .chip[aria-pressed="true"] { background:none; color:var(--primary); font-weight:600; box-shadow:inset 0 -3px 0 var(--saffron); }
     .guide-bar .chip:focus-visible { outline-offset:-3px; }
-    #main#main .guide-jumps { margin:0; flex:none; }
-    #main#main .guide-jumps a { min-height:44px; padding:0 16px; gap:8px; font-size:15px; border-radius:var(--r-pill); }
 
     /* ---- Start: the bathing dates, and what people ask ---- */
     .guides { scroll-margin-top:calc(var(--nav-top) + 58px); }
@@ -336,7 +334,6 @@ CSS = """
       #main#main .guide-search input { height:54px; font-size:17px; padding-left:50px; } .guide-search svg { left:19px; top:17px; }
       .guide-bar .chip { min-height:52px; }
       .asks a { font-size:17px; min-height:58px; }
-      #main#main .guide-jumps a { width:44px; padding:0; justify-content:center; } .guide-jumps a > span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
       #main#main .gcard h3 { font-size:19px; } .gcard h3 .t2 { font-size:15px; }
       [data-filter-group]:not([data-filter-active="search"]) .is-wall .gcard:not(.is-lead):not(.gcard-spons) .gcard-body { padding:52px 13px 13px; }
       #main#main .gcard-spons h3 { font-size:16px; } .gcard-spons .gcard-body { padding:10px 12px 12px !important; }
@@ -586,9 +583,6 @@ def build():
       <div class="chips" role="group" aria-label="Filter guides by topic">
 %s
       </div>
-      <nav class="guide-jumps" aria-label="Find a guide">
-        <a href="#guide-query"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><span>Search<span class="sr-only"> all guides</span></span></a>
-      </nav>
     </div>
   </div>
 
