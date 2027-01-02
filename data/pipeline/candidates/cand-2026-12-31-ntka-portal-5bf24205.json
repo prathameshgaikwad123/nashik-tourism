@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-31-ntka-portal-5bf24205",
+  "createdAt": "2026-12-31T19:56:30.262816+05:30",
+  "origin": "monitor",
+  "sourceId": "ntka-portal",
+  "sourceName": "Official Simhastha Kumbh website (Nashik-Trimbakeshwar Kumbh Mela Authority)",
+  "sourceTier": "official",
+  "sourceUrl": "https://simhasthamahakumbh.maharashtra.gov.in/",
+  "extracted": {
+    "title": "Change detected on Official Simhastha Kumbh website (Nashik-Trimbakeshwar Kumbh Mela Authority)",
+    "summary": "2027: The year Simhastha goes digital; technology to transform pilgrim management in Nashik and Trimbakeshwar30-12-2026",
+    "category": "Kumbh",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "2027: The year Simhastha goes digital; technology to transform pilgrim management in Nashik and Trimbakeshwar30-12-2026\nसिंहस्थ २०२७ साठी नाशिक त्र्यंबकेश्वर होणार ‘स्मार्ट’; एआय, डिजिटल ट्विनपासून कुंभदूतपर्यंत तंत्रज्ञानाचा वापर30-12-2026\nसिंहस्थासाठी त्र्यंबकेश्वरच्या पायाभूत सुविधांचे सक्षमीकरण; कुंभमेळा आयुक्तांकडून विकासकामांची पाहणी30-12-2026\nGodavari Water Grid and Key Road Works in Trimbakeshwar Under Review30-12-2026",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

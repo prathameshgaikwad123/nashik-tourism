@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-28-nashik-district-2cacd546",
+  "createdAt": "2026-12-28T22:16:21.154929+05:30",
+  "origin": "monitor",
+  "sourceId": "nashik-district",
+  "sourceName": "Nashik District Administration",
+  "sourceTier": "official",
+  "sourceUrl": "https://nashik.gov.in/",
+  "extracted": {
+    "title": "Change detected on Nashik District Administration",
+    "summary": "कृउबास पिंपळगाव (बसवंत) – कलम २३अ अन्वये जिल्हाधिकारी यांचा आदेश, दि. २८.१२.२०२६ New",
+    "category": "Government",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "कृउबास पिंपळगाव (बसवंत) – कलम २३अ अन्वये जिल्हाधिकारी यांचा आदेश, दि. २८.१२.२०२६ New\nकामांचे विभाजन (splitting of works) रोखण्याबाबत कार्यालयीन आदेश.\nकृउबास पिंपळगाव (बसवंत) – कलम २३अ अन्वये जिल्हाधिकारी यांचा आदेश, दि. २८.१२.२०२६\nभूसंपादन अंतिम निवाडा (प्रकरण क्र. 19/2025) रिंग रोड – विहितगाव\nमौजे पाथर्डी शिवार भूसंपादन केस नं.११.२०२५ अंतिम निवाडा",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

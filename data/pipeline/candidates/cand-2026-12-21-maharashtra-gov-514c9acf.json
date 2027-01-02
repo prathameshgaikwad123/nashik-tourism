@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-21-maharashtra-gov-514c9acf",
+  "createdAt": "2026-12-21T20:34:41.399753+05:30",
+  "origin": "monitor",
+  "sourceId": "maharashtra-gov",
+  "sourceName": "Government of Maharashtra",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.maharashtra.gov.in/",
+  "extracted": {
+    "title": "Change detected on Government of Maharashtra",
+    "summary": "राज्य कामगार विमा सोसायटी रुग्णालय मोहननगर चिंचवड पुणे येथे पाकशाळेसाठी आवश्यक साहित्य खरेदी साठी दरपत्रके मागविण्याची...",
+    "category": "Government",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "राज्य कामगार विमा सोसायटी रुग्णालय मोहननगर चिंचवड पुणे येथे पाकशाळेसाठी आवश्यक साहित्य खरेदी साठी दरपत्रके मागविण्याची...\nजिल्हा अधीक्षक भूमि अभिलेख, वाशिम टाटा सुमो MH-12-RR- 0209 टाटा सुमो वाहनाची विक्रीची...\nकोकणातील कातळशिल्प यांवर माहितीपट निर्मितीसाठी संस्थेची...\nउजवा गुडघा पी व्ही एन एस आर्थरोस्कोपि करिता...\nलुज बॉडी उजवा गुडघा आर्थरोस्कोपि करिता...\nसांस्कृतिक कार्य संचालनालय या कार्यालयातील सहायक संचालक व कार्यक्रम अधिकारी ही पदे प्रतिनियुक्तीने...\nवस्त्रोद्योग महामंडळाच्या मालकीचे वाहन क्रं.MH-01-AL-6611 मारुती स्विप्ट डिझायरची विक्रीची निविदा...\nनियंत्रक,शासकीय परिवहन सेवा, मुंबई येथे बाह्यस्रोताद्वारे वाहनचालक पुरविण्याकरता ई-निविदा...\nनियंत्रक,शासकीय परिवहन सेवा, मुंबई येथे बाह्यस्रोताद्वारे कुशल कामगार पुरविण्याकरता ई.निविदा...\nमहाराष्ट्र राज्य वस्त्रोद्योग महामंडळाचे प्रशासकीय कार्यालय, सोलापूर येथे ई-निविदा पद्धतीने खाजगी सुरक्षा एजन्सीची नियुक्ती...\nविश्वकोश ज्ञानवर्धन स्पर्धेच्या अनुषंगाने जाहिरात....\nविमा सल्लागार संस्थेची निवड करण्याकरिता दरपत्रके मागविण्याबाबत...",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

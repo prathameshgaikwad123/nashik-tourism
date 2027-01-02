@@ -1,0 +1,34 @@
+{
+  "id": "cand-2026-12-29-freepressjournal-9088351b",
+  "createdAt": "2026-12-29T20:27:05.670180+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Yung DSA To Bring Bigg Boss 20 Trophy To Pune Tomorrow; Police Face Crowd Management Challenge",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "safety"
+    ]
+  },
+  "excerpt": "Yung DSA To Bring Bigg Boss 20 Trophy To Pune Tomorrow; Police Face Crowd Management Challenge\nSatara: 25-Year-Old Man Murdered In Koregaon Over Old Dispute; Four Suspects Detained\nPune Metro Safety Gets A Boost: Platform Screen Doors Planned Across 41 Stations Under Phase II\nPimpri-Chinchwad Police Check 760 Habitual Offenders In 2-Day New Year Security Drive\nMaharashtra Drought: Cockroach Janta Party's Abhijeet Dipke Urges Dharashiv Villagers To Launch Protest Over Water Scarcity\nNashik: MLA Dilip Bankar Ousted As Pimpalgaon APMC Chairman After No-Confidence Motion; 27-Year Dominance Ends\nNashik: NCP Demands Cancellation Of SulaFest Ahead Of Kumbh Mela; Sula Vineyards Refutes Allegations\nWith the upcoming Simhastha Kumbh Mela approaching, it is everyone's responsibility to uphold... Read More\nPune's Water Security Faces A Major Test In 2027: Alternate-Day Supply Begins Amid Allocation Gap\nAs the city prepares for a summer under water restrictions, the decision has brought renewed... Read More\nNashik: NMC Orders Urgent Inspection Of Ramkal Path Project Over Godavari Flow Concerns\nThe complaint was originally submitted by Devang Jani via email to the Municipal Commissioner on May..",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

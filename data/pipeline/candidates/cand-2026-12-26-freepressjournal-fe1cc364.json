@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-26-freepressjournal-fe1cc364",
+  "createdAt": "2026-12-26T11:17:19.466761+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Mumbai’s ‘Metro Woman’ And BMC Commissioner Ashwini Bhide Honoured With First Mukta Tilak Memorial Award 2026 In Pune",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Mumbai’s ‘Metro Woman’ And BMC Commissioner Ashwini Bhide Honoured With First Mukta Tilak Memorial Award 2026 In Pune\nPune: Six Detained For Alleged Rash Driving And Noise Nuisance While Celebrating Yung DSA’s Bigg Boss 20 Victory In Yerawada\nAngels Of Nashik: Gharkul Parivar Gives Women With Intellectual Disabilities A Home Of Dignity\nNashik: NIMA POWER 2026 Opens With 125 Stalls Showcasing Industrial Technologies\nJalgaon: Girish Mahajan Urges Farmers To Adopt Water-Saving Technology To Tackle Drought\nPune Woman Alleges Man Pressured Her To Marry & Convert To Islam; Accused Arrested\nJalgaon: 61st All-India Marathi Science Convention To Begin At Gandhi Teerth Today\nThe three-day convention aims to promote science through the Marathi language and foster a... Read More\nNashik: Dumper Rams Two-Wheeler In Tapovan, Woman Killed And Husband Injured\nAt around 3 pm on December 24, Jayshree and Hemant Lokhande were travelling from Nashik towards... Read More\nNashik: Rajesh Pandit Seeks Ban On Bathing At Three Godavari Ghats Over Pollution\nIn December, Pandit submitted a response to the additional affidavits filed by the Chief Secretary,... Read More\nMaratha Quota Stir: Manoj Jarange's Suppo",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

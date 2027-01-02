@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-22-newsonair-6a0c7621",
+  "createdAt": "2026-12-22T05:59:20.997737+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "India’s trade agreements with US, EU and Canada are historic hat-trick in country’s e...",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Play Audio Morning News\nIndia’s trade agreements with US, EU and Canada are historic hat-trick in country’s e...\nCommerce and Industry Minister Piyush Goyal today said that India has embarked on a historic transformation of its economic engagement with the world, under the visionary leadership of Prime Minister Narendra Modi. In a suo moto statement on recent trade agreements in the Rajya Sabha this afternoon, Mr Goyal said that India's trade agreements with the US, the European Union, and Canada are a historic hat-trick in the country's economic diplomacy. He said the country is witnessing a new India, wh...\nEAM S Jaishankar says in Lok Sabha, India’s approach to global uncertainty has been to de-risk an...\nWinter Session begins amid opposition uproar; key bills, including GST amendment bills, introduce...\n9 hours ago | Regional News\nPM Modi to participate in Nari Samman Karyakram in Varanasi tomorrow; To transfer first installme...\nBus accident in Delhi’s Sangam Vihar area claims six lives; President, VP, PM and Delhi CM ...\nWinter Session of Parliament begins on stormy note amid opposition protests in Lok Sabha\nSupreme Court will tomorrow reach its full sanctioned strength of 38",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cand-2027-01-02-freepressjournal-a5cba691",
+  "createdAt": "2027-01-02T01:17:25.920942+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "With First Maharashtra CET On January 28, Candidates Await Application Window As Registration Dates Remain Unannounced",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "pass-registration"
+    ]
+  },
+  "excerpt": "With First Maharashtra CET On January 28, Candidates Await Application Window As Registration Dates Remain Unannounced\n01 January 2027, 07:56 PM\nNanded Court Murder Case: Seven Absconding Suspects Apprehended In Parbhani Following Joint Police Operation\nFrom NASA To CERN, Pune Zilla Parishad Takes Rural Students Beyond Classroom Walls With Global Learning Opportunities\nMUHS Completes College Selection For 433 Of 888 Navale Medical Students In Three Days, 153 Allotted On Day 3\nNashik Man Allegedly Forced Into Russian Military After Being Promised Job; Supriya Sule Seeks Centre’s Help\n₹157-Crore APS Wealth Fraud: ED Attaches Assets Worth ₹9.87 Crore Of Couple Deported From UAE\nNashik: Thackeray Faction Stages Protest, Demands Government Apology Over Book On Peshwas\n\"For the past few days, it has become evident that a conspiracy is being hatched against Sanjay Raut... Read More\nNashik: Temples Across District Witness Heavy Crowds On New Year’s Day\nThe Shri Saptashrungi Devi Temple at Vani witnessed a particularly large turnout of devotees from... Read More\nJalgaon: Collector Rohan Ghuge Outlines 2027 Agenda, Focus On Infrastructure, Jobs And Environment\nGhuge said an Export Promotion ",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

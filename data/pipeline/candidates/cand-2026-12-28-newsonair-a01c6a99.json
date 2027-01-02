@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-28-newsonair-a01c6a99",
+  "createdAt": "2026-12-28T11:46:38.706233+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "Number of domestic tourist visits increased from 128 crore in 2014 to 428 crore at present: Gajen...",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "3 mins ago | Business\nNumber of domestic tourist visits increased from 128 crore in 2014 to 428 crore at present: Gajen...\nUnion Minister of Culture and Tourism Gajendra Singh Shekhawat has said that the number of domestic tourist visits has increased from 128 crore in 2014 to 428 crore at present, registering a growth of 254 per cent. Replying to supplementaries during Question Hour in Lok Sabha today, Mr Shekhawat said India has also recorded a growth of more than four per cent in international tourist arrivals last year.\nHe said that since the formation of the Narendra Modi government in 2014, 308 tourism projec...\n13 mins ago | National\nPrime Minister expresses grief over loss of lives in mishap in Kurnool\n25 mins ago | International\nPowerful winter storm disrupts air travel and electricity supply across US\n3 hours ago | Business\nPM Modi calls for district-level and product-specific strategies to harness opportunities arising...\nLok Sabha to take up discussion on ensuring dignity, opportunities and inclusive development of t...\nHome Minister Amit Shah pays tribute to Former Union Minister Arun Jaitley on his birth anniversary\nRecord snowfall and rain in Kashmir disrupt normal l",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

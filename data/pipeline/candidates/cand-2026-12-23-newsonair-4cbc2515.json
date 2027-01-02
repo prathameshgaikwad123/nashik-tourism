@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-23-newsonair-4cbc2515",
+  "createdAt": "2026-12-23T11:25:25.627809+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "PM Modi to launch 125th birth anniversary celebrations of former prime minister Chaudhary Charan ...",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "PM Modi to launch 125th birth anniversary celebrations of former prime minister Chaudhary Charan ...\nPrime Minister Narendra Modi will visit Hapur in Uttar Pradesh today to inaugurate celebrations marking the 125th birth anniversary of former prime minister and Bharat Ratna Chaudhary Charan Singh on National Farmers' Day. Mr Modi will pay tribute to Chaudhary Charan Singh by unveiling his statue and laying a wreath at his ancestral village, Noorpur. Prime Minister will also address the 'Samriddh Kisan, Viksit Bharat Sankalp Rally' in Hapur.\nThe event will be attended by Uttar Pradesh Governor ...\n2 hours ago | Business\nCentre summons Meta officials after 5.44 million posts blocked in 6 months\nSEBI eases additional disclosure norms for Foreign Portfolio Investors\n3 hours ago | International\nUN Security Council recommends Guyanese diplomat Catherine Pollard as Interim Secretary-General\nWomen’s Cricket: India beat South Africa by 154 runs to sweep ODI series 3-Nill\nVice President C P Radhakrishnan extends greetings on occasion of Hethai Happa\nLok Sabha passes first batch of Supplementary Demands for Grants for 2026-27\nVice President, PM pay tributes to former Prime Minister Chaudhary ",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

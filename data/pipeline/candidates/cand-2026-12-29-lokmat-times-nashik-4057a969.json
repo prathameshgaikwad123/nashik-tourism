@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-29-lokmat-times-nashik-4057a969",
+  "createdAt": "2026-12-29T20:27:05.670180+05:30",
+  "origin": "monitor",
+  "sourceId": "lokmat-times-nashik",
+  "sourceName": "Lokmat Times — Nashik",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.lokmattimes.com/nashik/",
+  "extracted": {
+    "title": "Change detected on Lokmat Times — Nashik",
+    "summary": "Nashik : Pimpalgaon APMC No-Confidence Motion: Shinde And Uddhav Sena Join Hands In Nashik To Oust NCP MLA Dilip Bankar",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Nashik : Pimpalgaon APMC No-Confidence Motion: Shinde And Uddhav Sena Join Hands In Nashik To Oust NCP MLA Dilip Bankar\nThe motion was filed on December 8 after seven directors from Bankar's own group crossed over. Bankar has alleged that some leaders change their minds to win over his directors. However, the opposition denies the allegations. He also claimed that he ...\nNashik :SulaFest 2027 Cancelled? NCP Demands Cancellation of Annual Festival Ahead of Kumbh Mela\nKhaire stated that the festival could encourage drinking and alcohol culture. He also raised concerns over the possibility of alleged consumption of other drugs at the event and its potential impact on college students and the city's social image. ...\nMaharashtra :Maharashtra Weather Update: Cold Spell Grips Mumbai Metropolitan Region; Malegaon Records State's Lowest Minimum Temperature, Rain Likely In Parts Of State",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

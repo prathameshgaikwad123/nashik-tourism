@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-28-maharashtra-gov-7f8313ad",
+  "createdAt": "2026-12-28T22:16:21.154929+05:30",
+  "origin": "monitor",
+  "sourceId": "maharashtra-gov",
+  "sourceName": "Government of Maharashtra",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.maharashtra.gov.in/",
+  "extracted": {
+    "title": "Change detected on Government of Maharashtra",
+    "summary": "स्वामी रामानंद तीर्थ मराठवाडा विद्यापीठ, नांदेड येथील सहायक प्राध्यापक, अधिष्ठाता व संचालक पदांच्या जाहिरातीसाठी ऑनलाईन अर्ज करण्याची लिंक येथे उपलब्ध...",
+    "category": "Government",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "स्वामी रामानंद तीर्थ मराठवाडा विद्यापीठ, नांदेड येथील सहायक प्राध्यापक, अधिष्ठाता व संचालक पदांच्या जाहिरातीसाठी ऑनलाईन अर्ज करण्याची लिंक येथे उपलब्ध...\nस्वामी रामानंद तीर्थ मराठवाडा विद्यापीठ नांदेड येथील सहायक प्राध्यापक, अधिष्ठाता व संचालक पदांच्या...\nविमा सल्लागार संस्थेची निवड करण्याकरिता दरपत्रके सादर करण्यास दि.30 डिसेंबर, 2026 पर्यंत...\nMahSTRIDE प्रकल्पांतर्गत कंत्राटी व तात्पुरत्या स्वरूपातील पदे भरण्यासंदर्भात सूचना (प्रकल्प अंमलबजावणी युनिट – पुरातत्व व वस्तुसंग्रहालये...",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

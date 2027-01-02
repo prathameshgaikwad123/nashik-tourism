@@ -1,0 +1,32 @@
+{
+  "id": "cand-2027-01-02-lokmat-times-nashik-a55ddc73",
+  "createdAt": "2027-01-02T01:17:25.920942+05:30",
+  "origin": "monitor",
+  "sourceId": "lokmat-times-nashik",
+  "sourceName": "Lokmat Times — Nashik",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.lokmattimes.com/nashik/",
+  "extracted": {
+    "title": "Change detected on Lokmat Times — Nashik",
+    "summary": "Nashik : Special police drives target 29,470 troublemakers",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Nashik : Special police drives target 29,470 troublemakers\nLOKMAT NEWS NETWORK Nashik, Jan 1 The Nashik City Police Commissionerate conducted 13 special campaigns in 2026 to maintain ... ...\nNashik :Simhastha Kumbh Mela: Central Railway Plans 150 Special Trains Daily, Targets 3 Crore Devotees\nThe railway administration has stepped up preparations for the Simhastha Kumbh Mela, with plans to facilitate the travel of ... ...\nNashik :Nashik Under 48-Hour Police Watch For New Year; 4,000 Personnel Deployed, 50 Teams To Crack Down On Drunk Driving",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
