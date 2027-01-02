@@ -1,0 +1,34 @@
+{
+  "id": "cand-2026-12-27-freepressjournal-2911b63a",
+  "createdAt": "2026-12-27T11:08:06.303679+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Pune's Kalyani Nagar Pub Firing Accused Arrested Within Four Hours Following Exchange Of Fire With Police",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "safety"
+    ]
+  },
+  "excerpt": "Pune's Kalyani Nagar Pub Firing Accused Arrested Within Four Hours Following Exchange Of Fire With Police\n27 December 2026, 10:29 AM\nPune Civic Chief Directs Officials To Complete HCMTR DPR By January 31, Accelerate Ring Road Land Acquisition\nMonitor Cases Of Violence Against Women Every Month, Even After Chargesheets Are Filed, Says Dr Neelam Gorhe\nPune Firing Incident: One Injured After Unidentified Assailants Open Fire Outside Pub In Kalyani Nagar, Probe Underway\n'India’s Young Generation Has Huge Opportunity To Fulfil World’s Requirements': Union Minister Pralhad Joshi At Pune Convocation | VIDEO\n23-Year-Old Nepali Woman Dies By Suicide In Pune; Boyfriend Arrested For Alleged Harassment\nAttention! Pune To Get Water On Alternate Days From December 30 Amid Dam Storage Concerns\nThe PMC will also deploy enforcement teams to monitor water wastage, impose fines of up to Rs 10,000... Read More\nWATCH: Gautam Gambhir Offers Prayers At Pune's Dagdusheth Ganpati Temple On Sankashti Chaturthi\nUnlike a typical VIP visit, Gambhir sat among ordinary devotees and took part in the religious... Read More\nPune: 21-Year-Old Booked For Abetting Suicide Of Student Staying In Katraj Hostel\nAccording ",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

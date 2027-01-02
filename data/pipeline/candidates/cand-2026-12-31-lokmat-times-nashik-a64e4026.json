@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-31-lokmat-times-nashik-a64e4026",
+  "createdAt": "2026-12-31T19:56:30.262816+05:30",
+  "origin": "monitor",
+  "sourceId": "lokmat-times-nashik",
+  "sourceName": "Lokmat Times — Nashik",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.lokmattimes.com/nashik/",
+  "extracted": {
+    "title": "Change detected on Lokmat Times — Nashik",
+    "summary": "Nashik : Nashik Under 48-Hour Police Watch For New Year; 4,000 Personnel Deployed, 50 Teams To Crack Down On Drunk Driving",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Nashik : Nashik Under 48-Hour Police Watch For New Year; 4,000 Personnel Deployed, 50 Teams To Crack Down On Drunk Driving\nWith the city preparing to bid farewell to the outgoing year and welcome the New Year, the Nashik City ... ...\nNashik :Three jogging tracks set for major repairs",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

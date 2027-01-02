@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-26-lokmat-times-nashik-62805b70",
+  "createdAt": "2026-12-26T11:17:19.466761+05:30",
+  "origin": "monitor",
+  "sourceId": "lokmat-times-nashik",
+  "sourceName": "Lokmat Times — Nashik",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.lokmattimes.com/nashik/",
+  "extracted": {
+    "title": "Change detected on Lokmat Times — Nashik",
+    "summary": "Nashik : Dwarka-Datta Mandir road expansion moves ahead",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Nashik : Dwarka-Datta Mandir road expansion moves ahead\nLOKMAT NEWS NETWORK Nashik, Dec 25 The Nashik Municipal Corporation's (NMC) encroachment removal drive along the Dwarka-Datta Mandir road ... ...\nNashik :'Provide facilities, don't discourage Warkaris'\nLOKMAT NEWS NETWORK Trimbakeshwar, Dec 25 The Sant Nivruttinath Sansthan has objected to the Trimbakeshwar Municipal Council's appeal asking ... ...\nNashik :Youth averts major mishap as car catches fire\nNashik, Dec 25 A moving car caught fire near the Indira Nagar underpass on the Mumbai-Agra highway on ... ...\nNashik :Fake disability verification case remains stalled\nLOKMAT NEWS NETWORK Nashik, Dec 25 A case involving the submission of fake disability verification reports to government offices ... ...\nNashik :Heavy vehicle accidents claim fifth life\nNashik, Dec 25 A 51-year-old woman was killed and her husband injured after a speeding dumper rammed into their ... ...\nNashik :Dinkar Patil remanded in judicial custody till January 6\nLOKMAT NEWS NETWORK Nashik, Dec 25 BJP corporator Dinkar Patil and his son Amol Patil were produced before a ... ...\nMaharashtra :PM-eBus Sewa: Maharashtra Deploys Just 17% Of Sanctioned Electric Buse",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

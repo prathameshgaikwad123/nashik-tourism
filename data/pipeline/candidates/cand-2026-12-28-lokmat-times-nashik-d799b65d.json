@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-28-lokmat-times-nashik-d799b65d",
+  "createdAt": "2026-12-28T11:46:38.706233+05:30",
+  "origin": "monitor",
+  "sourceId": "lokmat-times-nashik",
+  "sourceName": "Lokmat Times — Nashik",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.lokmattimes.com/nashik/",
+  "extracted": {
+    "title": "Change detected on Lokmat Times — Nashik",
+    "summary": "Maharashtra : Maharashtra Weather Update: Cold Spell Grips Mumbai Metropolitan Region; Malegaon Records State's Lowest Minimum Temperature, Rain Likely In Parts Of State",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Maharashtra : Maharashtra Weather Update: Cold Spell Grips Mumbai Metropolitan Region; Malegaon Records State's Lowest Minimum Temperature, Rain Likely In Parts Of State\nAmid the changing weather conditions, the IMD has forecast the possibility of isolated rainfall in parts of Madhya Maharashtra on Monday. ...\nPune :Pune Leopard Attack: 7-Year-Old Girl Killed In Junnar\nThe latest incident is the second leopard attack involving a child in the Otur region within 10 days. The incident has triggered anger among local residents, who have raised concerns about their safety. ...\nNashik :Dwarka-Datta Mandir road expansion moves ahead",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-30-freepressjournal-63837999",
+  "createdAt": "2026-12-30T19:45:05.649999+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Pune: 19-Year-Old Engineering Student Found Dead Inside Wadia College Hostel Room, Police Launch Investigation",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Pune: 19-Year-Old Engineering Student Found Dead Inside Wadia College Hostel Room, Police Launch Investigation\nPune: PMC Files Case Over ₹1.22-Crore Fake Medical Bills Scam\nPune Metro Extends Late-Night Services To Facilitate New Year Celebrations\nPune Cyber Fraud: 72-Year-Old Farmer Duped Of ₹34 Lakh By Fake ED Officials Over Bogus Money Laundering Case\nPune: Police Ask Yung DSA To Postpone Homecoming Amid Massive Fan Gathering In Yerawada\nNashik: Pahine Students Interact with School Education Minister Dadaji Bhuse Under ‘Dnyanyatri’ Initiative\nNashik: NMC Imposes Eight-Month Water Conservation Restrictions; Fines Up To ₹1 Lakh\nThe Superintending Engineer of the Municipal Corporation’s Public Health Engineering (Water... Read More\nSKNMC Affiliation Row: MUHS Transfers 131 MBBS Students To Colleges Across Maharashtra\nThe university has facilitated their allotment to medical colleges across Maharashtra, while... Read More\nFDA Suspends Licences Of 10 Food Establishments In Pune Division\nOf the 10 establishments facing licence suspension, six are located in Pune district. These include... Read More\nNashik: 58 Suspected Mule Accounts Identified; Transactions Worth ₹6 Crore Detected\nThe",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

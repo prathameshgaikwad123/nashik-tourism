@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-27-newsonair-ed6bc4eb",
+  "createdAt": "2026-12-27T11:08:06.303679+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "President gives assent to law extending protection to unauthorised structures in Delhi till 2030",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "President gives assent to law extending protection to unauthorised structures in Delhi till 2030\nPresident Droupadi Murmu has given her assent to the National Capital Territory of Delhi Laws (Special Provisions) Second (Amendment) Act, 2026, which extends protection to specified categories of unauthorised structures and encroachments in the national capital from punitive action till December 31, 2030. The bill was passed by the Lok Sabha on Wednesday, a day after the Rajya Sabha cleared it.\nAkashvani correspondent reports that the Act protects certain categories of unauthorised developm...\nIMD issues Red Alert for heavy to very heavy rainfall & snowfall in J&K today\nIndia’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in...\nWomen’s Cricket: India beat South Africa by 5 wickets in first T20I of 3-match series in Be...\nPM Modi chairs 6th National Conference of Chief Secretaries in New Delhi\nNIA recovers large cache of explosive materials in 2021 Lanji IED blast case of Jharkhand\nGujarat’s Gandhinagar Taluka becomes first in country to have 100% of its villages connected to PNG network\nPM Modi to share thoughts in 141st episode of Mann Ki Baat on Ak",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

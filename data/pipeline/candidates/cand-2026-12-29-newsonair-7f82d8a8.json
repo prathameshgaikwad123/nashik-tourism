@@ -1,0 +1,34 @@
+{
+  "id": "cand-2026-12-29-newsonair-7f82d8a8",
+  "createdAt": "2026-12-29T20:27:05.670180+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "New Delhi expects Dhaka to ensure safety and security of all Indians living in Bangladesh",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "safety"
+    ]
+  },
+  "excerpt": "Play Audio Evening News\nNew Delhi expects Dhaka to ensure safety and security of all Indians living in Bangladesh\nExternal Affairs Ministry today said the safety and security of diplomatic premises and diplomats and their families in Bangladesh is of paramount importance and are the responsibility of the Bangladesh government. Briefing media in New Delhi this evening, External Affairs Ministry spokesperson Randhir Jaiswal said that New Delhi expects Bangladesh government to ensure the safety and security of its diplomatic premises, mission personnel, and of all Indians in Bangladesh.\nParliament passes National Anti-Doping Bill with more stringent penalties to curb the menace\nFour years of ECTA mark stronger trade ties with Australia and greater opportunities for India sa...\nPresident, Vice President and PM congratulate Pranav V on winning FIDE World Rapid Championship ...\nRajya Sabha commences discussion on “Ensuring Dignity, Opportunities and Inclusive Development o...\nImproving incomes of weavers, artisans and farmers key to economic empowerment, says Textile Minister\nScheduled medicines to be sold within fixed ceiling prices, says govt\nFresh violence, vandalism in several parts ",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

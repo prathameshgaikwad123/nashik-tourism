@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-22-freepressjournal-311fab73",
+  "createdAt": "2026-12-22T05:59:20.997737+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Nanded International Film Festival 2027 To Bring Global Cinema, Renowned Filmmakers And Emerging Artists Together",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Nanded International Film Festival 2027 To Bring Global Cinema, Renowned Filmmakers And Emerging Artists Together\n22 December 2026, 01:10 AM\nMaratha Quota Protest: Manoj Jarange-Patil's Health Deteriorates On Day 3 Of Hunger Strike, Doctors Warn Of Serious Complications\nFDA Seizes Gutkha Worth ₹66.63 Lakh, Truck Worth ₹10 Lakh In Solapur; 5 Booked\n75-Year-Old Woman Killed, Nine Injured As Cruiser Rams Into Sugarcane-Laden Trolley On Tuljapur-Ausa Highway\nRahul Gandhi Defamation Case: Defence Questions Satyaki Savarkar About Interaction With Mohan Bhagwat\nPMC Seizes 78 Sinhgad Properties In Four Days Over ₹301 Crore Tax Dues, 20 Attached In Kondhwa On Monday\nPune: 2025 College Row Triggers Knife Attack Outside AISSMS College; 1 Minor Detained\nAccording to the police, both the victim and the accused are former students of AISSMS College. The... Read More\nKolhapur: Shooters From J.B. Kusale Shooting Foundation Shine At National Shooting Championship\nIn this championship, Rajveer Suryavanshi was selected for the International Selection Trials in the... Read More\nNashik: Swades Foundation Launches Drought Mitigation Drive; 1,800 Tribal Families To Benefit\nMore than 1,800 tribal families",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

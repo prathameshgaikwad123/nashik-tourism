@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-21-maharashtra-tourism-12171a4d",
+  "createdAt": "2026-12-21T20:34:41.399753+05:30",
+  "origin": "monitor",
+  "sourceId": "maharashtra-tourism",
+  "sourceName": "Maharashtra Tourism (MTDC)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.maharashtratourism.gov.in/",
+  "extracted": {
+    "title": "Change detected on Maharashtra Tourism (MTDC)",
+    "summary": "Do you know about this destination in Maharashtra related to Shri Datta Guru?",
+    "category": "Tourism",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Do you know about this destination in Maharashtra related to Shri Datta Guru?\nHave you tasted the seafood delight of Maharashtra?\nHave you enrolled yourself in Design Maharashtra?\nHave you ever visited Akkalkot to meet Shri Swami Samarth?",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

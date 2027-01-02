@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-28-freepressjournal-fd22db4d",
+  "createdAt": "2026-12-28T11:46:38.706233+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Pune Ballr Pub Firing Case: Accused Sumit Parkale Remanded In Police Custody Till December 30, Extortion Angle Under Probe",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Pune Ballr Pub Firing Case: Accused Sumit Parkale Remanded In Police Custody Till December 30, Extortion Angle Under Probe\nBank Of Maharashtra Cyber Fraud: Police Seek Seven-Day Custody Of Accused Shruti And Mayur Bafna In ₹92.54-Crore Scam\nBJP MLA Abhimanyu Pawar Complains Against Man Posing As His PA; Businessman Cheated Of ₹1.89 Lakh\nJalgaon: Plan For Drought Before It Strikes, Agricultural Scientist Tells Science Conference\nJalgaon: 6,834 Enumerators And 1,211 Supervisors Appointed For Census 2027\nIgatpuri: Viral Video Of Woman On Train Engine Misrepresented; Here’s What Happened\nMilind Joshi To Head 63rd Ankur Marathi Literary Conference\nProf Milind Joshi has written extensively across various literary genres, with 21 books published so... Read More\nNashik: Petitioners Challenge NMC’s Claim Of Rainwater Harvesting At 71 Buildings\nThe Nashik Municipal Corporation (NMC) submitted an affidavit to the court, signed by the City... Read More\nNashik: A.R.E.A.S. Foundation Honoured For Wildlife Conservation Efforts\nOn the occasion, Hiralal Chaudhari, Range Forest Officer of the Nandur Madhmeshwar Bird Sanctuary,... Read More\nNashik: Leopard Sits In Middle Of Mumbai-Nashik Highway Near",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cand-2026-12-29-divcom-approvals-8eefafcd",
+  "createdAt": "2026-12-29T20:27:05.670180+05:30",
+  "origin": "monitor",
+  "sourceId": "divcom-approvals",
+  "sourceName": "Nashik Divisional Commissioner — Administrative Approvals",
+  "sourceTier": "official",
+  "sourceUrl": "https://divcomnashik.maharashtra.gov.in/en/administrative-approvals/",
+  "extracted": {
+    "title": "Change detected on Nashik Divisional Commissioner — Administrative Approvals",
+    "summary": "Administrative approval order-Work Details:- Works of Nashik Trimbakeshwar Kumbh Mela Authority (05Works) Approved amount: Rs. 56.42 crore",
+    "category": "Government",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": true,
+    "reasons": [
+      "pricing"
+    ]
+  },
+  "excerpt": "Administrative approval order-Work Details:- Works of Nashik Trimbakeshwar Kumbh Mela Authority (05Works) Approved amount: Rs. 56.42 crore\nAdministrative approval order-Work Details:- Nashik Trimbakeshwar Simhastha Kumbh Mela 2026-27 – Nashik Municipal Corporation (05 Works) Approved amount: Rs. 3604.41 crore\nAdministrative approval order-Work Details: Nashik Trimbakeshwar Simhastha Kumbh Mela 2026-27 – Chief Officer, Trimbak Municipal Council (05 Works) Approved amount: Rs. 30.3367 crore\nAdministrative approval order-Work Details:- Nashik Trimbakeshwar Simhastha Kumbh Mela 2026-27 – Public Works Department (03 works) Approved amount: Rs. 439.30 crore\nAdministrative approval order-Work Details:- Nashik Trimbakeshwar Simhastha Kumbh Mela 2026-27 – M. Ra. Vi. Vi.Co. Ltd. (MSEDCL) (01 work) Approved amount: Rs. 89.26 crore\nAdministrative approval order-Work Details:- Nashik Trimbakeshwar Simhastha Kumbh Mela 2026-27 – M. Ra. Pa. Su. V. Maha. (MSIDC) (01 work) Approved amount: Rs. 139.47 crore\nRevised administrative approval order-Work Details:- Nashik Trimbakeshwar Simhastha Kumbh Mela 2026-27 – Maharashtra State Road Transport Corporation Revised approved amount:- Rs. 17.49 crore\nAdm",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

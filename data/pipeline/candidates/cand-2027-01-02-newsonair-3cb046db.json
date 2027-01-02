@@ -1,0 +1,32 @@
+{
+  "id": "cand-2027-01-02-newsonair-3cb046db",
+  "createdAt": "2027-01-02T01:17:25.920942+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "President Murmu inaugurates redeveloped Badampahar, Rairangpur railway stations in Odisha",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "President Murmu inaugurates redeveloped Badampahar, Rairangpur railway stations in Odisha\nPresident Droupadi Murmu, who is on a five-day visit to Odisha, celebrated New Year today in her native Rairangpur in Mayurbhanj district today, with a series of programmes highlighting tribal heritage, healthcare, sports and regional development.\nIn a major boost to railway connectivity, she inaugurated the redeveloped Badampahar and Rairangpur railway stations under the Amrit Bharat Station Scheme. The President also flagged off the new daily express train connecting Badampahar with Puri ...\nKolkata to host Pravasi Bharatiya Divas with focus on Girmitiya community, says EAM spokesperson\nRescue and relief operations intensify in avalanche hit Kashmir’s Gurez Valley\nNew RBI rules on cyber fraud, loan recovery and customer protection take effect\nIMD forecasts dense fog over north India; cold day conditions to persist in Himachal, J&K\nDelimitation Commission seeks nomination of Associate Members\nBangladesh steps up security operations in Gopalganj; 39 arrested\nIndia accounts for one-fourth of Nepal’s record tourist arrivals in 2026\nPM Modi thanks Bangladesh PM Tarique Rahman for New Year greetin",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-31-freepressjournal-0ca14253",
+  "createdAt": "2026-12-31T19:56:30.262816+05:30",
+  "origin": "monitor",
+  "sourceId": "freepressjournal",
+  "sourceName": "Free Press Journal — Pune / Nashik coverage",
+  "sourceTier": "reliable_news",
+  "sourceUrl": "https://www.freepressjournal.in/pune",
+  "extracted": {
+    "title": "Change detected on Free Press Journal — Pune / Nashik coverage",
+    "summary": "Sushma Andhare Demands Investigation Into Legislators Who Raised Notice In Dr Phalke Death Case",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "Sushma Andhare Demands Investigation Into Legislators Who Raised Notice In Dr Phalke Death Case\nPune: CM Devendra Fadnavis Invites PM Modi To 100th Akhil Bharatiya Marathi Sahitya Sammelan Scheduled From January 27 To 30, 2027\nRahul Gandhi Defamation Case: Satyaki Savarkar Says He Does Not Agree With All Of VD Savarkar's Views During Pune Court Hearing\nNashik: K. K. Wagh Polytechnic Secures NBA Accreditation For All Seven Departments\nNashik: Scientific Temper Essential To Eradicate Superstition, Says Dr Kishor Pawar\nJalgaon: Cleanliness, Beautification Top Mayor Deepmala Kale’s 2027 Agenda\nPune: 19-Year-Old Arrested For Killing Roommate, Hiding Severed Head & Arm\nThe accused, identified as Prince Goli Verma (19), a resident of Hanumanganj in Ballia district of... Read More\nPune Airport Drug Bust: Customs Seizes 4.225 Kg Of Suspected Hydroponic Weed Worth ₹1.48 Crore; Passenger Arriving From Bangkok Arrested\nPune Customs seized 4.225 kg of suspected hydroponic marijuana worth Rs 1.48 crore from an Indian... Read More\nJalgaon: Women Elected Unopposed As Chairpersons Of All Four Ward Committees\nFollowing the municipal elections, attention had turned to the selection of ward committee.",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. This is a news source: treat it as a lead, and confirm against an official source before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}

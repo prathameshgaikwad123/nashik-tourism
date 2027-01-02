@@ -1,0 +1,32 @@
+{
+  "id": "cand-2026-12-31-newsonair-1a5eb8bf",
+  "createdAt": "2026-12-31T19:56:30.262816+05:30",
+  "origin": "monitor",
+  "sourceId": "newsonair",
+  "sourceName": "All India Radio News (Prasar Bharati)",
+  "sourceTier": "official",
+  "sourceUrl": "https://www.newsonair.gov.in/",
+  "extracted": {
+    "title": "Change detected on All India Radio News (Prasar Bharati)",
+    "summary": "President, Vice President and Prime Minister express grief over loss of lives in Bandipora avalanche",
+    "category": "Local",
+    "status": "developing",
+    "tags": [],
+    "publishedAt": null
+  },
+  "confidence": 0.2,
+  "risk": {
+    "high_risk": false,
+    "reasons": []
+  },
+  "excerpt": "1 hour ago | National\nPresident, Vice President and Prime Minister express grief over loss of lives in Bandipora avalanche\nPresident Droupadi Murmu, Vice President C. P. Radhakrishnan and Prime Minister Narendra Modi have expressed grief over the loss of lives in the Bandipora district of Jammu and Kashmir due to an avalanche. In a social media post, the President extended condolences to the bereaved families during this difficult time. She also wished the injured a speedy recovery.\nVice President C. P. Radhakrishnan said, \"The tragic avalanche in Gurez, Bandipora district of Jammu & Kashmir, is deeply distress...\nJ&K: Over 60 people feared dead after massive avalanche swept through Gund Gul Sheikh village\n3 hours ago | Business\nBenchmark domestic equity indices end higher on last trading session of year 2026\nGovernment of India Calendar 2027 launched\nUnion Minister Ashwini Vaishnaw emphasises need of structured 3-tier mechanism to resolve grievan...\nNHRC takes suo motu cognizance of reported lodging of farmers under preventive custody in Bathinda Jail\nPrime Minister speaks with Ladakh LG to enquire about prevailing situation in UT\nIIMC announces admissions to PhD programme for aca",
+  "quotes": [],
+  "extractionNote": "Machine-extracted from the text that changed on the source page. An editor must open the source, check every detail, and set the publication date before approving. No AI classification configured or it was unusable. The text shown is the first new line on the page; an editor must read the source.",
+  "review": {
+    "state": "pending",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "fastTrackEligible": false
+}
